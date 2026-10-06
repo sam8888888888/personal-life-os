@@ -32,10 +32,12 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:drift/drift.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../platform/berkas_medis.dart';
 import '../platform/brankas_rahasia.dart';
 import '../utils/waktu.dart';
 import '../versi.dart' as versi;
@@ -278,6 +280,47 @@ class LayananCadangan {
     return d;
   }
 
+  Future<Directory> _folderLampiran() async {
+    final Directory akar = await _folder();
+    final Directory d = Directory(
+        '${akar.path}${Platform.pathSeparator}lampiran');
+    if (!await d.exists()) await d.create(recursive: true);
+    return d;
+  }
+
+  Future<Map<String, String>> _lampiranKeBase64(
+      List<Map<String, Object?>> baris) async {
+    final hasil = <String, String>{};
+    for (final Map<String, Object?> row in baris) {
+      final id = row['id']?.toString();
+      final path = row['berkas'] as String?;
+      if (id == null || id.isEmpty || path == null || path.isEmpty) {
+        throw const GalatCadangan(
+            'Ada lampiran tanpa pengenal atau lokasi berkas; cadangan dibatalkan.');
+      }
+      final File sumber = File(path);
+      if (!await sumber.exists()) {
+        throw GalatCadangan(
+            'Berkas lampiran $id tidak ditemukan; cadangan dibatalkan agar tidak kehilangan lampiran.');
+      }
+      final File sementara = File(
+          '${Directory.systemTemp.path}${Platform.pathSeparator}'
+          'plo_lampiran_${_sekarang().microsecondsSinceEpoch}_${Random.secure().nextInt(1 << 32)}.tmp');
+      try {
+        final ok = await dekripsiBerkas(sumber: sumber.path, tujuan: sementara.path);
+        if (!ok || !await sementara.exists()) {
+          throw GalatCadangan(
+              'Lampiran $id tidak bisa didekripsi di perangkat ini; cadangan dibatalkan.');
+        }
+        final bytes = await sementara.readAsBytes();
+        hasil[id] = base64Encode(bytes);
+      } finally {
+        if (await sementara.exists()) await sementara.delete();
+      }
+    }
+    return hasil;
+  }
+
   static String _dua(int angka) => angka.toString().padLeft(2, '0');
 
   /// Nama berkas cadangan: `plo_backup_YYYYMMDD_HHMM.json`.
@@ -320,16 +363,26 @@ class LayananCadangan {
           in isiTabel.entries)
         e.key: e.value.length,
     };
+    final String? sandiEfektif = await _sandiEfektif(sandi);
+    final bool terenkripsi = sandiEfektif != null;
+    final List<Map<String, Object?>> barisLampiran =
+        isiTabel['lampiran'] ?? const <Map<String, Object?>>[];
+    if (barisLampiran.isNotEmpty && !terenkripsi) {
+      throw const GalatCadangan(
+          'Lampiran tidak dicadangkan karena perangkat tidak dapat mengenkripsi '
+          'berkas cadangan. Data Anda tidak diubah.');
+    }
+    final Map<String, String> lampiranBiner =
+        await _lampiranKeBase64(barisLampiran);
     final isi = <String, Object?>{
       'format': formatCadangan,
       'versiSkema': versiSkema,
       'versiAplikasi': versiAplikasi,
       'dibuatPada': waktu.toIso8601String(),
       'tabel': isiTabel,
+      if (lampiranBiner.isNotEmpty) 'lampiranBiner': lampiranBiner,
     };
 
-    final String? sandiEfektif = await _sandiEfektif(sandi);
-    final bool terenkripsi = sandiEfektif != null;
     Object? isiBerkas = isi;
     if (terenkripsi) {
       final amplop = await enkripsiDenganSandi(
@@ -503,6 +556,15 @@ class LayananCadangan {
           'ke skema versi $versiSkema. Kolom baru yang tidak ada di berkas '
           'memakai nilai bawaan.');
     }
+    final List<Map<String, Object?>> lampiranRows =
+        tabelFile['lampiran'] ?? const <Map<String, Object?>>[];
+    final bool lampiranLama = lampiranRows.any(
+        (row) => !isi.lampiranBiner.containsKey('${row['id']}'));
+    if (lampiranLama) {
+      catatan.add(
+          'Cadangan ini berisi catatan lampiran lama tanpa isi berkas; lampiran '
+          'tersebut hanya dapat dibuka bila berkasnya masih ada di perangkat ini.');
+    }
 
     final tabelTanpaCadangan = <String>[
       for (final String n in namaDiAplikasi)
@@ -578,6 +640,23 @@ class LayananCadangan {
       pathAman = berkasAman.path;
     }
 
+    // Siapkan lampiran sebelum transaksi database. File baru ditulis ke nama
+    // unik; kalau restore gagal, file staging dihapus dan data lama tetap utuh.
+    final List<File> lampiranBaru = <File>[];
+    try {
+      lampiranBaru.addAll(await _siapkanLampiranUntukRestore(isi));
+    } catch (e) {
+      return HasilImpor(
+        berhasil: false,
+        namaBerkas: lihat.namaBerkas,
+        pathCadanganPengaman: pathAman,
+        catatanMigrasi: lihat.catatanMigrasi,
+        jumlahBaris: lihat.jumlahBaris,
+        pesan: 'Lampiran belum bisa dipulihkan, jadi data perangkat tidak '
+            'diubah. Penyebabnya: $e',
+      );
+    }
+
     // (6) Terapkan dalam satu transaksi.
     final kolomDiabaikan = <String>[];
     try {
@@ -597,6 +676,13 @@ class LayananCadangan {
         }
       });
     } catch (e) {
+      for (final File file in lampiranBaru) {
+        try {
+          if (await file.exists()) await file.delete();
+        } catch (_) {
+          // Pemulihan gagal; berkas tersisa terenkripsi dan tidak dirujuk DB.
+        }
+      }
       return HasilImpor(
         berhasil: false,
         namaBerkas: lihat.namaBerkas,
@@ -647,6 +733,78 @@ class LayananCadangan {
           '(${lihat.totalBaris} baris pada ${lihat.jumlahBaris.length} tabel) '
           'dan jumlah barisnya sudah diperiksa ulang.',
     );
+  }
+
+  Future<List<File>> _siapkanLampiranUntukRestore(_IsiCadangan isi) async {
+    final List<Map<String, Object?>> baris =
+        isi.tabel['lampiran'] ?? const <Map<String, Object?>>[];
+    final Set<String> idBaris = <String>{
+      for (final Map<String, Object?> row in baris) '${row['id']}',
+    };
+    if (idBaris.length != baris.length ||
+        idBaris.any((String id) => int.tryParse(id) == null)) {
+      throw const GalatCadangan(
+          'Pengenal catatan lampiran pada cadangan tidak sah; data belum diubah.');
+    }
+    if (isi.lampiranBiner.isEmpty) {
+      // Cadangan lama hanya punya path milik perangkat asal; jangan pernah
+      // mengimpor path itu sebagai file valid di perangkat pemulihan.
+      for (final Map<String, Object?> row in baris) {
+        row['berkas'] = '';
+        row['ukuranByte'] = 0;
+      }
+      return <File>[];
+    }
+    if (idBaris.length != baris.length ||
+        !isi.lampiranBiner.keys.toSet().containsAll(idBaris) ||
+        isi.lampiranBiner.keys.any((String id) => !idBaris.contains(id))) {
+      throw const GalatCadangan(
+          'Daftar berkas lampiran tidak cocok dengan catatan lampiran; data belum diubah.');
+    }
+
+    final Directory folder = await _folderLampiran();
+    final Directory sementara =
+        await Directory.systemTemp.createTemp('plo_restore_lampiran_');
+    final List<File> dibuat = <File>[];
+    try {
+      for (var i = 0; i < baris.length; i++) {
+        final Map<String, Object?> row = baris[i];
+        final String id = '${row['id']}';
+        final List<int> bytes = base64Decode(isi.lampiranBiner[id]!);
+        final File mentah = File(
+            '${sementara.path}${Platform.pathSeparator}lampiran_$i.raw');
+        await mentah.writeAsBytes(bytes, flush: true);
+
+        final String nama = 'restore_${_sekarang().microsecondsSinceEpoch}_'
+            '${Random.secure().nextInt(1 << 32)}.enc';
+        final File terenkripsi = File(
+            '${folder.path}${Platform.pathSeparator}$nama');
+        final bool ok = await enkripsiBerkas(
+            sumber: mentah.path, tujuan: terenkripsi.path);
+        if (!ok || !await terenkripsi.exists() ||
+            await terenkripsi.length() <= 28) {
+          if (await terenkripsi.exists()) await terenkripsi.delete();
+          throw GalatCadangan(
+              'Lampiran $id belum bisa dienkripsi di perangkat ini; data belum diubah.');
+        }
+        row['berkas'] = terenkripsi.path;
+        row['ukuranByte'] = await terenkripsi.length();
+        dibuat.add(terenkripsi);
+        await mentah.delete();
+      }
+      return dibuat;
+    } catch (_) {
+      for (final File file in dibuat) {
+        try {
+          if (await file.exists()) await file.delete();
+        } catch (_) {
+          // Berkas tersisa tetap terenkripsi dan tidak dirujuk oleh database.
+        }
+      }
+      rethrow;
+    } finally {
+      if (await sementara.exists()) await sementara.delete(recursive: true);
+    }
   }
 
   Future<void> _tulisBaris(
@@ -916,6 +1074,29 @@ class LayananCadangan {
       hasil[nama] = baris;
     });
 
+    final lampiranBiner = <String, String>{};
+    final Object? lampiranMentah = akar['lampiranBiner'];
+    if (lampiranMentah != null) {
+      if (lampiranMentah is! Map) {
+        throw const GalatCadangan(
+            'Bagian lampiranBiner pada cadangan rusak; data belum diubah.');
+      }
+      for (final MapEntry<Object?, Object?> e in lampiranMentah.entries) {
+        final String id = e.key.toString();
+        if (int.tryParse(id) == null || e.value is! String) {
+          throw const GalatCadangan(
+              'Pengenal atau isi biner lampiran pada cadangan tidak sah.');
+        }
+        try {
+          base64Decode(e.value! as String);
+        } on FormatException {
+          throw const GalatCadangan(
+              'Isi biner lampiran pada cadangan rusak; data belum diubah.');
+        }
+        lampiranBiner[id] = e.value! as String;
+      }
+    }
+
     DateTime? dibuatPada;
     final Object? dibuat = akar['dibuatPada'];
     if (dibuat is String) dibuatPada = DateTime.tryParse(dibuat);
@@ -926,6 +1107,7 @@ class LayananCadangan {
       versiAplikasi: versiAplikasi is String ? versiAplikasi : null,
       dibuatPada: dibuatPada,
       tabel: hasil,
+      lampiranBiner: lampiranBiner,
     );
   }
 
@@ -943,10 +1125,12 @@ class _IsiCadangan {
     required this.versiAplikasi,
     required this.dibuatPada,
     required this.tabel,
+    this.lampiranBiner = const <String, String>{},
   });
 
   final int versiSkema;
   final String? versiAplikasi;
   final DateTime? dibuatPada;
   final Map<String, List<Map<String, Object?>>> tabel;
+  final Map<String, String> lampiranBiner;
 }

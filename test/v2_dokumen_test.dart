@@ -13,8 +13,8 @@
 ///   tetapi tidak menghapus riwayat notifikasi/catatan aktivitas;
 /// * pengingat dibuat satu per lead hari yang jatuh tempo, lead yang sudah lewat
 ///   lebih dari 3 hari dilewati, dan `tagihanId` = 0 (tidak ada tombol "Sudah bayar");
-/// * lampiran pilihan disimpan terenkripsi lokal; tanpa Keystore tidak disimpan;
-///   belum termasuk cadangan atau sinkron antar-HP;
+/// * lampiran pilihan disimpan terenkripsi lokal; cadangan terenkripsi bisa
+///   menyertakan isinya; sinkron lampiran antar-HP belum tersedia;
 /// * keadaan kosong menulis "Belum ada data" (bukan angka nol yang menyesatkan);
 /// * bahasa aman PRD §III-11 (tanpa kata: kamu, gagal, skor, nilai, malas, rajin,
 ///   pelit, buruk, berdosa, diagnosis).
@@ -660,7 +660,8 @@ void main() {
       final teks = await semuaTeks(t);
       expect(teks.any((s) => s.contains('Belum ada data')), isTrue);
       expect(teks.any((s) => s.contains('dienkripsi di HP ini')), isTrue);
-      expect(teks.any((s) => s.contains('belum ikut cadangan')), isTrue);
+      expect(teks.any((s) => s.contains('Cadangan terenkripsi dapat menyertakan')), isTrue);
+      expect(teks.any((s) => s.contains('Sinkron lampiran antar-HP belum tersedia')), isTrue);
       expect(find.byKey(const Key('tombol_dokumen_baru')), findsOneWidget);
       expect(find.byKey(const Key('ekspor_dokumen')), findsOneWidget);
       periksaBahasaAman(teks, 'layar dokumen kosong');
@@ -874,7 +875,8 @@ void main() {
 
   test('(29) catatan jujur menyebut enkripsi lokal dan batas sinkron', () {
     expect(catatanBerkasJujur, contains('dienkripsi di HP ini'));
-    expect(catatanBerkasJujur, contains('belum ikut cadangan atau sinkron'));
+    expect(catatanBerkasJujur, contains('Cadangan terenkripsi dapat menyertakan'));
+    expect(catatanBerkasJujur, contains('Sinkron lampiran antar-HP belum tersedia'));
     expect(catatanBerkasJujur, contains('Keystore'));
     expect(catatanBerkasJujur, contains('tidak menyimpan berkasnya'));
     periksaBahasaAman([catatanBerkasJujur], 'catatan berkas');

@@ -1,9 +1,9 @@
 # STATUS FITUR PRD v3.1 — 152 butir
 
-Disusun ulang · 23 Sep 2026. Pada tanggal yang sama seluruh temuan **audit kode eksternal** (P0-1…P3-10) ditindaklanjuti: penandatanganan rilis, cadangan awan Android dimatikan, cadangan & rahasia terenkripsi, kanal berkas medis disambungkan, izin SMS dibuang seluruhnya, versi skema cadangan disamakan dengan basis data, jalur integrasi berkelanjutan, dan pembersihan template/web. Ringkasan per temuan ada di bagian **13 · Perbaikan hasil audit 23 Sep 2026** di bawah.
+Disusun ulang · 6 Okt 2026. Pada tanggal yang sama seluruh temuan **audit kode eksternal** (P0-1…P3-10) ditindaklanjuti: penandatanganan rilis, cadangan awan Android dimatikan, cadangan & rahasia terenkripsi, kanal berkas medis disambungkan, izin SMS dibuang seluruhnya, versi skema cadangan disamakan dengan basis data, jalur integrasi berkelanjutan, dan pembersihan template/web. Ringkasan per temuan ada di bagian **13 · Perbaikan hasil audit 23 Sep 2026** di bawah.
 Penandaan jujur: **SELESAI** = ada kode + uji dan sudah diverifikasi; **SEBAGIAN** = ada tetapi belum lengkap; **BELUM** = belum ada jejaknya.
 
-**Hitungan per 6 Okt 2026: SELESAI 149 · SEBAGIAN 2 · BELUM 1** (total 152 butir; FR-128 menunggu verifikasi nyata di HP setelah implementasi lampiran terenkripsi lokal).
+**Hitungan per 6 Okt 2026: SELESAI 147 · SEBAGIAN 4 · BELUM 1** (total 152 butir; FR-39 belum, FR-59/FR-128/FR-137/FR-150 sebagian).
 
 
 ## 0 · Dasar & Tagihan (V1)
@@ -177,7 +177,7 @@ Penandaan jujur: **SELESAI** = ada kode + uji dan sudah diverifikasi; **SEBAGIAN
 
 | ID | Fitur | Fase | Status | Catatan |
 |---|---|---|---|---|
-| FR-128 | Brankas Dokumen & Masa Berlaku (memperluas FR-53) | V2 | SEBAGIAN | 6 Okt: lampiran pilihan disimpan sebagai ciphertext AES-256-GCM lewat Android Keystore; dibuka atas aksi pengguna lewat lembar berbagi Android; penghapusan dokumen menghapus ciphertext & catatannya. `flutter analyze`: bersih; suite: 1.508 lulus / 1 dilewati / 0 gagal. Menunggu uji nyata di HP; lampiran belum ikut cadangan/pemulihan atau sinkron antar-HP. |
+| FR-128 | Brankas Dokumen & Masa Berlaku (memperluas FR-53) | V2 | SEBAGIAN | 6 Okt: lampiran pilihan disimpan sebagai ciphertext AES-256-GCM lewat Android Keystore; berkas masuk cadangan hanya jika seluruh isi cadangan dienkripsi. Restore menulis berkas ke folder lampiran lokal dan mengenkripsi ulang lewat Keystore sebelum transaksi basis data. Uji cadangan→restore dengan lampiran terenkripsi lulus; analyze bersih; suite penuh 1.513 lulus / 1 dilewati / 0 gagal. Masih belum sinkron lampiran antar-HP dan belum diuji di HP nyata (Keystore + pemulihan lintas perangkat). |
 | FR-129 | Pengingat Perpanjangan Berlapis | V2 | SELESAI | lead 90/30/7/1 hari, bisa diubah; terdaftar di isolate utama & latar |
 | FR-130 | Salin Cepat & Bagikan Terkendali | V2 | SELESAI | Ron 22 Sep: salin nomor sekali ketuk + bagikan tersamar — nomor disamarkan, berkas asli hanya ikut bila pengguna mencentangnya sendiri dan berkasnya ada. |
 
@@ -201,7 +201,7 @@ Penandaan jujur: **SELESAI** = ada kode + uji dan sudah diverifikasi; **SEBAGIAN
 | ID | Fitur | Fase | Status | Catatan |
 |---|---|---|---|---|
 | FR-136 | Backup & Restore penuh (memperluas FR-24) | V2 | SELESAI | format cadangan otomatis mencakup 23 tabel baru v4; skema lebih baru ditolak |
-| FR-137 | Cadangan Otomatis + Rotasi + Cek Integritas | V2 | SELESAI | dengan catatan (saklar bawaan MATI; berjalan saat aplikasi dibuka, bukan penjadwal OS; rotasi hanya menghapus berkas yang dicatatnya sendiri; 10 uji |
+| FR-137 | Cadangan Otomatis + Rotasi + Cek Integritas | V2 | SEBAGIAN | 6 Okt: dijadwalkan lewat WorkManager berkala (24 jam; saklar bawaan MATI), isolate pekerja membuka/menutup basis data sendiri, cadangan gagal dilaporkan gagal agar WorkManager mengulang; pemeriksaan saat aplikasi dibuka tetap menjadi fallback. Analyze bersih; suite penuh 1.513 lulus / 1 dilewati / 0 gagal. Belum dibuktikan di HP nyata saat aplikasi ditutup, setelah reboot, dan setelah jeda harian. |
 | FR-138 | Audit Log Pengguna | V2 | SELESAI | Ron 20 Sep: catatan aktivitas mencakup uang, kategori, langganan, kesehatan. |
 | FR-139 | Search Everything (signature) | V2 | SELESAI | satu kotak cari lintas tabel; rute /cari; 15 uji |
 | FR-140 | Life Timeline (signature) | V3 | SELESAI | Ron 22 Sep: lini masa hidup (signature) — kejadian dari 14 sumber data tersusun per bulan, dapat dicari & disaring per modul, tiap baris menyebut asal datanya (mis. tugas#12), plus rangkuman 'apa yang terjadi bulan ini'. |
@@ -214,7 +214,7 @@ Penandaan jujur: **SELESAI** = ada kode + uji dan sudah diverifikasi; **SEBAGIAN
 | FR-147 | Notification Center | V2 | SELESAI | rute /notifikasi: riwayat + tingkat + tanda selesai |
 | FR-148 | Snooze & Reschedule Engine (memperluas FR-11 & memperbaiki PB-04) | V2 | SELESAI | 15 menit/1 jam/3 jam/besok 09:00; tercatat di audit |
 | FR-149 | AI Copilot ber-konteks | V4 | SELESAI | Ron 22 Sep: hanya data pengguna; izin + kunci sendiri; daftar data yang dikirim ditampilkan; offline/izin mati = fitur mati dengan alasan. Rute /copilot. |
-| FR-150 | Sinkron Antar Perangkat & Cloud (memperluas FR-27) | V4 | SELESAI | Ron 22 Sep: sinkron SEMUA MODUL (40 tabel: uang, aset, tujuan/tugas, kebiasaan, kesehatan, dokumen, pengetahuan, ibadah) — pengenal uid, kaitan antar tabel dipetakan ulang antar HP, bentrok versi-kalah disimpan, diuji dua basis data. Belum: berkas lampiran & catatan obat. |
+| FR-150 | Sinkron Antar Perangkat & Cloud (memperluas FR-27) | V4 | SEBAGIAN | 6 Okt: sinkron data tabel memakai UID stabil dan pemetaan relasi; catatan obat, jadwal obat, serta riwayat minum obat kini ikut registri sinkron (skema v22). Uji migrasi v21→v22 dan sinkron lintas dua database lulus. Lampiran binary belum ditransfer antar-HP; jangan mengirim path lokal. Suite penuh 1.513 lulus / 1 dilewati / 0 gagal. |
 | FR-151 | Widget & Akses Cepat Lanjutan (memperluas FR-31) | V2 | SELESAI | Ron 22 Sep: tombol di widget LANGSUNG menjalankan aksi saat aplikasi terbuka dari widget (satu ketukan, bukan membuka formulir lagi) dan menulis ke basis data yang sama sehingga tersinkron; baris widget bisa ditandai lunas satu per satu; aksi cepat ikon bertambah: 'Catat pengeluaran' dan 'Widget tagihan'. Uji: aksi lunas benar-benar mengubah data. |
 | FR-152 | Multi-bahasa & Multi-mata Uang (memperluas FR-52) | V4 | SELESAI | Ron 22 Sep: multi-bahasa (Indonesia/Melayu/Inggris) untuk kerangka aplikasi, Pengaturan, dan tab; kurs selalu disimpan bersama SUMBER + WAKTU pembaruan, bisa diambil dari jaringan atau diisi manual, dan setiap nilai yang belum punya kurs disebut belum bisa dikonversi (tidak dikira-kira). Uji: mesin + repositori + layar. |
 
