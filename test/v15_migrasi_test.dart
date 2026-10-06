@@ -126,14 +126,10 @@ void main() {
     expect(pemasukan.single.jumlahSen, 1200000000);
 
     // 3. Versi skema di database naik ke versi terakhir aplikasi:
-    //    v2 -> v3 -> v4 -> v5 -> v6 -> v7 -> v8 -> v9 (v4 menambah 23 tabel
-    //    pilar kehidupan, v5 visi & area hidup + tujuan.area_id, v6-v8 tabel
-    //    kesehatan/dokumen/sinkron, v9 delapan tabel modul Pengetahuan,
-    //    v14 tinjauan mingguan & arsip laporan, v15 energi harian (FR-84) &
-    //    rencana haji/umrah (FR-97), v16 perjalanan & kas rumah tangga
-    //    (FR-133/134/135)), v19 kotak masuk, catatan harian, tautan & sorotan.
+    // v14-v16 menambah tinjauan, energi, perjalanan & rumah; v19-v21 menambah
+    // jaringan ikat, kesehatan lanjutan, lalu orang/temuan; v22 menambah uid obat.
     final versi = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(versi.data.values.first, 21);
+    expect(versi.data.values.first, 22);
     final tabel = await db
         .customSelect("SELECT name FROM sqlite_master WHERE type='table'")
         .get();

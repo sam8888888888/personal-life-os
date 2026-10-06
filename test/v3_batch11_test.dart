@@ -991,10 +991,10 @@ void main() {
   // Skema v17 & mesin sinkron FR-150
   // ══════════════════════════════════════════════════════════════════════════
   group('skema v17 & sinkron', () {
-    test('schemaVersion 17 dan 7 tabel batch 11 bisa ditulis', () async {
+    test('schemaVersion 22 dan 7 tabel batch 11 bisa ditulis', () async {
       final db = _db();
       addTearDown(db.close);
-      expect(db.schemaVersion, 21);
+      expect(db.schemaVersion, 22);
 
       final danaId = await DanaPersiapanRepository(db)
           .tambah(nama: 'Servis', targetSen: 100, tersediaSen: 10);
@@ -1031,7 +1031,8 @@ void main() {
       expect(await db.select(db.delegasiPengingat).get(), hasLength(1));
     });
 
-    test('mesin sinkron 150 memuat 7 jalur baru & tanpa jalur ganda', () async {
+    test('mesin sinkron memuat jalur batch 11 dan jalur obat tanpa duplikasi',
+        () async {
       final db = _db();
       addTearDown(db.close);
       final nama = daftarJalurSinkron(db).map((j) => j.nama).toList();
@@ -1047,8 +1048,8 @@ void main() {
         expect(nama, contains(baru));
       }
       expect(nama.toSet().length, nama.length, reason: 'tidak ada jalur ganda');
-      expect(nama.contains('jadwal_obat'), isFalse,
-          reason: 'FR-54 memakai tabel obat FR-106 apa adanya');
+      expect(nama, containsAll(<String>['obat', 'jadwal_obat', 'minum_obat']),
+          reason: 'obat yang sudah ada ikut tersinkron, tanpa tabel duplikat');
     });
   });
 }

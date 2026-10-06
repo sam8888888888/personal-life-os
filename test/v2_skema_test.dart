@@ -84,10 +84,9 @@ void main() {
     test('versi skema terkini & seluruh tabel pilar dibuat', () async {
       // Skema 5 = rantai rencana (FR-82); 6 = sinkron antar HP (kolom
       // tagihan.uid + sinkron_kotor); 7 = lima tabel kesehatan/ibadah/kas;
-      // 8 = kolom sisa obat (FR-107); 15 = energi/fokus/jam produktif pada
-      // `tidur` (FR-84) + rencana haji/umrah (FR-97); 16 = perjalanan, jurnal
-      // perjalanan & kas rumah tangga (FR-133/134/135).
-      expect(db.schemaVersion, 21);
+      // 8 = kolom sisa obat; 15 = energi/fokus/rencana ibadah; 16 = perjalanan
+      // & rumah tangga; 22 = uid obat, jadwal_obat, dan minum_obat untuk sinkron.
+      expect(db.schemaVersion, 22);
       final tabel = await _namaTabel(db);
       for (final nama in _tabelV2) {
         expect(tabel.contains(nama), isTrue, reason: 'tabel $nama belum dibuat');

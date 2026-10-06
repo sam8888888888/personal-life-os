@@ -610,10 +610,10 @@ void main() {
       expect(nama.toSet().length, nama.length, reason: 'tidak ada jalur ganda');
     });
 
-    test('versi skema 18 dan tabel baru bisa ditulis', () async {
+    test('versi skema terbaru dan tabel baru bisa ditulis', () async {
       final db = _db();
       addTearDown(db.close);
-      expect(db.schemaVersion, 21);
+      expect(db.schemaVersion, 22);
       await db.into(db.rumahTangga).insert(RumahTanggaCompanion.insert(
             nama: 'Rumah Uji',
           ));

@@ -687,6 +687,9 @@ class Tidur extends Table {
 /// aplikasi TIDAK menghitung atau menyarankan dosis.
 class Obat extends Table {
   IntColumn get id => integer().autoIncrement()();
+  /// Pengenal stabil lintas HP (FR-150). Kosong = belum pernah
+  /// disinkronkan; mesin sinkron akan mengisinya sekali lalu tetap.
+  TextColumn get uid => text().nullable()();
   TextColumn get nama => text().withLength(min: 1, max: 120)();
   TextColumn get dosisTeks => text().nullable()();
   IntColumn get jumlahPerMinum => integer().withDefault(const Constant(1))();
@@ -706,6 +709,9 @@ class Obat extends Table {
 /// Jam minum obat (FR-106) — satu baris per jam, mis. 08:00 dan 20:00.
 class JadwalObat extends Table {
   IntColumn get id => integer().autoIncrement()();
+  /// Pengenal stabil lintas HP (FR-150). Kosong = belum pernah
+  /// disinkronkan; mesin sinkron akan mengisinya sekali lalu tetap.
+  TextColumn get uid => text().nullable()();
   IntColumn get obatId => integer().references(Obat, #id)();
   /// "HH:mm".
   TextColumn get jam => text()();
@@ -716,6 +722,9 @@ class JadwalObat extends Table {
 /// Catatan "sudah diminum" (FR-106) — satu baris per jadwal per waktu rencana.
 class MinumObat extends Table {
   IntColumn get id => integer().autoIncrement()();
+  /// Pengenal stabil lintas HP (FR-150). Kosong = belum pernah
+  /// disinkronkan; mesin sinkron akan mengisinya sekali lalu tetap.
+  TextColumn get uid => text().nullable()();
   IntColumn get obatId => integer().references(Obat, #id)();
   IntColumn get jadwalId => integer().nullable().references(JadwalObat, #id)();
   DateTimeColumn get waktuRencana => dateTime()();

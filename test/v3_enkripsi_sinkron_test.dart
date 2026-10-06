@@ -95,9 +95,8 @@ void main() {
 
       // Isi diubah satu huruf → GCM menolak (terotentikasi).
       final badan = amplop.substring(awalanTeksTersandi.length);
-      final rusak = String.fromCharCodes(
-        badan.codeUnits.map((c) => c == 'A'.codeUnitAt(0) ? 'B'.codeUnitAt(0) : c),
-      );
+      final hurufPertama = badan[0] == 'A' ? 'B' : 'A';
+      final rusak = '$hurufPertama${badan.substring(1)}';
       expect(bukaSandian(kunci, '$awalanTeksTersandi$rusak'), isNull);
       expect(bukaSandian(kunci, 'bukan-amplop'), isNull);
     });

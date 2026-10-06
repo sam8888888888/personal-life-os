@@ -146,7 +146,7 @@ void main() {
     expect(baris.single.isi, 'Catatan asli');
   });
 
-  test('A-01 daftar putih kolom terisi untuk SEMUA 75 jalur sinkron', () async {
+  test('A-01 daftar putih kolom terisi untuk semua jalur sinkron', () async {
     // Sumbernya registri, bukan isi basis data: uji ini harus tetap berlaku
     // walau basis data masih kosong.
     final jalur = daftarJalurSinkron(db);

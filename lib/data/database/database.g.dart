@@ -18031,6 +18031,15 @@ class $ObatTable extends Obat with TableInfo<$ObatTable, ObatData> {
       'PRIMARY KEY AUTOINCREMENT',
     ),
   );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _namaMeta = const VerificationMeta('nama');
   @override
   late final GeneratedColumn<String> nama = GeneratedColumn<String>(
@@ -18168,6 +18177,7 @@ class $ObatTable extends Obat with TableInfo<$ObatTable, ObatData> {
   @override
   List<GeneratedColumn> get $columns => [
     id,
+    uid,
     nama,
     dosisTeks,
     jumlahPerMinum,
@@ -18195,6 +18205,12 @@ class $ObatTable extends Obat with TableInfo<$ObatTable, ObatData> {
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
     }
     if (data.containsKey('nama')) {
       context.handle(
@@ -18289,6 +18305,10 @@ class $ObatTable extends Obat with TableInfo<$ObatTable, ObatData> {
         DriftSqlType.int,
         data['${effectivePrefix}id'],
       )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      ),
       nama: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}nama'],
@@ -18348,6 +18368,10 @@ class $ObatTable extends Obat with TableInfo<$ObatTable, ObatData> {
 
 class ObatData extends DataClass implements Insertable<ObatData> {
   final int id;
+
+  /// Pengenal stabil lintas HP (FR-150). Kosong = belum pernah
+  /// disinkronkan; mesin sinkron akan mengisinya sekali lalu tetap.
+  final String? uid;
   final String nama;
   final String? dosisTeks;
   final int jumlahPerMinum;
@@ -18366,6 +18390,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
   final DateTime? sisaDiperbaruiPada;
   const ObatData({
     required this.id,
+    this.uid,
     required this.nama,
     this.dosisTeks,
     required this.jumlahPerMinum,
@@ -18383,6 +18408,9 @@ class ObatData extends DataClass implements Insertable<ObatData> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
+    if (!nullToAbsent || uid != null) {
+      map['uid'] = Variable<String>(uid);
+    }
     map['nama'] = Variable<String>(nama);
     if (!nullToAbsent || dosisTeks != null) {
       map['dosis_teks'] = Variable<String>(dosisTeks);
@@ -18413,6 +18441,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
   ObatCompanion toCompanion(bool nullToAbsent) {
     return ObatCompanion(
       id: Value(id),
+      uid: uid == null && nullToAbsent ? const Value.absent() : Value(uid),
       nama: Value(nama),
       dosisTeks: dosisTeks == null && nullToAbsent
           ? const Value.absent()
@@ -18445,6 +18474,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ObatData(
       id: serializer.fromJson<int>(json['id']),
+      uid: serializer.fromJson<String?>(json['uid']),
       nama: serializer.fromJson<String>(json['nama']),
       dosisTeks: serializer.fromJson<String?>(json['dosisTeks']),
       jumlahPerMinum: serializer.fromJson<int>(json['jumlahPerMinum']),
@@ -18466,6 +18496,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
+      'uid': serializer.toJson<String?>(uid),
       'nama': serializer.toJson<String>(nama),
       'dosisTeks': serializer.toJson<String?>(dosisTeks),
       'jumlahPerMinum': serializer.toJson<int>(jumlahPerMinum),
@@ -18483,6 +18514,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
 
   ObatData copyWith({
     int? id,
+    Value<String?> uid = const Value.absent(),
     String? nama,
     Value<String?> dosisTeks = const Value.absent(),
     int? jumlahPerMinum,
@@ -18497,6 +18529,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
     Value<DateTime?> sisaDiperbaruiPada = const Value.absent(),
   }) => ObatData(
     id: id ?? this.id,
+    uid: uid.present ? uid.value : this.uid,
     nama: nama ?? this.nama,
     dosisTeks: dosisTeks.present ? dosisTeks.value : this.dosisTeks,
     jumlahPerMinum: jumlahPerMinum ?? this.jumlahPerMinum,
@@ -18515,6 +18548,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
   ObatData copyWithCompanion(ObatCompanion data) {
     return ObatData(
       id: data.id.present ? data.id.value : this.id,
+      uid: data.uid.present ? data.uid.value : this.uid,
       nama: data.nama.present ? data.nama.value : this.nama,
       dosisTeks: data.dosisTeks.present ? data.dosisTeks.value : this.dosisTeks,
       jumlahPerMinum: data.jumlahPerMinum.present
@@ -18542,6 +18576,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
   String toString() {
     return (StringBuffer('ObatData(')
           ..write('id: $id, ')
+          ..write('uid: $uid, ')
           ..write('nama: $nama, ')
           ..write('dosisTeks: $dosisTeks, ')
           ..write('jumlahPerMinum: $jumlahPerMinum, ')
@@ -18561,6 +18596,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
   @override
   int get hashCode => Object.hash(
     id,
+    uid,
     nama,
     dosisTeks,
     jumlahPerMinum,
@@ -18579,6 +18615,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
       identical(this, other) ||
       (other is ObatData &&
           other.id == this.id &&
+          other.uid == this.uid &&
           other.nama == this.nama &&
           other.dosisTeks == this.dosisTeks &&
           other.jumlahPerMinum == this.jumlahPerMinum &&
@@ -18595,6 +18632,7 @@ class ObatData extends DataClass implements Insertable<ObatData> {
 
 class ObatCompanion extends UpdateCompanion<ObatData> {
   final Value<int> id;
+  final Value<String?> uid;
   final Value<String> nama;
   final Value<String?> dosisTeks;
   final Value<int> jumlahPerMinum;
@@ -18609,6 +18647,7 @@ class ObatCompanion extends UpdateCompanion<ObatData> {
   final Value<DateTime?> sisaDiperbaruiPada;
   const ObatCompanion({
     this.id = const Value.absent(),
+    this.uid = const Value.absent(),
     this.nama = const Value.absent(),
     this.dosisTeks = const Value.absent(),
     this.jumlahPerMinum = const Value.absent(),
@@ -18624,6 +18663,7 @@ class ObatCompanion extends UpdateCompanion<ObatData> {
   });
   ObatCompanion.insert({
     this.id = const Value.absent(),
+    this.uid = const Value.absent(),
     required String nama,
     this.dosisTeks = const Value.absent(),
     this.jumlahPerMinum = const Value.absent(),
@@ -18639,6 +18679,7 @@ class ObatCompanion extends UpdateCompanion<ObatData> {
   }) : nama = Value(nama);
   static Insertable<ObatData> custom({
     Expression<int>? id,
+    Expression<String>? uid,
     Expression<String>? nama,
     Expression<String>? dosisTeks,
     Expression<int>? jumlahPerMinum,
@@ -18654,6 +18695,7 @@ class ObatCompanion extends UpdateCompanion<ObatData> {
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
+      if (uid != null) 'uid': uid,
       if (nama != null) 'nama': nama,
       if (dosisTeks != null) 'dosis_teks': dosisTeks,
       if (jumlahPerMinum != null) 'jumlah_per_minum': jumlahPerMinum,
@@ -18672,6 +18714,7 @@ class ObatCompanion extends UpdateCompanion<ObatData> {
 
   ObatCompanion copyWith({
     Value<int>? id,
+    Value<String?>? uid,
     Value<String>? nama,
     Value<String?>? dosisTeks,
     Value<int>? jumlahPerMinum,
@@ -18687,6 +18730,7 @@ class ObatCompanion extends UpdateCompanion<ObatData> {
   }) {
     return ObatCompanion(
       id: id ?? this.id,
+      uid: uid ?? this.uid,
       nama: nama ?? this.nama,
       dosisTeks: dosisTeks ?? this.dosisTeks,
       jumlahPerMinum: jumlahPerMinum ?? this.jumlahPerMinum,
@@ -18707,6 +18751,9 @@ class ObatCompanion extends UpdateCompanion<ObatData> {
     final map = <String, Expression>{};
     if (id.present) {
       map['id'] = Variable<int>(id.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
     }
     if (nama.present) {
       map['nama'] = Variable<String>(nama.value);
@@ -18753,6 +18800,7 @@ class ObatCompanion extends UpdateCompanion<ObatData> {
   String toString() {
     return (StringBuffer('ObatCompanion(')
           ..write('id: $id, ')
+          ..write('uid: $uid, ')
           ..write('nama: $nama, ')
           ..write('dosisTeks: $dosisTeks, ')
           ..write('jumlahPerMinum: $jumlahPerMinum, ')
@@ -18788,6 +18836,15 @@ class $JadwalObatTable extends JadwalObat
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'PRIMARY KEY AUTOINCREMENT',
     ),
+  );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _obatIdMeta = const VerificationMeta('obatId');
   @override
@@ -18834,7 +18891,7 @@ class $JadwalObatTable extends JadwalObat
     defaultValue: const Constant(0),
   );
   @override
-  List<GeneratedColumn> get $columns => [id, obatId, jam, aktif, urutan];
+  List<GeneratedColumn> get $columns => [id, uid, obatId, jam, aktif, urutan];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -18849,6 +18906,12 @@ class $JadwalObatTable extends JadwalObat
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
     }
     if (data.containsKey('obat_id')) {
       context.handle(
@@ -18891,6 +18954,10 @@ class $JadwalObatTable extends JadwalObat
         DriftSqlType.int,
         data['${effectivePrefix}id'],
       )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      ),
       obatId: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}obat_id'],
@@ -18918,6 +18985,10 @@ class $JadwalObatTable extends JadwalObat
 
 class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
   final int id;
+
+  /// Pengenal stabil lintas HP (FR-150). Kosong = belum pernah
+  /// disinkronkan; mesin sinkron akan mengisinya sekali lalu tetap.
+  final String? uid;
   final int obatId;
 
   /// "HH:mm".
@@ -18926,6 +18997,7 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
   final int urutan;
   const JadwalObatData({
     required this.id,
+    this.uid,
     required this.obatId,
     required this.jam,
     required this.aktif,
@@ -18935,6 +19007,9 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
+    if (!nullToAbsent || uid != null) {
+      map['uid'] = Variable<String>(uid);
+    }
     map['obat_id'] = Variable<int>(obatId);
     map['jam'] = Variable<String>(jam);
     map['aktif'] = Variable<bool>(aktif);
@@ -18945,6 +19020,7 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
   JadwalObatCompanion toCompanion(bool nullToAbsent) {
     return JadwalObatCompanion(
       id: Value(id),
+      uid: uid == null && nullToAbsent ? const Value.absent() : Value(uid),
       obatId: Value(obatId),
       jam: Value(jam),
       aktif: Value(aktif),
@@ -18959,6 +19035,7 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return JadwalObatData(
       id: serializer.fromJson<int>(json['id']),
+      uid: serializer.fromJson<String?>(json['uid']),
       obatId: serializer.fromJson<int>(json['obatId']),
       jam: serializer.fromJson<String>(json['jam']),
       aktif: serializer.fromJson<bool>(json['aktif']),
@@ -18970,6 +19047,7 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
+      'uid': serializer.toJson<String?>(uid),
       'obatId': serializer.toJson<int>(obatId),
       'jam': serializer.toJson<String>(jam),
       'aktif': serializer.toJson<bool>(aktif),
@@ -18979,12 +19057,14 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
 
   JadwalObatData copyWith({
     int? id,
+    Value<String?> uid = const Value.absent(),
     int? obatId,
     String? jam,
     bool? aktif,
     int? urutan,
   }) => JadwalObatData(
     id: id ?? this.id,
+    uid: uid.present ? uid.value : this.uid,
     obatId: obatId ?? this.obatId,
     jam: jam ?? this.jam,
     aktif: aktif ?? this.aktif,
@@ -18993,6 +19073,7 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
   JadwalObatData copyWithCompanion(JadwalObatCompanion data) {
     return JadwalObatData(
       id: data.id.present ? data.id.value : this.id,
+      uid: data.uid.present ? data.uid.value : this.uid,
       obatId: data.obatId.present ? data.obatId.value : this.obatId,
       jam: data.jam.present ? data.jam.value : this.jam,
       aktif: data.aktif.present ? data.aktif.value : this.aktif,
@@ -19004,6 +19085,7 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
   String toString() {
     return (StringBuffer('JadwalObatData(')
           ..write('id: $id, ')
+          ..write('uid: $uid, ')
           ..write('obatId: $obatId, ')
           ..write('jam: $jam, ')
           ..write('aktif: $aktif, ')
@@ -19013,12 +19095,13 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
   }
 
   @override
-  int get hashCode => Object.hash(id, obatId, jam, aktif, urutan);
+  int get hashCode => Object.hash(id, uid, obatId, jam, aktif, urutan);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is JadwalObatData &&
           other.id == this.id &&
+          other.uid == this.uid &&
           other.obatId == this.obatId &&
           other.jam == this.jam &&
           other.aktif == this.aktif &&
@@ -19027,12 +19110,14 @@ class JadwalObatData extends DataClass implements Insertable<JadwalObatData> {
 
 class JadwalObatCompanion extends UpdateCompanion<JadwalObatData> {
   final Value<int> id;
+  final Value<String?> uid;
   final Value<int> obatId;
   final Value<String> jam;
   final Value<bool> aktif;
   final Value<int> urutan;
   const JadwalObatCompanion({
     this.id = const Value.absent(),
+    this.uid = const Value.absent(),
     this.obatId = const Value.absent(),
     this.jam = const Value.absent(),
     this.aktif = const Value.absent(),
@@ -19040,6 +19125,7 @@ class JadwalObatCompanion extends UpdateCompanion<JadwalObatData> {
   });
   JadwalObatCompanion.insert({
     this.id = const Value.absent(),
+    this.uid = const Value.absent(),
     required int obatId,
     required String jam,
     this.aktif = const Value.absent(),
@@ -19048,6 +19134,7 @@ class JadwalObatCompanion extends UpdateCompanion<JadwalObatData> {
        jam = Value(jam);
   static Insertable<JadwalObatData> custom({
     Expression<int>? id,
+    Expression<String>? uid,
     Expression<int>? obatId,
     Expression<String>? jam,
     Expression<bool>? aktif,
@@ -19055,6 +19142,7 @@ class JadwalObatCompanion extends UpdateCompanion<JadwalObatData> {
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
+      if (uid != null) 'uid': uid,
       if (obatId != null) 'obat_id': obatId,
       if (jam != null) 'jam': jam,
       if (aktif != null) 'aktif': aktif,
@@ -19064,6 +19152,7 @@ class JadwalObatCompanion extends UpdateCompanion<JadwalObatData> {
 
   JadwalObatCompanion copyWith({
     Value<int>? id,
+    Value<String?>? uid,
     Value<int>? obatId,
     Value<String>? jam,
     Value<bool>? aktif,
@@ -19071,6 +19160,7 @@ class JadwalObatCompanion extends UpdateCompanion<JadwalObatData> {
   }) {
     return JadwalObatCompanion(
       id: id ?? this.id,
+      uid: uid ?? this.uid,
       obatId: obatId ?? this.obatId,
       jam: jam ?? this.jam,
       aktif: aktif ?? this.aktif,
@@ -19083,6 +19173,9 @@ class JadwalObatCompanion extends UpdateCompanion<JadwalObatData> {
     final map = <String, Expression>{};
     if (id.present) {
       map['id'] = Variable<int>(id.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
     }
     if (obatId.present) {
       map['obat_id'] = Variable<int>(obatId.value);
@@ -19103,6 +19196,7 @@ class JadwalObatCompanion extends UpdateCompanion<JadwalObatData> {
   String toString() {
     return (StringBuffer('JadwalObatCompanion(')
           ..write('id: $id, ')
+          ..write('uid: $uid, ')
           ..write('obatId: $obatId, ')
           ..write('jam: $jam, ')
           ..write('aktif: $aktif, ')
@@ -19130,6 +19224,15 @@ class $MinumObatTable extends MinumObat
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'PRIMARY KEY AUTOINCREMENT',
     ),
+  );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _obatIdMeta = const VerificationMeta('obatId');
   @override
@@ -19203,6 +19306,7 @@ class $MinumObatTable extends MinumObat
   @override
   List<GeneratedColumn> get $columns => [
     id,
+    uid,
     obatId,
     jadwalId,
     waktuRencana,
@@ -19224,6 +19328,12 @@ class $MinumObatTable extends MinumObat
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
     }
     if (data.containsKey('obat_id')) {
       context.handle(
@@ -19281,6 +19391,10 @@ class $MinumObatTable extends MinumObat
         DriftSqlType.int,
         data['${effectivePrefix}id'],
       )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      ),
       obatId: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}obat_id'],
@@ -19316,6 +19430,10 @@ class $MinumObatTable extends MinumObat
 
 class MinumObatData extends DataClass implements Insertable<MinumObatData> {
   final int id;
+
+  /// Pengenal stabil lintas HP (FR-150). Kosong = belum pernah
+  /// disinkronkan; mesin sinkron akan mengisinya sekali lalu tetap.
+  final String? uid;
   final int obatId;
   final int? jadwalId;
   final DateTime waktuRencana;
@@ -19326,6 +19444,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
   final String? catatan;
   const MinumObatData({
     required this.id,
+    this.uid,
     required this.obatId,
     this.jadwalId,
     required this.waktuRencana,
@@ -19337,6 +19456,9 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
+    if (!nullToAbsent || uid != null) {
+      map['uid'] = Variable<String>(uid);
+    }
     map['obat_id'] = Variable<int>(obatId);
     if (!nullToAbsent || jadwalId != null) {
       map['jadwal_id'] = Variable<int>(jadwalId);
@@ -19355,6 +19477,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
   MinumObatCompanion toCompanion(bool nullToAbsent) {
     return MinumObatCompanion(
       id: Value(id),
+      uid: uid == null && nullToAbsent ? const Value.absent() : Value(uid),
       obatId: Value(obatId),
       jadwalId: jadwalId == null && nullToAbsent
           ? const Value.absent()
@@ -19377,6 +19500,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return MinumObatData(
       id: serializer.fromJson<int>(json['id']),
+      uid: serializer.fromJson<String?>(json['uid']),
       obatId: serializer.fromJson<int>(json['obatId']),
       jadwalId: serializer.fromJson<int?>(json['jadwalId']),
       waktuRencana: serializer.fromJson<DateTime>(json['waktuRencana']),
@@ -19390,6 +19514,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
+      'uid': serializer.toJson<String?>(uid),
       'obatId': serializer.toJson<int>(obatId),
       'jadwalId': serializer.toJson<int?>(jadwalId),
       'waktuRencana': serializer.toJson<DateTime>(waktuRencana),
@@ -19401,6 +19526,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
 
   MinumObatData copyWith({
     int? id,
+    Value<String?> uid = const Value.absent(),
     int? obatId,
     Value<int?> jadwalId = const Value.absent(),
     DateTime? waktuRencana,
@@ -19409,6 +19535,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
     Value<String?> catatan = const Value.absent(),
   }) => MinumObatData(
     id: id ?? this.id,
+    uid: uid.present ? uid.value : this.uid,
     obatId: obatId ?? this.obatId,
     jadwalId: jadwalId.present ? jadwalId.value : this.jadwalId,
     waktuRencana: waktuRencana ?? this.waktuRencana,
@@ -19419,6 +19546,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
   MinumObatData copyWithCompanion(MinumObatCompanion data) {
     return MinumObatData(
       id: data.id.present ? data.id.value : this.id,
+      uid: data.uid.present ? data.uid.value : this.uid,
       obatId: data.obatId.present ? data.obatId.value : this.obatId,
       jadwalId: data.jadwalId.present ? data.jadwalId.value : this.jadwalId,
       waktuRencana: data.waktuRencana.present
@@ -19436,6 +19564,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
   String toString() {
     return (StringBuffer('MinumObatData(')
           ..write('id: $id, ')
+          ..write('uid: $uid, ')
           ..write('obatId: $obatId, ')
           ..write('jadwalId: $jadwalId, ')
           ..write('waktuRencana: $waktuRencana, ')
@@ -19449,6 +19578,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
   @override
   int get hashCode => Object.hash(
     id,
+    uid,
     obatId,
     jadwalId,
     waktuRencana,
@@ -19461,6 +19591,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
       identical(this, other) ||
       (other is MinumObatData &&
           other.id == this.id &&
+          other.uid == this.uid &&
           other.obatId == this.obatId &&
           other.jadwalId == this.jadwalId &&
           other.waktuRencana == this.waktuRencana &&
@@ -19471,6 +19602,7 @@ class MinumObatData extends DataClass implements Insertable<MinumObatData> {
 
 class MinumObatCompanion extends UpdateCompanion<MinumObatData> {
   final Value<int> id;
+  final Value<String?> uid;
   final Value<int> obatId;
   final Value<int?> jadwalId;
   final Value<DateTime> waktuRencana;
@@ -19479,6 +19611,7 @@ class MinumObatCompanion extends UpdateCompanion<MinumObatData> {
   final Value<String?> catatan;
   const MinumObatCompanion({
     this.id = const Value.absent(),
+    this.uid = const Value.absent(),
     this.obatId = const Value.absent(),
     this.jadwalId = const Value.absent(),
     this.waktuRencana = const Value.absent(),
@@ -19488,6 +19621,7 @@ class MinumObatCompanion extends UpdateCompanion<MinumObatData> {
   });
   MinumObatCompanion.insert({
     this.id = const Value.absent(),
+    this.uid = const Value.absent(),
     required int obatId,
     this.jadwalId = const Value.absent(),
     required DateTime waktuRencana,
@@ -19498,6 +19632,7 @@ class MinumObatCompanion extends UpdateCompanion<MinumObatData> {
        waktuRencana = Value(waktuRencana);
   static Insertable<MinumObatData> custom({
     Expression<int>? id,
+    Expression<String>? uid,
     Expression<int>? obatId,
     Expression<int>? jadwalId,
     Expression<DateTime>? waktuRencana,
@@ -19507,6 +19642,7 @@ class MinumObatCompanion extends UpdateCompanion<MinumObatData> {
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
+      if (uid != null) 'uid': uid,
       if (obatId != null) 'obat_id': obatId,
       if (jadwalId != null) 'jadwal_id': jadwalId,
       if (waktuRencana != null) 'waktu_rencana': waktuRencana,
@@ -19518,6 +19654,7 @@ class MinumObatCompanion extends UpdateCompanion<MinumObatData> {
 
   MinumObatCompanion copyWith({
     Value<int>? id,
+    Value<String?>? uid,
     Value<int>? obatId,
     Value<int?>? jadwalId,
     Value<DateTime>? waktuRencana,
@@ -19527,6 +19664,7 @@ class MinumObatCompanion extends UpdateCompanion<MinumObatData> {
   }) {
     return MinumObatCompanion(
       id: id ?? this.id,
+      uid: uid ?? this.uid,
       obatId: obatId ?? this.obatId,
       jadwalId: jadwalId ?? this.jadwalId,
       waktuRencana: waktuRencana ?? this.waktuRencana,
@@ -19541,6 +19679,9 @@ class MinumObatCompanion extends UpdateCompanion<MinumObatData> {
     final map = <String, Expression>{};
     if (id.present) {
       map['id'] = Variable<int>(id.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
     }
     if (obatId.present) {
       map['obat_id'] = Variable<int>(obatId.value);
@@ -19567,6 +19708,7 @@ class MinumObatCompanion extends UpdateCompanion<MinumObatData> {
   String toString() {
     return (StringBuffer('MinumObatCompanion(')
           ..write('id: $id, ')
+          ..write('uid: $uid, ')
           ..write('obatId: $obatId, ')
           ..write('jadwalId: $jadwalId, ')
           ..write('waktuRencana: $waktuRencana, ')
@@ -70470,6 +70612,7 @@ typedef $$TidurTableProcessedTableManager =
     >;
 typedef $$ObatTableCreateCompanionBuilder = ObatCompanion Function({
   Value<int> id,
+  Value<String?> uid,
   required String nama,
   Value<String?> dosisTeks,
   Value<int> jumlahPerMinum,
@@ -70485,6 +70628,7 @@ typedef $$ObatTableCreateCompanionBuilder = ObatCompanion Function({
 });
 typedef $$ObatTableUpdateCompanionBuilder = ObatCompanion Function({
   Value<int> id,
+  Value<String?> uid,
   Value<String> nama,
   Value<String?> dosisTeks,
   Value<int> jumlahPerMinum,
@@ -70550,6 +70694,11 @@ class $$ObatTableFilterComposer extends Composer<_$AppDatabase, $ObatTable> {
   });
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -70677,6 +70826,11 @@ class $$ObatTableOrderingComposer extends Composer<_$AppDatabase, $ObatTable> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get nama => $composableBuilder(
     column: $table.nama,
     builder: (column) => ColumnOrderings(column),
@@ -70749,6 +70903,9 @@ class $$ObatTableAnnotationComposer
   });
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
 
   GeneratedColumn<String> get nama =>
       $composableBuilder(column: $table.nama, builder: (column) => column);
@@ -70874,6 +71031,7 @@ class $$ObatTableTableManager
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 Value<String> nama = const Value.absent(),
                 Value<String?> dosisTeks = const Value.absent(),
                 Value<int> jumlahPerMinum = const Value.absent(),
@@ -70888,6 +71046,7 @@ class $$ObatTableTableManager
                 Value<DateTime?> sisaDiperbaruiPada = const Value.absent(),
               }) => ObatCompanion(
                 id: id,
+                uid: uid,
                 nama: nama,
                 dosisTeks: dosisTeks,
                 jumlahPerMinum: jumlahPerMinum,
@@ -70904,6 +71063,7 @@ class $$ObatTableTableManager
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 required String nama,
                 Value<String?> dosisTeks = const Value.absent(),
                 Value<int> jumlahPerMinum = const Value.absent(),
@@ -70918,6 +71078,7 @@ class $$ObatTableTableManager
                 Value<DateTime?> sisaDiperbaruiPada = const Value.absent(),
               }) => ObatCompanion.insert(
                 id: id,
+                uid: uid,
                 nama: nama,
                 dosisTeks: dosisTeks,
                 jumlahPerMinum: jumlahPerMinum,
@@ -71014,6 +71175,7 @@ typedef $$ObatTableProcessedTableManager =
     >;
 typedef $$JadwalObatTableCreateCompanionBuilder = JadwalObatCompanion Function({
   Value<int> id,
+  Value<String?> uid,
   required int obatId,
   required String jam,
   Value<bool> aktif,
@@ -71021,6 +71183,7 @@ typedef $$JadwalObatTableCreateCompanionBuilder = JadwalObatCompanion Function({
 });
 typedef $$JadwalObatTableUpdateCompanionBuilder = JadwalObatCompanion Function({
   Value<int> id,
+  Value<String?> uid,
   Value<int> obatId,
   Value<String> jam,
   Value<bool> aktif,
@@ -71078,6 +71241,11 @@ class $$JadwalObatTableFilterComposer
   });
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -71159,6 +71327,11 @@ class $$JadwalObatTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get jam => $composableBuilder(
     column: $table.jam,
     builder: (column) => ColumnOrderings(column),
@@ -71209,6 +71382,9 @@ class $$JadwalObatTableAnnotationComposer
   });
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
 
   GeneratedColumn<String> get jam =>
       $composableBuilder(column: $table.jam, builder: (column) => column);
@@ -71297,12 +71473,14 @@ class $$JadwalObatTableTableManager
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 Value<int> obatId = const Value.absent(),
                 Value<String> jam = const Value.absent(),
                 Value<bool> aktif = const Value.absent(),
                 Value<int> urutan = const Value.absent(),
               }) => JadwalObatCompanion(
                 id: id,
+                uid: uid,
                 obatId: obatId,
                 jam: jam,
                 aktif: aktif,
@@ -71311,12 +71489,14 @@ class $$JadwalObatTableTableManager
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 required int obatId,
                 required String jam,
                 Value<bool> aktif = const Value.absent(),
                 Value<int> urutan = const Value.absent(),
               }) => JadwalObatCompanion.insert(
                 id: id,
+                uid: uid,
                 obatId: obatId,
                 jam: jam,
                 aktif: aktif,
@@ -71409,6 +71589,7 @@ typedef $$JadwalObatTableProcessedTableManager =
     >;
 typedef $$MinumObatTableCreateCompanionBuilder = MinumObatCompanion Function({
   Value<int> id,
+  Value<String?> uid,
   required int obatId,
   Value<int?> jadwalId,
   required DateTime waktuRencana,
@@ -71418,6 +71599,7 @@ typedef $$MinumObatTableCreateCompanionBuilder = MinumObatCompanion Function({
 });
 typedef $$MinumObatTableUpdateCompanionBuilder = MinumObatCompanion Function({
   Value<int> id,
+  Value<String?> uid,
   Value<int> obatId,
   Value<int?> jadwalId,
   Value<DateTime> waktuRencana,
@@ -71476,6 +71658,11 @@ class $$MinumObatTableFilterComposer
   });
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -71560,6 +71747,11 @@ class $$MinumObatTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get waktuRencana => $composableBuilder(
     column: $table.waktuRencana,
     builder: (column) => ColumnOrderings(column),
@@ -71638,6 +71830,9 @@ class $$MinumObatTableAnnotationComposer
   });
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
 
   GeneratedColumn<DateTime> get waktuRencana => $composableBuilder(
     column: $table.waktuRencana,
@@ -71731,6 +71926,7 @@ class $$MinumObatTableTableManager
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 Value<int> obatId = const Value.absent(),
                 Value<int?> jadwalId = const Value.absent(),
                 Value<DateTime> waktuRencana = const Value.absent(),
@@ -71739,6 +71935,7 @@ class $$MinumObatTableTableManager
                 Value<String?> catatan = const Value.absent(),
               }) => MinumObatCompanion(
                 id: id,
+                uid: uid,
                 obatId: obatId,
                 jadwalId: jadwalId,
                 waktuRencana: waktuRencana,
@@ -71749,6 +71946,7 @@ class $$MinumObatTableTableManager
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 required int obatId,
                 Value<int?> jadwalId = const Value.absent(),
                 required DateTime waktuRencana,
@@ -71757,6 +71955,7 @@ class $$MinumObatTableTableManager
                 Value<String?> catatan = const Value.absent(),
               }) => MinumObatCompanion.insert(
                 id: id,
+                uid: uid,
                 obatId: obatId,
                 jadwalId: jadwalId,
                 waktuRencana: waktuRencana,

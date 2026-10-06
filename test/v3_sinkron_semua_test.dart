@@ -18,6 +18,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -136,6 +137,48 @@ void main() {
     // uid kedua HP harus SAMA (pengenal yang sama, bukan baris kembar).
     final tagihanA = await a.select(a.tagihan).getSingle();
     expect(tagihanB.uid, tagihanA.uid);
+  });
+
+  test('FR-150 obat, jadwal, dan catatan minum dipetakan lintas HP', () async {
+    // B punya baris lokal lebih dulu agar id basis datanya berbeda.
+    await b.into(b.obat).insert(ObatCompanion.insert(nama: 'Vitamin lokal B'));
+    await sb.jalan(token: 't');
+
+    final idObatA = await a
+        .into(a.obat)
+        .insert(ObatCompanion.insert(nama: 'Vitamin A'));
+    final idJadwalA = await a.into(a.jadwalObat).insert(
+          JadwalObatCompanion.insert(obatId: idObatA, jam: '08:00'),
+        );
+    await a.into(a.minumObat).insert(
+          MinumObatCompanion.insert(
+            obatId: idObatA,
+            jadwalId: Value(idJadwalA),
+            waktuRencana: DateTime(2026, 10, 6, 8),
+          ),
+        );
+
+    await sa.jalan(token: 't');
+    await sb.jalan(token: 't');
+
+    final obatA = await (b.select(b.obat)
+          ..where((t) => t.nama.equals('Vitamin A')))
+        .getSingle();
+    final jadwalA = await (b.select(b.jadwalObat)
+          ..where((t) => t.obatId.equals(obatA.id)))
+        .getSingle();
+    final minumA = await (b.select(b.minumObat)
+          ..where((t) => t.obatId.equals(obatA.id)))
+        .getSingle();
+
+    expect(obatA.uid, isNotNull);
+    expect(obatA.id, isNot(idObatA),
+        reason: 'id angka HP A tidak boleh dipakai sebagai id HP B');
+    expect(jadwalA.obatId, obatA.id);
+    expect(jadwalA.uid, isNotNull);
+    expect(minumA.obatId, obatA.id);
+    expect(minumA.jadwalId, jadwalA.id);
+    expect(minumA.uid, isNotNull);
   });
 
   test('FR-150 kaitan pembayaran → tagihan dipetakan ke id lokal HP penerima', () async {

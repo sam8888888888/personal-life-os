@@ -142,7 +142,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 21;
+  int get schemaVersion => 22;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -155,6 +155,7 @@ class AppDatabase extends _$AppDatabase {
           await _pasangIndeksV19();
           await _pasangIndeksV20();
           await _pasangIndeksV21();
+          await _pasangIndeksV22();
           await _seedKategori();
           await seedKategoriTransaksi();
           await _seedPerawatanV4();
@@ -344,6 +345,23 @@ DELETE FROM pemasukan_bulanan WHERE id NOT IN (
           if (dari < 21) {
             await _buatTabelV21(m);
             await _pasangIndeksV21();
+          }
+          if (dari < 22) {
+            // v22 (FR-150): kolom `uid` untuk tabel obat, jadwal_obat, minum_obat.
+            // Kolom baru nullable, jadi data lama tidak tersentuh. Uid diisi acak
+            // untuk baris yang sudah ada supaya bisa disinkronkan.
+            final List<String> tabelUid = <String>['obat', 'jadwal_obat', 'minum_obat'];
+            for (final t in tabelUid) {
+              final kolom = await customSelect('PRAGMA table_info($t)').get();
+              final sudahAdaUid = kolom.any((r) => (r.data['name'] as String?) == 'uid');
+              if (!sudahAdaUid) {
+                await customStatement('ALTER TABLE $t ADD COLUMN uid TEXT');
+              }
+              await customStatement(
+                  "UPDATE $t SET uid = lower(hex(randomblob(16))) WHERE uid IS NULL OR uid = ''");
+            }
+            await _pasangIndeksV22();
+            debugPrint('migrasi v22 selesai (uid obat/jadwal_obat/minum_obat ditambahkan)');
           }
         },
       );
@@ -1101,6 +1119,18 @@ DELETE FROM pemasukan_bulanan WHERE id NOT IN (
       'CREATE UNIQUE INDEX IF NOT EXISTS idx_temuan_kode ON temuan(kode, rentang_mulai, rentang_selesai)',
       'CREATE INDEX IF NOT EXISTS idx_temuan_hitung ON temuan(dihitung_pada)',
       'CREATE INDEX IF NOT EXISTS idx_temuan_tampil ON temuan(diabaikan, kekuatan) WHERE diabaikan = 0',
+    ];
+    for (final String sql in daftar) {
+      await customStatement(sql);
+    }
+  }
+
+  /// Indeks uid v22 untuk obat dan catatan minum.
+  Future<void> _pasangIndeksV22() async {
+    const List<String> daftar = <String>[
+      'CREATE UNIQUE INDEX IF NOT EXISTS idx_obat_uid ON obat(uid)',
+      'CREATE UNIQUE INDEX IF NOT EXISTS idx_jadwal_obat_uid ON jadwal_obat(uid)',
+      'CREATE UNIQUE INDEX IF NOT EXISTS idx_minum_obat_uid ON minum_obat(uid)',
     ];
     for (final String sql in daftar) {
       await customStatement(sql);

@@ -13,9 +13,8 @@
 ///   kaitan ditahan di `sinkron_tautan_belum` — supaya tidak pernah dipasang ke
 ///   baris induk yang salah.
 ///
-/// Batas yang Ron sadari: tabel obat/jadwal_obat/minum_obat serta tabel turunan
-/// (audit, notifikasi) belum ikut; rencana menambahkannya cukup dengan menambah
-/// satu baris di registri.
+/// Batas yang Ron sadari: tabel turunan (audit, notifikasi) belum ikut; rencana
+/// menambahkannya cukup dengan menambah satu baris di registri.
 library;
 
 import 'package:drift/drift.dart';
@@ -285,6 +284,32 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
         tabel: db.suasanaHati,
         kolomUid: db.suasanaHati.uid,
         kolomKunci: db.suasanaHati.id,
+      ),
+      // ── obat & jadwal minum (FR-106, FR-107, FR-150) ─────────────────────
+      // Induk (obat) lebih dulu; jadwal & catatan minum mengikuti.
+      JalurSinkron(
+        nama: 'obat',
+        tabel: db.obat,
+        kolomUid: db.obat.uid,
+        kolomKunci: db.obat.id,
+        kolomDiubah: db.obat.diubahPada,
+      ),
+      JalurSinkron(
+        nama: 'jadwal_obat',
+        tabel: db.jadwalObat,
+        kolomUid: db.jadwalObat.uid,
+        kolomKunci: db.jadwalObat.id,
+        kaitan: <String, String>{'obat_id': 'obat'},
+      ),
+      JalurSinkron(
+        nama: 'minum_obat',
+        tabel: db.minumObat,
+        kolomUid: db.minumObat.uid,
+        kolomKunci: db.minumObat.id,
+        kaitan: <String, String>{
+          'obat_id': 'obat',
+          'jadwal_id': 'jadwal_obat',
+        },
       ),
 
       // ── dokumen ───────────────────────────────────────────────────────────
