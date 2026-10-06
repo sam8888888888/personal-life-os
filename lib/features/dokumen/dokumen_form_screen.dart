@@ -1,12 +1,11 @@
 /// Form tambah / ubah dokumen (FR-128).
 ///
 /// Satu layar penuh (bukan dialog) supaya semua kolom dokumen muat: nama,
-/// jenis, nomor, pemilik, tanggal terbit, tanggal berakhir, nama berkas,
+/// jenis, nomor, pemilik, tanggal terbit, tanggal berakhir, catatan nama berkas,
 /// lead pengingat, kanal, catatan, dan saklar pengingat.
 ///
-/// **Kejujuran berkas.** Kolom "Nama berkas" hanya mencatat NAMA berkas fisik
-/// milik pengguna. Aplikasi tidak menyalin isinya dan belum ada enkripsi di
-/// proyek ini — catatan itu ditulis di layar apa adanya.
+/// Kolom "Nama berkas" hanya mencatat nama sebagai catatan; berkas dilampirkan
+/// lewat tombol pada kartu dokumen setelah dokumen disimpan.
 ///
 /// Tanggal diisi dengan mengetik (`dd/mm/yyyy`, `yyyy-mm-dd`) atau lewat
 /// pemilih tanggal. Jam "sekarang" selalu dari `waktuSekarang()`, dapat

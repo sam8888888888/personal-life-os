@@ -3,7 +3,7 @@
 Disusun ulang · 23 Sep 2026. Pada tanggal yang sama seluruh temuan **audit kode eksternal** (P0-1…P3-10) ditindaklanjuti: penandatanganan rilis, cadangan awan Android dimatikan, cadangan & rahasia terenkripsi, kanal berkas medis disambungkan, izin SMS dibuang seluruhnya, versi skema cadangan disamakan dengan basis data, jalur integrasi berkelanjutan, dan pembersihan template/web. Ringkasan per temuan ada di bagian **13 · Perbaikan hasil audit 23 Sep 2026** di bawah.
 Penandaan jujur: **SELESAI** = ada kode + uji dan sudah diverifikasi; **SEBAGIAN** = ada tetapi belum lengkap; **BELUM** = belum ada jejaknya.
 
-**Hitungan: SELESAI 150 · SEBAGIAN 1 · BELUM 1** (total 152 butir)
+**Hitungan per 6 Okt 2026: SELESAI 149 · SEBAGIAN 2 · BELUM 1** (total 152 butir; FR-128 menunggu verifikasi nyata di HP setelah implementasi lampiran terenkripsi lokal).
 
 
 ## 0 · Dasar & Tagihan (V1)
@@ -177,7 +177,7 @@ Penandaan jujur: **SELESAI** = ada kode + uji dan sudah diverifikasi; **SEBAGIAN
 
 | ID | Fitur | Fase | Status | Catatan |
 |---|---|---|---|---|
-| FR-128 | Brankas Dokumen & Masa Berlaku (memperluas FR-53) | V2 | SELESAI | dengan catatan (daftar + masa berlaku + nama berkas; enkripsi berkas BELUM — layar menuliskan itu apa adanya |
+| FR-128 | Brankas Dokumen & Masa Berlaku (memperluas FR-53) | V2 | SEBAGIAN | 6 Okt: lampiran pilihan disimpan sebagai ciphertext AES-256-GCM lewat Android Keystore; dibuka atas aksi pengguna lewat lembar berbagi Android; penghapusan dokumen menghapus ciphertext & catatannya. `flutter analyze`: bersih; suite: 1.508 lulus / 1 dilewati / 0 gagal. Menunggu uji nyata di HP; lampiran belum ikut cadangan/pemulihan atau sinkron antar-HP. |
 | FR-129 | Pengingat Perpanjangan Berlapis | V2 | SELESAI | lead 90/30/7/1 hari, bisa diubah; terdaftar di isolate utama & latar |
 | FR-130 | Salin Cepat & Bagikan Terkendali | V2 | SELESAI | Ron 22 Sep: salin nomor sekali ketuk + bagikan tersamar — nomor disamarkan, berkas asli hanya ikut bila pengguna mencentangnya sendiri dan berkasnya ada. |
 

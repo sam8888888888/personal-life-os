@@ -150,7 +150,7 @@ class _DendaTerhindarkanScreenState
         : rupiahKeSen(parseRupiah(kendaliNominal.text) ?? 0);
     // Dicatat per HARI (bukan jam-menit): denda dihitung mulai hari aturan
     // dibuat, jadi pelunasan hari ini tetap ikut terhitung.
-    final kini = DateTime.now();
+    final kini = widget.acuan ?? DateTime.now();
     final aturan = AturanDenda(
       persenPerBulan: persen,
       nominalSen: nominal,

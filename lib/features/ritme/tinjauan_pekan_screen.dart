@@ -15,7 +15,9 @@ import '../../core/utils/tanggal_utils.dart';
 import '../ritme/ritme_providers.dart';
 
 class TinjauanPekanScreen extends ConsumerStatefulWidget {
-  const TinjauanPekanScreen({super.key});
+  const TinjauanPekanScreen({super.key, this.jamSekarang});
+
+  final DateTime Function()? jamSekarang;
 
   @override
   ConsumerState<TinjauanPekanScreen> createState() =>
@@ -23,7 +25,7 @@ class TinjauanPekanScreen extends ConsumerStatefulWidget {
 }
 
 class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
-  late DateTime _mulai = awalPekan(DateTime.now());
+  late DateTime _mulai;
   RingkasPekan? _ringkas;
   bool _siap = false;
   String? _galat;
@@ -36,6 +38,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
   @override
   void initState() {
     super.initState();
+    _mulai = awalPekan((widget.jamSekarang ?? DateTime.now)());
     muat();
   }
 

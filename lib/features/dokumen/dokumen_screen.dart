@@ -1,7 +1,7 @@
 /// Layar daftar & pengelola dokumen penting (FR-128) + masa berlaku (FR-129).
 ///
 /// Isi layar:
-///  1. satu kalimat catatan jujur soal berkas (tidak ada enkripsi di proyek ini);
+///  1. catatan tentang lampiran terenkripsi lokal dan batas cadangan/sinkron;
 ///  2. bagian **"Masa berlaku dekat ini"** — dokumen aktif yang tanggal
 ///     berakhirnya tersisa paling banyak 90 hari, termasuk yang sudah lewat;
 ///  3. seluruh dokumen, urut tanggal berakhir terdekat; dokumen yang diarsipkan
@@ -27,11 +27,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/dokumen/samar_dokumen.dart';
+import '../../core/platform/berkas_medis.dart';
 import '../../core/platform/bagikan.dart';
+import '../../core/platform/kanal_media.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/dokumen_repository.dart';
+import '../../data/repository/lampiran_repository.dart';
 import 'dokumen_form_screen.dart';
 import 'dokumen_providers.dart';
 import 'teks_dokumen.dart';
@@ -55,6 +58,9 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
   bool memuat = true;
   bool adaMasalah = false;
   bool tampilkanArsip = false;
+  final Set<int> _lampiranTerbuka = <int>{};
+  final Set<int> _memuatLampiran = <int>{};
+  final Map<int, List<LampiranData>> _lampiran = <int, List<LampiranData>>{};
 
   DateTime get sekarang => (widget.jamSekarang ?? waktuSekarang)();
 
@@ -335,6 +341,127 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
     ));
   }
 
+  Future<void> _toggleLampiran(DokumenData d) async {
+    if (_lampiranTerbuka.contains(d.id)) {
+      setState(() => _lampiranTerbuka.remove(d.id));
+      return;
+    }
+    setState(() {
+      _lampiranTerbuka.add(d.id);
+      _memuatLampiran.add(d.id);
+    });
+    try {
+      final daftar = await LampiranRepository(ref.read(repoDokumenProvider).db)
+          .daftar('dokumen', d.idDokumen);
+      if (!mounted) return;
+      setState(() {
+        _lampiran[d.id] = daftar;
+        _memuatLampiran.remove(d.id);
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _memuatLampiran.remove(d.id));
+      pesan('Daftar lampiran belum bisa dibaca.');
+    }
+  }
+
+  Future<void> _tambahLampiran(DokumenData d) async {
+    try {
+      final sumber = await KanalMedia().pilihBerkas();
+      if (sumber == null || !mounted) return;
+      final bagian = File(sumber).uri.pathSegments;
+      final nama = bagian.isEmpty ? 'Lampiran' : bagian.last;
+      final lampiran = await LampiranRepository(ref.read(repoDokumenProvider).db)
+          .simpanTerenkripsi(
+        indukTabel: 'dokumen',
+        indukUid: d.idDokumen,
+        jalurSumber: sumber,
+        keterangan: nama,
+      );
+      if (!mounted) return;
+      setState(() {
+        _lampiran.update(d.id, (lama) => [...lama, lampiran],
+            ifAbsent: () => [lampiran]);
+        _lampiranTerbuka.add(d.id);
+      });
+      pesan('Lampiran disimpan terenkripsi di HP ini.');
+    } on LampiranGagal catch (e) {
+      if (mounted) {
+        pesan(e.pesan);
+      }
+    } catch (_) {
+      if (mounted) {
+        pesan('Lampiran belum bisa disimpan. Berkas sumber tetap utuh.');
+      }
+    }
+  }
+
+  Future<void> _lihatLampiran(LampiranData l) async {
+    String? tujuan;
+    try {
+      final sementara = await getTemporaryDirectory();
+      tujuan = '${sementara.path}${Platform.pathSeparator}'
+          'plo_dokumen_${l.id}_${DateTime.now().microsecondsSinceEpoch}.tmp';
+      final berhasil = await dekripsiBerkas(sumber: l.berkas, tujuan: tujuan);
+      final file = File(tujuan);
+      if (!berhasil || !await file.exists() || await file.length() == 0) {
+        if (await file.exists()) {
+          await file.delete();
+        }
+        if (mounted) {
+          pesan('Lampiran belum bisa dibuka di perangkat ini.');
+        }
+        return;
+      }
+      final dibuka = await bagikanBerkas(
+        jalur: tujuan,
+        judul: 'Buka lampiran dokumen',
+        jenis: 'application/octet-stream',
+      );
+      if (mounted) {
+        pesan(dibuka
+            ? 'Salinan sementara dibuka melalui lembar berbagi Android.'
+            : 'Lampiran sudah didekripsi sementara, tetapi lembar berbagi tidak tersedia.');
+      }
+    } catch (_) {
+      if (tujuan != null && await File(tujuan).exists()) {
+        await File(tujuan).delete();
+      }
+      if (mounted) {
+        pesan('Lampiran belum bisa dibuka.');
+      }
+    }
+  }
+
+  Future<void> _hapusLampiran(DokumenData d, LampiranData l) async {
+    final setuju = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Hapus lampiran?'),
+        content: const Text('Berkas terenkripsi ini akan dihapus dari HP ini.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (setuju != true || !mounted) return;
+    try {
+      await LampiranRepository(ref.read(repoDokumenProvider).db).hapus(l.id);
+      if (!mounted) return;
+      setState(() => _lampiran[d.id]?.removeWhere((x) => x.id == l.id));
+      pesan('Lampiran dihapus dari daftar.');
+    } catch (_) {
+      if (mounted) pesan('Lampiran belum bisa dihapus.');
+    }
+  }
+
   Widget kartuBaris(DokumenData d) {
     final tema = Theme.of(context);
     final jenis = labelJenisDokumen[d.jenis] ?? d.jenis;
@@ -385,6 +512,15 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
+                IconButton(
+                  key: Key('lampiran_dokumen_${d.id}'),
+                  onPressed: () => _toggleLampiran(d),
+                  tooltip: _lampiran.containsKey(d.id)
+                      ? 'Lampiran terenkripsi (${_lampiran[d.id]!.length})'
+                      : 'Lampiran terenkripsi',
+                  icon: const Icon(Icons.lock_outline, size: 18),
+                  visualDensity: VisualDensity.compact,
+                ),
                 if (d.nomor != null && d.nomor!.isNotEmpty)
                   TextButton.icon(
                     key: Key('salin_nomor_${d.id}'),
@@ -437,6 +573,49 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                 ),
               ],
             ),
+            if (_lampiranTerbuka.contains(d.id)) ...[
+              const Divider(height: 20),
+              if (_memuatLampiran.contains(d.id))
+                const LinearProgressIndicator(),
+              if (!_memuatLampiran.contains(d.id))
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    key: Key('tambah_lampiran_${d.id}'),
+                    onPressed: () => _tambahLampiran(d),
+                    icon: const Icon(Icons.attach_file),
+                    label: const Text('Lampirkan berkas'),
+                  ),
+                ),
+              if (!_memuatLampiran.contains(d.id) &&
+                  (_lampiran[d.id] ?? const <LampiranData>[]).isEmpty)
+                const Text('Belum ada lampiran tersimpan.'),
+              for (final l in _lampiran[d.id] ?? const <LampiranData>[])
+                ListTile(
+                  key: Key('lampiran_dokumen_item_${l.id}'),
+                  dense: true,
+                  leading: const Icon(Icons.lock, size: 18),
+                  title: Text(l.keterangan.isEmpty ? 'Lampiran' : l.keterangan),
+                  subtitle: Text(
+                      '${LampiranRepository.ukuranRapi(l.ukuranByte)} · terenkripsi di HP ini'),
+                  trailing: Wrap(
+                    children: [
+                      IconButton(
+                        key: Key('lihat_lampiran_dokumen_${l.id}'),
+                        tooltip: 'Buka sementara',
+                        onPressed: () => _lihatLampiran(l),
+                        icon: const Icon(Icons.open_in_new),
+                      ),
+                      IconButton(
+                        key: Key('hapus_lampiran_dokumen_${l.id}'),
+                        tooltip: 'Hapus lampiran',
+                        onPressed: () => _hapusLampiran(d, l),
+                        icon: const Icon(Icons.delete_outline),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
           ],
         ),
       ),
@@ -517,8 +696,8 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
       builder: (ctx) => AlertDialog(
         key: const Key('konfirmasi_hapus'),
         title: const Text('Hapus dokumen?'),
-        content: Text('Dokumen "${d.nama}" akan dihapus dari catatan. '
-            'Berkas aslinya tidak tersentuh.'),
+        content: Text('Dokumen "${d.nama}" dan lampiran terenkripsinya akan '
+            'dihapus dari HP ini. Berkas sumber di lokasi asal tidak disentuh.'),
         actions: [
           TextButton(
             key: const Key('batal_hapus'),

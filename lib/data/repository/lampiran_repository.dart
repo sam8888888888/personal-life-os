@@ -12,6 +12,7 @@ import 'dart:math';
 import 'package:drift/drift.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/platform/berkas_medis.dart';
 import '../database/database.dart';
 import '../../core/notifikasi/jejak.dart';
 
@@ -75,6 +76,67 @@ class LampiranRepository {
     return (_db.select(_db.lampiran)..where((t) => t.id.equals(id))).getSingle();
   }
 
+  /// Enkripsi langsung ke folder aplikasi; berkas sumber tidak disalin.
+  /// Jika Android Keystore tidak tersedia, lampiran tidak disimpan.
+  Future<LampiranData> simpanTerenkripsi({
+    required String indukTabel,
+    required String indukUid,
+    required String jalurSumber,
+    String keterangan = '',
+  }) async {
+    final sumber = File(jalurSumber);
+    if (!await sumber.exists()) {
+      throw LampiranGagal('Berkasnya tidak ditemukan di HP ini.');
+    }
+    final uid = _uidBaru();
+    final tujuan = File(
+        '${(await folder()).path}${Platform.pathSeparator}dokumen_$uid.enc');
+    try {
+      final ok = await enkripsiBerkas(sumber: sumber.path, tujuan: tujuan.path);
+      if (!ok || !await tujuan.exists() || await tujuan.length() <= 28) {
+        throw LampiranGagal(
+            'Perangkat ini belum dapat menyimpan berkas dengan aman.');
+      }
+      return await _db.into(_db.lampiran).insertReturning(
+            LampiranCompanion.insert(
+              uid: Value(uid),
+              indukTabel: indukTabel,
+              indukUid: indukUid,
+              jenis: 'dokumen',
+              berkas: tujuan.path,
+              keterangan: Value(keterangan),
+              ukuranByte: Value(await tujuan.length()),
+            ),
+          );
+    } catch (e) {
+      if (await tujuan.exists()) await tujuan.delete();
+      if (e is LampiranGagal) rethrow;
+      throw LampiranGagal('Berkas belum bisa disimpan dengan aman.');
+    }
+  }
+
+  Future<void> hapusUntukInduk({
+    required String indukTabel,
+    required String indukUid,
+  }) async {
+    final baris = await daftar(indukTabel, indukUid);
+    if (baris.isEmpty) return;
+    final akar = await (await folder()).resolveSymbolicLinks();
+    for (final item in baris) {
+      final file = File(item.berkas);
+      if (!await file.exists()) continue;
+      final nyata = await file.resolveSymbolicLinks();
+      if (!nyata.startsWith('$akar${Platform.pathSeparator}')) {
+        throw LampiranGagal('Lampiran di luar folder aplikasi tidak dihapus.');
+      }
+      await file.delete();
+    }
+    await (_db.delete(_db.lampiran)
+          ..where((t) => t.indukTabel.equals(indukTabel) &
+              t.indukUid.equals(indukUid)))
+        .go();
+  }
+
   Future<List<LampiranData>> daftar(String indukTabel, String indukUid) {
     final q = _db.select(_db.lampiran)
       ..where((t) => t.indukTabel.equals(indukTabel) & t.indukUid.equals(indukUid))
@@ -104,12 +166,20 @@ class LampiranRepository {
     if (baris == null) return;
     final berkas = File(baris.berkas);
     if (await berkas.exists()) {
-      try {
+      if (baris.indukTabel == 'dokumen') {
+        final akar = await (await folder()).resolveSymbolicLinks();
+        final nyata = await berkas.resolveSymbolicLinks();
+        if (!nyata.startsWith('$akar${Platform.pathSeparator}')) {
+          throw LampiranGagal('Lokasi lampiran di luar folder aplikasi.');
+        }
         await berkas.delete();
-      } catch (e) {
-        // Berkas terkunci sistem → baris tetap dihapus, berkas ditinggal,
-        // tetapi kegagalannya dicatat (bukan dilewatkan tanpa jejak).
-        catatGalatTertelan('lampiran.hapusBerkasGagal', e);
+      } else {
+        try {
+          await berkas.delete();
+        } catch (e) {
+          // Untuk lampiran lama, catat kegagalan tanpa mengubah alur modul lain.
+          catatGalatTertelan('lampiran.hapusBerkasGagal', e);
+        }
       }
     }
     await (_db.delete(_db.lampiran)..where((t) => t.id.equals(id))).go();

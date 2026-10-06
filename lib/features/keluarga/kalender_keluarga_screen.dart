@@ -30,7 +30,9 @@ const List<String> _namaBulan = [
 ];
 
 class KalenderKeluargaScreen extends ConsumerStatefulWidget {
-  const KalenderKeluargaScreen({super.key});
+  const KalenderKeluargaScreen({super.key, this.jamSekarang});
+
+  final DateTime Function()? jamSekarang;
 
   @override
   ConsumerState<KalenderKeluargaScreen> createState() =>
@@ -39,7 +41,7 @@ class KalenderKeluargaScreen extends ConsumerStatefulWidget {
 
 class _KalenderKeluargaScreenState
     extends ConsumerState<KalenderKeluargaScreen> {
-  DateTime _bulan = DateTime(DateTime.now().year, DateTime.now().month, 1);
+  late DateTime _bulan;
   int? _saringAnggota;
   List<HariKeluarga> _hari = const [];
   List<AnggotaKeluargaData> _anggota = const [];
@@ -50,6 +52,8 @@ class _KalenderKeluargaScreenState
   @override
   void initState() {
     super.initState();
+    final kini = (widget.jamSekarang ?? DateTime.now)();
+    _bulan = DateTime(kini.year, kini.month, 1);
     muat();
   }
 

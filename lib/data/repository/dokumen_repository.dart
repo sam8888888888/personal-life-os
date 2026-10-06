@@ -29,6 +29,7 @@ import '../../core/notifikasi/perencana_pengingat.dart' show batasIdKhusus;
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../database/database.dart';
+import 'lampiran_repository.dart';
 
 /// Lead pengingat bawaan dokumen (FR-129): 90, 30, 7, dan 1 hari sebelum
 /// masa berlaku berakhir.
@@ -119,13 +120,12 @@ const Map<String, String> labelJenisDokumen = <String, String>{
   'lain': 'Lainnya',
 };
 
-/// Kalimat catatan jujur soal berkas — dipakai layar daftar & form.
-///
-/// Ditulis di satu tempat supaya tidak ada layar yang mengklaim lebih dari
-/// yang benar-benar dilakukan aplikasi.
+/// Kalimat catatan jujur soal lampiran — dipakai layar daftar & form.
 const String catatanBerkasJujur =
-    'Aplikasi hanya mencatat nama & tanggal dokumen. Berkas asli tetap di '
-    'tempat Anda, tidak disalin dan belum dienkripsi.';
+    'Lampiran yang berhasil ditambahkan dienkripsi di HP ini dengan Android '
+    'Keystore. Saat dibuka, salinan sementara didekripsi melalui lembar berbagi '
+    'Android. Lampiran belum ikut cadangan atau sinkron antar-HP; bila '
+    'Keystore tidak tersedia, aplikasi tidak menyimpan berkasnya.';
 
 class DokumenRepository {
   DokumenRepository(this.db, {DateTime Function()? jamSekarang})
@@ -336,6 +336,10 @@ class DokumenRepository {
     final lama = await ambilSatu(id);
     if (lama == null) return 0;
     final idPengingat = rentangIdPengingatDokumen(id);
+    await LampiranRepository(db).hapusUntukInduk(
+      indukTabel: 'dokumen',
+      indukUid: lama.idDokumen,
+    );
     final jumlahTunda = await (db.delete(db.tundaPengingat)
           ..where((t) => t.pengingatId.isBetweenValues(
                 idPengingat.first,
@@ -493,7 +497,9 @@ class DokumenRepository {
     for (final d in daftar) {
       final jenis = labelJenisDokumen[d.jenis] ?? d.jenis;
       final bagian = <String>['- ${d.nama} ($jenis)'];
-      if (d.nomor != null && d.nomor!.isNotEmpty) bagian.add('nomor ${d.nomor}');
+      if (d.nomor != null && d.nomor!.isNotEmpty) {
+        bagian.add('nomor ${d.nomor}');
+      }
       if (d.pemilik != null && d.pemilik!.isNotEmpty) {
         bagian.add('milik ${d.pemilik}');
       }
@@ -503,7 +509,9 @@ class DokumenRepository {
       if (d.berkasNama != null && d.berkasNama!.isNotEmpty) {
         bagian.add('nama berkas ${d.berkasNama}');
       }
-      if (d.arsip) bagian.add('di arsip');
+      if (d.arsip) {
+        bagian.add('di arsip');
+      }
       papan.writeln(bagian.join(' · '));
     }
     return papan.toString();

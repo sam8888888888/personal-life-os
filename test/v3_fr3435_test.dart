@@ -152,15 +152,14 @@ void main() {
 
       expect(find.text('2% per bulan'), findsOneWidget);
 
-      // Catat pelunasan TEPAT WAKTU hari ini, lalu muat ulang layar.
-      await repo.tandaiLunas(listrik.id, tanggalBayar: DateTime.now());
-      // Kunci berbeda → State baru, sehingga data dimuat ulang dari awal
-      // (tanpa kunci, Flutter memakai ulang State lama yang masih nol).
+      // Catat pelunasan tepat waktu pada tanggal patokan yang sama dengan aturan.
+      final tanggalUji = DateTime(2026, 9, 21);
+      await repo.tandaiLunas(listrik.id, tanggalBayar: tanggalUji);
       await t.pumpWidget(ProviderScope(
         overrides: [databaseProvider.overrideWithValue(db)],
         child: MaterialApp(
           home: DendaTerhindarkanScreen(
-              key: const ValueKey('muat-ulang'), acuan: DateTime.now()),
+              key: const ValueKey('muat-ulang'), acuan: tanggalUji),
         ),
       ));
       await t.pumpAndSettle();

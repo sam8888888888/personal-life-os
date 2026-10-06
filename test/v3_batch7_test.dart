@@ -181,7 +181,8 @@ void main() {
             penanggungJawabId: Value(pasangan),
           ));
 
-      await t.pumpWidget(bungkus(const KalenderKeluargaScreen()));
+      await t.pumpWidget(
+          bungkus(KalenderKeluargaScreen(jamSekarang: () => _kini)));
       await t.pumpAndSettle();
 
       expect(find.byKey(const Key('kalender_bulan')), findsOneWidget);
@@ -561,7 +562,8 @@ void main() {
           repoHidupProvider.overrideWithValue(hidup),
           repoTinjauanProvider.overrideWithValue(tinjauan),
         ],
-        child: const MaterialApp(home: TinjauanPekanScreen()),
+        child: MaterialApp(
+            home: TinjauanPekanScreen(jamSekarang: () => _kini)),
       ));
       await t.pumpAndSettle();
 

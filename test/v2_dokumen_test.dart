@@ -13,8 +13,8 @@
 ///   tetapi tidak menghapus riwayat notifikasi/catatan aktivitas;
 /// * pengingat dibuat satu per lead hari yang jatuh tempo, lead yang sudah lewat
 ///   lebih dari 3 hari dilewati, dan `tagihanId` = 0 (tidak ada tombol "Sudah bayar");
-/// * catatan jujur soal berkas tampil di layar: aplikasi hanya mencatat nama &
-///   tanggal, berkas asli tidak disalin dan belum dienkripsi;
+/// * lampiran pilihan disimpan terenkripsi lokal; tanpa Keystore tidak disimpan;
+///   belum termasuk cadangan atau sinkron antar-HP;
 /// * keadaan kosong menulis "Belum ada data" (bukan angka nol yang menyesatkan);
 /// * bahasa aman PRD §III-11 (tanpa kata: kamu, gagal, skor, nilai, malas, rajin,
 ///   pelit, buruk, berdosa, diagnosis).
@@ -659,8 +659,8 @@ void main() {
       await tampilkan(t, DokumenScreen(jamSekarang: () => jamUji));
       final teks = await semuaTeks(t);
       expect(teks.any((s) => s.contains('Belum ada data')), isTrue);
-      expect(teks.any((s) => s.contains('tidak disalin dan belum dienkripsi')),
-          isTrue);
+      expect(teks.any((s) => s.contains('dienkripsi di HP ini')), isTrue);
+      expect(teks.any((s) => s.contains('belum ikut cadangan')), isTrue);
       expect(find.byKey(const Key('tombol_dokumen_baru')), findsOneWidget);
       expect(find.byKey(const Key('ekspor_dokumen')), findsOneWidget);
       periksaBahasaAman(teks, 'layar dokumen kosong');
@@ -692,6 +692,17 @@ void main() {
       expect(teks.any((s) => s.contains('SIM lama')), isFalse,
           reason: 'dokumen arsip disembunyikan');
       periksaBahasaAman(teks, 'layar dokumen berisi');
+      await tutup(t);
+    });
+
+    testWidgets('(21a) lampiran terenkripsi dapat dibuka per dokumen',
+        (t) async {
+      final d = await repo.simpan(nama: 'KTP lampiran');
+      await tampilkan(t, DokumenScreen(jamSekarang: () => jamUji));
+      await tekan(t, find.byKey(Key('lampiran_dokumen_${d.id}')));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(find.byKey(Key('tambah_lampiran_${d.id}')), findsOneWidget);
+      expect(find.text('Belum ada lampiran tersimpan.'), findsOneWidget);
       await tutup(t);
     });
 
@@ -861,9 +872,11 @@ void main() {
   // Catatan pemilik berkas (dipakai uji 6) — dijaga tetap sinkron dengan core.
   // =========================================================================
 
-  test('(29) catatan jujur menyebut tidak ada enkripsi', () {
-    expect(catatanBerkasJujur, contains('tidak disalin'));
-    expect(catatanBerkasJujur, contains('belum dienkripsi'));
+  test('(29) catatan jujur menyebut enkripsi lokal dan batas sinkron', () {
+    expect(catatanBerkasJujur, contains('dienkripsi di HP ini'));
+    expect(catatanBerkasJujur, contains('belum ikut cadangan atau sinkron'));
+    expect(catatanBerkasJujur, contains('Keystore'));
+    expect(catatanBerkasJujur, contains('tidak menyimpan berkasnya'));
     periksaBahasaAman([catatanBerkasJujur], 'catatan berkas');
     expect(labelJenisDokumen['ktp'], 'KTP');
     expect(labelJenisDokumen.length, greaterThanOrEqualTo(10));
