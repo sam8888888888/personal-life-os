@@ -8,10 +8,15 @@ import 'package:flutter/foundation.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:workmanager/workmanager.dart';
 
+import '../../core/backup/cadangan_otomatis.dart';
+import '../../core/backup/ekspor_impor.dart';
 import '../../data/database/database.dart';
+import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../features/dokumen/pengingat_dokumen.dart';
+import '../../features/ibadah/pengaturan_ibadah.dart' show SetelanBasisData;
 import '../../features/ibadah/sumber_pengingat_ibadah.dart';
+import '../../features/pengaturan/cadangan_otomatis_layanan.dart';
 import '../../features/kesehatan/pengingat_janji.dart';
 import '../../features/rumah/pengingat_perawatan.dart';
 import '../../features/kesehatan/pengingat_obat_habis.dart';
@@ -23,8 +28,11 @@ import '../../features/ritme/pengingat_tinjauan_pekan.dart';
 import '../../features/perjalanan/pengingat_perjalanan.dart';
 import '../../features/kesehatan/pengingat_jadwal_obat.dart';
 
-/// Nama unik pekerjaan berkala.
+/// Nama unik pekerjaan berkala sinkron pengingat.
 const String tugasSinkronPengingat = 'plo.pengingat.sinkron';
+
+/// Nama unik pekerjaan berkala cadangan otomatis (FR-137).
+const String tugasCadanganOtomatis = 'plo.cadangan.otomatis';
 
 /// Titik pendaftaran sumber pengingat **untuk pekerja latar** (FR-63/FR-87).
 ///
@@ -78,37 +86,78 @@ void daftarkanSumberPengingatUtama() {
   daftarkanSumberPengingatJadwalObat();
 }
 
-/// Titik masuk pekerja latar (wajib anotasi agar tidak dibuang saat build rilis).
+/// Titik masuk pekerja latar gabungan (FR-13, FR-137).
+/// Nama tugas menentukan apakah isolate menyinkronkan pengingat atau cadangan.
 @pragma('vm:entry-point')
 void pengirimPengingatLatar() {
   Workmanager().executeTask((tugas, data) async {
     DartPluginRegistrant.ensureInitialized();
-    // Isolate latar tidak menjalankan main(): siapkan format tanggal sendiri.
-    await initializeDateFormatting('id_ID');
-    daftarkanSumberPengingatLatar();
-    final layanan = LayananNotifikasiLokal();
-    AppDatabase? db;
-    try {
-      await layanan.siapkan();
-      db = AppDatabase();
-      final repo = TagihanRepository(db);
-      final hasil =
-          await PenyinkronPengingat(repo: repo, layanan: layanan).sinkron();
-      debugPrint('kerja latar $tugas: $hasil');
-      return hasil.berhasil;
-    } catch (e) {
-      await catatJejak({'jenis': 'kerja_latar', 'galat': '$e'});
-      return false;
-    } finally {
-      await db?.close();
+    if (tugas == tugasCadanganOtomatis) {
+      return _jalankanCadanganLatar();
     }
+    return _jalankanPengingatLatar(tugas);
   });
 }
 
-/// Daftarkan pekerjaan berkala setiap 6 jam. Aman dipanggil berulang.
+Future<bool> _jalankanPengingatLatar(String tugas) async {
+  // Isolate latar tidak menjalankan main(): siapkan format tanggal sendiri.
+  await initializeDateFormatting('id_ID');
+  daftarkanSumberPengingatLatar();
+  final layanan = LayananNotifikasiLokal();
+  AppDatabase? db;
+  try {
+    await layanan.siapkan();
+    db = AppDatabase();
+    final repo = TagihanRepository(db);
+    final hasil = await PenyinkronPengingat(repo: repo, layanan: layanan).sinkron();
+    debugPrint('kerja latar $tugas: $hasil');
+    return hasil.berhasil;
+  } catch (e) {
+    await catatJejak({'jenis': 'kerja_latar', 'galat': '$e'});
+    return false;
+  } finally {
+    await db?.close();
+  }
+}
+
+Future<bool> _jalankanCadanganLatar() async {
+  AppDatabase? db;
+  try {
+    db = AppDatabase();
+    final layanan = LayananCadanganOtomatis(
+      setelan: SetelanBasisData(PengaturanRepository(db)),
+      cadangan: LayananCadangan(db: db),
+    );
+    final hasil = await layanan
+        .jalankan()
+        .timeout(batasCadanganOtomatis * 3);
+    if (!hasil.berhasil || hasil.dijalankan) {
+      await catatJejak({
+        'jenis': 'cadangan_latar',
+        'berhasil': hasil.berhasil,
+        'dijalankan': hasil.dijalankan,
+        'pesan': hasil.pesan,
+      });
+    }
+    return hasil.berhasil;
+  } catch (e) {
+    await catatJejak({'jenis': 'cadangan_latar', 'galat': '$e'});
+    return false;
+  } finally {
+    await db?.close();
+  }
+}
+
+/// Daftarkan pengingat tiap 6 jam dan cadangan tiap 24 jam; idempoten.
 Future<void> daftarkanKerjaLatar() async {
   try {
     await Workmanager().initialize(pengirimPengingatLatar);
+  } catch (e) {
+    debugPrint('inisialisasi Workmanager gagal: $e');
+    return;
+  }
+
+  try {
     await Workmanager().registerPeriodicTask(
       tugasSinkronPengingat,
       tugasSinkronPengingat,
@@ -118,6 +167,19 @@ Future<void> daftarkanKerjaLatar() async {
       constraints: Constraints(networkType: NetworkType.notRequired),
     );
   } catch (e) {
-    debugPrint('daftarkanKerjaLatar gagal: $e');
+    debugPrint('pendaftaran sinkron pengingat gagal: $e');
+  }
+
+  try {
+    await Workmanager().registerPeriodicTask(
+      tugasCadanganOtomatis,
+      tugasCadanganOtomatis,
+      frequency: const Duration(hours: 24),
+      initialDelay: const Duration(minutes: 30),
+      existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
+      constraints: Constraints(networkType: NetworkType.notRequired),
+    );
+  } catch (e) {
+    debugPrint('pendaftaran cadangan otomatis gagal: $e');
   }
 }

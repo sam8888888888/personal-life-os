@@ -19,11 +19,15 @@ class HasilCadanganOtomatis {
   const HasilCadanganOtomatis({
     required this.dijalankan,
     required this.pesan,
+    this.berhasil = true,
     this.namaBerkas,
     this.totalBaris = 0,
     this.diputarKeluar = const <String>[],
     this.keutuhan,
   });
+
+  /// Apakah operasi selesai tanpa galat; false berarti WorkManager perlu retry.
+  final bool berhasil;
 
   /// Apakah cadangan benar-benar dibuat pada pemanggilan ini.
   final bool dijalankan;
@@ -171,10 +175,17 @@ class LayananCadanganOtomatis {
         keutuhan: periksa,
       );
     } on GalatCadangan catch (e) {
-      return HasilCadanganOtomatis(dijalankan: false, pesan: 'Gagal: ${e.pesan}');
+      return HasilCadanganOtomatis(
+        berhasil: false,
+        dijalankan: false,
+        pesan: 'Gagal: ${e.pesan}',
+      );
     } catch (e) {
       return HasilCadanganOtomatis(
-          dijalankan: false, pesan: 'Gagal menjalankan cadangan otomatis: $e');
+        berhasil: false,
+        dijalankan: false,
+        pesan: 'Gagal menjalankan cadangan otomatis: $e',
+      );
     }
   }
 

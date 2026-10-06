@@ -5,9 +5,9 @@
 /// "apakah perlu mencadangkan sekarang" dan "berkas mana yang diputar keluar"
 /// bisa diuji langsung.
 ///
-/// Catatan jujur: aplikasi tidak menjalankan cadangan saat aplikasi tertutup
-/// (itu butuh penjadwal tingkat sistem yang belum dipakai). Yang dikerjakan:
-/// cadangan otomatis dijalankan saat aplikasi dibuka bila sudah lewat jeda.
+/// Cadangan dijadwalkan lewat WorkManager Android saat aplikasi tertutup dan
+/// tetap diperiksa saat aplikasi dibuka sebagai jalur cadangan. Android dapat
+/// menunda waktu eksekusi sesuai kebijakan sistem.
 library;
 
 /// Kunci setelan cadangan otomatis (dikumpulkan di satu tempat).

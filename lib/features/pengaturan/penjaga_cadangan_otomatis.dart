@@ -1,13 +1,11 @@
 /// FR-137 — penjaga cadangan otomatis.
 ///
-/// Dipasang di paling atas pohon widget (`main.dart`). Sesudah tampilan pertama
-/// muncul, ia memeriksa setelan: bila cadangan otomatis menyala dan jedanya
-/// sudah lewat, cadangan dijalankan di latar belakang tanpa menghalangi
-/// layar.
+/// Dipasang di paling atas pohon widget (`main.dart`). Pemeriksaan saat aplikasi
+/// dibuka menjadi cadangan bila WorkManager belum dijalankan; layanan memeriksa
+/// jeda dan saklar sehingga tidak membuat salinan ganda sebelum waktunya.
 ///
-/// Jujur soal batas: penjadwal tingkat sistem belum dipakai, jadi cadangan
-/// otomatis berjalan SAAT APLIKASI DIBUKA. Bila aplikasi lama tidak dibuka,
-/// cadangan berikutnya menunggu sampai aplikasi dibuka lagi.
+/// Penjadwal OS (WorkManager) diutamakan saat tersedia; pemeriksaan saat aplikasi
+/// dibuka tetap menjadi jalur cadangan bila Android menunda atau melewati jadwal.
 library;
 
 import 'package:flutter/material.dart';
@@ -64,7 +62,7 @@ class PenjagaCadanganOtomatisState
       // Cadangan otomatis tidak boleh menjatuhkan aplikasi.
       if (!mounted) return;
       setState(() => hasil = HasilCadanganOtomatis(
-          dijalankan: false, pesan: 'Cadangan otomatis dilewati: $e'));
+          berhasil: false, dijalankan: false, pesan: 'Cadangan otomatis dilewati: $e'));
     }
   }
 

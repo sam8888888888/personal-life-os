@@ -564,15 +564,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       Text('Cadangan otomatis', style: tema.textTheme.titleMedium),
       const SizedBox(height: 6),
       const Text(
-          'Bila dinyalakan, aplikasi membuat cadangan sendiri setiap kali '
-          'dibuka setelah jeda terlewat. Hanya tiga berkas cadangan otomatis '
-          'terbaru yang disimpan; berkas yang lebih lama dihapus. Cadangan '
+          'Bila dinyalakan, Android menjadwalkan pemeriksaan melalui WorkManager '
+          'sekali sehari. Cadangan baru dibuat bila jeda pilihan sudah lewat. '
+          'Hanya tiga berkas otomatis terbaru yang disimpan; berkas cadangan '
           'buatan Anda sendiri tidak pernah dihapus.'),
       const SizedBox(height: 4),
       const Text(
-          'Catatan: cadangan otomatis berjalan saat aplikasi dibuka. Saat '
-          'aplikasi tertutup, penjadwal sistem belum dipakai — jadi cadangan '
-          'menunggu sampai aplikasi dibuka lagi.'),
+          'Android dapat menunda waktu pekerjaan sesuai kondisi sistem. '
+          'Aplikasi juga memeriksa saat dibuka sebagai jalur cadangan.'),
       SwitchListTile(
         key: const Key('saklar_cadangan_otomatis'),
         contentPadding: EdgeInsets.zero,
@@ -617,12 +616,12 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       if (_autoAktif)
         Text(
           sisa == null
-              ? 'Cadangan berikutnya: saat aplikasi dibuka.'
+              ? 'Cadangan pertama menunggu pemeriksaan WorkManager atau aplikasi dibuka.'
               : sisa == Duration.zero
-                  ? 'Cadangan berikutnya: saat aplikasi dibuka.'
-                  : 'Cadangan berikutnya: sekitar '
+                  ? 'Cadangan sudah waktunya; WorkManager akan mencoba menjalankannya. Android dapat menunda.'
+                  : 'Jeda berikutnya sekitar '
                       '${sisa.inDays > 0 ? '${sisa.inDays} hari ' : ''}'
-                      '${sisa.inHours % 24} jam lagi.',
+                      '${sisa.inHours % 24} jam; WorkManager memeriksa harian.',
           key: const Key('sisa_cadangan_otomatis'),
           style: tema.textTheme.bodySmall,
         ),

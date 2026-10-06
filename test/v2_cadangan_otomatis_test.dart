@@ -130,6 +130,8 @@ void main() {
       expect(await otomatis.aktif(), isFalse);
       final HasilCadanganOtomatis hasil = await otomatis.jalankan();
       expect(hasil.dijalankan, isFalse);
+      expect(hasil.berhasil, isTrue,
+          reason: 'cadangan dimatikan adalah hasil sah, bukan galat retry');
       expect(berkasCadangan(), isEmpty);
     });
 
@@ -162,6 +164,27 @@ void main() {
       final HasilCadanganOtomatis kedua = await otomatis.jalankan();
       expect(kedua.dijalankan, isFalse);
       expect(berkasCadangan().length, 1);
+    });
+
+    test('galat tulis ditandai gagal agar WorkManager menjadwalkan ulang',
+        () async {
+      await otomatis.setAktif(true);
+      final LayananCadangan gagal = LayananCadangan(
+        db: db,
+        penentuFolder: () async => throw StateError('folder tidak tersedia'),
+        jam: () => jam,
+      );
+      final LayananCadanganOtomatis layananGagal = LayananCadanganOtomatis(
+        setelan: SetelanBasisData(PengaturanRepository(db)),
+        cadangan: gagal,
+        jam: () => jam,
+      );
+
+      final hasil = await layananGagal.jalankan();
+      expect(hasil.dijalankan, isFalse);
+      expect(hasil.berhasil, isFalse);
+      expect(hasil.pesan, contains('Gagal'));
+      expect(berkasCadangan(), isEmpty);
     });
 
     test('rotasi menyimpan 3 berkas terbaru dan tidak menyentuh berkas lain',
