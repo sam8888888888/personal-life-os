@@ -118,6 +118,58 @@ class KlienAkun {
       _pengirim('POST', '/sinkron',
           isi: {'sejak': sejak, 'perubahan': perubahan}, token: token);
 
+  // ------------------------------------------------ gelombang 3: kunci & perangkat
+  //
+  // Catatan jujur (7 Okt 2026): jalur di bawah ini milik API v2 (`/v1/...`).
+  // Selama sinkron isi data masih memakai `/sinkron`, arahkan `alamat` ke API v2
+  // saat membangun APK. Penyatuan jalur sinkron penuh menyusul.
+
+  /// Simpan amplop MDEK di server (server hanya menyimpan blok terbungkus).
+  Future<void> simpanAmplopMdek({
+    required String token,
+    required String uid,
+    required String jenis,
+    required int epoch,
+    required String perangkatUid,
+    required String kdf,
+    required String algo,
+    required String nonce,
+    required String amplop,
+    String? kdfParam,
+  }) =>
+      _pengirim('PUT', '/v1/kunci/amplop', isi: {
+        'uid': uid,
+        'jenis': jenis,
+        'epoch': epoch,
+        'perangkat_uid': perangkatUid,
+        'kdf': kdf,
+        'kdf_param': kdfParam,
+        'algo': algo,
+        'nonce': nonce,
+        'amplop': amplop,
+      }, token: token);
+
+  /// Amplop milik perangkat ini + amplop pemulihan (perangkat lain tidak dilihat).
+  Future<List<Map<String, dynamic>>> ambilAmplopMdek({
+    required String token,
+    int? epoch,
+  }) async {
+    final jalur = epoch == null ? '/v1/kunci/amplop' : '/v1/kunci/amplop?epoch=$epoch';
+    final data = await _pengirim('GET', jalur, token: token);
+    final daftar = data['amplop'];
+    if (daftar is! List) return const [];
+    return daftar.whereType<Map>().map((e) => e.cast<String, dynamic>()).toList();
+  }
+
+  /// Cabut satu perangkat. Setelah ini perangkat itu tidak bisa masuk lagi,
+  /// dan pemanggil WAJIB memutar MDEK (lihat `rotasi_kunci.dart`).
+  Future<Map<String, dynamic>> cabutPerangkat({
+    required String token,
+    required String deviceUid,
+  }) =>
+      _pengirim('POST', '/v1/perangkat/cabut',
+          isi: {'device_uid': deviceUid}, token: token);
+
   AkunSesi _sesi(Map<String, dynamic> data) {
     final akun = data['akun'] as Map<String, dynamic>? ?? const {};
     final sesi = AkunSesi.dariJson({
