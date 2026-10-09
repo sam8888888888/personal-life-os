@@ -14,8 +14,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:personal_life_os/core/akun/identitas_perangkat.dart';
 import 'package:personal_life_os/core/akun/klien_akun.dart';
 import 'package:personal_life_os/core/platform/brankas_rahasia.dart';
+import 'package:personal_life_os/core/sinkron/kunci_gelombang3.dart';
 import 'package:personal_life_os/core/sinkron/kunci_sinkron.dart';
 import 'bantuan/gudang_memori.dart';
 import 'package:personal_life_os/core/providers/akun_providers.dart';
@@ -174,7 +176,22 @@ void main() {
   });
 
   // ------------------------------------------------------------------- layar
+  /// Pengiriman kosong: dipakai kalau uji tidak menyuntik klien akun.
+  Future<Map<String, dynamic>> pengirimanKosong(
+    String metode,
+    String jalur, {
+    Map<String, dynamic>? isi,
+    String? token,
+  }) async =>
+      const <String, dynamic>{};
+
   /// Pembungkus uji: basis data memori + (kalau diberi) klien akun palsu.
+  ///
+  /// Gelombang 3: `identitasPerangkatProvider` & `kunciGelombang3Provider` WAJIB
+  /// ikut disuntik. Tanpa itu `PenyimpanRahasia` memakai kanal Keystore Android
+  /// yang tidak pernah menjawab di dalam waktu tiruan → `pumpAndSettle` habis
+  /// waktu (kejadian nyata 8 Okt 2026 saat kunci perangkat disambungkan ke layar
+  /// masuk: uji lama jadi menggantung).
   Widget bungkus(Widget child, {KlienAkun? klien}) => ProviderScope(
         overrides: [
           databaseProvider.overrideWithValue(db),
@@ -184,6 +201,16 @@ void main() {
           // waktu — sebabnya sama seperti catatan di `brankas_rahasia.dart`.
           kunciSinkronProvider.overrideWithValue(
               KunciSinkron(PenyimpanRahasia(pengaturan, gudang: gudang))),
+          identitasPerangkatProvider.overrideWithValue(
+              IdentitasPerangkat(PenyimpanRahasia(pengaturan, gudang: gudang))),
+          kunciGelombang3Provider.overrideWithValue(
+            (email, deviceUid) => KunciGelombang3(
+              rahasia: PenyimpanRahasia(pengaturan, gudang: gudang),
+              klien: klien ?? KlienAkun(pengirim: pengirimanKosong),
+              email: email,
+              deviceUid: deviceUid,
+            ),
+          ),
           if (klien != null) klienAkunProvider.overrideWithValue(klien),
         ],
         child: MaterialApp(

@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/akun/klien_akun.dart';
 import '../../core/providers/akun_providers.dart';
 import '../../core/providers/app_providers.dart';
+import '../../core/sinkron/kunci_gelombang3.dart';
+import 'kode_pulih_screen.dart';
 
 class MasukScreen extends ConsumerStatefulWidget {
   const MasukScreen({super.key, this.mulaiDaftar = false});
@@ -66,6 +68,44 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
       } catch (_) {
         catatan = ' Catatan: kunci enkripsi belum siap — masuk sekali lagi '
             'untuk mengaktifkannya.';
+      }
+      // Gelombang 3: kunci data per PERANGKAT (MDEK) + kode pulih. Kalau jalur
+      // ini belum terjangkau (server v2 belum dipasang di alamat ini), masuk
+      // tetap berhasil dan keadaannya dilaporkan apa adanya — tidak diklaim siap.
+      try {
+        final uidPerangkat = await ref.read(identitasPerangkatProvider).uid();
+        final kunciG3 = ref.read(kunciGelombang3Provider)(sesi.email, uidPerangkat);
+        var hasil = await kunciG3.siapkan(token: sesi.token);
+        if (hasil.status == StatusKunci.perluKodePulih && mounted) {
+          final kode = await Navigator.of(context).push<String>(
+            MaterialPageRoute(
+              builder: (_) => KodePulihMasukScreen(pesan: hasil.pesan),
+            ),
+          );
+          if (kode != null) {
+            hasil = await kunciG3.pulihkanDenganKode(token: sesi.token, kode: kode);
+          } else {
+            catatan += ' Catatan: kode pulih belum dimasukkan — data lama belum '
+                'bisa dibuka di HP ini.';
+          }
+        }
+        if (hasil.kodePulihBaru != null && mounted) {
+          await Navigator.of(context).push<bool>(
+            MaterialPageRoute(
+              builder: (_) => KodePulihTampilScreen(
+                kode: hasil.kodePulihBaru!,
+                namaAkun: sesi.email,
+              ),
+            ),
+          );
+        }
+        if (hasil.status == StatusKunci.pulihGagal) {
+          catatan += ' Catatan: ${hasil.pesan ?? 'kode pulih tidak cocok.'}';
+        }
+      } on AkunGagal catch (e) {
+        catatan += ' Catatan: kunci perangkat belum bisa disiapkan (${e.pesan}).';
+      } catch (_) {
+        catatan += ' Catatan: kunci perangkat belum bisa disiapkan.';
       }
       ref.invalidate(sesiAkunProvider);
       ref.invalidate(namaPanggilanProvider);

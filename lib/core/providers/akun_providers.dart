@@ -7,8 +7,10 @@ import '../../data/repository/akun_repository.dart';
 import '../platform/brankas_rahasia.dart';
 import '../sinkron/sinkron_semua.dart';
 import '../sinkron/kunci_sinkron.dart';
+import '../sinkron/kunci_gelombang3.dart';
 import '../sinkron/sinkron_tagihan.dart';
 import '../akun/klien_akun.dart';
+import '../akun/identitas_perangkat.dart';
 import 'app_providers.dart';
 
 /// Klien API — pengiriman bisa diganti saat uji (tanpa jaringan).
@@ -43,6 +45,25 @@ final sinkronSemuaProvider = Provider<SinkronSemua>(
 /// S-13 — pengelola kunci data sinkron (data disandikan sebelum naik ke server).
 final kunciSinkronProvider = Provider<KunciSinkron>(
   (ref) => KunciSinkron(PenyimpanRahasia(ref.watch(pengaturanRepoProvider))),
+);
+
+/// Gelombang 3 — id tetap perangkat ini (dipakai amplop MDEK & pencabutan).
+final identitasPerangkatProvider = Provider<IdentitasPerangkat>(
+  (ref) => IdentitasPerangkat(PenyimpanRahasia(ref.watch(pengaturanRepoProvider))),
+);
+
+/// Gelombang 3 — pembuat pengelola MDEK per perangkat. Dibuat sebagai fungsi
+/// (bukan Provider.family) supaya gampang disuntik di uji tanpa kanal platform.
+typedef BuatKunciGelombang3 = KunciGelombang3 Function(
+    String email, String deviceUid);
+
+final kunciGelombang3Provider = Provider<BuatKunciGelombang3>(
+  (ref) => (email, deviceUid) => KunciGelombang3(
+        rahasia: PenyimpanRahasia(ref.watch(pengaturanRepoProvider)),
+        klien: ref.watch(klienAkunProvider),
+        email: email,
+        deviceUid: deviceUid,
+      ),
 );
 
 /// Nama untuk sapaan: isian Pengaturan → nama akun → 'Anda'.
