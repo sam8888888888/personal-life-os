@@ -108,6 +108,29 @@ void main() {
       );
     });
 
+    test('jalur /v1/... memakai alamat API v2; jalur lama tetap alamat lama', () {
+      expect(
+        KlienAkun.dasarUntuk('/v1/kunci/amplop',
+            alamat: 'https://lama', alamatV2: 'https://v2'),
+        'https://v2',
+      );
+      expect(
+        KlienAkun.dasarUntuk('/v1/perangkat/cabut',
+            alamat: 'https://lama', alamatV2: 'https://v2'),
+        'https://v2',
+      );
+      expect(
+        KlienAkun.dasarUntuk('/masuk',
+            alamat: 'https://lama', alamatV2: 'https://v2'),
+        'https://lama',
+      );
+      expect(
+        KlienAkun.dasarUntuk('/sinkron',
+            alamat: 'https://lama', alamatV2: 'https://v2'),
+        'https://lama',
+      );
+    });
+
     test('jawaban server yang tidak dikenali tidak dipakai sebagai sesi', () async {
       final kirim = PengirimanUji(balasan: {'tak_dikenal': true});
       expect(

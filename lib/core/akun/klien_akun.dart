@@ -25,6 +25,21 @@ const String alamatServerBawaan = String.fromEnvironment(
   defaultValue: 'https://coder.sam.university/lifeos-api',
 );
 
+/// Alamat API v2 (gelombang 3: amplop MDEK & pencabutan perangkat).
+///
+/// Kenapa dipisah dari [alamatServerBawaan]: sinkron isi data masih memakai API
+/// lama (`/masuk`, `/sinkron`), sedangkan jalur `/v1/...` sudah hidup di server
+/// baru. Menyatukan keduanya belum bisa dilakukan tanpa memindahkan sinkron —
+/// jadi untuk sekarang keduanya berdampingan, dan alamat v2 bisa diarahkan
+/// lewat `--dart-define=LIFEOS_API_V2=...` saat membangun APK.
+///
+/// Nilai bawaan = alamat publik yang sudah diuji dari luar (8 Okt 2026):
+/// nginx → 127.0.0.1:8095, port 8095 sendiri tetap tertutup dari internet.
+const String alamatServerV2Bawaan = String.fromEnvironment(
+  'LIFEOS_API_V2',
+  defaultValue: 'https://lisensi.coblai.com/lifeos-api',
+);
+
 /// Sesi akun yang tersimpan di perangkat.
 class AkunSesi {
   const AkunSesi({required this.token, required this.email, required this.nama});
@@ -69,6 +84,7 @@ typedef Pengirim = Future<Map<String, dynamic>> Function(
 class KlienAkun {
   KlienAkun({
     this.alamat = alamatServerBawaan,
+    this.alamatV2 = alamatServerV2Bawaan,
     this.namaPerangkat = '',
     Pengirim? pengirim,
   }) {
@@ -76,6 +92,9 @@ class KlienAkun {
   }
 
   final String alamat;
+
+  /// Alamat API v2 — dipakai untuk jalur `/v1/...` (amplop kunci, perangkat).
+  final String alamatV2;
   final String namaPerangkat;
   late final Pengirim _pengirim;
 
@@ -184,13 +203,26 @@ class KlienAkun {
   }
 
   // --------------------------------------------------------------- pengiriman
+
+  /// Alamat mana yang dipakai untuk sebuah jalur: `/v1/...` → API v2, sisanya
+  /// → API lama. Dipisah sebagai fungsi murni supaya bisa diuji tanpa jaringan.
+  static String dasarUntuk(
+    String jalur, {
+    required String alamat,
+    required String alamatV2,
+  }) =>
+      jalur.startsWith('/v1/') ? alamatV2 : alamat;
+
   Future<Map<String, dynamic>> _kirimLewatInternet(
     String metode,
     String jalur, {
     Map<String, dynamic>? isi,
     String? token,
   }) async {
-    final uri = Uri.parse('$alamat$jalur');
+    // Jalur `/v1/...` (amplop kunci, perangkat) hidup di API v2; jalur lama
+    // (`/masuk`, `/sinkron`) tetap di alamat lama. Dipilih dari awal jalur.
+    final dasar = dasarUntuk(jalur, alamat: alamat, alamatV2: alamatV2);
+    final uri = Uri.parse('$dasar$jalur');
     final klien = HttpClient()..connectionTimeout = const Duration(seconds: 15);
     try {
       final permintaan = await klien
