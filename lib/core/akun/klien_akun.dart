@@ -33,11 +33,14 @@ const String alamatServerBawaan = String.fromEnvironment(
 /// jadi untuk sekarang keduanya berdampingan, dan alamat v2 bisa diarahkan
 /// lewat `--dart-define=LIFEOS_API_V2=...` saat membangun APK.
 ///
-/// Nilai bawaan = alamat publik yang sudah diuji dari luar (8 Okt 2026):
-/// nginx → 127.0.0.1:8095, port 8095 sendiri tetap tertutup dari internet.
+/// Nilai bawaan = alamat publik resmi (9 Okt 2026), diuji penuh dari luar:
+/// nginx `lifeos.sam.university` → 127.0.0.1:8095, port 8095 sendiri tetap
+/// tertutup dari internet. Domain ini sengaja "DNS only" (bukan proxied
+/// Cloudflare) supaya aplikasi tidak kena challenge bot seperti aaron.my.id.
+/// Bisa diarahkan lain lewat `--dart-define=LIFEOS_API_V2=...` saat membangun APK.
 const String alamatServerV2Bawaan = String.fromEnvironment(
   'LIFEOS_API_V2',
-  defaultValue: 'https://lisensi.coblai.com/lifeos-api',
+  defaultValue: 'https://lifeos.sam.university',
 );
 
 /// Sesi akun yang tersimpan di perangkat.
@@ -139,9 +142,10 @@ class KlienAkun {
 
   // ------------------------------------------------ gelombang 3: kunci & perangkat
   //
-  // Catatan jujur (7 Okt 2026): jalur di bawah ini milik API v2 (`/v1/...`).
-  // Selama sinkron isi data masih memakai `/sinkron`, arahkan `alamat` ke API v2
-  // saat membangun APK. Penyatuan jalur sinkron penuh menyusul.
+  // Jalur di bawah ini milik API v2 (`/v1/...`) dan otomatis diarahkan ke
+  // `alamatV2` (lihat `dasarUntuk`). Sinkron isi data (`/masuk`, `/sinkron`)
+  // masih memakai API lama; penyatuannya menyusul.
+  // Uji live: `dart run tool/uji_live_api_v2.dart`.
 
   /// Simpan amplop MDEK di server (server hanya menyimpan blok terbungkus).
   Future<void> simpanAmplopMdek({
