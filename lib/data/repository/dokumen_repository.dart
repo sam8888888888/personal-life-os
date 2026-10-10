@@ -122,10 +122,10 @@ const Map<String, String> labelJenisDokumen = <String, String>{
 
 /// Kalimat catatan jujur soal lampiran — dipakai layar daftar & form.
 const String catatanBerkasJujur =
-    'Lampiran yang berhasil ditambahkan dienkripsi di HP ini dengan Android '
-    'Keystore. Cadangan terenkripsi dapat menyertakan isi lampiran; cadangan '
-    'dengan sandi dapat dipulihkan di HP lain. Sinkron lampiran antar-HP belum '
-    'tersedia. Bila Keystore tidak tersedia, aplikasi tidak menyimpan berkasnya.';
+    'Lampiran tersimpan di HP ini. Saat sinkron dengan akun yang sama, isi '
+    'dienkripsi sebelum dikirim dan dienkripsi lagi di HP penerima. Cadangan '
+    'berfrasa sandi dapat menyertakan lampiran. Bila Keystore tidak tersedia, '
+    'aplikasi tidak menyimpan berkasnya.';
 
 class DokumenRepository {
   DokumenRepository(this.db, {DateTime Function()? jamSekarang})

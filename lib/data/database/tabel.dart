@@ -1270,10 +1270,9 @@ class SinkronTautanBelum extends Table {
 
 /// Lampiran (foto & rekaman suara) untuk catatan — FR-118.
 ///
-/// SENGAJA TIDAK ikut sinkron antar HP: berkasnya binari dan cukup besar, jadi
-/// memindahkannya butuh penyimpanan objek di server (tahap berikutnya). Yang
-/// tersimpan di basis data hanya jalur berkas di HP ini — jadi keterangan itu
-/// ditulis apa adanya di layar supaya tidak ada klaim "sudah tersinkron".
+/// Isi berkas dikirim sebagai potongan terenkripsi memakai kunci sinkron akun;
+/// path lokal tidak pernah dikirim. HP penerima memverifikasi hash penuh lalu
+/// menyimpan ulang ciphertext lokal melalui Android Keystore.
 class Lampiran extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get uid => text().nullable()();

@@ -659,9 +659,8 @@ void main() {
       await tampilkan(t, DokumenScreen(jamSekarang: () => jamUji));
       final teks = await semuaTeks(t);
       expect(teks.any((s) => s.contains('Belum ada data')), isTrue);
-      expect(teks.any((s) => s.contains('dienkripsi di HP ini')), isTrue);
-      expect(teks.any((s) => s.contains('Cadangan terenkripsi dapat menyertakan')), isTrue);
-      expect(teks.any((s) => s.contains('Sinkron lampiran antar-HP belum tersedia')), isTrue);
+      expect(teks.any((s) => s.contains('Saat sinkron dengan akun yang sama')), isTrue);
+      expect(teks.any((s) => s.contains('Cadangan berfrasa sandi dapat menyertakan')), isTrue);
       expect(find.byKey(const Key('tombol_dokumen_baru')), findsOneWidget);
       expect(find.byKey(const Key('ekspor_dokumen')), findsOneWidget);
       periksaBahasaAman(teks, 'layar dokumen kosong');
@@ -873,10 +872,10 @@ void main() {
   // Catatan pemilik berkas (dipakai uji 6) — dijaga tetap sinkron dengan core.
   // =========================================================================
 
-  test('(29) catatan jujur menyebut enkripsi lokal dan batas sinkron', () {
-    expect(catatanBerkasJujur, contains('dienkripsi di HP ini'));
-    expect(catatanBerkasJujur, contains('Cadangan terenkripsi dapat menyertakan'));
-    expect(catatanBerkasJujur, contains('Sinkron lampiran antar-HP belum tersedia'));
+  test('(29) catatan jujur menyebut enkripsi saat sinkron dan cadangan', () {
+    expect(catatanBerkasJujur, contains('Saat sinkron dengan akun yang sama'));
+    expect(catatanBerkasJujur, contains('Cadangan berfrasa sandi dapat menyertakan'));
+    expect(catatanBerkasJujur, contains('dienkripsi sebelum dikirim'));
     expect(catatanBerkasJujur, contains('Keystore'));
     expect(catatanBerkasJujur, contains('tidak menyimpan berkasnya'));
     periksaBahasaAman([catatanBerkasJujur], 'catatan berkas');

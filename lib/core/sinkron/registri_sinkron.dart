@@ -58,595 +58,601 @@ class JalurSinkron {
 /// Seluruh jalur sinkron, URUT: induk selalu sebelum anak (kalau tidak, kaitan
 /// anak tidak menemukan uid induk dan akan tertahan).
 List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
-      // ── uang ──────────────────────────────────────────────────────────────
-      JalurSinkron(
-        nama: 'tagihan',
-        tabel: db.tagihan,
-        kolomUid: db.tagihan.uid,
-        kolomKunci: db.tagihan.id,
-        kolomDiubah: db.tagihan.diubahPada,
-        kaitan: <String, String>{
-          'pemilik_id': 'anggota_keluarga',
-          'penanggung_jawab_id': 'anggota_keluarga',
-        },
-      ),
-      JalurSinkron(
-        nama: 'riwayat_pembayaran',
-        tabel: db.riwayatPembayaran,
-        kolomUid: db.riwayatPembayaran.uid,
-        kolomKunci: db.riwayatPembayaran.id,
-        kaitan: <String, String>{'tagihan_id': 'tagihan'},
-      ),
-      JalurSinkron(
-        nama: 'kategori_transaksi',
-        tabel: db.kategoriTransaksi,
-        kolomUid: db.kategoriTransaksi.uid,
-        kolomKunci: db.kategoriTransaksi.id,
-        // Kategori bawaan sistem sudah ada di tiap HP (dibuat saat basis data
-        // pertama dibuka) → tidak ikut disinkronkan supaya tidak berlipat.
-        saring: (r) => r['bawaan_sistem'] != 1 && r['bawaan_sistem'] != true,
-      ),
-      JalurSinkron(
-        nama: 'transaksi',
-        tabel: db.transaksi,
-        kolomUid: db.transaksi.uid,
-        kolomKunci: db.transaksi.id,
-        kaitan: <String, String>{
-          'kategori_id': 'kategori_transaksi',
-          'tagihan_id': 'tagihan',
-        },
-      ),
-      JalurSinkron(
-        nama: 'pemasukan_bulanan',
-        tabel: db.pemasukanBulanan,
-        kolomUid: db.pemasukanBulanan.uid,
-        kolomKunci: db.pemasukanBulanan.id,
-      ),
-      JalurSinkron(
-        nama: 'anggaran_bulanan',
-        tabel: db.anggaranBulanan,
-        kolomUid: db.anggaranBulanan.uid,
-        kolomKunci: db.anggaranBulanan.id,
-        kaitan: <String, String>{'kategori_id': 'kategori_transaksi'},
-      ),
-      JalurSinkron(
-        nama: 'langganan',
-        tabel: db.langganan,
-        kolomUid: db.langganan.uid,
-        kolomKunci: db.langganan.id,
-        kaitan: <String, String>{
-          'tagihan_id': 'tagihan',
-          'kategori_id': 'kategori_transaksi',
-        },
-      ),
-      JalurSinkron(
-        nama: 'pengeluaran_terencana',
-        tabel: db.pengeluaranTerencana,
-        kolomUid: db.pengeluaranTerencana.uid,
-        kolomKunci: db.pengeluaranTerencana.id,
-      ),
+  // ── uang ──────────────────────────────────────────────────────────────
+  JalurSinkron(
+    nama: 'tagihan',
+    tabel: db.tagihan,
+    kolomUid: db.tagihan.uid,
+    kolomKunci: db.tagihan.id,
+    kolomDiubah: db.tagihan.diubahPada,
+    kaitan: <String, String>{
+      'pemilik_id': 'anggota_keluarga',
+      'penanggung_jawab_id': 'anggota_keluarga',
+    },
+  ),
+  JalurSinkron(
+    nama: 'riwayat_pembayaran',
+    tabel: db.riwayatPembayaran,
+    kolomUid: db.riwayatPembayaran.uid,
+    kolomKunci: db.riwayatPembayaran.id,
+    kaitan: <String, String>{'tagihan_id': 'tagihan'},
+  ),
+  JalurSinkron(
+    nama: 'kategori_transaksi',
+    tabel: db.kategoriTransaksi,
+    kolomUid: db.kategoriTransaksi.uid,
+    kolomKunci: db.kategoriTransaksi.id,
+    // Kategori bawaan sistem sudah ada di tiap HP (dibuat saat basis data
+    // pertama dibuka) → tidak ikut disinkronkan supaya tidak berlipat.
+    saring: (r) => r['bawaan_sistem'] != 1 && r['bawaan_sistem'] != true,
+  ),
+  JalurSinkron(
+    nama: 'transaksi',
+    tabel: db.transaksi,
+    kolomUid: db.transaksi.uid,
+    kolomKunci: db.transaksi.id,
+    kaitan: <String, String>{
+      'kategori_id': 'kategori_transaksi',
+      'tagihan_id': 'tagihan',
+    },
+  ),
+  JalurSinkron(
+    nama: 'pemasukan_bulanan',
+    tabel: db.pemasukanBulanan,
+    kolomUid: db.pemasukanBulanan.uid,
+    kolomKunci: db.pemasukanBulanan.id,
+  ),
+  JalurSinkron(
+    nama: 'anggaran_bulanan',
+    tabel: db.anggaranBulanan,
+    kolomUid: db.anggaranBulanan.uid,
+    kolomKunci: db.anggaranBulanan.id,
+    kaitan: <String, String>{'kategori_id': 'kategori_transaksi'},
+  ),
+  JalurSinkron(
+    nama: 'langganan',
+    tabel: db.langganan,
+    kolomUid: db.langganan.uid,
+    kolomKunci: db.langganan.id,
+    kaitan: <String, String>{
+      'tagihan_id': 'tagihan',
+      'kategori_id': 'kategori_transaksi',
+    },
+  ),
+  JalurSinkron(
+    nama: 'pengeluaran_terencana',
+    tabel: db.pengeluaranTerencana,
+    kolomUid: db.pengeluaranTerencana.uid,
+    kolomKunci: db.pengeluaranTerencana.id,
+  ),
 
-      // ── kekayaan (aset & kewajiban) ───────────────────────────────────────
-      JalurSinkron(
-        nama: 'aset',
-        tabel: db.aset,
-        kolomUid: db.aset.uid,
-        kolomKunci: db.aset.id,
-        kolomDiubah: db.aset.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'nilai_aset_bulanan',
-        tabel: db.nilaiAsetBulanan,
-        kolomUid: db.nilaiAsetBulanan.uid,
-        kolomKunci: db.nilaiAsetBulanan.id,
-        kaitan: <String, String>{'aset_id': 'aset'},
-      ),
-      JalurSinkron(
-        nama: 'kewajiban',
-        tabel: db.kewajiban,
-        kolomUid: db.kewajiban.uid,
-        kolomKunci: db.kewajiban.id,
-        kolomDiubah: db.kewajiban.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'nilai_kewajiban_bulanan',
-        tabel: db.nilaiKewajibanBulanan,
-        kolomUid: db.nilaiKewajibanBulanan.uid,
-        kolomKunci: db.nilaiKewajibanBulanan.id,
-        kaitan: <String, String>{'kewajiban_id': 'kewajiban'},
-      ),
-      JalurSinkron(
-        nama: 'pembayaran_kewajiban',
-        tabel: db.pembayaranKewajiban,
-        kolomUid: db.pembayaranKewajiban.uid,
-        kolomKunci: db.pembayaranKewajiban.id,
-        kaitan: <String, String>{'kewajiban_id': 'kewajiban'},
-      ),
-      JalurSinkron(
-        nama: 'kas_informal',
-        tabel: db.kasInformal,
-        kolomUid: db.kasInformal.uid,
-        kolomKunci: db.kasInformal.id,
-      ),
+  // ── kekayaan (aset & kewajiban) ───────────────────────────────────────
+  JalurSinkron(
+    nama: 'aset',
+    tabel: db.aset,
+    kolomUid: db.aset.uid,
+    kolomKunci: db.aset.id,
+    kolomDiubah: db.aset.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'nilai_aset_bulanan',
+    tabel: db.nilaiAsetBulanan,
+    kolomUid: db.nilaiAsetBulanan.uid,
+    kolomKunci: db.nilaiAsetBulanan.id,
+    kaitan: <String, String>{'aset_id': 'aset'},
+  ),
+  JalurSinkron(
+    nama: 'kewajiban',
+    tabel: db.kewajiban,
+    kolomUid: db.kewajiban.uid,
+    kolomKunci: db.kewajiban.id,
+    kolomDiubah: db.kewajiban.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'nilai_kewajiban_bulanan',
+    tabel: db.nilaiKewajibanBulanan,
+    kolomUid: db.nilaiKewajibanBulanan.uid,
+    kolomKunci: db.nilaiKewajibanBulanan.id,
+    kaitan: <String, String>{'kewajiban_id': 'kewajiban'},
+  ),
+  JalurSinkron(
+    nama: 'pembayaran_kewajiban',
+    tabel: db.pembayaranKewajiban,
+    kolomUid: db.pembayaranKewajiban.uid,
+    kolomKunci: db.pembayaranKewajiban.id,
+    kaitan: <String, String>{'kewajiban_id': 'kewajiban'},
+  ),
+  JalurSinkron(
+    nama: 'kas_informal',
+    tabel: db.kasInformal,
+    kolomUid: db.kasInformal.uid,
+    kolomKunci: db.kasInformal.id,
+  ),
 
-      // ── rumah & aset nyata ────────────────────────────────────────────────
-      JalurSinkron(
-        nama: 'perawatan',
-        tabel: db.perawatan,
-        kolomUid: db.perawatan.uid,
-        kolomKunci: db.perawatan.id,
-        kolomDiubah: db.perawatan.diubahPada,
-        // Jadwal perawatan berkala BAWAAN (FR-83) sudah dibuat di tiap HP →
-        // tidak ikut disinkronkan supaya tidak berlipat ganda.
-        saring: (r) =>
-            r['template_kode'] == null || '${r['template_kode']}'.isEmpty,
-      ),
+  // ── rumah & aset nyata ────────────────────────────────────────────────
+  JalurSinkron(
+    nama: 'perawatan',
+    tabel: db.perawatan,
+    kolomUid: db.perawatan.uid,
+    kolomKunci: db.perawatan.id,
+    kolomDiubah: db.perawatan.diubahPada,
+    // Jadwal perawatan berkala BAWAAN (FR-83) sudah dibuat di tiap HP →
+    // tidak ikut disinkronkan supaya tidak berlipat ganda.
+    saring: (r) =>
+        r['template_kode'] == null || '${r['template_kode']}'.isEmpty,
+  ),
 
-      // ── hidup: visi → area → tujuan → proyek → tugas ──────────────────────
-      JalurSinkron(
-        nama: 'visi',
-        tabel: db.visi,
-        kolomUid: db.visi.uid,
-        kolomKunci: db.visi.id,
-      ),
-      JalurSinkron(
-        nama: 'area_hidup',
-        tabel: db.areaHidup,
-        kolomUid: db.areaHidup.uid,
-        kolomKunci: db.areaHidup.id,
-        kaitan: <String, String>{'visi_id': 'visi'},
-      ),
-      JalurSinkron(
-        nama: 'tujuan',
-        tabel: db.tujuan,
-        kolomUid: db.tujuan.uid,
-        kolomKunci: db.tujuan.id,
-        kaitan: <String, String>{'area_id': 'area_hidup'},
-      ),
-      JalurSinkron(
-        nama: 'proyek',
-        tabel: db.proyek,
-        kolomUid: db.proyek.uid,
-        kolomKunci: db.proyek.id,
-        kaitan: <String, String>{'tujuan_id': 'tujuan'},
-      ),
-      JalurSinkron(
-        nama: 'tugas',
-        tabel: db.tugas,
-        kolomUid: db.tugas.uid,
-        kolomKunci: db.tugas.id,
-        kaitan: <String, String>{
-          'tujuan_id': 'tujuan',
-          'proyek_id': 'proyek',
-          'pemilik_id': 'anggota_keluarga',
-          'penanggung_jawab_id': 'anggota_keluarga',
-        },
-      ),
-      JalurSinkron(
-        nama: 'kebiasaan',
-        tabel: db.kebiasaan,
-        kolomUid: db.kebiasaan.uid,
-        kolomKunci: db.kebiasaan.id,
-      ),
-      JalurSinkron(
-        nama: 'log_kebiasaan',
-        tabel: db.logKebiasaan,
-        kolomUid: db.logKebiasaan.uid,
-        kolomKunci: db.logKebiasaan.id,
-        kaitan: <String, String>{'kebiasaan_id': 'kebiasaan'},
-      ),
+  // ── hidup: visi → area → tujuan → proyek → tugas ──────────────────────
+  JalurSinkron(
+    nama: 'visi',
+    tabel: db.visi,
+    kolomUid: db.visi.uid,
+    kolomKunci: db.visi.id,
+  ),
+  JalurSinkron(
+    nama: 'area_hidup',
+    tabel: db.areaHidup,
+    kolomUid: db.areaHidup.uid,
+    kolomKunci: db.areaHidup.id,
+    kaitan: <String, String>{'visi_id': 'visi'},
+  ),
+  JalurSinkron(
+    nama: 'tujuan',
+    tabel: db.tujuan,
+    kolomUid: db.tujuan.uid,
+    kolomKunci: db.tujuan.id,
+    kaitan: <String, String>{'area_id': 'area_hidup'},
+  ),
+  JalurSinkron(
+    nama: 'proyek',
+    tabel: db.proyek,
+    kolomUid: db.proyek.uid,
+    kolomKunci: db.proyek.id,
+    kaitan: <String, String>{'tujuan_id': 'tujuan'},
+  ),
+  JalurSinkron(
+    nama: 'tugas',
+    tabel: db.tugas,
+    kolomUid: db.tugas.uid,
+    kolomKunci: db.tugas.id,
+    kaitan: <String, String>{
+      'tujuan_id': 'tujuan',
+      'proyek_id': 'proyek',
+      'pemilik_id': 'anggota_keluarga',
+      'penanggung_jawab_id': 'anggota_keluarga',
+    },
+  ),
+  JalurSinkron(
+    nama: 'kebiasaan',
+    tabel: db.kebiasaan,
+    kolomUid: db.kebiasaan.uid,
+    kolomKunci: db.kebiasaan.id,
+  ),
+  JalurSinkron(
+    nama: 'log_kebiasaan',
+    tabel: db.logKebiasaan,
+    kolomUid: db.logKebiasaan.uid,
+    kolomKunci: db.logKebiasaan.id,
+    kaitan: <String, String>{'kebiasaan_id': 'kebiasaan'},
+  ),
 
-      // ── kesehatan (mencatat, tidak menilai — PRD §7.4) ────────────────────
-      JalurSinkron(
-        nama: 'ukuran_tubuh',
-        tabel: db.ukuranTubuh,
-        kolomUid: db.ukuranTubuh.uid,
-        kolomKunci: db.ukuranTubuh.id,
-      ),
-      JalurSinkron(
-        nama: 'catatan_air',
-        tabel: db.catatanAir,
-        kolomUid: db.catatanAir.uid,
-        kolomKunci: db.catatanAir.id,
-      ),
-      JalurSinkron(
-        nama: 'aktivitas',
-        tabel: db.aktivitas,
-        kolomUid: db.aktivitas.uid,
-        kolomKunci: db.aktivitas.id,
-      ),
-      JalurSinkron(
-        nama: 'tidur',
-        tabel: db.tidur,
-        kolomUid: db.tidur.uid,
-        kolomKunci: db.tidur.id,
-      ),
-      JalurSinkron(
-        nama: 'catatan_kesehatan',
-        tabel: db.catatanKesehatan,
-        kolomUid: db.catatanKesehatan.uid,
-        kolomKunci: db.catatanKesehatan.id,
-      ),
-      JalurSinkron(
-        nama: 'janji_kesehatan',
-        tabel: db.janjiKesehatan,
-        kolomUid: db.janjiKesehatan.uid,
-        kolomKunci: db.janjiKesehatan.id,
-      ),
-      JalurSinkron(
-        nama: 'catatan_makan',
-        tabel: db.catatanMakan,
-        kolomUid: db.catatanMakan.uid,
-        kolomKunci: db.catatanMakan.id,
-      ),
-      JalurSinkron(
-        nama: 'suasana_hati',
-        tabel: db.suasanaHati,
-        kolomUid: db.suasanaHati.uid,
-        kolomKunci: db.suasanaHati.id,
-      ),
-      // ── obat & jadwal minum (FR-106, FR-107, FR-150) ─────────────────────
-      // Induk (obat) lebih dulu; jadwal & catatan minum mengikuti.
-      JalurSinkron(
-        nama: 'obat',
-        tabel: db.obat,
-        kolomUid: db.obat.uid,
-        kolomKunci: db.obat.id,
-        kolomDiubah: db.obat.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'jadwal_obat',
-        tabel: db.jadwalObat,
-        kolomUid: db.jadwalObat.uid,
-        kolomKunci: db.jadwalObat.id,
-        kaitan: <String, String>{'obat_id': 'obat'},
-      ),
-      JalurSinkron(
-        nama: 'minum_obat',
-        tabel: db.minumObat,
-        kolomUid: db.minumObat.uid,
-        kolomKunci: db.minumObat.id,
-        kaitan: <String, String>{
-          'obat_id': 'obat',
-          'jadwal_id': 'jadwal_obat',
-        },
-      ),
+  // ── kesehatan (mencatat, tidak menilai — PRD §7.4) ────────────────────
+  JalurSinkron(
+    nama: 'ukuran_tubuh',
+    tabel: db.ukuranTubuh,
+    kolomUid: db.ukuranTubuh.uid,
+    kolomKunci: db.ukuranTubuh.id,
+  ),
+  JalurSinkron(
+    nama: 'catatan_air',
+    tabel: db.catatanAir,
+    kolomUid: db.catatanAir.uid,
+    kolomKunci: db.catatanAir.id,
+  ),
+  JalurSinkron(
+    nama: 'aktivitas',
+    tabel: db.aktivitas,
+    kolomUid: db.aktivitas.uid,
+    kolomKunci: db.aktivitas.id,
+  ),
+  JalurSinkron(
+    nama: 'tidur',
+    tabel: db.tidur,
+    kolomUid: db.tidur.uid,
+    kolomKunci: db.tidur.id,
+  ),
+  JalurSinkron(
+    nama: 'catatan_kesehatan',
+    tabel: db.catatanKesehatan,
+    kolomUid: db.catatanKesehatan.uid,
+    kolomKunci: db.catatanKesehatan.id,
+  ),
+  JalurSinkron(
+    nama: 'janji_kesehatan',
+    tabel: db.janjiKesehatan,
+    kolomUid: db.janjiKesehatan.uid,
+    kolomKunci: db.janjiKesehatan.id,
+  ),
+  JalurSinkron(
+    nama: 'catatan_makan',
+    tabel: db.catatanMakan,
+    kolomUid: db.catatanMakan.uid,
+    kolomKunci: db.catatanMakan.id,
+  ),
+  JalurSinkron(
+    nama: 'suasana_hati',
+    tabel: db.suasanaHati,
+    kolomUid: db.suasanaHati.uid,
+    kolomKunci: db.suasanaHati.id,
+  ),
+  // ── obat & jadwal minum (FR-106, FR-107, FR-150) ─────────────────────
+  // Induk (obat) lebih dulu; jadwal & catatan minum mengikuti.
+  JalurSinkron(
+    nama: 'obat',
+    tabel: db.obat,
+    kolomUid: db.obat.uid,
+    kolomKunci: db.obat.id,
+    kolomDiubah: db.obat.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'jadwal_obat',
+    tabel: db.jadwalObat,
+    kolomUid: db.jadwalObat.uid,
+    kolomKunci: db.jadwalObat.id,
+    kaitan: <String, String>{'obat_id': 'obat'},
+  ),
+  JalurSinkron(
+    nama: 'minum_obat',
+    tabel: db.minumObat,
+    kolomUid: db.minumObat.uid,
+    kolomKunci: db.minumObat.id,
+    kaitan: <String, String>{'obat_id': 'obat', 'jadwal_id': 'jadwal_obat'},
+  ),
 
-      // ── dokumen ───────────────────────────────────────────────────────────
-      JalurSinkron(
-        nama: 'dokumen',
-        tabel: db.dokumen,
-        kolomUid: db.dokumen.uid,
-        kolomKunci: db.dokumen.id,
-      ),
+  // ── dokumen ───────────────────────────────────────────────────────────
+  JalurSinkron(
+    nama: 'dokumen',
+    tabel: db.dokumen,
+    kolomUid: db.dokumen.uid,
+    kolomKunci: db.dokumen.id,
+  ),
 
-      // ── pengetahuan (FR-118…FR-123) ───────────────────────────────────────
-      JalurSinkron(
-        nama: 'catatan_pengetahuan',
-        tabel: db.catatanPengetahuan,
-        kolomUid: db.catatanPengetahuan.uid,
-        kolomKunci: db.catatanPengetahuan.id,
-      ),
-      JalurSinkron(
-        nama: 'keputusan',
-        tabel: db.keputusan,
-        kolomUid: db.keputusan.uid,
-        kolomKunci: db.keputusan.id,
-      ),
-      JalurSinkron(
-        nama: 'pembelajaran',
-        tabel: db.pembelajaran,
-        kolomUid: db.pembelajaran.uid,
-        kolomKunci: db.pembelajaran.id,
-      ),
-      JalurSinkron(
-        nama: 'kartu_ulangan',
-        tabel: db.kartuUlangan,
-        kolomUid: db.kartuUlangan.uid,
-        kolomKunci: db.kartuUlangan.id,
-      ),
-      JalurSinkron(
-        nama: 'bacaan',
-        tabel: db.bacaan,
-        kolomUid: db.bacaan.uid,
-        kolomKunci: db.bacaan.id,
-      ),
-      JalurSinkron(
-        nama: 'tautan_pengetahuan',
-        tabel: db.tautanPengetahuan,
-        kolomUid: db.tautanPengetahuan.uid,
-        kolomKunci: db.tautanPengetahuan.id,
-      ),
+  // ── pengetahuan (FR-118…FR-123) ───────────────────────────────────────
+  JalurSinkron(
+    nama: 'catatan_pengetahuan',
+    tabel: db.catatanPengetahuan,
+    kolomUid: db.catatanPengetahuan.uid,
+    kolomKunci: db.catatanPengetahuan.id,
+  ),
+  JalurSinkron(
+    nama: 'keputusan',
+    tabel: db.keputusan,
+    kolomUid: db.keputusan.uid,
+    kolomKunci: db.keputusan.id,
+  ),
+  JalurSinkron(
+    nama: 'pembelajaran',
+    tabel: db.pembelajaran,
+    kolomUid: db.pembelajaran.uid,
+    kolomKunci: db.pembelajaran.id,
+  ),
+  JalurSinkron(
+    nama: 'kartu_ulangan',
+    tabel: db.kartuUlangan,
+    kolomUid: db.kartuUlangan.uid,
+    kolomKunci: db.kartuUlangan.id,
+  ),
+  JalurSinkron(
+    nama: 'bacaan',
+    tabel: db.bacaan,
+    kolomUid: db.bacaan.uid,
+    kolomKunci: db.bacaan.id,
+  ),
+  JalurSinkron(
+    nama: 'tautan_pengetahuan',
+    tabel: db.tautanPengetahuan,
+    kolomUid: db.tautanPengetahuan.uid,
+    kolomKunci: db.tautanPengetahuan.id,
+  ),
 
-      // ── jaringan ikat v19 (SDD v19 Gelombang 1) ───────────────────────────
-      // Kotak masuk & catatan harian datang lebih dulu: keduanya bisa menjadi
-      // SASARAN tautan (`entitas_a`/`entitas_b`), jadi harus ada di HP penerima
-      // sebelum tautannya turun.
-      JalurSinkron(
-        nama: 'kotak_masuk',
-        tabel: db.kotakMasuk,
-        kolomUid: db.kotakMasuk.uid,
-        kolomKunci: db.kotakMasuk.id,
-        kolomDiubah: db.kotakMasuk.diubahPada,
-        kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
-      ),
-      JalurSinkron(
-        nama: 'catatan_harian',
-        tabel: db.catatanHarian,
-        kolomUid: db.catatanHarian.uid,
-        kolomKunci: db.catatanHarian.id,
-        kolomDiubah: db.catatanHarian.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'sorotan',
-        tabel: db.sorotan,
-        kolomUid: db.sorotan.uid,
-        kolomKunci: db.sorotan.id,
-      ),
-      // Tautan TIDAK memakai kaitan foreign key: sisi A dan sisi B-nya
-      // polimorfik (nama tabel + uid), jadi tidak ada satu kolom induk yang
-      // bisa dipetakan. Karena itu tautan dikirim PALING AKHIR.
-      JalurSinkron(
-        nama: 'tautan',
-        tabel: db.tautan,
-        kolomUid: db.tautan.uid,
-        kolomKunci: db.tautan.id,
-      ),
+  // ── jaringan ikat v19 (SDD v19 Gelombang 1) ───────────────────────────
+  // Kotak masuk & catatan harian datang lebih dulu: keduanya bisa menjadi
+  // SASARAN tautan (`entitas_a`/`entitas_b`), jadi harus ada di HP penerima
+  // sebelum tautannya turun.
+  JalurSinkron(
+    nama: 'kotak_masuk',
+    tabel: db.kotakMasuk,
+    kolomUid: db.kotakMasuk.uid,
+    kolomKunci: db.kotakMasuk.id,
+    kolomDiubah: db.kotakMasuk.diubahPada,
+    kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
+  ),
+  JalurSinkron(
+    nama: 'catatan_harian',
+    tabel: db.catatanHarian,
+    kolomUid: db.catatanHarian.uid,
+    kolomKunci: db.catatanHarian.id,
+    kolomDiubah: db.catatanHarian.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'sorotan',
+    tabel: db.sorotan,
+    kolomUid: db.sorotan.uid,
+    kolomKunci: db.sorotan.id,
+  ),
+  // Tautan TIDAK memakai kaitan foreign key: sisi A dan sisi B-nya
+  // polimorfik (nama tabel + uid), jadi tidak ada satu kolom induk yang
+  // bisa dipetakan. Karena itu tautan dikirim PALING AKHIR.
+  JalurSinkron(
+    nama: 'tautan',
+    tabel: db.tautan,
+    kolomUid: db.tautan.uid,
+    kolomKunci: db.tautan.id,
+  ),
 
-      // ── kesehatan v20 (SDD v19 Gelombang 2) ───────────────────────────────
-      // Urutan penting: `hasil_lab` (induk) mendahului `analit_lab` (anak),
-      // karena analit membawa `hasil_lab_id` yang menunjuk ke induknya.
-      JalurSinkron(
-        nama: 'hasil_lab',
-        tabel: db.hasilLab,
-        kolomUid: db.hasilLab.uid,
-        kolomKunci: db.hasilLab.id,
-        kolomDiubah: db.hasilLab.diubahPada,
-        kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
-      ),
-      JalurSinkron(
-        nama: 'analit_lab',
-        tabel: db.analitLab,
-        kolomUid: db.analitLab.uid,
-        kolomKunci: db.analitLab.id,
-        kaitan: <String, String>{'hasil_lab_id': 'hasil_lab'},
-      ),
-      JalurSinkron(
-        nama: 'gejala',
-        tabel: db.gejala,
-        kolomUid: db.gejala.uid,
-        kolomKunci: db.gejala.id,
-        kolomDiubah: db.gejala.diubahPada,
-        kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
-      ),
-      JalurSinkron(
-        nama: 'imunisasi',
-        tabel: db.imunisasi,
-        kolomUid: db.imunisasi.uid,
-        kolomKunci: db.imunisasi.id,
-        kolomDiubah: db.imunisasi.diubahPada,
-        kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
-      ),
-      JalurSinkron(
-        nama: 'tumbuh_kembang',
-        tabel: db.tumbuhKembang,
-        kolomUid: db.tumbuhKembang.uid,
-        kolomKunci: db.tumbuhKembang.id,
-        kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
-      ),
+  // ── kesehatan v20 (SDD v19 Gelombang 2) ───────────────────────────────
+  // Urutan penting: `hasil_lab` (induk) mendahului `analit_lab` (anak),
+  // karena analit membawa `hasil_lab_id` yang menunjuk ke induknya.
+  JalurSinkron(
+    nama: 'hasil_lab',
+    tabel: db.hasilLab,
+    kolomUid: db.hasilLab.uid,
+    kolomKunci: db.hasilLab.id,
+    kolomDiubah: db.hasilLab.diubahPada,
+    kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
+  ),
+  JalurSinkron(
+    nama: 'analit_lab',
+    tabel: db.analitLab,
+    kolomUid: db.analitLab.uid,
+    kolomKunci: db.analitLab.id,
+    kaitan: <String, String>{'hasil_lab_id': 'hasil_lab'},
+  ),
+  JalurSinkron(
+    nama: 'gejala',
+    tabel: db.gejala,
+    kolomUid: db.gejala.uid,
+    kolomKunci: db.gejala.id,
+    kolomDiubah: db.gejala.diubahPada,
+    kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
+  ),
+  JalurSinkron(
+    nama: 'imunisasi',
+    tabel: db.imunisasi,
+    kolomUid: db.imunisasi.uid,
+    kolomKunci: db.imunisasi.id,
+    kolomDiubah: db.imunisasi.diubahPada,
+    kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
+  ),
+  JalurSinkron(
+    nama: 'tumbuh_kembang',
+    tabel: db.tumbuhKembang,
+    kolomUid: db.tumbuhKembang.uid,
+    kolomKunci: db.tumbuhKembang.id,
+    kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
+  ),
 
-      // ── gelombang 3 (SDD v19: orang + temuan) ─────────────────────────────
-      // `orang` ikut sinkron supaya daftar kontak Papi sama di kedua HP; yang
-      // TIDAK pernah dikirim ke AI mana pun adalah isi catatannya (aturan §4.10).
-      JalurSinkron(
-        nama: 'orang',
-        tabel: db.orang,
-        kolomUid: db.orang.uid,
-        kolomKunci: db.orang.id,
-        kolomDiubah: db.orang.diubahPada,
-        kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
-      ),
-      JalurSinkron(
-        nama: 'temuan',
-        tabel: db.temuan,
-        kolomUid: db.temuan.uid,
-        kolomKunci: db.temuan.id,
-      ),
+  // ── gelombang 3 (SDD v19: orang + temuan) ─────────────────────────────
+  // `orang` ikut sinkron supaya daftar kontak Papi sama di kedua HP; yang
+  // TIDAK pernah dikirim ke AI mana pun adalah isi catatannya (aturan §4.10).
+  JalurSinkron(
+    nama: 'orang',
+    tabel: db.orang,
+    kolomUid: db.orang.uid,
+    kolomKunci: db.orang.id,
+    kolomDiubah: db.orang.diubahPada,
+    kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
+  ),
+  JalurSinkron(
+    nama: 'temuan',
+    tabel: db.temuan,
+    kolomUid: db.temuan.uid,
+    kolomKunci: db.temuan.id,
+  ),
 
-      // ── ibadah ────────────────────────────────────────────────────────────
-      JalurSinkron(
-        nama: 'hafalan',
-        tabel: db.hafalan,
-        kolomUid: db.hafalan.uid,
-        kolomKunci: db.hafalan.id,
-      ),
-      JalurSinkron(
-        nama: 'zakat_sedekah',
-        tabel: db.zakatSedekah,
-        kolomUid: db.zakatSedekah.uid,
-        kolomKunci: db.zakatSedekah.id,
-      ),
+  // ── ibadah ────────────────────────────────────────────────────────────
+  JalurSinkron(
+    nama: 'hafalan',
+    tabel: db.hafalan,
+    kolomUid: db.hafalan.uid,
+    kolomKunci: db.hafalan.id,
+  ),
+  JalurSinkron(
+    nama: 'zakat_sedekah',
+    tabel: db.zakatSedekah,
+    kolomUid: db.zakatSedekah.uid,
+    kolomKunci: db.zakatSedekah.id,
+  ),
 
-      // ── keluarga & kesehatan lanjutan (batch 6) ───────────────────────────
-      // Anggota keluarga lebih dulu supaya kaitan pemilik/penanggung jawab pada
-      // tagihan & tugas bisa dipetakan ke uid anggota di HP penerima.
-      JalurSinkron(
-        nama: 'anggota_keluarga',
-        tabel: db.anggotaKeluarga,
-        kolomUid: db.anggotaKeluarga.uid,
-        kolomKunci: db.anggotaKeluarga.id,
-      ),
-      JalurSinkron(
-        nama: 'profil_kesehatan',
-        tabel: db.profilKesehatan,
-        kolomUid: db.profilKesehatan.uid,
-        kolomKunci: db.profilKesehatan.id,
-      ),
-      JalurSinkron(
-        nama: 'catatan_medis',
-        tabel: db.catatanMedis,
-        kolomUid: db.catatanMedis.uid,
-        kolomKunci: db.catatanMedis.id,
-      ),
+  // ── keluarga & kesehatan lanjutan (batch 6) ───────────────────────────
+  // Anggota keluarga lebih dulu supaya kaitan pemilik/penanggung jawab pada
+  // tagihan & tugas bisa dipetakan ke uid anggota di HP penerima.
+  JalurSinkron(
+    nama: 'anggota_keluarga',
+    tabel: db.anggotaKeluarga,
+    kolomUid: db.anggotaKeluarga.uid,
+    kolomKunci: db.anggotaKeluarga.id,
+  ),
+  JalurSinkron(
+    nama: 'profil_kesehatan',
+    tabel: db.profilKesehatan,
+    kolomUid: db.profilKesehatan.uid,
+    kolomKunci: db.profilKesehatan.id,
+  ),
+  JalurSinkron(
+    nama: 'catatan_medis',
+    tabel: db.catatanMedis,
+    kolomUid: db.catatanMedis.uid,
+    kolomKunci: db.catatanMedis.id,
+  ),
 
-      // ── ritme hidup (batch 7) ─────────────────────────────────────────────
-      JalurSinkron(
-        nama: 'tinjauan_mingguan',
-        tabel: db.tinjauanMingguan,
-        kolomUid: db.tinjauanMingguan.uid,
-        kolomKunci: db.tinjauanMingguan.id,
-      ),
-      JalurSinkron(
-        nama: 'arsip_laporan_bulanan',
-        tabel: db.arsipLaporanBulanan,
-        kolomUid: db.arsipLaporanBulanan.uid,
-        kolomKunci: db.arsipLaporanBulanan.id,
-      ),
+  // ── ritme hidup (batch 7) ─────────────────────────────────────────────
+  JalurSinkron(
+    nama: 'tinjauan_mingguan',
+    tabel: db.tinjauanMingguan,
+    kolomUid: db.tinjauanMingguan.uid,
+    kolomKunci: db.tinjauanMingguan.id,
+  ),
+  JalurSinkron(
+    nama: 'arsip_laporan_bulanan',
+    tabel: db.arsipLaporanBulanan,
+    kolomUid: db.arsipLaporanBulanan.uid,
+    kolomKunci: db.arsipLaporanBulanan.id,
+  ),
 
-      // ── pintar & ibadah (batch 9) ─────────────────────────────────────────
-      // Induk (rencana_ibadah) lebih dulu supaya butir persiapan bisa dipetakan
-      // ke uid rencananya di HP penerima.
-      JalurSinkron(
-        nama: 'rencana_ibadah',
-        tabel: db.rencanaIbadah,
-        kolomUid: db.rencanaIbadah.uid,
-        kolomKunci: db.rencanaIbadah.id,
-        kolomDiubah: db.rencanaIbadah.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'persiapan_ibadah',
-        tabel: db.persiapanIbadah,
-        kolomUid: db.persiapanIbadah.uid,
-        kolomKunci: db.persiapanIbadah.id,
-        kaitan: {'rencana_id': 'rencana_ibadah'},
-      ),
+  // ── pintar & ibadah (batch 9) ─────────────────────────────────────────
+  // Induk (rencana_ibadah) lebih dulu supaya butir persiapan bisa dipetakan
+  // ke uid rencananya di HP penerima.
+  JalurSinkron(
+    nama: 'rencana_ibadah',
+    tabel: db.rencanaIbadah,
+    kolomUid: db.rencanaIbadah.uid,
+    kolomKunci: db.rencanaIbadah.id,
+    kolomDiubah: db.rencanaIbadah.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'persiapan_ibadah',
+    tabel: db.persiapanIbadah,
+    kolomUid: db.persiapanIbadah.uid,
+    kolomKunci: db.persiapanIbadah.id,
+    kaitan: {'rencana_id': 'rencana_ibadah'},
+  ),
 
-      // ── perjalanan & rumah tangga (batch 10) ──────────────────────────────
-      // Induk (perjalanan) lebih dulu; item & jurnal memakai
-      // `kaitan: {'perjalanan_uid': 'perjalanan'}`.
-      JalurSinkron(
-        nama: 'perjalanan',
-        tabel: db.perjalanan,
-        kolomUid: db.perjalanan.uid,
-        kolomKunci: db.perjalanan.id,
-        kolomDiubah: db.perjalanan.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'item_perjalanan',
-        tabel: db.itemPerjalanan,
-        kolomUid: db.itemPerjalanan.uid,
-        kolomKunci: db.itemPerjalanan.id,
-        kaitan: {'perjalanan_uid': 'perjalanan'},
-      ),
-      JalurSinkron(
-        nama: 'catatan_perjalanan',
-        tabel: db.catatanPerjalanan,
-        kolomUid: db.catatanPerjalanan.uid,
-        kolomKunci: db.catatanPerjalanan.id,
-        kolomDiubah: db.catatanPerjalanan.diubahPada,
-        kaitan: {'perjalanan_uid': 'perjalanan'},
-      ),
-      JalurSinkron(
-        nama: 'tanggung_jawab_rumah',
-        tabel: db.tanggungJawabRumah,
-        kolomUid: db.tanggungJawabRumah.uid,
-        kolomKunci: db.tanggungJawabRumah.id,
-        kolomDiubah: db.tanggungJawabRumah.diubahPada,
-      ),
+  // ── perjalanan & rumah tangga (batch 10) ──────────────────────────────
+  // Induk (perjalanan) lebih dulu; item & jurnal memakai
+  // `kaitan: {'perjalanan_uid': 'perjalanan'}`.
+  JalurSinkron(
+    nama: 'perjalanan',
+    tabel: db.perjalanan,
+    kolomUid: db.perjalanan.uid,
+    kolomKunci: db.perjalanan.id,
+    kolomDiubah: db.perjalanan.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'item_perjalanan',
+    tabel: db.itemPerjalanan,
+    kolomUid: db.itemPerjalanan.uid,
+    kolomKunci: db.itemPerjalanan.id,
+    kaitan: {'perjalanan_uid': 'perjalanan'},
+  ),
+  JalurSinkron(
+    nama: 'catatan_perjalanan',
+    tabel: db.catatanPerjalanan,
+    kolomUid: db.catatanPerjalanan.uid,
+    kolomKunci: db.catatanPerjalanan.id,
+    kolomDiubah: db.catatanPerjalanan.diubahPada,
+    kaitan: {'perjalanan_uid': 'perjalanan'},
+  ),
+  JalurSinkron(
+    nama: 'tanggung_jawab_rumah',
+    tabel: db.tanggungJawabRumah,
+    kolomUid: db.tanggungJawabRumah.uid,
+    kolomKunci: db.tanggungJawabRumah.id,
+    kolomDiubah: db.tanggungJawabRumah.diubahPada,
+  ),
 
-      // ── dana persiapan, obat, patungan, delegasi (batch 11) ───────────────
-      // Induk lebih dulu; anak memakai `kaitan` ke induknya.
-      JalurSinkron(
-        nama: 'dana_persiapan',
-        tabel: db.danaPersiapan,
-        kolomUid: db.danaPersiapan.uid,
-        kolomKunci: db.danaPersiapan.id,
-        kolomDiubah: db.danaPersiapan.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'setoran_dana',
-        tabel: db.setoranDana,
-        kolomUid: db.setoranDana.uid,
-        kolomKunci: db.setoranDana.id,
-        kolomDiubah: db.setoranDana.diubahPada,
-        kaitan: {'dana_uid': 'dana_persiapan'},
-      ),
-      JalurSinkron(
-        nama: 'grup_patungan',
-        tabel: db.grupPatungan,
-        kolomUid: db.grupPatungan.uid,
-        kolomKunci: db.grupPatungan.id,
-        kolomDiubah: db.grupPatungan.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'anggota_patungan',
-        tabel: db.anggotaPatungan,
-        kolomUid: db.anggotaPatungan.uid,
-        kolomKunci: db.anggotaPatungan.id,
-        kolomDiubah: db.anggotaPatungan.diubahPada,
-        kaitan: {'grup_uid': 'grup_patungan'},
-      ),
-      JalurSinkron(
-        nama: 'belanja_patungan',
-        tabel: db.belanjaPatungan,
-        kolomUid: db.belanjaPatungan.uid,
-        kolomKunci: db.belanjaPatungan.id,
-        kolomDiubah: db.belanjaPatungan.diubahPada,
-        kaitan: {'grup_uid': 'grup_patungan'},
-      ),
-      JalurSinkron(
-        nama: 'bagian_patungan',
-        tabel: db.bagianPatungan,
-        kolomUid: db.bagianPatungan.uid,
-        kolomKunci: db.bagianPatungan.id,
-        kolomDiubah: db.bagianPatungan.diubahPada,
-        kaitan: {'belanja_uid': 'belanja_patungan'},
-      ),
-      JalurSinkron(
-        nama: 'delegasi_pengingat',
-        tabel: db.delegasiPengingat,
-        kolomUid: db.delegasiPengingat.uid,
-        kolomKunci: db.delegasiPengingat.id,
-        kolomDiubah: db.delegasiPengingat.diubahPada,
-      ),
+  // ── dana persiapan, obat, patungan, delegasi (batch 11) ───────────────
+  // Induk lebih dulu; anak memakai `kaitan` ke induknya.
+  JalurSinkron(
+    nama: 'dana_persiapan',
+    tabel: db.danaPersiapan,
+    kolomUid: db.danaPersiapan.uid,
+    kolomKunci: db.danaPersiapan.id,
+    kolomDiubah: db.danaPersiapan.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'setoran_dana',
+    tabel: db.setoranDana,
+    kolomUid: db.setoranDana.uid,
+    kolomKunci: db.setoranDana.id,
+    kolomDiubah: db.setoranDana.diubahPada,
+    kaitan: {'dana_uid': 'dana_persiapan'},
+  ),
+  JalurSinkron(
+    nama: 'grup_patungan',
+    tabel: db.grupPatungan,
+    kolomUid: db.grupPatungan.uid,
+    kolomKunci: db.grupPatungan.id,
+    kolomDiubah: db.grupPatungan.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'anggota_patungan',
+    tabel: db.anggotaPatungan,
+    kolomUid: db.anggotaPatungan.uid,
+    kolomKunci: db.anggotaPatungan.id,
+    kolomDiubah: db.anggotaPatungan.diubahPada,
+    kaitan: {'grup_uid': 'grup_patungan'},
+  ),
+  JalurSinkron(
+    nama: 'belanja_patungan',
+    tabel: db.belanjaPatungan,
+    kolomUid: db.belanjaPatungan.uid,
+    kolomKunci: db.belanjaPatungan.id,
+    kolomDiubah: db.belanjaPatungan.diubahPada,
+    kaitan: {'grup_uid': 'grup_patungan'},
+  ),
+  JalurSinkron(
+    nama: 'bagian_patungan',
+    tabel: db.bagianPatungan,
+    kolomUid: db.bagianPatungan.uid,
+    kolomKunci: db.bagianPatungan.id,
+    kolomDiubah: db.bagianPatungan.diubahPada,
+    kaitan: {'belanja_uid': 'belanja_patungan'},
+  ),
+  JalurSinkron(
+    nama: 'delegasi_pengingat',
+    tabel: db.delegasiPengingat,
+    kolomUid: db.delegasiPengingat.uid,
+    kolomKunci: db.delegasiPengingat.id,
+    kolomDiubah: db.delegasiPengingat.diubahPada,
+  ),
 
-      // ── rumah tangga, sub-akses keluarga, pemindai bank (batch 12) ────────
-      // Induk lebih dulu; anak memakai `kaitan` ke induknya.
-      JalurSinkron(
-        nama: 'rumah_tangga',
-        tabel: db.rumahTangga,
-        kolomUid: db.rumahTangga.uid,
-        kolomKunci: db.rumahTangga.id,
-        kolomDiubah: db.rumahTangga.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'tagihan_rumah_bersama',
-        tabel: db.tagihanRumahBersama,
-        kolomUid: db.tagihanRumahBersama.uid,
-        kolomKunci: db.tagihanRumahBersama.id,
-        kolomDiubah: db.tagihanRumahBersama.diubahPada,
-        kaitan: {'rumah_uid': 'rumah_tangga'},
-      ),
-      JalurSinkron(
-        nama: 'bagian_tagihan_rumah',
-        tabel: db.bagianTagihanRumah,
-        kolomUid: db.bagianTagihanRumah.uid,
-        kolomKunci: db.bagianTagihanRumah.id,
-        kolomDiubah: db.bagianTagihanRumah.diubahPada,
-        kaitan: {'tagihan_uid': 'tagihan_rumah_bersama'},
-      ),
-      JalurSinkron(
-        nama: 'izin_sub_akses_keluarga',
-        tabel: db.izinSubAksesKeluarga,
-        kolomUid: db.izinSubAksesKeluarga.uid,
-        kolomKunci: db.izinSubAksesKeluarga.id,
-        kolomDiubah: db.izinSubAksesKeluarga.diubahPada,
-      ),
-      JalurSinkron(
-        nama: 'pemindaian_bank',
-        tabel: db.pemindaianBank,
-        kolomUid: db.pemindaianBank.uid,
-        kolomKunci: db.pemindaianBank.id,
-        kolomDiubah: db.pemindaianBank.diubahPada,
-      ),
-    ];
+  // ── rumah tangga, sub-akses keluarga, pemindai bank (batch 12) ────────
+  // Induk lebih dulu; anak memakai `kaitan` ke induknya.
+  JalurSinkron(
+    nama: 'rumah_tangga',
+    tabel: db.rumahTangga,
+    kolomUid: db.rumahTangga.uid,
+    kolomKunci: db.rumahTangga.id,
+    kolomDiubah: db.rumahTangga.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'tagihan_rumah_bersama',
+    tabel: db.tagihanRumahBersama,
+    kolomUid: db.tagihanRumahBersama.uid,
+    kolomKunci: db.tagihanRumahBersama.id,
+    kolomDiubah: db.tagihanRumahBersama.diubahPada,
+    kaitan: {'rumah_uid': 'rumah_tangga'},
+  ),
+  JalurSinkron(
+    nama: 'bagian_tagihan_rumah',
+    tabel: db.bagianTagihanRumah,
+    kolomUid: db.bagianTagihanRumah.uid,
+    kolomKunci: db.bagianTagihanRumah.id,
+    kolomDiubah: db.bagianTagihanRumah.diubahPada,
+    kaitan: {'tagihan_uid': 'tagihan_rumah_bersama'},
+  ),
+  JalurSinkron(
+    nama: 'izin_sub_akses_keluarga',
+    tabel: db.izinSubAksesKeluarga,
+    kolomUid: db.izinSubAksesKeluarga.uid,
+    kolomKunci: db.izinSubAksesKeluarga.id,
+    kolomDiubah: db.izinSubAksesKeluarga.diubahPada,
+  ),
+  JalurSinkron(
+    nama: 'pemindaian_bank',
+    tabel: db.pemindaianBank,
+    kolomUid: db.pemindaianBank.uid,
+    kolomKunci: db.pemindaianBank.id,
+    kolomDiubah: db.pemindaianBank.diubahPada,
+  ),
+
+  // Lampiran polimorfik diletakkan paling akhir setelah semua calon induk.
+  // Berkasnya dipindahkan sebagai potongan tersandi, bukan path lokal.
+  JalurSinkron(
+    nama: 'lampiran',
+    tabel: db.lampiran,
+    kolomUid: db.lampiran.uid,
+    kolomKunci: db.lampiran.id,
+  ),
+];

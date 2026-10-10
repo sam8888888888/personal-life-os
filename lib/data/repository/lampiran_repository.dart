@@ -1,9 +1,9 @@
 /// Simpan / daftar / hapus lampiran catatan — FR-118.
 ///
 /// Berkas disalin ke folder dokumen aplikasi (bukan cache) supaya tidak hilang
-/// saat sistem membersihkan ruang. Baris basis data menyimpan jalur berkas di
-/// HP ini; lampiran SENGAJA belum ikut sinkron antar HP (butuh penyimpanan
-/// objek di server) dan itu ditulis apa adanya di layar.
+/// saat sistem membersihkan ruang. Baris basis data menyimpan jalur berkas lokal;
+/// sinkron hanya mengirim potongan terenkripsi dan penerima mengenkripsi ulang
+/// berkasnya dengan Keystore perangkat.
 library;
 
 import 'dart:io';

@@ -165,8 +165,8 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
       final ada = await ref.read(lampiranRepoProvider).berkasAda(baris);
       if (!ada) {
         setState(() => _catatan =
-            'Berkasnya tidak ada di HP ini. Lampiran memang disimpan di HP '
-            'tempat ia dibuat — belum ikut tersinkron.');
+            'Berkasnya belum tersedia di HP ini. Jalankan Sinkron sekarang '
+            'pada akun yang sama, lalu coba lagi.');
         return;
       }
       await _kanal.putarSuara(baris.berkas);
@@ -217,8 +217,8 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
           Text('Lampiran', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           const Text(
-            'Foto & rekaman suara tersimpan di HP ini. Lampiran belum ikut '
-            'tersinkron ke HP lain (berkasnya binari; perlu penyimpanan di server).',
+            'Foto & rekaman suara tersimpan di HP ini. Saat sinkron dengan akun '
+            'yang sama, isi lampiran dienkripsi sebelum dikirim.',
             style: TextStyle(fontSize: 12),
           ),
           const SizedBox(height: 10),
