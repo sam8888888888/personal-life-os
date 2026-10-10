@@ -79,6 +79,15 @@ class KunciGelombang3 {
   static String namaRahasiaMdek(String email) =>
       'sinkron.mdek.utama.${email.trim().toLowerCase()}';
 
+  /// Kunci data LAMA (sebelum rotasi terakhir). Dipakai sebagai jaring pengaman:
+  /// kalau baris hasil putaran gagal terkirim, baris lama yang masih memakai
+  /// kunci lama tetap bisa dibuka. (Temuan audit 10 Okt 2026.)
+  static String namaRahasiaMdekLama(String email) =>
+      'sinkron.mdek.lama.${email.trim().toLowerCase()}';
+
+  /// Kunci data lama yang masih tersimpan (kalau ada) — untuk penyelamatan.
+  Future<List<int>?> mdekLamaTersimpan() => _baca(namaRahasiaMdekLama(email));
+
   Future<List<int>?> _baca(String nama) async {
     final teks = await rahasia.baca(nama);
     if (teks == null || teks.isEmpty) return null;
@@ -205,10 +214,19 @@ class KunciGelombang3 {
       );
     }
     final daftar = await klien.ambilAmplopMdek(token: token);
-    final amplopPulih = daftar.firstWhere(
-      (a) => a['jenis'] == _jenisPulih && a['amplop'] is String,
-      orElse: () => const <String, dynamic>{},
-    );
+    // Pilih amplop pemulihan dengan EPOCH TERTINGGI. Temuan audit 10 Okt 2026:
+    // dulu diambil yang pertama ditemukan, padahal tiap perangkat menulis amplop
+    // pemulihan dengan uid sendiri — setelah rotasi, yang terambil bisa amplop
+    // LAMA (epoch rendah) sehingga kode pulih yang benar pun ditolak.
+    final amplopPulih = daftar
+        .where((a) => a['jenis'] == _jenisPulih && a['amplop'] is String)
+        .fold<Map<String, dynamic>>(const <String, dynamic>{}, (terbaik, a) {
+      final e = a['epoch'];
+      final t = terbaik['epoch'];
+      if (terbaik.isEmpty) return a;
+      if (e is int && (t is! int || e > t)) return a;
+      return terbaik;
+    });
     if (amplopPulih.isEmpty) {
       return const HasilKunci(
         status: StatusKunci.pulihGagal,
@@ -293,6 +311,7 @@ class KunciGelombang3 {
       nonce: '',
       amplop: bungkusMdek(mdek: mdekBaru, kunci: kunciPulih),
     );
+    await rahasia.simpan(namaRahasiaMdekLama(email), _keBase64(mdekLama));
     await _simpanMdek(mdekBaru);
 
     return HasilRotasiPerangkat(

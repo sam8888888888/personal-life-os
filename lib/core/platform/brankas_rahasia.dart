@@ -160,6 +160,12 @@ class PenyimpanRahasia {
         await pengaturan.hapusPengaturan(nama);
         return;
       }
+      // Brankas dilaporkan ADA tetapi menolak menyimpan (mis. keystore rusak
+      // sesudah ganti PIN). Jangan menulis nilai polos sambil tetap mengklaim
+      // aman: turunkan status jadi "tidak tersedia" supaya layar berkata jujur,
+      // lalu pakai jalur mundur yang sama seperti perangkat tanpa keystore.
+      // (Temuan audit 10 Okt 2026.)
+      _tersedia = false;
     }
     await pengaturan.simpan(nama, nilai);
   }
