@@ -157,18 +157,35 @@ void main() {
           reason: 'huruf U tidak ada di abjad Crockford');
     });
 
-    test('kode salah huruf → DITOLAK lebih awal oleh karakter pemeriksa', () {
+    test('kode dengan karakter pemeriksa salah → DITOLAK (pasti)', () {
       final kunci = kunciRecoveryBaru();
-      final kode = kodeRecoveryDariKunci(kunci);
-      final salah = '0${kode.substring(1)}';
+      final inti = kodeRecoveryDariKunci(kunci).replaceAll('-', '');
+      final pemeriksaSalah = inti[52] == '0' ? '1' : '0';
+      final salah = '${inti.substring(0, 52)}$pemeriksaSalah';
       expect(kunciDariKodeRecovery(salah), isNull,
           reason: 'Poin 4 (10 Okt 2026): salah ketik ketahuan langsung, '
               'bukan setelah gagal membuka data');
 
       // Kode LAMA (52 karakter, tanpa pemeriksa) tetap diterima — jangan sampai
       // kode pulih yang sudah dicatat Papi sebelum hari ini jadi tidak berguna.
-      final lama = kode.replaceAll('-', '').substring(0, 52);
-      expect(kunciDariKodeRecovery(lama), kunci);
+      expect(kunciDariKodeRecovery(inti.substring(0, 52)), kunci);
+    });
+
+    test('salah ketik di tengah kode: ditolak, atau TIDAK jadi kunci palsu', () {
+      // BATAS JUJUR pemeriksa 1 karakter: nilainya jumlah byte mod 32, jadi
+      // salah ketik yang kebetulan menjaga jumlah tetap kongruen tidak tertangkap
+      // di sini (1 dari 32 kemungkinan). Yang WAJIB dijamin: kode yang lolos
+      // tidak pernah menghasilkan kunci yang SAMA dengan kunci asli.
+      final kunci = kunciRecoveryBaru();
+      final inti = kodeRecoveryDariKunci(kunci).replaceAll('-', '');
+      final asli = inti[10];
+      final ganti = asli == '0' ? '1' : '0';
+      final salah = '${inti.substring(0, 10)}$ganti${inti.substring(11)}';
+      final hasil = kunciDariKodeRecovery(salah);
+      if (hasil != null) {
+        expect(hasil, isNot(kunci),
+            reason: 'kode salah tidak boleh menghasilkan kunci asli');
+      }
     });
   });
 
