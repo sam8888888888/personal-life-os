@@ -16,6 +16,7 @@ import '../../core/platform/kanal_media.dart';
 import '../../core/akun/klien_akun.dart';
 import '../../core/providers/akun_providers.dart';
 import '../../core/sinkron/sinkron_semua.dart';
+import 'perangkat_screen.dart';
 
 class AkunScreen extends ConsumerStatefulWidget {
   const AkunScreen({super.key});
@@ -354,6 +355,20 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                               child: CircularProgressIndicator(strokeWidth: 2))
                           : const Icon(Icons.play_arrow),
                       onTap: _menyinkron ? null : _sinkronSekarang,
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      key: const Key('perangkat_screen'),
+                      leading: const Icon(Icons.devices_other),
+                      title: const Text('Perangkat & pencabutan'),
+                      subtitle: const Text(
+                          'Kalau ada HP hilang, cabut dari sini — kunci data '
+                          'diputar supaya HP itu tidak bisa membuka data lagi.'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const PerangkatScreen(),
+                        ),
+                      ),
                     ),
                     const Divider(height: 1),
                     ListTile(

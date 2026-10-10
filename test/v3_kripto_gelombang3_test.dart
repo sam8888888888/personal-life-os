@@ -13,8 +13,6 @@
 /// 6. Rotasi gagal-tertutup: baris rusak dilaporkan dan TIDAK ditimpa.
 library;
 
-import 'dart:convert';
-
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:personal_life_os/core/akun/klien_akun.dart';
@@ -129,7 +127,7 @@ void main() {
       final nonce = List<int>.generate(12, (i) => i);
       final amplop = bungkusMdek(mdek: mdek, kunci: kunci, nonce: nonce);
       // Nilai ini dipakai sebagai vektor uji lintas bahasa (Dart ⇄ Python/Dart lain).
-      expect(amplop, '${awalanAmplopMdek}${amplop.substring(awalanAmplopMdek.length)}');
+      expect(amplop, '$awalanAmplopMdek${amplop.substring(awalanAmplopMdek.length)}');
       // ignore: avoid_print
       print('VEKTOR MDEK: $amplop');
       expect(bukaBungkusMdek(amplop: amplop, kunci: kunci), mdek);

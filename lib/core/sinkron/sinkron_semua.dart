@@ -1358,6 +1358,25 @@ class SinkronSemua {
   }
 
   // ── baca & sidik ──────────────────────────────────────────────────────────
+
+  /// Lupakan sidik isi SEMUA baris supaya sinkron berikutnya mengirim ULANG
+  /// seluruh isi (bukan hanya yang berubah).
+  ///
+  /// Dipakai setelah kunci data DIPUTAR (perangkat dicabut): baris yang sudah
+  /// ada di server masih tersandi dengan kunci LAMA. Kalau tidak dikirim ulang,
+  /// HP lain yang sudah menerima kunci baru tidak bisa membuka data itu.
+  /// Isi lokal sendiri tidak perlu diapa-apakan — di HP isi disimpan polos
+  /// (dilindungi penyandian basis data), penyandian dilakukan saat MENGIRIM.
+  Future<void> lupakanSidikSemua() async {
+    await db.delete(db.sinkronSidik).go();
+  }
+
+  /// Jumlah sidik isi yang tersimpan — untuk uji & laporan.
+  Future<int> jumlahSidik() async {
+    final hasil = await db.select(db.sinkronSidik).get();
+    return hasil.length;
+  }
+
   Future<List<Map<String, Object?>>> _bacaSemua(String nama) async {
     final hasil = await db.customSelect('SELECT * FROM $nama').get();
     return hasil.map((b) => Map<String, Object?>.from(b.data)).toList();
