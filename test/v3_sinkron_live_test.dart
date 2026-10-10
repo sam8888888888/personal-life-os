@@ -42,6 +42,8 @@ void main() {
       final sesi = await klien.daftar(
         email: 'otomatis.$cap@lifeos.test',
         nama: 'Uji Otomatis',
+        // Akun uji didaftarkan baru tiap jalan, jadi sandi bebas — jangan pakai
+        // sandi sungguhan di berkas repo.
         sandi: 'sandi-uji-contoh-01',
       );
       token = sesi.token;

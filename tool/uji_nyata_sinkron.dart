@@ -39,6 +39,8 @@ Future<void> main(List<String> argumen) async {
   final String cap = DateTime.now().microsecondsSinceEpoch.toString();
   final String emailA = 'uji.a.$cap@lifeos.test';
   final String emailB = 'uji.b.$cap@lifeos.test';
+  // Jangan tulis sandi sungguhan di repo. Skrip ini mendaftarkan akun uji BARU
+  // sendiri, jadi nilainya bebas — sengaja dibuat jelas-jelas contoh.
   const String sandi = 'sandi-uji-contoh-01';
 
   final KlienAkun klien = KlienAkun(alamat: alamat, namaPerangkat: 'uji-klien');
