@@ -89,7 +89,9 @@ class _KodePulihTampilScreenState extends State<KodePulihTampilScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${kelompok.length} kelompok, masing-masing 4 karakter.'
+                    'Kode terdiri dari ${kelompok.length} kelompok '
+                    '(4 karakter per kelompok) dan diakhiri satu karakter pemeriksa — '
+                    'salah ketik langsung ketahuan.'
                     '${widget.namaAkun == null ? '' : ' Akun: ${widget.namaAkun}.'}',
                     style: TextStyle(
                       fontSize: 12,
@@ -155,7 +157,8 @@ class _KodePulihMasukScreenState extends State<KodePulihMasukScreen> {
   void _kirim() {
     final kode = _isian.text;
     if (kunciDariKodeRecovery(kode) == null) {
-      setState(() => _galat = 'Kode pulih belum benar (52 karakter, 13 kelompok). '
+      setState(() => _galat = 'Kode pulih belum benar (53 karakter: 13 kelompok '
+          '+ 1 karakter pemeriksa). '
           'Periksa penulisannya.');
       return;
     }

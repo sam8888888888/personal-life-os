@@ -540,6 +540,7 @@ class SinkronSemua {
     required String token,
     int batasPerKirim = 400,
   }) async {
+    barisPerluTinjau = 0; // dihitung ulang tiap sinkron
     final Directory sementara = await Directory.systemTemp.createTemp(
       'plo_sinkron_lampiran_',
     );
@@ -1012,6 +1013,9 @@ class SinkronSemua {
             : '') +
         (lampiranVersiLama > 0
             ? ' · $lampiranVersiLama lampiran lama tanpa isi biner dilewati'
+            : '') +
+        (barisPerluTinjau > 0
+            ? ' · $barisPerluTinjau baris PERLU TINJAU (tanpa penanda terenkripsi)'
             : '');
     return HasilSinkron(
       dikirim: jumlahBerubah,
@@ -1067,16 +1071,28 @@ class SinkronSemua {
     return keluar;
   }
 
+  /// Baris yang datang TANPA penanda `terenkripsi` padahal perangkat ini sudah
+  /// punya kunci data → "perlu tinjau" (Poin 2, keputusan Papi 10 Okt 2026).
+  ///
+  /// MODE PERINGATAN (sekarang): baris tetap dipakai supaya data lama tidak
+  /// hilang, tetapi DIHITUNG dan dilaporkan. Setelah data Papi dimigrasi ke v2,
+  /// baris seperti ini akan dikarantina (server yang dikuasai pihak lain bisa
+  /// menghapus penanda untuk menyuntik nilai palsu tanpa terdeteksi).
+  int barisPerluTinjau = 0;
+
   /// Buka lapisan penyandian pada isi catatan yang datang (server atau berkas).
   ///
   /// * Peta polos (catatan lama, sebelum versi ini) → dikembalikan apa adanya,
-  ///   supaya data lama tetap terbaca.
+  ///   supaya data lama tetap terbaca — DAN dihitung sebagai "perlu tinjau".
   /// * Peta tersandi → dibuka dengan kunci data. `null` bila tidak bisa dibuka
   ///   (kunci belum ada di HP ini atau isinya rusak) — pemanggil WAJIB melewati
   ///   catatan itu, bukan memasangnya sebagai data kosong.
   Map<String, Object?>? bukaLapisanIsi(Map<String, Object?> isi) {
-    if (!isi.containsKey(kunciIsiTersandi)) return isi;
     final kunci = kunciData;
+    if (!isi.containsKey(kunciIsiTersandi)) {
+      if (kunci != null) barisPerluTinjau++;
+      return isi;
+    }
     if (kunci == null) return null;
     return bukaPetaTersandi(kunci, isi);
   }

@@ -193,6 +193,25 @@ class KlienAkun {
       _pengirim('POST', '/v1/perangkat/cabut',
           isi: {'device_uid': deviceUid}, token: token);
 
+  /// Serahkan kunci pembungkus PUBLIK perangkat ini (Poin 1, 10 Okt 2026).
+  /// Kunci publik bukan rahasia; kunci privat tetap di brankas Keystore.
+  Future<void> simpanKunciPembungkus({
+    required String token,
+    required String kunciPublik,
+  }) =>
+      _pengirim('PUT', '/v1/perangkat/kunci-publik',
+          isi: {'kunci_publik': kunciPublik}, token: token);
+
+  /// Daftar perangkat satu akun + kunci pembungkus publiknya (untuk rotasi).
+  Future<List<Map<String, dynamic>>> daftarPerangkat({
+    required String token,
+  }) async {
+    final data = await _pengirim('GET', '/v1/perangkat', token: token);
+    final daftar = data['perangkat'];
+    if (daftar is! List) return const [];
+    return daftar.whereType<Map>().map((e) => e.cast<String, dynamic>()).toList();
+  }
+
   AkunSesi _sesi(Map<String, dynamic> data) {
     final akun = data['akun'] as Map<String, dynamic>? ?? const {};
     final sesi = AkunSesi.dariJson({

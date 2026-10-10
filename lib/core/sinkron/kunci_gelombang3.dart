@@ -17,6 +17,7 @@ import '../akun/klien_akun.dart';
 import '../platform/brankas_rahasia.dart';
 import 'enkripsi_perangkat.dart';
 import 'enkripsi_sinkron.dart' show kunciDataBaru;
+import 'pembungkus_perangkat.dart';
 import 'rotasi_kunci.dart';
 
 /// Apa yang harus dilakukan pemanggil setelah [KunciGelombang3.siapkan].
@@ -49,7 +50,13 @@ class HasilKunci {
 }
 
 const String _jenisPerangkat = 'mdek-device';
+
+/// Amplop perangkat ini yang dibungkus perangkat LAIN (Poin 1, 10 Okt 2026).
+const String _jenisPerangkatLain = 'mdek-device-lain';
 const String _jenisPulih = 'mdek-recovery';
+
+/// Penanda KDF untuk amplop hasil ECDH P-256 + HKDF-SHA256.
+const String _kdfP256 = 'p256-hkdf-sha256';
 
 /// Server memakai KDF untuk amplop berbasis sandi; amplop kunci acak 32 byte
 /// tidak memakai KDF — nilai ini ditulis supaya server tahu bedanya.
@@ -119,6 +126,129 @@ class KunciGelombang3 {
   Future<void> _simpanMdek(List<int> mdek) =>
       rahasia.simpan(namaRahasiaMdek(email), _keBase64(mdek));
 
+  /// Nama rahasia kunci pembungkus privat (Poin 1, 10 Okt 2026).
+  static String namaRahasiaPembungkus(String email) =>
+      'sinkron.pembungkus.privat.${email.trim().toLowerCase()}';
+
+  /// Pasangan kunci pembungkus perangkat ini: privat tinggal di brankas
+  /// Keystore, publik diserahkan ke server (bukan rahasia).
+  Future<KunciPembungkus> kunciPembungkus() async {
+    final tersimpan = await _baca(namaRahasiaPembungkus(email));
+    if (tersimpan != null) {
+      final ada = KunciPembungkus.dariPrivatBytes(tersimpan);
+      if (ada != null) return ada;
+    }
+    final baru = KunciPembungkus.baru();
+    await rahasia.simpan(namaRahasiaPembungkus(email), _keBase64(baru.privatBytes));
+    return baru;
+  }
+
+  /// Serahkan kunci pembungkus publik ke server. Gagal di sini BUKAN kesalahan
+  /// fatal: artinya hanya perangkat ini belum bisa dilayani rotasi otomatis
+  /// (masih bisa lewat kode pulih). Dilaporkan apa adanya.
+  Future<bool> daftarkanPembungkus(String token) async {
+    try {
+      final k = await kunciPembungkus();
+      await klien.simpanKunciPembungkus(token: token, kunciPublik: k.publikTeks);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Buka amplop MDEK milik perangkat ini.
+  ///
+  /// Kandidat diurut dari epoch TERTINGGI, dan setiap kandidat dicoba:
+  /// 1. dengan kunci Keystore perangkat ini, lalu
+  /// 2. kalau ada kunci publik pengirim, dengan kunci hasil ECDH (amplop yang
+  ///    dibungkus perangkat lain saat rotasi).
+  ///
+  /// Amplop yang tidak bisa dibuka TIDAK menggagalkan kandidat lain — jadi
+  /// amplop rusak (mis. ditulis pihak lain) tidak bisa mengunci pengguna.
+  Future<List<int>?> _bukaAmplopMilikSaya(
+      List<Map<String, dynamic>> daftar, List<int> kunciHp) async {
+    final kandidat = daftar
+        .where((a) =>
+            a['perangkat_uid'] == deviceUid &&
+            (a['jenis'] == _jenisPerangkat || a['jenis'] == _jenisPerangkatLain) &&
+            a['amplop'] is String)
+        .toList()
+      ..sort((x, y) => ((y['epoch'] as int?) ?? 0).compareTo((x['epoch'] as int?) ?? 0));
+    KunciPembungkus? punyaku;
+    for (final a in kandidat) {
+      final amplop = a['amplop'] as String;
+      final langsung = bukaBungkusMdek(amplop: amplop, kunci: kunciHp);
+      if (langsung != null) return langsung;
+      final nonce = a['nonce'];
+      if (nonce is! String || nonce.isEmpty) continue;
+      final pengirim = kunciPublikDariTeks(nonce);
+      if (pengirim == null) continue;
+      punyaku ??= await kunciPembungkus();
+      final kunci = kunciBungkus(privat: punyaku.privat, publikLawan: pengirim);
+      if (kunci == null) continue;
+      final viaEcdh = bukaBungkusMdek(amplop: amplop, kunci: kunci);
+      bersihkanKunci(kunci); // jangan tinggalkan kunci turunan di memori
+      if (viaEcdh != null) return viaEcdh;
+    }
+    return null;
+  }
+
+  /// Bungkus MDEK baru untuk SEMUA perangkat lain yang masih terdaftar.
+  ///
+  /// Inilah inti Poin 1 (keputusan Papi 10 Okt 2026): dulu perangkat lain
+  /// dipaksa memakai kode pulih setelah rotasi karena kuncinya tidak dikenal.
+  Future<({int dilayani, List<String> gagal})> _bungkusUntukPerangkatLain({
+    required String token,
+    required List<int> mdekBaru,
+    required int epoch,
+  }) async {
+    final gagal = <String>[];
+    var dilayani = 0;
+    final punyaku = await kunciPembungkus();
+    List<Map<String, dynamic>> daftar;
+    try {
+      daftar = await klien.daftarPerangkat(token: token);
+    } catch (e) {
+      return (dilayani: 0, gagal: ['daftar perangkat tidak terbaca: $e']);
+    }
+    for (final p in daftar) {
+      final uid = p['uid'];
+      if (uid is! String || uid == deviceUid) continue;
+      if (p['dicabut_pada'] != null) continue;
+      final nama = (p['nama'] as String?) ?? uid;
+      final pubTeks = p['kunci_publik'];
+      final publik = pubTeks is String ? kunciPublikDariTeks(pubTeks) : null;
+      if (publik == null) {
+        gagal.add('$nama: belum menyerahkan kunci pembungkus');
+        continue;
+      }
+      final kunci = kunciBungkus(privat: punyaku.privat, publikLawan: publik);
+      if (kunci == null) {
+        gagal.add('$nama: kunci pembungkus tidak sah');
+        continue;
+      }
+      try {
+        final amplopBaru = bungkusMdek(mdek: mdekBaru, kunci: kunci);
+        bersihkanKunci(kunci); // jangan tinggalkan kunci turunan di memori
+        await klien.simpanAmplopMdek(
+          token: token,
+          uid: 'amplop-perangkat-$uid',
+          jenis: _jenisPerangkatLain,
+          epoch: epoch,
+          perangkatUid: uid,
+          kdf: _kdfP256,
+          algo: 'AES-256-GCM',
+          nonce: punyaku.publikTeks,
+          amplop: amplopBaru,
+        );
+        dilayani++;
+      } catch (e) {
+        gagal.add('$nama: gagal dikirim ($e)');
+      }
+    }
+    return (dilayani: dilayani, gagal: gagal);
+  }
+
   /// Kunci data yang sudah tersimpan di HP ini (tanpa jaringan).
   Future<List<int>?> mdekTersimpan() => _baca(namaRahasiaMdek(email));
 
@@ -130,22 +260,22 @@ class KunciGelombang3 {
     }
 
     final kunciHp = await kunciPerangkat();
+    // Serahkan kunci pembungkus publik perangkat ini (kalau gagal, rotasi
+    // otomatis nanti melaporkannya; pemulihan lewat kode pulih tetap jalan).
+    await daftarkanPembungkus(token);
     final daftar = await klien.ambilAmplopMdek(token: token);
 
-    // 1. Amplop perangkat ini ada → buka dengan kunci Keystore (tanpa kode pulih).
-    final milikSaya = daftar.firstWhere(
-      (a) => a['jenis'] == _jenisPerangkat && a['perangkat_uid'] == deviceUid,
-      orElse: () => const <String, dynamic>{},
-    );
-    if (milikSaya['amplop'] is String) {
-      final mdek = bukaBungkusMdek(
-        amplop: milikSaya['amplop'] as String,
-        kunci: kunciHp,
-      );
-      if (mdek != null) {
-        await _simpanMdek(mdek);
-        return HasilKunci(status: StatusKunci.siap, mdek: mdek);
-      }
+    // 1. Amplop perangkat ini ada → buka (kunci Keystore sendiri, atau hasil
+    //    ECDH kalau amplopnya dibungkus perangkat lain saat rotasi).
+    final mdekMilikSaya = await _bukaAmplopMilikSaya(daftar, kunciHp);
+    if (mdekMilikSaya != null) {
+      await _simpanMdek(mdekMilikSaya);
+      return HasilKunci(status: StatusKunci.siap, mdek: mdekMilikSaya);
+    }
+    final adaAmplopMilikSaya = daftar.any((a) =>
+        a['perangkat_uid'] == deviceUid &&
+        (a['jenis'] == _jenisPerangkat || a['jenis'] == _jenisPerangkatLain));
+    if (adaAmplopMilikSaya) {
       // Amplop ada tapi tidak bisa dibuka (kunci HP berubah / amplop rusak).
       return const HasilKunci(
         status: StatusKunci.perluKodePulih,
@@ -260,6 +390,9 @@ class KunciGelombang3 {
       amplop: bungkusMdek(mdek: mdek, kunci: kunciHp),
     );
     await _simpanMdek(mdek);
+    // Perangkat ini sekarang punya kunci pembungkus sendiri → rotasi berikutnya
+    // bisa melayaninya tanpa kode pulih (Poin 1, 10 Okt 2026).
+    await daftarkanPembungkus(token);
     return HasilKunci(status: StatusKunci.siap, mdek: mdek);
   }
 
@@ -314,11 +447,20 @@ class KunciGelombang3 {
     await rahasia.simpan(namaRahasiaMdekLama(email), _keBase64(mdekLama));
     await _simpanMdek(mdekBaru);
 
+    // Poin 1 (keputusan Papi 10 Okt 2026): layani perangkat LAIN yang masih
+    // terdaftar supaya mereka tidak dipaksa memakai kode pulih. Kegagalan per
+    // perangkat dilaporkan apa adanya (tidak disembunyikan).
+    await daftarkanPembungkus(token);
+    final lain = await _bungkusUntukPerangkatLain(
+        token: token, mdekBaru: mdekBaru, epoch: epoch);
+
     return HasilRotasiPerangkat(
       baris: hasil.baris,
       berhasil: hasil.berhasil,
       gagal: hasil.gagal,
       epochBaru: epoch,
+      perangkatDilayani: lain.dilayani,
+      perangkatGagal: lain.gagal,
     );
   }
 
@@ -350,12 +492,20 @@ class HasilRotasiPerangkat {
     required this.berhasil,
     required this.gagal,
     required this.epochBaru,
+    this.perangkatDilayani = 0,
+    this.perangkatGagal = const [],
   });
 
   final List<Map<String, Object?>> baris;
   final int berhasil;
   final List<String> gagal;
   final int epochBaru;
+
+  /// Jumlah perangkat LAIN yang berhasil dilayani amplop MDEK baru (Poin 1).
+  final int perangkatDilayani;
+
+  /// Perangkat lain yang TIDAK berhasil dilayani, beserta alasannya.
+  final List<String> perangkatGagal;
 
   bool get bersih => gagal.isEmpty;
 }

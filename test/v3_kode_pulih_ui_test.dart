@@ -147,7 +147,7 @@ void main() {
       ));
 
       expect(find.text(kode), findsOneWidget);
-      expect(find.textContaining('13 kelompok'), findsOneWidget);
+      expect(find.textContaining('karakter pemeriksa'), findsOneWidget);
 
       final tombol = t.widget<FilledButton>(find.byKey(kKeyKodePulihLanjut));
       expect(tombol.onPressed, isNull, reason: 'belum boleh lanjut sebelum dicatat');

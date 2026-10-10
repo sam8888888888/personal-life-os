@@ -140,8 +140,9 @@ void main() {
     test('kunci → kode → kunci kembali sama', () {
       final kunci = kunciRecoveryBaru();
       final kode = kodeRecoveryDariKunci(kunci);
-      expect(kode.split('-').length, 13, reason: '13 kelompok 4 karakter');
-      expect(kode.length, 52 + 12);
+      expect(kode.split('-').length, 14,
+          reason: '13 kelompok 4 karakter + 1 karakter pemeriksa (Poin 4, 10 Okt 2026)');
+      expect(kode.length, 53 + 13);
       expect(kunciDariKodeRecovery(kode), kunci);
     });
 
@@ -158,13 +159,18 @@ void main() {
           reason: 'huruf U tidak ada di abjad Crockford');
     });
 
-    test('kode salah huruf → kunci berbeda (tidak membuka data)', () {
+    test('kode salah huruf → DITOLAK lebih awal oleh karakter pemeriksa', () {
       final kunci = kunciRecoveryBaru();
       final kode = kodeRecoveryDariKunci(kunci);
       final salah = '0${kode.substring(1)}';
-      final hasil = kunciDariKodeRecovery(salah);
-      expect(hasil, isNotNull);
-      expect(hasil, isNot(kunci));
+      expect(kunciDariKodeRecovery(salah), isNull,
+          reason: 'Poin 4 (10 Okt 2026): salah ketik ketahuan langsung, '
+              'bukan setelah gagal membuka data');
+
+      // Kode LAMA (52 karakter, tanpa pemeriksa) tetap diterima — jangan sampai
+      // kode pulih yang sudah dicatat Papi sebelum hari ini jadi tidak berguna.
+      final lama = kode.replaceAll('-', '').substring(0, 52);
+      expect(kunciDariKodeRecovery(lama), kunci);
     });
   });
 
