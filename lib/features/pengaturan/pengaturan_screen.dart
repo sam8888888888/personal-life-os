@@ -289,7 +289,15 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         const Divider(height: 40),
         const Text('Tentang',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 6),
+        const SizedBox(height: 10),
+        Center(
+          child: Image.asset(
+            'assets/logo/logo_lifeos.png',
+            width: 200,
+            semanticLabel: 'Logo Personal Life OS',
+          ),
+        ),
+        const SizedBox(height: 10),
         const Text('Personal Life OS · versi $versiAplikasi (build $nomorBuild) · $jalurPengembangan'),
         const Text('Zona waktu & format: Indonesia (id-ID), Rupiah'),
         const SizedBox(height: 6),
