@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon adaptif (Android 8+): bentuk dipotong launcher, jadi latar navy penuh
+     dan lapisan depan sudah diperkecil 84% supaya cincin luar tidak terpotong. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/navy_lifeos" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>
