@@ -51,6 +51,18 @@ void main() {
     addTearDown(router.dispose);
   }
 
+  /// Daftar ••• kini 8 kelompok / 45 butir dan dibangun malas: butir yang
+  /// diperiksa harus digulirkan dulu (pembantu ini menggulir ke bawah).
+  Future<void> gulirKe(WidgetTester t, Key key) async {
+    final target = find.byKey(key);
+    for (var i = 0; i < 40 && target.evaluate().isEmpty; i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -240));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.ensureVisible(target);
+    await t.pump(const Duration(milliseconds: 100));
+  }
+
   Future<void> tulis(WidgetTester t, Key isi, Key simpan, String teks) async {
     await t.enterText(find.byKey(isi), teks);
     await t.ensureVisible(find.byKey(simpan));
@@ -67,6 +79,7 @@ void main() {
         (t) async {
       await bukaMenu(t);
 
+      await gulirKe(t, const Key('buka_peta_fitur'));
       await t.tap(find.byKey(const Key('buka_peta_fitur')));
       await t.pumpAndSettle();
 
@@ -113,6 +126,7 @@ void main() {
         (t) async {
       await bukaMenu(t);
 
+      await gulirKe(t, const Key('buka_orang'));
       await t.tap(find.byKey(const Key('buka_orang')));
       await t.pumpAndSettle();
       expect(find.byKey(const Key('orang_nama')), findsOneWidget);

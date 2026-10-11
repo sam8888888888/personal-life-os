@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:personal_life_os/app_router.dart';
+import 'package:personal_life_os/core/versi.dart';
 import 'package:personal_life_os/core/hari_ini/model_hari_ini.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -304,20 +305,31 @@ void main() {
       await tutup(t);
     });
 
-    testWidgets('Lainnya: pengingat, pengaturan, ringkasan pagi', (t) async {
+    testWidgets('Lainnya: pengingat, pengaturan, kelompok Belajar & Pikiran',
+        (t) async {
       await tampilkan(t, const LainnyaScreen());
-      expect(find.text('Ringkasan pagi'), findsOneWidget);
-      expect(find.text('Pengingat & Izin'), findsOneWidget);
-      expect(find.text('Pengaturan'), findsOneWidget);
-      // Pintu modul di TENGAH daftar diperiksa lebih dulu, baru menggulir ke
-      // teks versi di paling bawah: daftar ini dibangun malas, jadi isi yang
-      // sudah terlewat tidak ada lagi di pohon widget. Ekspektasinya tetap
-      // sama — keduanya wajib ada, hanya urutannya mengikuti posisi gulir.
+      // Daftar ••• dibangun malas (lazy) dan kini 8 kelompok, jadi tiap sasaran
+      // digulirkan dulu; urutan pemeriksaan mengikuti posisi dari atas ke bawah.
       await gulirKe(t, find.byKey(const Key('buka_cari')));
       expect(find.byKey(const Key('buka_cari')), findsOneWidget);
+      await gulirKe(t, find.byKey(const Key('buka_pengingat')));
+      expect(find.text('Setelan Pengingat & Izin'), findsOneWidget);
+      expect(find.text('Riwayat Notifikasi'), findsOneWidget);
+      await gulirKe(t, find.byKey(const Key('buka_kesehatan')));
       expect(find.byKey(const Key('buka_kesehatan')), findsOneWidget);
-      await gulirKe(t, find.textContaining('versi 0.6.0'));
-      expect(find.textContaining('versi 0.6.0'), findsOneWidget);
+      // Kelompok 7: enam modul Pengetahuan yang sebelumnya tanpa pintu masuk.
+      // Judul kelompok dirender sebagai "7 · Belajar & Pikiran", jadi dicari
+      // dengan textContaining; digulir lebih dulu karena posisinya DI ATAS
+      // butirnya (daftar dibangun malas).
+      await gulirKe(t, find.textContaining('Belajar & Pikiran'));
+      expect(find.textContaining('Belajar & Pikiran'), findsOneWidget);
+      await gulirKe(t, find.byKey(const Key('buka_pengetahuan_keputusan')));
+      expect(find.byKey(const Key('buka_pengetahuan_keputusan')), findsOneWidget);
+      // Kelompok 8 (paling bawah) + catatan versi yang dibaca dari kode.
+      await gulirKe(t, find.byKey(const Key('buka_pengaturan')));
+      expect(find.byKey(const Key('buka_pengaturan')), findsOneWidget);
+      await gulirKe(t, find.textContaining('versi $versiAplikasi'));
+      expect(find.textContaining('versi $versiAplikasi'), findsOneWidget);
       await tutup(t);
     });
 
@@ -522,7 +534,9 @@ void main() {
 
       await t.tap(tabIkon(Icons.more_horiz_outlined));
       await t.pumpAndSettle(const Duration(milliseconds: 50));
-      expect(find.text('Pengingat & Izin'), findsOneWidget);
+      // Daftar ••• panjang (8 kelompok), jadi butirnya digulirkan dulu.
+      await gulirKe(t, find.text('Setelan Pengingat & Izin'));
+      expect(find.text('Setelan Pengingat & Izin'), findsOneWidget);
       await tutup(t);
     });
 

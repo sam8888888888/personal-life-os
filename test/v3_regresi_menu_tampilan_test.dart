@@ -9,6 +9,18 @@ import 'package:personal_life_os/data/database/database.dart';
 import 'package:personal_life_os/core/theme/app_tema.dart';
 
 void main() {
+  /// Daftar ••• kini 8 kelompok / 45 butir dan dibangun malas (lazy), jadi butir
+  /// yang diperiksa harus digulirkan dulu. Urutan pemeriksaan sengaja menuruni
+  /// daftar (atas → bawah) karena pembantu ini hanya menggulir satu arah.
+  Future<void> gulirKe(WidgetTester t, Key key) async {
+    final target = find.byKey(key);
+    for (var i = 0; i < 40 && target.evaluate().isEmpty; i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -240));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.ensureVisible(target);
+    await t.pump(const Duration(milliseconds: 100));
+  }
   testWidgets('Semua Fitur terbuka dari menu Lainnya', (tester) async {
     final router = buatRouter(awal: '/lainnya');
     await tester.pumpWidget(
@@ -22,6 +34,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await gulirKe(tester, const Key('buka_peta_fitur'));
     await tester.tap(find.byKey(const Key('buka_peta_fitur')));
     await tester.pumpAndSettle();
 
@@ -43,6 +56,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await gulirKe(tester, const Key('buka_akun'));
     await tester.tap(find.byKey(const Key('buka_akun')));
     await tester.pumpAndSettle();
 
@@ -68,13 +82,16 @@ void main() {
 
     expect(find.byType(Scrollbar), findsWidgets);
     double? tinggiReferensi;
+    // Urutan mengikuti posisi di daftar (atas → bawah): kelompok 1 dulu,
+    // lalu kelompok 6 dan 8 — daftarnya kini 8 kelompok / 45 butir.
     for (final Key key in const <Key>[
-      Key('buka_peta_fitur'),
       Key('buka_kotak_masuk'),
       Key('buka_catatan_harian'),
       Key('buka_orang'),
       Key('buka_akun'),
+      Key('buka_peta_fitur'),
     ]) {
+      await gulirKe(tester, key);
       expect(find.byKey(key), findsOneWidget);
       final List<Text> teks = tester
           .widgetList<Text>(

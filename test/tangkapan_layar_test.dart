@@ -637,6 +637,12 @@ void main() {
   }, skip: !_fontTersedia);
 
   testWidgets('tangkapan layar dokumen (FR-128/129)', (t) async {
+    // Jam DIPATOK: layar dokumen menghitung "sisa hari" sampai masa berlaku,
+    // jadi tanpa patokan hasil tangkapan berubah setiap tanggal berganti
+    // (gagal golden tanpa ada perubahan kode). pakaiSumberWaktu ada khusus
+    // untuk ini.
+    pakaiSumberWaktu(() => _waktuUji);
+    addTearDown(pakaiWaktuAsli);
     await isiDokumenDemo();
     await potret(t, 'dokumen', '/dokumen',
         prefiks: 'f12',
