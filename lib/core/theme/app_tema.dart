@@ -19,14 +19,14 @@ class AppTema {
   /// Warna benih — hijau sage. Dipakai juga oleh layar yang mencari warna aksen.
   static const seed = Color(0xFF4F7361);
 
-  // ---- Token tema terang -------------------------------------------------
-  static const kertas = Color(0xFFF5F3EE); // latar halaman
-  static const permukaan = Color(0xFFFFFEFA); // kartu
-  static const permukaanLembut = Color(0xFFF0EFE9); // kartu sekunder / kolom isi
+  // ---- Token tema terang (PUTIH — permintaan Papi 12 Okt 2026) -----------
+  static const kertas = Color(0xFFFFFFFF); // latar halaman: putih
+  static const permukaan = Color(0xFFFFFFFF); // kartu: putih
+  static const permukaanLembut = Color(0xFFF4F5F6); // kartu sekunder / kolom isi
   static const tinta = Color(0xFF1F2421); // teks utama
   static const tintaRedup = Color(0xFF6E7A72); // teks pendukung
-  static const garis = Color(0xFFE4E7E0);
-  static const sageTerang = Color(0xFFE7EFE8); // latar kartu utama terang
+  static const garis = Color(0xFFE3E5E8);
+  static const sageTerang = Color(0xFFEDF3EE); // latar kartu utama terang
 
   // ---- Token tema gelap --------------------------------------------------
   static const kertasGelap = Color(0xFF141815);

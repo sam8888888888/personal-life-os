@@ -1,8 +1,17 @@
-/// Uji FR-21 — mode gelap/terang/ikut sistem.
+/// Uji tema — 12 Okt 2026: aplikasi SELALU putih (permintaan Papi).
 ///
-/// Yang dibuktikan: pilihan tersimpan di basis data, `MaterialApp.themeMode`
-/// benar-benar mengikuti pilihan itu (brightness terang vs gelap), dan saklar di
-/// layar Pengaturan bisa dipakai.
+/// Riwayat: dulu ada pilihan Terang / Gelap / Ikuti sistem (FR-21). Papi minta
+/// "background aplikasi putih saja", jadi aplikasi dipaku ke tema terang dan
+/// pintu pilihannya dicabut supaya tidak ada kontrol yang tidak berefek.
+///
+/// Modul penyimpanan tema masih ada (`mode_tema_pengaturan.dart`) — itulah jalan
+/// satu baris untuk menghidupkan tema gelap lagi bila nanti diminta, jadi uji
+/// penyimpanannya tetap dipertahankan.
+///
+/// Yang dibuktikan di sini (bukan diklaim):
+/// 1. latar halaman & kartu benar-benar PUTIH dan teks tetap gelap (terbaca);
+/// 2. aplikasi memakai tema terang walaupun pilihan "gelap" ada di basis data;
+/// 3. layar Pengaturan tidak lagi memuat pilihan tema (tidak ada pintu mati).
 library;
 
 import 'package:drift/native.dart';
@@ -29,8 +38,23 @@ void main() {
 
   tearDown(() async => db.close());
 
-  group('FR-21 pilihan tema', () {
-    test('kode tersimpan dikenali; kode asing kembali ke "ikuti sistem"', () {
+  group('Tema putih', () {
+    test('latar halaman & kartu benar-benar putih, teks tetap gelap', () {
+      final tema = AppTema.terang();
+      expect(tema.scaffoldBackgroundColor, Colors.white,
+          reason: 'permintaan Papi: background aplikasi putih');
+      expect(tema.canvasColor, Colors.white);
+      expect(tema.colorScheme.surface, Colors.white);
+      expect(tema.colorScheme.brightness, Brightness.light);
+
+      // Kontras: teks utama gelap supaya terbaca di atas putih.
+      final tinta = tema.textTheme.bodyMedium?.color;
+      expect(tinta, isNotNull);
+      expect(tinta!.computeLuminance(), lessThan(0.2));
+    });
+
+    test('kode tema tersimpan masih dikenali (jalan kembali ke gelap tetap utuh)',
+        () {
       expect(modeTemaDariKode('gelap'), ModeTema.gelap);
       expect(modeTemaDariKode('TERANG'), ModeTema.terang);
       expect(modeTemaDariKode('sistem'), ModeTema.sistem);
@@ -38,29 +62,16 @@ void main() {
       expect(modeTemaDariKode('biru-neon'), ModeTema.sistem);
     });
 
-    test('tema gelap benar-benar gelap, tema terang benar-benar terang', () {
-      expect(AppTema.gelap().colorScheme.brightness, Brightness.dark);
-      expect(AppTema.terang().colorScheme.brightness, Brightness.light);
-      // Warna dasar tetap sama supaya identitas visual tidak berubah.
-      expect(AppTema.gelap().colorScheme.primary,
-          isNot(AppTema.terang().colorScheme.primary));
-    });
-
-    test('bawaan sebelum ada pilihan = ikuti sistem', () async {
-      expect(await bacaModeTema(db), ModeTema.sistem);
-    });
-
-    test('pilihan tersimpan & terbaca kembali', () async {
+    test('pilihan tersimpan & terbaca kembali (satu baris, tanpa baris ganda)',
+        () async {
       await simpanModeTema(db, ModeTema.gelap);
       expect(await bacaModeTema(db), ModeTema.gelap);
+      expect(
+          (await db.select(db.pengaturan).get())
+              .where((p) => p.kunci == kunciModeTema)
+              .length,
+          1);
 
-      final baris = (await db.select(db.pengaturan).get())
-          .where((p) => p.kunci == kunciModeTema)
-          .toList();
-      expect(baris, hasLength(1));
-      expect(baris.first.nilai, 'gelap');
-
-      // Ganti lagi tidak membuat baris ganda (kunci unik).
       await simpanModeTema(db, ModeTema.terang);
       expect(await bacaModeTema(db), ModeTema.terang);
       expect(
@@ -75,78 +86,59 @@ void main() {
   // Layar
   // ------------------------------------------------------------------
 
-  /// Kerangka kecil: MaterialApp yang memakai themeMode dari provider —
-  /// sama seperti `PersonalLifeOsApp`.
-  Future<void> tampilkanHarness(WidgetTester t) async {
-    await t.binding.setSurfaceSize(const Size(420, 900));
-    await t.pumpWidget(ProviderScope(
-      overrides: [databaseProvider.overrideWithValue(db)],
-      child: Consumer(builder: (context, ref, _) {
-        final mode = ref.watch(modeTemaProvider).value ?? ModeTema.sistem;
-        return MaterialApp(
-          theme: AppTema.terang(),
-          darkTheme: AppTema.gelap(),
-          themeMode: mode.mode,
-          locale: const Locale('id', 'ID'),
-          supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          home: Builder(
-            builder: (c) => Scaffold(
-              key: const Key('isi_uji'),
-              body: Text('terang? ${Theme.of(c).brightness}',
-                  key: const Key('teks_brightness')),
-            ),
-          ),
-        );
-      }),
-    ));
-    await t.pump();
-    await t.pump(const Duration(milliseconds: 600));
-  }
-
   Future<void> tutup(WidgetTester t) async {
     await t.pumpWidget(const SizedBox.shrink());
     await t.pump(const Duration(milliseconds: 50));
     await t.binding.setSurfaceSize(null);
   }
 
-  testWidgets('themeMode benar-benar mengikuti pilihan tersimpan',
+  testWidgets('aplikasi tetap terang walau pilihan "gelap" ada di basis data',
       (t) async {
-    // 1. Belum ada pilihan → ikut sistem (di uji = terang).
-    await tampilkanHarness(t);
-    expect(t.widget<Text>(find.byKey(const Key('teks_brightness'))).data,
-        contains('light'), reason: 'bawaan (ikuti sistem) = terang di uji');
-    await tutup(t);
-
-    // 2. Pengguna memilih gelap → simpan.
+    // Seperti HP Papi: pilihan lama masih "gelap" di basis data.
     await simpanModeTema(db, ModeTema.gelap);
 
-    // 3. Aplikasi dibuka lagi: tema benar-benar gelap.
-    await tampilkanHarness(t);
-    expect(t.widget<Text>(find.byKey(const Key('teks_brightness'))).data,
-        contains('dark'),
-        reason: 'pilihan tersimpan harus dipakai saat aplikasi dibuka');
-    await tutup(t);
+    await t.binding.setSurfaceSize(const Size(420, 900));
+    await t.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db)],
+      child: MaterialApp(
+        theme: AppTema.terang(),
+        // Sama seperti `main.dart` sekarang: dipaku terang.
+        themeMode: ThemeMode.light,
+        locale: const Locale('id', 'ID'),
+        supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: Builder(
+          builder: (c) => Scaffold(
+            key: const Key('isi_uji'),
+            body: Text('terang? ${Theme.of(c).brightness}',
+                key: const Key('teks_brightness')),
+          ),
+        ),
+      ),
+    ));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
 
-    // 4. Kembali ke terang juga bekerja.
-    await simpanModeTema(db, ModeTema.terang);
-    await tampilkanHarness(t);
-    expect(t.widget<Text>(find.byKey(const Key('teks_brightness'))).data,
-        contains('light'));
+    expect(
+      t.widget<Text>(find.byKey(const Key('teks_brightness'))).data,
+      contains('light'),
+      reason: 'pilihan gelap di basis data tidak boleh menggelapkan aplikasi',
+    );
     await tutup(t);
   });
 
-  testWidgets('saklar di layar Pengaturan menyimpan pilihan tema',
+  testWidgets('Pengaturan tidak lagi memuat pilihan tema (tanpa pintu mati)',
       (t) async {
     await t.binding.setSurfaceSize(const Size(420, 900));
     await t.pumpWidget(ProviderScope(
       overrides: [databaseProvider.overrideWithValue(db)],
       child: MaterialApp(
         theme: AppTema.terang(),
+        themeMode: ThemeMode.light,
         locale: const Locale('id', 'ID'),
         supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
         localizationsDelegates: const [
@@ -162,21 +154,13 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
 
-    // Layar Pengaturan panjang: gulir dulu sampai saklar tema terbangun.
-    final pilih = find.byKey(const Key('pilih_mode_tema'));
-    for (var i = 0; i < 12 && pilih.evaluate().isEmpty; i++) {
+    // Gulirkan seluruh layar: pilihan tema harus TIDAK ada di mana pun.
+    for (var i = 0; i < 12; i++) {
+      expect(find.byKey(const Key('pilih_mode_tema')), findsNothing);
       await t.dragFrom(const Offset(210, 500), const Offset(0, -220));
-      await t.pump(const Duration(milliseconds: 150));
+      await t.pump(const Duration(milliseconds: 120));
     }
-    await t.ensureVisible(pilih);
-    await t.pump(const Duration(milliseconds: 200));
-    await t.tap(pilih);
-    await t.pumpAndSettle(const Duration(milliseconds: 50));
-    await t.tap(find.text('Gelap').last);
-    await t.pumpAndSettle(const Duration(milliseconds: 50));
-    await t.pump(const Duration(milliseconds: 400));
-
-    expect(await bacaModeTema(db), ModeTema.gelap);
+    expect(find.byKey(const Key('pilih_mode_tema')), findsNothing);
     await tutup(t);
   });
 }

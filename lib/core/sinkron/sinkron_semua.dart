@@ -1460,6 +1460,15 @@ class SinkronSemua {
       }
       final induk = j.kaitan[e.key];
       if (induk != null) {
+        // Kolom kaitan berakhiran `_uid` menyimpan UID induk (mis. `dana_uid`,
+        // `grup_uid`) → kirim APA ADANYA. Dulu kolom seperti ini dipaksa lewat
+        // pemetaan id→uid (`int.tryParse('dps_…')` selalu gagal) sehingga yang
+        // terkirim `null`, lalu HP penerima gagal menulisnya (SQLiteException
+        // 1299 di HP Papi, 12 Okt 2026).
+        if (_katianUid(e.key)) {
+          peta[e.key] = e.value;
+          continue;
+        }
         final idLokal = e.value;
         if (idLokal == null) {
           peta[e.key] = null;
@@ -1507,6 +1516,18 @@ class SinkronSemua {
         return const <String>{};
       });
 
+  /// Kolom kaitan berakhiran `_uid` menyimpan **uid induk** (mis. `dana_uid`,
+  /// `grup_uid`) — bukan id angka seperti kolom `*_id`. Nilainya dikirim &
+  /// ditulis APA ADANYA, tanpa pemetaan id↔uid.
+  bool _katianUid(String kolom) => kolom.endsWith('_uid');
+
+  /// Kolom WAJIB (NOT NULL). Menulis `null` ke kolom seperti ini menggagalkan
+  /// SELURUH sinkron (SQLiteException 1299 di HP Papi, 12 Okt 2026).
+  bool _kolomWajib(JalurSinkron j, String kolom) {
+    final GeneratedColumn<Object>? c = j.tabel.columnsByName[kolom];
+    return c != null && !c.$nullable;
+  }
+
   /// Bentuk nama kolom yang SAH (huruf kecil, angka, garis bawah).
   static final RegExp _polaNamaKolom = RegExp(r'^[a-z_][a-z0-9_]*$');
 
@@ -1545,6 +1566,18 @@ class SinkronSemua {
     final sah = kolomSahTabel(j.nama);
     final kolom = <String>[];
     final nilai = <Object?>[];
+    // Baris ini sudah ada di HP ini? Dipakai untuk memutuskan: cukup lewati
+    // kolom yang bermasalah, atau tahan SELURUH baris (baris baru tidak boleh
+    // ditulis setengah).
+    final ada = await db
+        .customSelect(
+          'SELECT 1 AS ada FROM ${j.nama} WHERE ${j.kolomUid.$name} = ? LIMIT 1',
+          variables: [Variable<String>(uid)],
+        )
+        .getSingleOrNull();
+    // Kolom WAJIB (NOT NULL) yang tidak punya nilai → baris BARU tidak boleh
+    // ditulis; ditahan dulu sampai induknya turun.
+    var wajibTanpaNilai = false;
     for (final e in isi.entries) {
       if (!sah.contains(e.key)) {
         if (dariBerkas && _polaNamaKolom.hasMatch(e.key)) {
@@ -1560,26 +1593,41 @@ class SinkronSemua {
       if (e.key == j.kolomKunci?.$name) continue;
       final induk = j.kaitan[e.key];
       if (induk != null && e.value != null) {
+        // Kolom kaitan berakhiran `_uid` menyimpan UID induk → tulis APA
+        // ADANYA (tidak dipetakan ke id lokal seperti kolom `*_id`).
+        if (_katianUid(e.key)) {
+          kolom.add(e.key);
+          nilai.add('${e.value}');
+          continue;
+        }
         final idLokal = await _idDariUid(induk, '${e.value}');
         if (idLokal == null) {
           // Induk belum ada di HP ini → tahan kaitannya, jangan pasang salah.
           await _catatTautanBelum(j.nama, uid, e.key, '${e.value}');
+          if (ada == null && _kolomWajib(j, e.key)) wajibTanpaNilai = true;
           continue;
         }
         kolom.add(e.key);
         nilai.add(idLokal);
         continue;
       }
+      if (e.value == null && _kolomWajib(j, e.key)) {
+        // JANGAN pernah menulis null ke kolom WAJIB. Baris baru → tahan dulu;
+        // baris lama → lewati kolomnya (nilai lama dipertahankan). Inilah yang
+        // dulu meledak jadi SQLiteException 1299 di HP Papi (12 Okt 2026).
+        if (ada == null) wajibTanpaNilai = true;
+        continue;
+      }
       kolom.add(e.key);
       nilai.add(e.value);
     }
 
-    final ada = await db
-        .customSelect(
-          'SELECT 1 AS ada FROM ${j.nama} WHERE ${j.kolomUid.$name} = ? LIMIT 1',
-          variables: [Variable<String>(uid)],
-        )
-        .getSingleOrNull();
+    if (wajibTanpaNilai) {
+      // Baris baru tanpa kolom wajib → tahan, coba lagi pada sinkron berikutnya
+      // (induknya biasanya turun pada jalur yang sama, yang urutannya lebih dulu).
+      return false;
+    }
+
     if (ada != null) {
       final set = kolom.map((k) => '$k = ?').join(', ');
       await db.customStatement(

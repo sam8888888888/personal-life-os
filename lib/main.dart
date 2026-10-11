@@ -20,7 +20,6 @@ import 'core/widget_utama/widget_hari_ini.dart';
 import 'core/utils/bahasa.dart';
 import 'features/pengaturan/fr152_pengaturan.dart';
 import 'features/pengaturan/mata_uang_pengaturan.dart';
-import 'features/pengaturan/mode_tema_pengaturan.dart';
 import 'features/pengaturan/penjaga_cadangan_otomatis.dart';
 import 'data/repository/demo_seeder.dart';
 
@@ -49,7 +48,7 @@ Future<void> main() async {
             child: PenjagaCadanganOtomatis(
               child: PemantauPengingat(
                 child: MuatMataUang(
-                  child: MuatModeTema(child: PersonalLifeOsApp()),
+                  child: PersonalLifeOsApp(),
                 ),
               ),
             ),
@@ -79,9 +78,10 @@ class PersonalLifeOsApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // FR-21 — terang / gelap / ikut sistem. Ukuran teks tetap mengikuti
-    // pengaturan sistem perangkat.
-    final modeTema = ref.watch(modeTemaProvider).value ?? ModeTema.sistem;
+    // Papi (12 Okt 2026): "aplikasi background-nya berwarna putih saja" →
+    // aplikasi SELALU memakai tema terang (putih). Pilihan gelap masih ada di
+    // kode (`AppTema.gelap()`); kalau nanti diminta lagi, cukup kembalikan
+    // baris `themeMode` di bawah menjadi pilihan pengguna.
     // FR-152 — bahasa pilihan pengguna (Indonesia/Melayu/Inggris).
     final bahasa = ref.watch(bahasaProvider).value ?? bahasaAktif;
     return MaterialApp.router(
@@ -89,8 +89,7 @@ class PersonalLifeOsApp extends ConsumerWidget {
       title: 'Personal Life OS',
       debugShowCheckedModeBanner: false,
       theme: AppTema.terang(),
-      darkTheme: AppTema.gelap(),
-      themeMode: modeTema.mode,
+      themeMode: ThemeMode.light,
       locale: bahasa.locale,
       supportedLocales: const [
         Locale('id', 'ID'),
