@@ -343,7 +343,16 @@ void main() {
         ),
         isNull,
       );
-      expect(await simpan.simpanBanyak(<JadwalSholatHarian>[hitungJadwal(kota: kota('Jakarta'), tanggal: ujiTanggal)]), 1);
+      // `sekarang` dikunci ke tanggal uji: simpanBanyak memangkas entri di luar
+      // 90 hari dari jam sistem, jadi tanpa ini uji gagal saat tanggal berganti.
+      expect(
+          await simpan.simpanBanyak(
+            <JadwalSholatHarian>[
+              hitungJadwal(kota: kota('Jakarta'), tanggal: ujiTanggal)
+            ],
+            sekarang: ujiTanggal,
+          ),
+          1);
     });
 
     test('bersihkan menghapus berkas', () async {
@@ -355,9 +364,10 @@ void main() {
     });
 
     test('berkas JSON berisi versi dan daftar hari', () async {
+      // `sekarang` dikunci ke tanggal uji (lihat catatan di uji sebelumnya).
       await simpan.simpanBanyak(<JadwalSholatHarian>[
         hitungJadwal(kota: kota('Jakarta'), tanggal: ujiTanggal),
-      ]);
+      ], sekarang: ujiTanggal);
       final File f = File('${dir.path}${Platform.pathSeparator}jadwal_sholat.json');
       final Map<String, dynamic> j =
           (jsonDecode(await f.readAsString()) as Map).cast<String, dynamic>();

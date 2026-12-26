@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/analitik_hidup.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/utils/waktu.dart';
 import '../ritme/ritme_providers.dart';
 
 class AnalitikScreen extends ConsumerStatefulWidget {
@@ -35,7 +36,9 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
   Future<void> muat() async {
     try {
       final repo = ref.read(repoHidupProvider);
-      final sampai = DateTime.now();
+      // Sumber waktu tunggal aplikasi (bisa dikunci saat uji) — bukan
+      // DateTime.now() langsung. Lihat lib/core/utils/waktu.dart.
+      final sampai = waktuSekarang();
       final dari = sampai.subtract(Duration(days: _hari));
       final bahan = await repo.bahan(dari: dari, sampai: sampai, hari: _hari);
       if (!mounted) return;

@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:personal_life_os/core/analitik/analitik_hidup.dart';
+import 'package:personal_life_os/core/utils/waktu.dart';
 import 'package:personal_life_os/core/analitik/bahan_analitik.dart';
 import 'package:personal_life_os/core/keluarga/kalender_keluarga.dart';
 import 'package:personal_life_os/core/laporan/laporan_hidup_bulanan.dart';
@@ -377,9 +378,15 @@ void main() {
     setUp(() {
       db = AppDatabase.forTesting(NativeDatabase.memory());
       repo = HidupRepository(db, jamSekarang: () => _kini);
+      // Layar membaca jam lewat sumber waktu aplikasi — kunci ke _kini supaya
+      // hasil uji tidak berubah saat tanggal berganti.
+      pakaiSumberWaktu(() => _kini);
     });
 
-    tearDown(() => db.close());
+    tearDown(() {
+      pakaiWaktuAsli();
+      return db.close();
+    });
 
     testWidgets('menampilkan angka beserta baris sumbernya', (t) async {
       await db.into(db.transaksi).insert(TransaksiCompanion.insert(

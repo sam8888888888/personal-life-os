@@ -431,26 +431,31 @@ void main() {
       final db = _db();
       addTearDown(db.close);
       final repo = EnergiRepository(db);
+      // Tanggal uji mengikuti HARI INI: `catatan(hari: 60)` dihitung dari jam
+      // sistem, jadi tanggal tetap (mis. 20 Sep) akan tersaring saat uji
+      // dijalankan berbulan-bulan kemudian (gagal 26 Des 2026 — bukan bug kode).
+      final DateTime kini = DateTime.now();
+      final DateTime tgl = DateTime(kini.year, kini.month, kini.day);
 
       await expectLater(
-        repo.simpanEnergi(tanggal: DateTime(2026, 9, 20), energi: 4),
+        repo.simpanEnergi(tanggal: tgl, energi: 4),
         throwsA(isA<StateError>()),
       );
 
-      await _tidur(db, DateTime(2026, 9, 20));
+      await _tidur(db, tgl);
       await repo.simpanEnergi(
-          tanggal: DateTime(2026, 9, 20), energi: 4, fokus: 3, jamProduktifMenit: 510);
+          tanggal: tgl, energi: 4, fokus: 3, jamProduktifMenit: 510);
       final catatan = await repo.catatan(hari: 60);
       expect(catatan.single.energi, 4);
       expect(catatan.single.fokus, 3);
       expect(catatan.single.jamProduktifMenit, 510);
 
       await expectLater(
-        repo.simpanEnergi(tanggal: DateTime(2026, 9, 20), energi: 9),
+        repo.simpanEnergi(tanggal: tgl, energi: 9),
         throwsA(isA<ArgumentError>()),
       );
       await expectLater(
-        repo.simpanEnergi(tanggal: DateTime(2026, 9, 20), jamProduktifMenit: 1500),
+        repo.simpanEnergi(tanggal: tgl, jamProduktifMenit: 1500),
         throwsA(isA<ArgumentError>()),
       );
     });
