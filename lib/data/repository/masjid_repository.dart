@@ -1,6 +1,6 @@
 /// FR-98 — repositori masjid terdekat (data dari jaringan + simpanan).
 ///
-/// Prinsip jaringan Papi (12 Sep 2026): "harus bisa offline dan online".
+/// Prinsip jaringan Anda (12 Sep 2026): "harus bisa offline dan online".
 /// Karena itu: hasil pencarian disimpan di `pengaturan` beserta waktunya;
 /// saat offline, daftar lama tetap ditampilkan dengan keterangan
 /// "data per waktu" — bukan gagal senyap dan bukan dikarang.

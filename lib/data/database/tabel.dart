@@ -1341,7 +1341,7 @@ class AnggotaKeluarga extends Table {
 
 /// Profil kesehatan & kontak darurat — FR-117.
 ///
-/// Satu baris (id = 1) yang menyimpan keadaan Papi. `sembunyikanRincianDikunci`
+/// Satu baris (id = 1) yang menyimpan keadaan Anda. `sembunyikanRincianDikunci`
 /// menentukan apakah rincian sensitif (kondisi/obat/catatan) disembunyikan saat
 /// kartu dibuka dari pintasan DI LAYAR KUNCI.
 class ProfilKesehatan extends Table {

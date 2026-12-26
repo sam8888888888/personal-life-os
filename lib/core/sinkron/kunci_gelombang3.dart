@@ -195,7 +195,7 @@ class KunciGelombang3 {
 
   /// Bungkus MDEK baru untuk SEMUA perangkat lain yang masih terdaftar.
   ///
-  /// Inilah inti Poin 1 (keputusan Papi 10 Okt 2026): dulu perangkat lain
+  /// Inilah inti Poin 1 (keputusan Anda 10 Okt 2026): dulu perangkat lain
   /// dipaksa memakai kode pulih setelah rotasi karena kuncinya tidak dikenal.
   Future<({int dilayani, List<String> gagal})> _bungkusUntukPerangkatLain({
     required String token,
@@ -447,7 +447,7 @@ class KunciGelombang3 {
     await rahasia.simpan(namaRahasiaMdekLama(email), _keBase64(mdekLama));
     await _simpanMdek(mdekBaru);
 
-    // Poin 1 (keputusan Papi 10 Okt 2026): layani perangkat LAIN yang masih
+    // Poin 1 (keputusan Anda 10 Okt 2026): layani perangkat LAIN yang masih
     // terdaftar supaya mereka tidak dipaksa memakai kode pulih. Kegagalan per
     // perangkat dilaporkan apa adanya (tidak disembunyikan).
     await daftarkanPembungkus(token);

@@ -4,7 +4,7 @@
 /// produktif pribadi (mis. '08.00–11.00') **beserta dasar datanya**".
 ///
 /// Jam produktif di sini BUKAN karangan aplikasi: ia hanya dihitung dari jam
-/// yang Papi sendiri catat sebagai jam paling produktif pada hari itu. Bila
+/// yang Anda sendiri catat sebagai jam paling produktif pada hari itu. Bila
 /// catatan itu belum cukup, jam produktif tidak ditampilkan dan alasannya
 /// dikembalikan apa adanya.
 library;

@@ -123,7 +123,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                 ),
                 const SizedBox(height: 8),
                 const Text('Aplikasi tidak menyarankan produk keuangan apa pun — '
-                    'target & setoran diisi Papi sendiri.',
+                    'target & setoran diisi Anda sendiri.',
                     style: TextStyle(fontSize: 12)),
               ],
             ),

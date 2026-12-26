@@ -2,7 +2,7 @@
 ///
 /// Menempel pada tabel `tidur` yang sudah ada: energi/fokus/jam produktif diisi
 /// untuk malam yang sudah tercatat. Jam produktif dihitung HANYA dari jam yang
-/// Papi sendiri isi — beserta dasar datanya — dan tidak muncul sebelum 14 hari
+/// Anda sendiri isi — beserta dasar datanya — dan tidak muncul sebelum 14 hari
 /// catatan (sesuai PRD).
 library;
 

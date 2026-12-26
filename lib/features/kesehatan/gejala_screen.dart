@@ -161,7 +161,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text('Seberapa mengganggu (1 ringan – 5 berat), '
-                      'menurut Papi sendiri:', style: tema.textTheme.bodySmall),
+                      'menurut Anda sendiri:', style: tema.textTheme.bodySmall),
                   Wrap(
                     spacing: 8,
                     children: <Widget>[

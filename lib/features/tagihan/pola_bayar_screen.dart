@@ -129,7 +129,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
         const SizedBox(height: 4),
         Text(
           'Dibaca dari riwayat pembayaran di perangkat ini. Aplikasi tidak '
-          'mengubah jadwal pengingat tanpa sepengetahuan Papi — usul di bawah '
+          'mengubah jadwal pengingat tanpa sepengetahuan Anda — usul di bawah '
           'hanya berlaku bila ditekan "Terapkan".',
           style: tema.textTheme.bodySmall,
         ),

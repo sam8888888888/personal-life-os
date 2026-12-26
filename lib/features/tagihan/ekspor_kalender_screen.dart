@@ -100,7 +100,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Jadwal tagihan ke kalender Papi',
+                  const Text('Jadwal tagihan ke kalender Anda',
                       style:
                           TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),

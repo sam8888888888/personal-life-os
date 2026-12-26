@@ -107,7 +107,7 @@ class _PenjagaKunciState extends ConsumerState<PenjagaKunci>
     if (_terkunci == null) {
       // Pemeriksaan hanya satu pembacaan basis data (sangat singkat) — tahan
       // sebentar supaya isi aplikasi tidak sempat terlihat. Warnanya putih
-      // mengikuti tema aplikasi (permintaan Papi 12 Okt 2026), bukan hitam.
+      // mengikuti tema aplikasi (permintaan Anda 12 Okt 2026), bukan hitam.
       return const ColoredBox(color: Colors.white, child: SizedBox.expand());
     }
     if (_galat) {

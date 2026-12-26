@@ -92,7 +92,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
           title: const Text('Berkas lama tidak terenkripsi'),
           content: const Text(
             'Isi berkas ini bisa dibaca siapa pun yang mendapatkannya. '
-            'Lanjutkan impor hanya jika berkas memang milik Papi.',
+            'Lanjutkan impor hanya jika berkas memang milik Anda.',
           ),
           actions: [
             TextButton(
@@ -296,7 +296,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                           style: TextStyle(
                               fontSize: 16, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
-                      const Text('Masuk pakai akun Papi supaya semua HP '
+                      const Text('Masuk pakai akun Anda supaya semua HP '
                           'memakai data yang sama.'),
                       const SizedBox(height: 12),
                       FilledButton.icon(
@@ -404,7 +404,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                     const SizedBox(height: 6),
                     const Text(
                       'Tanpa server: seluruh data diekspor ke satu berkas '
-                      'terenkripsi. Papi perlu memasukkan frasa sandi yang sama '
+                      'terenkripsi. Anda perlu memasukkan frasa sandi yang sama '
                       'di HP tujuan; berkas lama yang polos hanya diimpor setelah '
                       'peringatan dan persetujuan.',
                     ),

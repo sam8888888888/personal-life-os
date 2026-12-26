@@ -439,7 +439,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Rentang rujukan diisi dari lembar lab Papi. Kalau '
+                          'Rentang rujukan diisi dari lembar lab Anda. Kalau '
                           'dikosongkan, aplikasi tidak menilai apa pun.',
                           style: tema.textTheme.bodySmall,
                         ),
@@ -592,7 +592,7 @@ class _TrenAnalitScreenState extends ConsumerState<TrenAnalitScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Angka di atas apa adanya dari catatan Papi. Rentang '
+                          'Angka di atas apa adanya dari catatan Anda. Rentang '
                           'rujukan tetap milik laboratorium, bukan aplikasi.',
                           style: tema.textTheme.bodySmall,
                         ),

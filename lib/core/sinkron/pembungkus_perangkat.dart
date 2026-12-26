@@ -1,4 +1,4 @@
-/// Poin 1 keputusan Papi (10 Okt 2026) — pembungkus MDEK LINTAS PERANGKAT.
+/// Poin 1 keputusan Anda (10 Okt 2026) — pembungkus MDEK LINTAS PERANGKAT.
 ///
 /// **Masalah yang ditutup:** saat satu perangkat dicabut, MDEK diputar. Perangkat
 /// yang memutar hanya bisa membungkus MDEK baru untuk DIRINYA + kode pulih,
@@ -15,7 +15,7 @@
 /// `enkripsi_perangkat.dart`). Penerima menghitung rahasia bersama yang sama
 /// memakai kunci privatnya sendiri — jadi bisa membuka MDEK tanpa kode pulih.
 ///
-/// **Catatan jujur:** Papi memilih X25519. Pustaka kripto yang sudah terpasang
+/// **Catatan jujur:** Anda memilih X25519. Pustaka kripto yang sudah terpasang
 /// (`pointycastle 4.0.0`) TIDAK punya kurva25519 — kalau X25519 dipaksa, harus
 /// menambah paket baru. Di sini dipakai ECDH P-256 yang sudah tersedia: kekuatan
 /// setara (128-bit), tanpa dependensi baru.

@@ -27,8 +27,8 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
   final _pemasukan = TextEditingController();
   bool _terisi = false;
 
-  /// Permintaan Papi 26 Sep 2026: sapaan di layar Hari Ini memakai NAMA
-  /// ("Selamat pagi, Samian"). Isian ini opsional — kosong berarti memakai
+  /// Permintaan Anda 26 Sep 2026: sapaan di layar Hari Ini memakai NAMA
+  /// ("Selamat pagi, Budi"). Isian ini opsional — kosong berarti memakai
   /// nama akun, dan bila akun belum ada memakai "Anda".
   Future<void> _aturNamaPanggilan() async {
     final pengguna = ref.read(namaPenggunaProvider);
@@ -48,7 +48,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           textCapitalization: TextCapitalization.words,
           decoration: const InputDecoration(
             labelText: 'Nama',
-            helperText: 'Mis. Samian. Kosongkan untuk memakai nama akun.',
+            helperText: 'Mis. Budi. Kosongkan untuk memakai nama akun.',
           ),
         ),
         actions: [
@@ -219,7 +219,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
         const Text('Nama yang dipakai menyapa di layar Hari Ini, '
-            'misalnya "Selamat pagi, Samian".'),
+            'misalnya "Selamat pagi, Budi".'),
         const SizedBox(height: 12),
         OutlinedButton.icon(
           key: const Key('atur_nama_panggilan'),

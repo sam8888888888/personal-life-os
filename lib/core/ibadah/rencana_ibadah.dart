@@ -151,7 +151,7 @@ ProgresRencana hitungProgresRencana(
   );
 }
 
-/// Daftar persiapan awal (boleh ditambah/dikurangi Papi).
+/// Daftar persiapan awal (boleh ditambah/dikurangi Anda).
 ///
 /// Aplikasi tidak mengklaim ini daftar resmi instansi mana pun — ini hanya
 /// titik awal supaya tidak mulai dari halaman kosong.

@@ -183,7 +183,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
                     ),
                   const SizedBox(height: 6),
                   Text(
-                    'Disusun ${_sekarang.day}/${_sekarang.month}/${_sekarang.year} · data milik Papi sendiri',
+                    'Disusun ${_sekarang.day}/${_sekarang.month}/${_sekarang.year} · data milik Anda sendiri',
                     style: const TextStyle(color: Colors.white60, fontSize: 10),
                   ),
                 ],

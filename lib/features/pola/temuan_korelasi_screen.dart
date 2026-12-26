@@ -97,7 +97,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
             ? 'Belum ada pola yang bisa ditampilkan: belum ada pasangan yang '
                 'mencapai $ambangSampelMinimum hari berpasangan.'
             : '${hasil.tersimpan} pola tersimpan'
-                '${hasil.dilewatiPengguna == 0 ? '' : ', ${hasil.dilewatiPengguna} dilewati karena pernah Papi bilang "bukan begitu"'}'
+                '${hasil.dilewatiPengguna == 0 ? '' : ', ${hasil.dilewatiPengguna} dilewati karena pernah Anda bilang "bukan begitu"'}'
                 '.';
       });
     } catch (e) {
@@ -128,7 +128,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Pola di Catatan Papi')),
+      appBar: AppBar(title: const Text('Pola di Catatan Anda')),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -144,7 +144,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                         Text('Cara kerja', style: tema.textTheme.titleMedium),
                         const SizedBox(height: 6),
                         const Text(
-                          'Aplikasi membandingkan catatan Papi sendiri antar '
+                          'Aplikasi membandingkan catatan Anda sendiri antar '
                           'bagian (mis. tidur dengan suasana hati). Pola hanya '
                           'ditampilkan bila ada minimal $ambangSampelMinimum hari '
                           'berpasangan, dan jumlah datanya selalu ditulis. '
@@ -256,7 +256,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text('Dibungkam Papi: ${_tersembunyi.length}',
+                          Text('Anda sembunyikan: ${_tersembunyi.length}',
                               style: tema.textTheme.titleMedium),
                           const SizedBox(height: 4),
                           for (final TemuanData t in _tersembunyi)

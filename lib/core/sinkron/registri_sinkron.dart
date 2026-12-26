@@ -433,7 +433,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   ),
 
   // ── gelombang 3 (SDD v19: orang + temuan) ─────────────────────────────
-  // `orang` ikut sinkron supaya daftar kontak Papi sama di kedua HP; yang
+  // `orang` ikut sinkron supaya daftar kontak Anda sama di kedua HP; yang
   // TIDAK pernah dikirim ke AI mana pun adalah isi catatannya (aturan §4.10).
   JalurSinkron(
     nama: 'orang',

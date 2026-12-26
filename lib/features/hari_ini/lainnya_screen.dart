@@ -1,6 +1,6 @@
 /// Tab Lainnya — rumah menu yang tidak punya tab sendiri.
 ///
-/// DIKELOMPOKKAN 11 Okt 2026 (perintah Papi). Sebelumnya 40 butir ditumpuk
+/// DIKELOMPOKKAN 11 Okt 2026 (perintah Anda). Sebelumnya 40 butir ditumpuk
 /// dalam dua kartu raksasa tanpa judul sehingga sulit dicari. Sekarang dibagi
 /// 7 kelompok menurut ranah hidup, dan DI DALAM kelompok urutannya menuruti
 /// prioritas pemakaian (yang paling sering dipakai di atas):

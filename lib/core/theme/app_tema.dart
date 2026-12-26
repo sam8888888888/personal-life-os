@@ -1,6 +1,6 @@
 /// Tema aplikasi Personal Life OS — arah "Editorial Modern".
 ///
-/// Prinsip (disetujui Papi 24 Sep 2026):
+/// Prinsip (disetujui Anda 24 Sep 2026):
 /// - Latar seperti kertas hangat pada tema terang; arang lembut pada tema gelap
 ///   (bukan hitam pekat) supaya nyaman dipakai malam.
 /// - Satu warna aksen tenang (hijau sage) untuk tindakan & progres. Amber hanya
@@ -19,7 +19,7 @@ class AppTema {
   /// Warna benih — hijau sage. Dipakai juga oleh layar yang mencari warna aksen.
   static const seed = Color(0xFF4F7361);
 
-  // ---- Token tema terang (PUTIH — permintaan Papi 12 Okt 2026) -----------
+  // ---- Token tema terang (PUTIH — permintaan Anda 12 Okt 2026) -----------
   static const kertas = Color(0xFFFFFFFF); // latar halaman: putih
   static const permukaan = Color(0xFFFFFFFF); // kartu: putih
   static const permukaanLembut = Color(0xFFF4F5F6); // kartu sekunder / kolom isi

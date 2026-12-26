@@ -200,7 +200,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
           controller: catatan,
           decoration: InputDecoration(
               labelText: tr('rumah.catatanPelunasan'),
-              hintText: 'Contoh: dibayar tunai oleh Mami'),
+              hintText: 'Contoh: dibayar tunai oleh Ibu'),
         ),
         actions: [
           TextButton(

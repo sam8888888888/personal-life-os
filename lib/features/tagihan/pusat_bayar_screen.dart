@@ -114,7 +114,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text('Misalnya: "sudah transfer 20 Sep, tunggu verifikasi". '
-                'Catatan hanya untuk Papi sendiri.'),
+                'Catatan hanya untuk Anda sendiri.'),
             const SizedBox(height: 12),
             TextField(
               key: const Key('isi_catatan_konfirmasi'),

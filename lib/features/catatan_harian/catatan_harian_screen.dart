@@ -1,7 +1,7 @@
 /// Catatan Harian — satu halaman per hari (SDD v19 Gelombang 1).
 ///
 /// Dua hal yang dipisah keras di layar ini:
-/// * **Tulisan Papi** (`isi`) — hanya berubah bila Papi menekan simpan;
+/// * **Tulisan Anda** (`isi`) — hanya berubah bila Anda menekan simpan;
 /// * **Ringkasan otomatis** (`ringkasan_mesin`) — hanya dibaca di sini, dan
 ///   ditampilkan terpisah supaya tidak pernah menimpa tulisan.
 ///
@@ -229,7 +229,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                         const SizedBox(height: 4),
                         Text(
                           'Ringkasan ini dibuat mesin dan disimpan terpisah — '
-                          'tidak pernah menimpa tulisan Papi.',
+                          'tidak pernah menimpa tulisan Anda.',
                           style: tema.textTheme.bodySmall,
                         ),
                       ],

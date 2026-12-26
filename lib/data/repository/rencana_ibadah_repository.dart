@@ -52,7 +52,7 @@ class RencanaIbadahRepository {
           .get();
 
   /// Tambah rencana. [denganPersiapanBawaan] mengisi daftar dokumen awal
-  /// (boleh dihapus/ditambah Papi setelahnya).
+  /// (boleh dihapus/ditambah Anda setelahnya).
   Future<int> tambahRencana({
     required JenisRencanaIbadah jenis,
     required String nama,

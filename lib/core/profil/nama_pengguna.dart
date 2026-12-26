@@ -1,5 +1,5 @@
-/// Nama pengguna untuk sapaan (permintaan Papi, 26 Sep 2026):
-/// layar Hari Ini harus menyapa dengan NAMA, mis. "Selamat pagi, Samian".
+/// Nama pengguna untuk sapaan (permintaan Anda, 26 Sep 2026):
+/// layar Hari Ini harus menyapa dengan NAMA, mis. "Selamat pagi, Budi".
 ///
 /// Sumber nama, berurutan:
 ///   1. isian "Nama panggilan" di Pengaturan (pilihan sadar pengguna);
@@ -32,7 +32,7 @@ String _ucapSelamat(int jam) {
 }
 
 /// Rapikan nama seperlunya: nama yang ditulis serba huruf kecil dibesarkan
-/// huruf depan tiap katanya ("samian" → "Samian"); tulisan pengguna sendiri
+/// huruf depan tiap katanya ("budi" → "Budi"); tulisan pengguna sendiri
 /// yang sudah punya huruf besar/kecil dibiarkan apa adanya ("Soe'oed", "McD").
 String rapikanNama(String nama) {
   final bersih = nama.trim();

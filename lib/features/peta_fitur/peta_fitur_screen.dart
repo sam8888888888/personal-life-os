@@ -1,6 +1,6 @@
 /// Layar "Semua Fitur" — peta 152 butir PRD v3.1 beserta tandanya.
 ///
-/// Tujuan: supaya Papi bisa melihat SELURUH isi aplikasi dalam satu tempat dan
+/// Tujuan: supaya Anda bisa melihat SELURUH isi aplikasi dalam satu tempat dan
 /// tahu mana yang benar-benar sudah selesai (✓), baru sebagian (◐), dan belum (○).
 /// Tanda diambil dari data yang disusun dari PRD + kenyataan kode, ditulis apa
 /// adanya — yang belum, tidak diberi tanda selesai.

@@ -70,7 +70,7 @@ class _StatistikPembayaranScreenState
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text(
-                  'Belum ada riwayat pembayaran.\nSetelah Papi menandai tagihan '
+                  'Belum ada riwayat pembayaran.\nSetelah Anda menandai tagihan '
                   'lunas, ringkasannya muncul di sini.',
                   textAlign: TextAlign.center,
                 ),

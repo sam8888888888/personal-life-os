@@ -66,7 +66,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
               leading: const Icon(Icons.trending_up),
               title: Text('Mulai dari ${fmtRpDariSen(r?.saldoAwalSen ?? 0)}'),
               subtitle: const Text('Perkiraan, bukan janji: angkanya bergerak '
-                  'sesuai catatan Papi.'),
+                  'sesuai catatan Anda.'),
             ),
           ),
           Wrap(

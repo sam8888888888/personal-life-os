@@ -236,7 +236,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                   title: const Text('Ingatkan ulang tahun orang'),
                   subtitle: const Text(
                       'Bawaan MATI. Menyalakan ini membuat aplikasi mengingatkan '
-                      'ulang tahun orang yang datanya Papi isi sendiri.'),
+                      'ulang tahun orang yang datanya Anda isi sendiri.'),
                 ),
                 if (_saklarUltah)
                   Padding(
@@ -445,7 +445,7 @@ class _OrangDetailScreenState extends ConsumerState<OrangDetailScreen> {
                         children: <Widget>[
                           const Text(
                               'Catatan "terakhir dihubungi" hanya berubah kalau '
-                              'Papi menekan tombol di bawah — aplikasi tidak '
+                              'Anda menekan tombol di bawah — aplikasi tidak '
                               'melacak siapa pun.'),
                           const SizedBox(height: 8),
                           FilledButton.icon(

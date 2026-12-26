@@ -1072,10 +1072,10 @@ class SinkronSemua {
   }
 
   /// Baris yang datang TANPA penanda `terenkripsi` padahal perangkat ini sudah
-  /// punya kunci data → "perlu tinjau" (Poin 2, keputusan Papi 10 Okt 2026).
+  /// punya kunci data → "perlu tinjau" (Poin 2, keputusan Anda 10 Okt 2026).
   ///
   /// MODE PERINGATAN (sekarang): baris tetap dipakai supaya data lama tidak
-  /// hilang, tetapi DIHITUNG dan dilaporkan. Setelah data Papi dimigrasi ke v2,
+  /// hilang, tetapi DIHITUNG dan dilaporkan. Setelah data Anda dimigrasi ke v2,
   /// baris seperti ini akan dikarantina (server yang dikuasai pihak lain bisa
   /// menghapus penanda untuk menyuntik nilai palsu tanpa terdeteksi).
   int barisPerluTinjau = 0;
@@ -1464,7 +1464,7 @@ class SinkronSemua {
         // `grup_uid`) → kirim APA ADANYA. Dulu kolom seperti ini dipaksa lewat
         // pemetaan id→uid (`int.tryParse('dps_…')` selalu gagal) sehingga yang
         // terkirim `null`, lalu HP penerima gagal menulisnya (SQLiteException
-        // 1299 di HP Papi, 12 Okt 2026).
+        // 1299 di HP Anda, 12 Okt 2026).
         if (_katianUid(e.key)) {
           peta[e.key] = e.value;
           continue;
@@ -1522,7 +1522,7 @@ class SinkronSemua {
   bool _katianUid(String kolom) => kolom.endsWith('_uid');
 
   /// Kolom WAJIB (NOT NULL). Menulis `null` ke kolom seperti ini menggagalkan
-  /// SELURUH sinkron (SQLiteException 1299 di HP Papi, 12 Okt 2026).
+  /// SELURUH sinkron (SQLiteException 1299 di HP Anda, 12 Okt 2026).
   bool _kolomWajib(JalurSinkron j, String kolom) {
     final GeneratedColumn<Object>? c = j.tabel.columnsByName[kolom];
     return c != null && !c.$nullable;
@@ -1614,7 +1614,7 @@ class SinkronSemua {
       if (e.value == null && _kolomWajib(j, e.key)) {
         // JANGAN pernah menulis null ke kolom WAJIB. Baris baru → tahan dulu;
         // baris lama → lewati kolomnya (nilai lama dipertahankan). Inilah yang
-        // dulu meledak jadi SQLiteException 1299 di HP Papi (12 Okt 2026).
+        // dulu meledak jadi SQLiteException 1299 di HP Anda (12 Okt 2026).
         if (ada == null) wajibTanpaNilai = true;
         continue;
       }

@@ -68,8 +68,8 @@ final tagihanRepoProvider =
 final pengaturanRepoProvider = Provider<PengaturanRepository>(
     (ref) => PengaturanRepository(ref.watch(databaseProvider)));
 
-/// Nama pengguna untuk sapaan (permintaan Papi 26 Sep 2026): layar Hari Ini
-/// menyapa dengan nama, mis. "Selamat pagi, Samian".
+/// Nama pengguna untuk sapaan (permintaan Anda 26 Sep 2026): layar Hari Ini
+/// menyapa dengan nama, mis. "Selamat pagi, Budi".
 final namaPenggunaProvider = Provider<NamaPengguna>(
     (ref) => NamaPengguna(ref.watch(pengaturanRepoProvider)));
 

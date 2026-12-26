@@ -149,7 +149,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
                 const SizedBox(height: 6),
                 const Text(
                     'Setiap tagihan boleh memakai mata uangnya sendiri. Total '
-                    'di bawah dikonversi ke Rupiah memakai kurs yang Papi isi '
+                    'di bawah dikonversi ke Rupiah memakai kurs yang Anda isi '
                     'sendiri.'),
                 const SizedBox(height: 8),
                 Text('Total tagihan aktif: ${fmtMataUang(totalRupiah, 'IDR')}',
@@ -243,7 +243,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
         const SizedBox(height: 4),
         const Text(
           'Aplikasi tidak mengambil kurs dari internet dan tidak mengklaim '
-          'tahu kurs hari ini. Isi kurs terakhir yang Papi ketahui beserta '
+          'tahu kurs hari ini. Isi kurs terakhir yang Anda ketahui beserta '
           'sumbernya.',
           style: TextStyle(fontSize: 12),
         ),

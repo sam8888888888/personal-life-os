@@ -2,7 +2,7 @@
 ///
 /// Mencatat janji beserta tempat, pengingat berlapis (bawaan 7 hari & 1 hari
 /// plus 2 jam sebelum), dan menandai janji yang sudah selesai. Layar ini juga
-/// menunjukkan **kapan saja** pengingatnya akan berbunyi, supaya Papi tidak
+/// menunjukkan **kapan saja** pengingatnya akan berbunyi, supaya Anda tidak
 /// perlu menebak.
 library;
 

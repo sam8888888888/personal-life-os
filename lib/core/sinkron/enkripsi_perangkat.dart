@@ -7,7 +7,7 @@
 ///   dan **tidak ada cara mencabut satu perangkat**, karena semua perangkat
 ///   memakai bungkus yang sama.
 ///
-/// Skema gelombang 3 (sesuai ADR, keputusan Papi #5):
+/// Skema gelombang 3 (sesuai ADR, keputusan Anda #5):
 ///
 /// ```
 ///   MDEK (32 byte acak)  ── sandikan data: 'plo1:...'
@@ -133,7 +133,7 @@ const String _abjadCrockford = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const int _panjangKode = 52; // 32 byte = 256 bit → 52 karakter (bit terakhir 4 bit cadangan)
 const int _kelompokKode = 4;
 
-/// Jumlah karakter pemeriksa di ujung kode pulih (Poin 4, keputusan Papi
+/// Jumlah karakter pemeriksa di ujung kode pulih (Poin 4, keputusan Anda
 /// 10 Okt 2026). Salah ketik satu huruf dulu baru ketahuan setelah gagal
 /// membuka data ("kode tidak cocok"); sekarang ketahuan langsung.
 const int _panjangKodeV2 = _panjangKode + 1;

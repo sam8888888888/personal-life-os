@@ -78,7 +78,7 @@ class PersonalLifeOsApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Papi (12 Okt 2026): "aplikasi background-nya berwarna putih saja" →
+    // Anda (12 Okt 2026): "aplikasi background-nya berwarna putih saja" →
     // aplikasi SELALU memakai tema terang (putih). Pilihan gelap masih ada di
     // kode (`AppTema.gelap()`); kalau nanti diminta lagi, cukup kembalikan
     // baris `themeMode` di bawah menjadi pilihan pengguna.

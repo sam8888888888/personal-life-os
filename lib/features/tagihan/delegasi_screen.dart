@@ -254,14 +254,14 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
     final teks = tagihanKu == null
         ? teksDelegasiTugas(
             judul: judul.text.trim(),
-            dariNama: 'Papi',
+            dariNama: 'Anda',
             keNama: ke.text.trim(),
           )
         : teksDelegasiTagihan(
             judul: tagihanKu.nama,
             jumlahSen: tagihanKu.jumlahSen ?? 0,
             jatuhTempo: tagihanKu.jatuhTempo,
-            dariNama: 'Papi',
+            dariNama: 'Anda',
             keNama: ke.text.trim(),
           );
 

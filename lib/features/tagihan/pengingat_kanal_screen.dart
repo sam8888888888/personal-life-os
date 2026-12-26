@@ -168,7 +168,7 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
                 const Text(
                     'Notifikasi aplikasi tetap kanal utama. Untuk meneruskan '
                     'pengingat, pilih kanal & isi nomor tujuan, lalu tekan '
-                    'tombolnya: teks sudah siap kirim dan Papi masih bisa '
+                    'tombolnya: teks sudah siap kirim dan Anda masih bisa '
                     'menyunting sebelum mengirim.'),
                 const SizedBox(height: 6),
                 Text(

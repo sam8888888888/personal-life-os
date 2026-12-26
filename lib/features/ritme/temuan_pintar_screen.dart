@@ -60,7 +60,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
           const Card(
             child: ListTile(
               leading: Icon(Icons.lightbulb_outline),
-              title: Text('Temuan dari catatan Papi'),
+              title: Text('Temuan dari catatan Anda'),
               subtitle: Text('Setiap temuan menyebut tabel & periode datanya. '
                   'Temuan hanya muncul bila datanya cukup — yang belum cukup '
                   'disebut alasannya di bawah.'),
@@ -81,7 +81,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
               child: ListTile(
                 leading: Icon(Icons.search_off),
                 title: Text('Belum ada temuan yang menonjol'),
-                subtitle: Text('Catatan Papi belum menunjukkan hal yang perlu '
+                subtitle: Text('Catatan Anda belum menunjukkan hal yang perlu '
                     'ditonjolkan. Tambah catatan, lalu buka lagi.'),
               ),
             ),
