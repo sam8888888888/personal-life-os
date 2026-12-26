@@ -10,6 +10,7 @@ import 'package:drift/drift.dart';
 import '../database/database.dart';
 import '../model/enums.dart';
 import 'periode.dart';
+import 'bantuan_kueri.dart';
 
 class TransaksiRepository {
   TransaksiRepository(this.db);
@@ -35,9 +36,8 @@ class TransaksiRepository {
           isi,
           onConflict: DoUpdate((_) => isi, target: [db.transaksi.idTransaksi]),
         );
-    return (db.select(db.transaksi)
-          ..where((t) => t.idTransaksi.equals(kunci)))
-        .getSingle();
+    return barisWajibAda((db.select(db.transaksi)
+          ..where((t) => t.idTransaksi.equals(kunci))).getSingleOrNull());
   }
 
   /// Transaksi satu bulan, urut tanggal lalu id.

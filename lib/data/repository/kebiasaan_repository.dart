@@ -21,6 +21,7 @@ import 'package:drift/drift.dart';
 
 import '../../core/utils/waktu.dart';
 import '../database/database.dart';
+import 'bantuan_kueri.dart';
 
 /// Ringkasan capaian satu kebiasaan pada satu rentang hari.
 ///
@@ -111,10 +112,9 @@ class KebiasaanRepository {
         urutan: Value(urutan),
         catatan: Value(catatan),
       ));
-      final baris = await (db.select(db.kebiasaan)
+      return barisWajibAda((db.select(db.kebiasaan)
             ..where((k) => k.id.equals(id)))
-          .getSingle();
-      return baris;
+          .getSingleOrNull());
     }
 
     return db.into(db.kebiasaan).insertReturning(KebiasaanCompanion.insert(

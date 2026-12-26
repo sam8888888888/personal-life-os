@@ -15,6 +15,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../core/platform/berkas_medis.dart';
 import '../database/database.dart';
 import '../../core/notifikasi/jejak.dart';
+import 'bantuan_kueri.dart';
 
 class LampiranGagal implements Exception {
   LampiranGagal(this.pesan);
@@ -73,7 +74,8 @@ class LampiranRepository {
           keterangan: Value(keterangan),
           ukuranByte: Value(ukuran),
         ));
-    return (_db.select(_db.lampiran)..where((t) => t.id.equals(id))).getSingle();
+    return barisWajibAda((_db.select(_db.lampiran)..where((t) => t.id.equals(id)))
+        .getSingleOrNull());
   }
 
   /// Enkripsi langsung ke folder aplikasi; berkas sumber tidak disalin.

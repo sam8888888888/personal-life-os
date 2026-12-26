@@ -13,6 +13,7 @@ import 'package:drift/drift.dart';
 
 import '../../core/perjalanan/jurnal_perjalanan.dart';
 import '../database/database.dart';
+import 'bantuan_kueri.dart';
 
 class JurnalPerjalananRepository {
   JurnalPerjalananRepository(this.db, {DateTime Function()? jamSekarang})
@@ -95,9 +96,9 @@ class JurnalPerjalananRepository {
             ),
           );
       final idTerpakai = trxId == 0
-          ? (await (db.select(db.transaksi)
+          ? (await barisWajibAda((db.select(db.transaksi)
                     ..where((t) => t.idTransaksi.equals(idTransaksi)))
-                  .getSingle())
+                  .getSingleOrNull()))
               .id
           : trxId;
       await (db.update(db.catatanPerjalanan)..where((t) => t.id.equals(id)))

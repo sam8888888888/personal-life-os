@@ -10,6 +10,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../database/database.dart';
 import '../model/enums.dart';
 import 'periode.dart';
+import 'bantuan_kueri.dart';
 
 class TagihanRepository {
   TagihanRepository(this.db);
@@ -229,8 +230,7 @@ class TagihanRepository {
       int? jumlahOverrideSen,
       DateTime? periodeYangDibayar}) async {
     return db.transaction(() async {
-      final t = await (db.select(db.tagihan)..where((x) => x.id.equals(id)))
-          .getSingle();
+      final t = await barisWajibAda((db.select(db.tagihan)..where((x) => x.id.equals(id))).getSingleOrNull());
       final tglBayar = tanggalBayar ?? DateTime.now();
       final periode = t.jatuhTempo;
 
@@ -293,8 +293,7 @@ class TagihanRepository {
       await (db.update(db.tagihan)..where((x) => x.id.equals(id))).write(penutup);
       await tandaiUidDari(id);
 
-      return (db.select(db.riwayatPembayaran)..where((r) => r.id.equals(riwayatId)))
-          .getSingle();
+      return barisWajibAda((db.select(db.riwayatPembayaran)..where((r) => r.id.equals(riwayatId))).getSingleOrNull());
     });
   }
 

@@ -16,6 +16,7 @@ import 'package:drift/drift.dart';
 
 import '../../core/utils/waktu.dart';
 import '../database/database.dart';
+import 'bantuan_kueri.dart';
 
 /// Baris tabel `tugas`.
 ///
@@ -211,7 +212,7 @@ class AksiRepository {
           );
     }
     await (db.update(db.tujuan)..where((t) => t.id.equals(id))).write(isi);
-    return (db.select(db.tujuan)..where((t) => t.id.equals(id))).getSingle();
+    return barisWajibAda((db.select(db.tujuan)..where((t) => t.id.equals(id))).getSingleOrNull());
   }
 
   Future<String> _idTujuanLama(int id) async {
@@ -257,7 +258,7 @@ class AksiRepository {
         diubahPada: Value(sekarang),
       ),
     );
-    return (db.select(db.tujuan)..where((t) => t.id.equals(id))).getSingle();
+    return barisWajibAda((db.select(db.tujuan)..where((t) => t.id.equals(id))).getSingleOrNull());
   }
 
   /// Hapus tujuan. Proyek dan tugas di bawahnya TIDAK dihapus: tautan
@@ -331,7 +332,7 @@ class AksiRepository {
         diubahPada: Value(sekarang),
       ),
     );
-    return (db.select(db.proyek)..where((p) => p.id.equals(id))).getSingle();
+    return barisWajibAda((db.select(db.proyek)..where((p) => p.id.equals(id))).getSingleOrNull());
   }
 
   /// Daftar proyek; [tujuanId] null = semua proyek.
@@ -460,7 +461,7 @@ class AksiRepository {
         diubahPada: Value(sekarang),
       ),
     );
-    return (db.select(db.tugas)..where((t) => t.id.equals(id))).getSingle();
+    return barisWajibAda((db.select(db.tugas)..where((t) => t.id.equals(id))).getSingleOrNull());
   }
 
   /// Simpan tugas cepat (FR-79): berdiri sendiri, tanpa proyek & tanpa tujuan.
@@ -533,7 +534,7 @@ class AksiRepository {
         diubahPada: Value(waktuSekarang()),
       ),
     );
-    return (db.select(db.tugas)..where((t) => t.id.equals(id))).getSingle();
+    return barisWajibAda((db.select(db.tugas)..where((t) => t.id.equals(id))).getSingleOrNull());
   }
 
   Future<int> hapusTugas(int id) =>

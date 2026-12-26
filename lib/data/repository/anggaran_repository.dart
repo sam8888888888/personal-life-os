@@ -11,6 +11,7 @@ import '../database/database.dart';
 import '../model/enums.dart';
 import 'periode.dart';
 import 'transaksi_repository.dart';
+import 'bantuan_kueri.dart';
 
 class AnggaranRepository {
   AnggaranRepository(this.db, {TransaksiRepository? transaksi})
@@ -54,9 +55,8 @@ class AnggaranRepository {
           onConflict: DoUpdate((_) => isi,
               target: [db.anggaranBulanan.periode, db.anggaranBulanan.kategoriId]),
         );
-    return (db.select(db.anggaranBulanan)
-          ..where((a) => a.periode.equals(periode) & a.kategoriId.equals(kategoriId)))
-        .getSingle();
+    return barisWajibAda((db.select(db.anggaranBulanan)
+          ..where((a) => a.periode.equals(periode) & a.kategoriId.equals(kategoriId))).getSingleOrNull());
   }
 
   Stream<List<AnggaranBulananData>> watchPeriode(String periode) =>

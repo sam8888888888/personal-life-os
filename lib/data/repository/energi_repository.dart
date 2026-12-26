@@ -13,6 +13,7 @@ import 'package:drift/drift.dart';
 import '../../core/kesehatan/energi_tidur.dart';
 import '../../core/utils/waktu.dart';
 import '../database/database.dart';
+import 'bantuan_kueri.dart';
 
 class EnergiRepository {
   EnergiRepository(this.db, {DateTime Function()? jamSekarang})
@@ -73,10 +74,9 @@ class EnergiRepository {
       fokus: Value(fokus),
       jamProduktifMenit: Value(jamProduktifMenit),
     ));
-    final sesudah = await (db.select(db.tidur)
+    return barisWajibAda((db.select(db.tidur)
           ..where((t) => t.id.equals(ada.first.id)))
-        .getSingle();
-    return sesudah;
+        .getSingleOrNull());
   }
 
   /// Pola energi & jam produktif dari catatan [hari] terakhir.

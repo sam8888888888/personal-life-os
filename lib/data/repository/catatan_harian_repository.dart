@@ -17,6 +17,7 @@ import 'dart:math';
 import 'package:drift/drift.dart';
 
 import '../database/database.dart';
+import 'bantuan_kueri.dart';
 
 /// Kunci satu hari: 'YYYY-MM-DD' (waktu lokal perangkat).
 String kunciTanggalHarian(DateTime hari) {
@@ -59,10 +60,10 @@ class CatatanHarianRepository {
           ),
           mode: InsertMode.insertOrIgnore,
         );
-    return (await (_db.select(_db.catatanHarian)
-              ..where((t) => t.tanggalKunci.equals(kunci))
-              ..limit(1))
-            .getSingle());
+    return barisWajibAda((_db.select(_db.catatanHarian)
+          ..where((t) => t.tanggalKunci.equals(kunci))
+          ..limit(1))
+        .getSingleOrNull());
   }
 
   /// Tulis tulisan pengguna. Tidak menyentuh `ringkasan_mesin`.

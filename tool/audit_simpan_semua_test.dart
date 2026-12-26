@@ -17,6 +17,7 @@ import 'package:personal_life_os/core/notifikasi/delegasi_whatsapp.dart';
 import 'package:personal_life_os/core/perjalanan/perjalanan.dart';
 import 'package:personal_life_os/core/rumah/aset_fisik.dart';
 import 'package:personal_life_os/data/database/database.dart';
+import 'package:personal_life_os/data/database/enkripsi_basisdata.dart';
 import 'package:personal_life_os/data/model/enums.dart';
 import 'package:personal_life_os/data/repository/aksi_repository.dart';
 import 'package:personal_life_os/data/repository/anggaran_repository.dart';
@@ -79,7 +80,13 @@ void main() {
         lolos.add(label);
       } catch (e) {
         final pesan = e.toString().split('\n').first;
-        final ramah = pesan.contains('Invalid argument') ||
+        final teks = pesan.toLowerCase();
+        final ramah = e is GalatBasisData ||
+            teks.contains('belum') ||
+            teks.contains('tidak masuk akal') ||
+            teks.contains('bukan tabel yang dikenal') ||
+            teks.contains('sudah tidak ada') ||
+            pesan.contains('Invalid argument') ||
             pesan.contains('ArgumentError') ||
             pesan.contains('tidak ditemukan') ||
             pesan.contains('harus') ||

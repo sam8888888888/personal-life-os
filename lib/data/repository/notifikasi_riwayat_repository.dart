@@ -19,6 +19,7 @@ import '../../core/notifikasi/tunda_pengingat.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../database/database.dart';
+import 'bantuan_kueri.dart';
 
 /// Batas waktu satu pembacaan penyimpanan (aturan platform, 5 detik).
 const Duration batasBacaNotifikasi = Duration(seconds: 5);
@@ -141,9 +142,10 @@ class NotifikasiRiwayatRepository {
             sumber: Value(sumber),
           ),
         );
-    return (db.select(db.notifikasiRiwayat)..where((t) => t.id.equals(id)))
-        .getSingle()
-        .timeout(batasBacaNotifikasi);
+    return barisWajibAda((db.select(db.notifikasiRiwayat)
+            ..where((t) => t.id.equals(id)))
+        .getSingleOrNull()
+        .timeout(batasBacaNotifikasi));
   }
 
   /// Tandai satu baris sebagai sudah dibaca. 0 berarti baris tidak ditemukan.
@@ -322,10 +324,10 @@ class TundaPengingatRepository {
                 ..where((t) => t.pengingatId.equals(pengingatId)))
               .write(companion);
         }
-        return (db.select(db.tundaPengingat)
+        return barisWajibAda((db.select(db.tundaPengingat)
                 ..where((t) => t.pengingatId.equals(pengingatId)))
-            .getSingle()
-            .timeout(batasBacaNotifikasi);
+            .getSingleOrNull()
+            .timeout(batasBacaNotifikasi));
       });
 
   /// Hapus baris tunda satu pengingat (mis. saat pengingat sudah dijalankan).
