@@ -284,9 +284,7 @@ void main() {
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        theme: AppTema.terang().copyWith(
-          textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-        ),
+        theme: AppTema.terang(),
         locale: const Locale('id', 'ID'),
         supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
         localizationsDelegates: const [
@@ -401,9 +399,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(420, 900));
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTema.terang().copyWith(
-        textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-      ),
+      theme: AppTema.terang(),
       locale: const Locale('id', 'ID'),
       supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
       localizationsDelegates: const [
@@ -480,9 +476,7 @@ void main() {
       overrides: [databaseProvider.overrideWithValue(_db)],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: AppTema.terang().copyWith(
-          textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-        ),
+        theme: AppTema.terang(),
         locale: const Locale('id', 'ID'),
         supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
         localizationsDelegates: const [
@@ -522,9 +516,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(420, 900));
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTema.terang().copyWith(
-        textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-      ),
+      theme: AppTema.terang(),
       locale: const Locale('id', 'ID'),
       supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
       localizationsDelegates: const [
@@ -705,9 +697,7 @@ Future<void> potretCadangan(WidgetTester tester, String nama) async {
     overrides: [databaseProvider.overrideWithValue(_db)],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTema.terang().copyWith(
-        textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-      ),
+      theme: AppTema.terang(),
       locale: const Locale('id', 'ID'),
       supportedLocales: const <Locale>[Locale('id', 'ID'), Locale('en', 'US')],
       localizationsDelegates: const <LocalizationsDelegate<Object>>[
@@ -761,9 +751,7 @@ Future<void> potretRekap(WidgetTester tester, String nama) async {
   await tester.binding.setSurfaceSize(const Size(420, 900));
   await tester.pumpWidget(MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: AppTema.terang().copyWith(
-      textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-    ),
+    theme: AppTema.terang(),
     locale: const Locale('id', 'ID'),
     supportedLocales: const <Locale>[Locale('id', 'ID'), Locale('en', 'US')],
     localizationsDelegates: const <LocalizationsDelegate<Object>>[
