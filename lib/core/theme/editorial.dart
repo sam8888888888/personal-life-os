@@ -294,7 +294,7 @@ class KepalaLayar extends StatelessWidget {
   /// Warna gradasi kategori; `null` = zamrud (kepala Hari Ini/Uang/Ibadah).
   final PasanganWarna? warna;
 
-  /// Nama ikon besar samar di kanan (mis. `PhosphorIcons.duotone.houseLine`).
+  /// Nama ikon besar samar di kanan (mis. `PhosphorIconsDuotone.houseLine`).
   final IconData? ikonSamar;
   final double tinggiMinimum;
 
@@ -414,7 +414,7 @@ class _TombolKembali extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            IkonDuo(PhosphorIcons.duotone.caretLeft,
+            IkonDuo(PhosphorIconsDuotone.caretLeft,
                 ukuran: 16, warna: Colors.white, opasitasKedua: 0.2),
             const SizedBox(width: 4),
             Text(
@@ -507,7 +507,7 @@ class BarisMenu extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 6),
-            IkonDuo(PhosphorIcons.duotone.caretRight,
+            IkonDuo(PhosphorIconsDuotone.caretRight,
                 ukuran: 17,
                 warna: tema.colorScheme.onSurfaceVariant,
                 opasitasKedua: 0.25),
