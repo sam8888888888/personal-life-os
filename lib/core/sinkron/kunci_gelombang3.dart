@@ -107,9 +107,11 @@ class KunciGelombang3 {
   Future<void> _simpanEpoch(int epoch) =>
       rahasia.simpan(namaRahasiaEpoch(email), '$epoch');
 
+  /// Penanda putaran = amplop PEMULIHAN (selalu ditulis saat memutar). Amplop
+  /// perangkat tidak dihitung, supaya satu amplop rusak tidak mengunci HP.
   static int _epochTertinggi(List<Map<String, dynamic>> daftar) {
     var tertinggi = 0;
-    for (final a in daftar) {
+    for (final a in daftar.where((a) => a['jenis'] == _jenisPulih)) {
       final e = a['epoch'];
       if (e is int && e > tertinggi) tertinggi = e;
     }
@@ -278,12 +280,6 @@ class KunciGelombang3 {
   Future<HasilKunci> siapkan({required String token}) async {
     final tersimpan = await mdekTersimpan();
     if (tersimpan != null) {
-      try {
-        final segar = await segarkan(token: token);
-        if (segar != null) return segar;
-      } catch (_) {
-        // Tanpa jaringan: pakai kunci tersimpan. Sinkron memeriksa ulang.
-      }
       return HasilKunci(status: StatusKunci.siap, mdek: tersimpan);
     }
 

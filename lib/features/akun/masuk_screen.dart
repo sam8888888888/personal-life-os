@@ -76,6 +76,8 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
         final uidPerangkat = await ref.read(identitasPerangkatProvider).uid();
         final kunciG3 = ref.read(kunciGelombang3Provider)(sesi.email, uidPerangkat);
         var hasil = await kunciG3.siapkan(token: sesi.token);
+        // Kunci tersimpan bisa sudah usang bila diputar dari HP lain.
+        hasil = await kunciG3.segarkan(token: sesi.token) ?? hasil;
         if (hasil.status == StatusKunci.perluKodePulih && mounted) {
           final kode = await Navigator.of(context).push<String>(
             MaterialPageRoute(
