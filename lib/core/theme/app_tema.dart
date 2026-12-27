@@ -389,16 +389,23 @@ class AppTema {
         backgroundColor: skema.surface,
         side: BorderSide(color: skema.outlineVariant),
         shape: const RoundedRectangleBorder(borderRadius: radiusKendali),
-        labelStyle:
-            TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: tinta),
+        labelStyle: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: tinta,
+            fontFamily: hurufIsi),
         secondaryLabelStyle: TextStyle(color: skema.onSurfaceVariant),
       ),
       listTileTheme: ListTileThemeData(
         minVerticalPadding: 6,
         iconColor: skema.onSurfaceVariant,
-        titleTextStyle:
-            TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: tinta),
-        subtitleTextStyle: TextStyle(fontSize: 12, color: redup),
+        titleTextStyle: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: tinta,
+            fontFamily: hurufIsi),
+        subtitleTextStyle: TextStyle(
+            fontSize: 12, color: redup, fontFamily: hurufIsi),
       ),
       navigationBarTheme: NavigationBarThemeData(
         height: 68,
