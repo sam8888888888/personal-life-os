@@ -16,6 +16,7 @@ import '../../core/laporan/pengetahuan_ringkas.dart' as ringkas;
 import '../../core/laporan/ulangan_berkala.dart' as ulang;
 import '../../core/utils/waktu.dart';
 import '../database/database.dart';
+import 'bantuan_kueri.dart';
 
 /// Batas tunggu bawaan satu pembacaan penyimpanan.
 const Duration batasBacaPengetahuan = Duration(seconds: 5);
@@ -95,9 +96,9 @@ class PengetahuanRepository {
   /// Pastikan catatan punya uid stabil (dipakai lampiran FR-118 supaya
   /// lampirannya tetap menempel walau id angkanya berbeda antar HP).
   Future<String> pastikanUidCatatan(int id) async {
-    final baris = await (_db.select(_db.catatanPengetahuan)
+    final baris = await barisWajibAda((_db.select(_db.catatanPengetahuan)
           ..where((t) => t.id.equals(id)))
-        .getSingle();
+        .getSingleOrNull());
     final lama = baris.uid;
     if (lama != null && lama.isNotEmpty) return lama;
     final baru = List<int>.generate(16, (_) => _acakUid.nextInt(256))
@@ -315,10 +316,10 @@ class PengetahuanRepository {
     DateTime? sekarang,
   }) async {
     final kini = sekarang ?? waktuSekarang();
-    final kartu =
-        await (_db.select(_db.kartuUlangan)..where((t) => t.id.equals(id)))
-            .getSingle()
-            .timeout(batasBacaPengetahuan);
+    final kartu = await barisWajibAda((_db.select(_db.kartuUlangan)
+            ..where((t) => t.id.equals(id)))
+        .getSingleOrNull()
+        .timeout(batasBacaPengetahuan));
     final hasil = ulang.jawabKartu(
       kotak: kartu.kotak,
       benar: benar,
@@ -420,9 +421,10 @@ class PengetahuanRepository {
 
   /// Majukan/mundurkan halaman yang sudah dibaca (tidak pernah di bawah 0).
   Future<void> majukanHalaman(int id, int halaman) async {
-    final b = await (_db.select(_db.bacaan)..where((t) => t.id.equals(id)))
-        .getSingle()
-        .timeout(batasBacaPengetahuan);
+    final b = await barisWajibAda((_db.select(_db.bacaan)
+            ..where((t) => t.id.equals(id)))
+        .getSingleOrNull()
+        .timeout(batasBacaPengetahuan));
     final baru = halaman < 0 ? 0 : halaman;
     final tuntas = b.halamanTotal != null && baru >= b.halamanTotal!;
     await (_db.update(_db.bacaan)..where((t) => t.id.equals(id))).write(

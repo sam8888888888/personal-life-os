@@ -12,6 +12,7 @@ import 'package:drift/drift.dart';
 
 import '../../core/ibadah/rencana_ibadah.dart';
 import '../database/database.dart';
+import 'bantuan_kueri.dart';
 
 class RencanaIbadahRepository {
   RencanaIbadahRepository(this.db);
@@ -114,9 +115,9 @@ class RencanaIbadahRepository {
   /// Tambah [sen] ke dana terkumpul (mis. setoran bulan ini).
   Future<void> tambahDana(int id, int sen) async {
     if (sen <= 0) throw ArgumentError('Setoran harus lebih dari nol.');
-    final baris = await (db.select(db.rencanaIbadah)
+    final baris = await barisWajibAda((db.select(db.rencanaIbadah)
           ..where((r) => r.id.equals(id)))
-        .getSingle();
+        .getSingleOrNull());
     await (db.update(db.rencanaIbadah)..where((r) => r.id.equals(id))).write(
       RencanaIbadahCompanion(
         terkumpulSen: Value(baris.terkumpulSen + sen),

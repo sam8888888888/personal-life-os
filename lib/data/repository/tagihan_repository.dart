@@ -350,8 +350,9 @@ class TagihanRepository {
   ///
   /// [namaBaru] boleh diisi; bawaan = nama lama + " (salinan)".
   Future<int> duplikat(int id, {String? namaBaru, DateTime? jatuhTempoBaru}) async {
-    final asal = await (db.select(db.tagihan)..where((t) => t.id.equals(id)))
-        .getSingle();
+    final asal = await barisWajibAda(
+        (db.select(db.tagihan)..where((t) => t.id.equals(id)))
+            .getSingleOrNull());
     final kini = DateTime.now();
     return db.into(db.tagihan).insert(TagihanCompanion.insert(
           uid: Value(uidBaru()),

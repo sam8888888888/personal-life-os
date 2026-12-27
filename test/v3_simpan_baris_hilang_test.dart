@@ -15,6 +15,8 @@ import 'package:personal_life_os/data/database/database.dart';
 import 'package:personal_life_os/data/database/enkripsi_basisdata.dart';
 import 'package:personal_life_os/data/repository/aksi_repository.dart';
 import 'package:personal_life_os/data/repository/kebiasaan_repository.dart';
+import 'package:personal_life_os/data/repository/pengetahuan_repository.dart';
+import 'package:personal_life_os/data/repository/rencana_ibadah_repository.dart';
 import 'package:personal_life_os/data/repository/tagihan_repository.dart';
 
 void main() {
@@ -50,6 +52,32 @@ void main() {
       () async {
     await harusRamah(
         () => AksiRepository(db).simpanTujuan(id: 999999, nama: 'Uji'));
+  });
+
+  test('lampiran catatan: pastikanUidCatatan pada id yang sudah tidak ada → pesan ramah',
+      () async {
+    await harusRamah(() => PengetahuanRepository(db).pastikanUidCatatan(999999));
+  });
+
+  test('kartu ulangan: jawabKartu pada kartu yang sudah tidak ada → pesan ramah',
+      () async {
+    await harusRamah(
+        () => PengetahuanRepository(db).jawabKartu(999999, benar: true));
+  });
+
+  test('bacaan: majukanHalaman pada bacaan yang sudah tidak ada → pesan ramah',
+      () async {
+    await harusRamah(() => PengetahuanRepository(db).majukanHalaman(999999, 3));
+  });
+
+  test('rencana ibadah: tambahDana pada rencana yang sudah tidak ada → pesan ramah',
+      () async {
+    await harusRamah(() => RencanaIbadahRepository(db).tambahDana(999999, 5000));
+  });
+
+  test('tagihan: duplikat pada tagihan yang sudah tidak ada → pesan ramah',
+      () async {
+    await harusRamah(() => TagihanRepository(db).duplikat(999999));
   });
 
   test('jalur simpan BARU tetap bekerja seperti biasa', () async {
