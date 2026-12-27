@@ -152,7 +152,9 @@ class _LabScreenState extends ConsumerState<LabScreen> {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Row(
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
                     children: <Widget>[
                       OutlinedButton.icon(
                         key: const Key('lab_tanggal'),
@@ -160,7 +162,6 @@ class _LabScreenState extends ConsumerState<LabScreen> {
                         icon: const Icon(Icons.event),
                         label: Text(fmtTanggalAman(_tanggal)),
                       ),
-                      const SizedBox(width: 8),
                       FilledButton.icon(
                         key: const Key('lab_simpan'),
                         onPressed: _simpan,

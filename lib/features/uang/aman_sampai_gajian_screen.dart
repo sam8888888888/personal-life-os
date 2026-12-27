@@ -224,9 +224,13 @@ class _AmanSampaiGajianScreenState
               margin: EdgeInsets.zero,
               child: Column(
                 children: [
-                  for (final b in h.butir)
+                  for (final (i, b) in h.butir.indexed)
                     ListTile(
-                      key: Key('gajian_butir_${b.nama}-${b.tanggal.day}'),
+                      // Pakai urutan, bukan nama+tanggal: dua tagihan bisa
+                      // bernama sama dan jatuh tempo di hari yang sama —
+                      // kunci kembar membuat Flutter melempar
+                      // "Duplicate keys found." (audit 27 Des 2026).
+                      key: Key('gajian_butir_$i'),
                       leading: Icon(b.sudahLewat
                           ? Icons.error_outline
                           : (b.langganan
