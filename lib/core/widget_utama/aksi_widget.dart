@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_router.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../kunci/penjaga_kunci.dart';
 import '../platform/kanal_widget.dart';
 import '../providers/app_providers.dart';
 
@@ -150,3 +151,15 @@ class _PenanganAksiWidgetState extends ConsumerState<PenanganAksiWidget> {
   @override
   Widget build(BuildContext context) => widget.child;
 }
+
+
+/// D3 (audit Claude 27 Des 2026): susunan penjaga aplikasi.
+///
+/// [PenanganAksiWidget] WAJIB berada DI DALAM [PenjagaKunci]: sebelumnya ia
+/// membungkus penjaga, sehingga aksi tulis dari widget layar utama (mis.
+/// "Tandai lunas") tetap dijalankan walau kunci PIN sedang menutup aplikasi —
+/// padahal pengguna belum membuka kunci. Dengan susunan ini, aksi tidak
+/// berjalan selama terkunci; setelah PIN benar, aksi yang tertinggal di intent
+/// (`aksiAwal`) dijalankan ketika penangan baru dipasang.
+Widget jagaAplikasi(Widget anak) =>
+    PenjagaKunci(child: PenanganAksiWidget(child: anak));

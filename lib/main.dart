@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'app_router.dart';
-import 'core/kunci/penjaga_kunci.dart';
 import 'core/lencana/lencana_ikon.dart';
 import 'core/notifikasi/kerja_latar.dart';
 import 'core/notifikasi/layanan_notifikasi_lokal.dart';
@@ -41,15 +40,13 @@ Future<void> main() async {
       profilLayananProvider.overrideWithValue(profilLayanan),
       profilAwalProvider.overrideWithValue(daftarProfil),
     ],
-    child: const PenanganAksiWidget(
-      child: PenjagaKunci(
-        child: PemantauLencana(
-          child: PemantauWidget(
-            child: PenjagaCadanganOtomatis(
-              child: PemantauPengingat(
-                child: MuatMataUang(
-                  child: PersonalLifeOsApp(),
-                ),
+    child: jagaAplikasi(
+      const PemantauLencana(
+        child: PemantauWidget(
+          child: PenjagaCadanganOtomatis(
+            child: PemantauPengingat(
+              child: MuatMataUang(
+                child: PersonalLifeOsApp(),
               ),
             ),
           ),
