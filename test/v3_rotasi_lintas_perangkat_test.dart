@@ -155,8 +155,12 @@ void main() {
     expect(buka.mdek, equals(mdekBaru));
 
     // 7. Data hasil putaran bisa dibuka dengan MDEK yang didapat HP2.
-    final isi = bukaPetaTersandi(buka.mdek!,
-        (rotasi.baris.first['isi'] as Map).cast<String, Object?>())!;
+    final barisPutar = rotasi.baris.first;
+    final isi = bukaPetaTersandi(
+        buka.mdek!,
+        (barisPutar['isi'] as Map).cast<String, Object?>(),
+        aad: aadBarisSinkron(
+            '${barisPutar['tabel']}', '${barisPutar['uid']}'))!;
     expect(isi['judul'], 'Listrik');
     expect(isi['nominal'], 250000);
   });

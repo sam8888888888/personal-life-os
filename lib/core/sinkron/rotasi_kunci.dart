@@ -45,16 +45,20 @@ Map<String, Object?>? putarPetaTersandi({
   required List<int> kunciLama,
   required List<int> kunciBaru,
   required Map<String, Object?> isi,
+  String? aad,
 }) {
   final tersandi = isi[kunciIsiTersandi];
   if (tersandi == null) return Map<String, Object?>.from(isi);
   if (tersandi is! String) return null;
-  if (!tersandi.startsWith(awalanTeksTersandi)) return null;
+  if (!tersandi.startsWith(awalanTeksTersandi) &&
+      !tersandi.startsWith(awalanTeksTersandiAad)) {
+    return null;
+  }
 
-  final polos = bukaPetaTersandi(kunciLama, isi);
+  final polos = bukaPetaTersandi(kunciLama, isi, aad: aad);
   if (polos == null) return null;
 
-  final dibungkus = sandikanPeta(kunciBaru, polos);
+  final dibungkus = sandikanPeta(kunciBaru, polos, aad: aad);
   return <String, Object?>{...isi, ...dibungkus};
 }
 
@@ -78,10 +82,13 @@ List<Map<String, Object?>> putarBarisTersandi({
       hasil.add(baris); // tombstone: tidak ada isi untuk diputar
       continue;
     }
+    final String? tabel = baris['tabel'] is String ? baris['tabel']! as String : null;
+    final String? uid = baris['uid'] is String ? baris['uid']! as String : null;
     final diputar = putarPetaTersandi(
       kunciLama: kunciLama,
       kunciBaru: kunciBaru,
       isi: isi.cast<String, Object?>(),
+      aad: (tabel != null && uid != null) ? aadBarisSinkron(tabel, uid) : null,
     );
     if (diputar == null) {
       hasil.add(baris); // GAGAL BUKA: isi lama dipertahankan apa adanya
@@ -113,10 +120,13 @@ HasilRotasi putarUlang({
       keluaran.add(baris);
       continue;
     }
+    final String? tabel = baris['tabel'] is String ? baris['tabel']! as String : null;
+    final String? uid = baris['uid'] is String ? baris['uid']! as String : null;
     final diputar = putarPetaTersandi(
       kunciLama: kunciLama,
       kunciBaru: kunciBaru,
       isi: isi.cast<String, Object?>(),
+      aad: (tabel != null && uid != null) ? aadBarisSinkron(tabel, uid) : null,
     );
     if (diputar == null) {
       gagal.add(penanda(baris));

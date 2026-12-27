@@ -163,12 +163,17 @@ class SinkronSemua {
   ) async {
     final String uidBaris = _teks(butir['id_lokal']) ?? '';
     if (butir['dihapus'] == true) {
+      if (!_hapusTerbukti(tabelPotonganLampiranSinkron, uidBaris, butir)) {
+        hapusDitolak++;
+        return true; // diabaikan
+      }
       await _hapusSidik(tabelPotonganLampiranSinkron, uidBaris);
       return true;
     }
     final Map<String, Object?> mentah =
         (butir['isi'] as Map?)?.cast<String, Object?>() ?? const {};
-    final Map<String, Object?>? peta = bukaLapisanIsi(mentah);
+    final Map<String, Object?>? peta = bukaLapisanIsi(mentah,
+        aad: aadBaris(tabelPotonganLampiranSinkron, uidBaris));
     if (peta == null) return false;
 
     final String? uidLampiran = _teks(peta['lampiran_uid']);
@@ -550,6 +555,7 @@ class SinkronSemua {
     int batasPerKirim = 400,
   }) async {
     barisPerluTinjau = 0; // dihitung ulang tiap sinkron
+    hapusDitolak = 0;
     final Directory sementara = await Directory.systemTemp.createTemp(
       'plo_sinkron_lampiran_',
     );
@@ -818,7 +824,8 @@ class SinkronSemua {
       if (nama == 'lampiran') {
         final Map<String, Object?> mentah =
             (butir['isi'] as Map?)?.cast<String, Object?>() ?? const {};
-        final Map<String, Object?>? peta = bukaLapisanIsi(mentah);
+        final Map<String, Object?>? peta =
+            bukaLapisanIsi(mentah, aad: aadBaris('lampiran', uid));
         if (peta == null) {
           tidakTerbuka++;
           lampiranTertunda++;
@@ -832,7 +839,8 @@ class SinkronSemua {
       if (j == null) continue;
       final Map<String, Object?> mentah =
           (butir['isi'] as Map?)?.cast<String, Object?>() ?? const {};
-      final Map<String, Object?>? isiMasuk = bukaLapisanIsi(mentah);
+      final Map<String, Object?>? isiMasuk =
+          bukaLapisanIsi(mentah, aad: aadBaris(nama, uid));
       if (isiMasuk == null) {
         // Catatan tersandi yang tidak bisa dibuka dilewati, bukan ditulis kosong.
         tidakTerbuka++;
@@ -1039,7 +1047,11 @@ class SinkronSemua {
             ? ' · $lampiranVersiLama lampiran lama tanpa isi biner dilewati'
             : '') +
         (barisPerluTinjau > 0
-            ? ' · $barisPerluTinjau baris PERLU TINJAU (tanpa penanda terenkripsi)'
+            ? ' · $barisPerluTinjau baris DITOLAK (datang tanpa sandian padahal '
+                'perangkat ini punya kunci data)'
+            : '') +
+        (hapusDitolak > 0
+            ? ' · $hapusDitolak perintah hapus DITOLAK (tanpa bukti tersandi)'
             : '');
     return HasilSinkron(
       dikirim: jumlahBerubah,
@@ -1113,8 +1125,16 @@ class SinkronSemua {
         'waktu_klien': p['waktu_klien'],
         'dihapus': p['dihapus'] == true,
         'isi': p['dihapus'] == true
-            ? const <String, dynamic>{}
-            : (kunci == null ? petaPolos : sandikanPeta(kunci, petaPolos)),
+            ? (kunci == null
+                ? const <String, dynamic>{}
+                // D5: tombstone WAJIB tersandi & terikat ke barisnya, supaya
+                // server tidak bisa memalsukan perintah hapus.
+                : sandikanPeta(kunci, const <String, Object?>{'dihapus': true},
+                    aad: aadBaris('${p['tabel']}', '${p['id_lokal']}')))
+            : (kunci == null
+                ? petaPolos
+                : sandikanPeta(kunci, petaPolos,
+                    aad: aadBaris('${p['tabel']}', '${p['id_lokal']}'))),
       });
     }
     return keluar;
@@ -1136,14 +1156,48 @@ class SinkronSemua {
   /// * Peta tersandi → dibuka dengan kunci data. `null` bila tidak bisa dibuka
   ///   (kunci belum ada di HP ini atau isinya rusak) — pemanggil WAJIB melewati
   ///   catatan itu, bukan memasangnya sebagai data kosong.
-  Map<String, Object?>? bukaLapisanIsi(Map<String, Object?> isi) {
+  Map<String, Object?>? bukaLapisanIsi(Map<String, Object?> isi,
+      {String? aad}) {
     final kunci = kunciData;
     if (!isi.containsKey(kunciIsiTersandi)) {
-      if (kunci != null) barisPerluTinjau++;
+      if (kunci != null) {
+        // D5 (audit Claude 27 Des 2026): baris TANPA sandian DITOLAK saat
+        // perangkat ini sudah punya kunci data. Dulu tetap dipakai (mode
+        // peringatan) — artinya server bisa menyuntik nilai palsu polos.
+        barisPerluTinjau++;
+        return null;
+      }
       return isi;
     }
     if (kunci == null) return null;
-    return bukaPetaTersandi(kunci, isi);
+    return bukaPetaTersandi(kunci, isi, aad: aad);
+  }
+
+  /// Konteks baris untuk AAD (D5): sandi terikat ke tabel + uid barisnya.
+  static String aadBaris(String tabel, String uid) =>
+      aadBarisSinkron(tabel, uid);
+
+  /// Jumlah perintah hapus dari luar yang DITOLAK (tanpa bukti tersandi).
+  int hapusDitolak = 0;
+
+  /// Perintah hapus hanya sah bila membawa tombstone tersandi yang terikat ke
+  /// baris ini (AAD) dan berisi `dihapus: true`. Tanpa kunci data (enkripsi
+  /// belum aktif), tidak ada yang bisa diotentikasi → perilaku lama.
+  bool _hapusTerbukti(String tabel, String uid, Map<String, dynamic> butir) {
+    final kunci = kunciData;
+    if (kunci == null) return true;
+    final mentah = (butir['isi'] as Map?)?.cast<String, Object?>();
+    if (mentah == null) return false;
+    final tersandi = mentah[kunciIsiTersandi];
+    if (tersandi is! String) return false;
+    final teks = bukaSandian(kunci, tersandi, aad: aadBaris(tabel, uid));
+    if (teks == null) return false;
+    try {
+      final dibaca = jsonDecode(teks);
+      return dibaca is Map && dibaca['dihapus'] == true;
+    } on FormatException {
+      return false;
+    }
   }
 
   /// Pastikan baris punya uid (dipakai jalur server maupun jalur berkas).
@@ -1585,6 +1639,12 @@ class SinkronSemua {
     Map<String, Object?>? isiTerbuka,
   }) async {
     if (butir['dihapus'] == true) {
+      // D5: perintah hapus dari luar wajib terbukti (tombstone tersandi).
+      // Impor berkas pilihan pengguna sendiri tidak diperiksa.
+      if (!dariBerkas && !_hapusTerbukti(j.nama, uid, butir)) {
+        hapusDitolak++;
+        return true; // diabaikan: tidak menghapus apa pun
+      }
       await db.customStatement(
         'DELETE FROM ${j.nama} WHERE ${j.kolomUid.$name} = ?',
         [uid],

@@ -353,9 +353,11 @@ void main() {
 
       for (final b in putar.baris) {
         final isi = (b['isi']! as Map).cast<String, Object?>();
-        expect(bukaPetaTersandi(mdekBaru!, isi), isNotNull,
+        // D5: sandi hasil putaran terikat ke barisnya (AAD = tabel|uid).
+        final aad = aadBarisSinkron('${b['tabel']}', '${b['uid']}');
+        expect(bukaPetaTersandi(mdekBaru!, isi, aad: aad), isNotNull,
             reason: 'MDEK baru harus bisa membuka baris yang sudah diputar');
-        expect(bukaPetaTersandi(mdekLama, isi), isNull,
+        expect(bukaPetaTersandi(mdekLama, isi, aad: aad), isNull,
             reason: 'MDEK lama TIDAK boleh bisa membuka baris baru');
       }
       expect(bukaPetaTersandi(mdekLama, (baris.first['isi']! as Map).cast<String, Object?>()),
@@ -416,7 +418,11 @@ void main() {
           reason: 'isi lama dipertahankan apa adanya');
 
       final isiBaik = (hasil.baris.first['isi']! as Map).cast<String, Object?>();
-      expect(bukaPetaTersandi(mdekBaru, isiBaik), isNotNull);
+      final barisBaik = hasil.baris.first;
+      expect(
+          bukaPetaTersandi(mdekBaru, isiBaik,
+              aad: aadBarisSinkron('${barisBaik['tabel']}', '${barisBaik['uid']}')),
+          isNotNull);
     });
 
     test('tombstone & baris tanpa isi dilewatkan tanpa diubah', () {

@@ -32,11 +32,21 @@ import '../kunci/pbkdf2.dart';
 /// Penanda isi catatan yang tersandi (kunci di dalam peta `isi`).
 const String kunciIsiTersandi = 'terenkripsi';
 
+/// Konteks baris untuk AAD: sandi terikat ke tabel + uid barisnya (D5).
+String aadBarisSinkron(String tabel, String uid) => 'plo|$tabel|$uid';
+
 /// Penanda versi amplop kunci data.
 const String awalanAmplopKunci = 'plok1:';
 
 /// Penanda versi teks tersandi.
 const String awalanTeksTersandi = 'plo1:';
+
+/// Penanda teks tersandi yang DIKATKAN ke barisnya (AAD = tabel|uid).
+///
+/// D5 (audit Claude 27 Des 2026): tanpa ikatan ini, sandi satu baris bisa
+/// dipindahkan server ke baris lain dan tetap terbuka. `plo2:` membawa AAD
+/// sehingga pemindahan itu gagal saat dibuka.
+const String awalanTeksTersandiAad = 'plo2:';
 
 /// Putaran PBKDF2 untuk membungkus kunci data (selaras OWASP 2023 untuk
 /// PBKDF2-HMAC-SHA256 — sama seperti PIN aplikasi).
@@ -68,7 +78,8 @@ List<int> _garamAcak() =>
     List<int>.generate(_panjangGaram, (_) => _acak.nextInt(256));
 
 /// AES-256-GCM. `null` bila kunci/tag tidak cocok atau data rusak.
-Uint8List? _gcm(List<int> kunci, List<int> nonce, List<int> masukan, {required bool enkripsi}) {
+Uint8List? _gcm(List<int> kunci, List<int> nonce, List<int> masukan,
+    {required bool enkripsi, List<int> aad = const <int>[]}) {
   try {
     final cipher = GCMBlockCipher(AESEngine())
       ..init(
@@ -77,7 +88,7 @@ Uint8List? _gcm(List<int> kunci, List<int> nonce, List<int> masukan, {required b
           KeyParameter(Uint8List.fromList(kunci)),
           128,
           Uint8List.fromList(nonce),
-          Uint8List(0),
+          Uint8List.fromList(aad),
         ),
       );
     return cipher.process(Uint8List.fromList(masukan));
@@ -89,28 +100,50 @@ Uint8List? _gcm(List<int> kunci, List<int> nonce, List<int> masukan, {required b
 }
 
 /// Sandikan satu teks: `plo1:` + base64(nonce ‖ ciphertext ‖ tag).
-String sandikan(List<int> kunci, String teks) {
+///
+/// Bila [aad] diisi, hasilnya memakai penanda `plo2:` dan sandinya terikat ke
+/// konteks itu (mis. nama tabel + uid barisnya).
+String sandikan(List<int> kunci, String teks, {String? aad}) {
   final nonce = _nonceAcak();
-  final keluaran = _gcm(kunci, nonce, utf8.encode(teks), enkripsi: true);
+  final keluaran = _gcm(
+    kunci,
+    nonce,
+    utf8.encode(teks),
+    enkripsi: true,
+    aad: aad == null ? const <int>[] : utf8.encode(aad),
+  );
   if (keluaran == null) {
     throw StateError('Gagal menyandikan data.');
   }
-  return '$awalanTeksTersandi${base64Encode(<int>[...nonce, ...keluaran])}';
+  final awalan = aad == null ? awalanTeksTersandi : awalanTeksTersandiAad;
+  return '$awalan${base64Encode(<int>[...nonce, ...keluaran])}';
 }
 
 /// Buka teks tersandi. `null` = bukan bentuk tersandi, kunci salah, atau rusak.
-String? bukaSandian(List<int> kunci, String teks) {
-  if (!teks.startsWith(awalanTeksTersandi)) return null;
+///
+/// Teks ber-`plo2:` HANYA bisa dibuka bila [aad] yang sama diberikan — jadi
+/// sandi satu baris tidak bisa dipindahkan ke baris lain. Teks `plo1:` (data
+/// lama sebelum D5) masih dibuka tanpa AAD supaya data lama tidak hilang.
+String? bukaSandian(List<int> kunci, String teks, {String? aad}) {
+  final bool berAad = teks.startsWith(awalanTeksTersandiAad);
+  final String awalan = berAad ? awalanTeksTersandiAad : awalanTeksTersandi;
+  if (!teks.startsWith(awalan)) return null;
   List<int> mentah;
   try {
-    mentah = base64Decode(teks.substring(awalanTeksTersandi.length));
+    mentah = base64Decode(teks.substring(awalan.length));
   } on FormatException {
     return null;
   }
   if (mentah.length <= _panjangNonce + _panjangTag) return null;
   final nonce = mentah.sublist(0, _panjangNonce);
   final isi = mentah.sublist(_panjangNonce);
-  final keluaran = _gcm(kunci, nonce, isi, enkripsi: false);
+  final keluaran = _gcm(
+    kunci,
+    nonce,
+    isi,
+    enkripsi: false,
+    aad: (berAad && aad != null) ? utf8.encode(aad) : const <int>[],
+  );
   if (keluaran == null) return null;
   try {
     return utf8.decode(keluaran);
@@ -185,9 +218,10 @@ List<int>? bukaBungkusKunci(String amplop, String sandi) {
 
 /// Sandikan peta isi catatan. Bentuk yang dikirim ke server:
 /// `{'terenkripsi': 'plo1:...'}` — server tidak pernah melihat isinya.
-Map<String, dynamic> sandikanPeta(List<int> kunci, Map<String, Object?> peta) =>
+Map<String, dynamic> sandikanPeta(List<int> kunci, Map<String, Object?> peta,
+        {String? aad}) =>
     <String, dynamic>{
-      kunciIsiTersandi: sandikan(kunci, jsonEncode(peta)),
+      kunciIsiTersandi: sandikan(kunci, jsonEncode(peta), aad: aad),
     };
 
 /// Buka peta isi catatan.
@@ -196,11 +230,12 @@ Map<String, dynamic> sandikanPeta(List<int> kunci, Map<String, Object?> peta) =>
 ///   dikembalikan apa adanya supaya data lama tidak hilang.
 /// * Peta bertanda tetapi gagal dibuka → `null` (pemanggil harus MELEWATI
 ///   catatan itu, bukan memasang data kosong).
-Map<String, Object?>? bukaPetaTersandi(List<int> kunci, Map<String, Object?> isi) {
+Map<String, Object?>? bukaPetaTersandi(List<int> kunci, Map<String, Object?> isi,
+    {String? aad}) {
   final tersandi = isi[kunciIsiTersandi];
   if (tersandi == null) return isi;
   if (tersandi is! String) return null;
-  final teks = bukaSandian(kunci, tersandi);
+  final teks = bukaSandian(kunci, tersandi, aad: aad);
   if (teks == null) return null;
   try {
     final dibaca = jsonDecode(teks);
