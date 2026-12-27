@@ -79,6 +79,19 @@ Future<void> _muatFont(String nama, List<String> berkas) async {
   await loader.load();
 }
 
+/// Muat huruf desain baru dari folder proyek (`assets/fonts/`) supaya gambar
+/// golden memakai Fraunces & Plus Jakarta Sans asli, bukan kotak-kotak.
+Future<void> _muatFontProyek(String nama, List<String> berkas) async {
+  final loader = FontLoader(nama);
+  for (final b in berkas) {
+    final File f = File('assets/fonts/$b');
+    if (!f.existsSync()) continue;
+    final data = f.readAsBytesSync();
+    loader.addFont(Future.value(ByteData.view(data.buffer)));
+  }
+  await loader.load();
+}
+
 /// Uji ini butuh font asli dari Flutter SDK; dilewati bila tidak tersedia
 /// (mis. di mesin lain) agar rangkaian uji biasa tetap hijau.
 final bool _fontTersedia =
@@ -100,6 +113,16 @@ void main() {
       'Roboto-Black.ttf',
     ]);
     await _muatFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
+    // Huruf desain baru (panduan 27 Des 2026).
+    await _muatFontProyek('Fraunces', [
+      'Fraunces9pt-SemiBold.ttf',
+      'Fraunces9pt-Bold.ttf',
+    ]);
+    await _muatFontProyek('PlusJakartaSans', [
+      'PlusJakartaSans-Medium.ttf',
+      'PlusJakartaSans-SemiBold.ttf',
+      'PlusJakartaSans-Bold.ttf',
+    ]);
   });
 
   setUp(() async {
