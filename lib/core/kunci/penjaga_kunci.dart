@@ -292,7 +292,14 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    // D6 (audit Claude 27 Des 2026): tombol Kembali tidak boleh melewati
+    // layar kunci. Tanpa PopScope, Kembali bisa menutup layar kunci.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        // Sengaja tidak melakukan apa pun: tetap di layar kunci.
+      },
+      child: Scaffold(
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -414,6 +421,6 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

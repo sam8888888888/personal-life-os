@@ -67,12 +67,27 @@ class MainActivity : FlutterActivity() {
 
         /// Penanda bahwa niat datang dari pintasan milik aplikasi ini.
         private const val EXTRA_DARURAT = "plo_darurat"
+
+        /// D6 (audit Claude 27 Des 2026): token rahasia per pemasangan yang
+        /// WAJIB ada pada niat kartu darurat. Tanpa ini, aplikasi lain bisa
+        /// memicu tampilan di atas layar kunci (penanda `plo_darurat` saja
+        /// bisa ditiru — komponen niat pun bisa ditulis aplikasi mana pun).
+        private const val EXTRA_DARURAT_TOKEN = "plo_darurat_token"
     }
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
+        // D4 (audit Claude 27 Des 2026): FLAG_SECURE mencegah tangkapan layar,
+        // rekaman layar, dan pratinjau di daftar aplikasi terbaru memotret isi
+        // aplikasi (data tagihan, kesehatan, dokumen keluarga).
+        window.setFlags(
+            android.view.WindowManager.LayoutParams.FLAG_SECURE,
+            android.view.WindowManager.LayoutParams.FLAG_SECURE
+        )
         // FR-117: pintasan kartu darurat boleh tampil tanpa membuka kunci.
         tampilkanDiAtasKunci(intent)
+        // D6: pintasan kartu darurat DINAMIS (membawa token rahasia).
+        pasangPintasanDarurat()
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -241,10 +256,43 @@ class MainActivity : FlutterActivity() {
     private fun tampilkanDiAtasKunci(intent: Intent?) {
         val darurat = intent != null &&
             intent.getStringExtra(EXTRA_DARURAT) == "1" &&
+            intent.getStringExtra(EXTRA_DARURAT_TOKEN) == tokenDarurat() &&
             intent.component?.packageName == packageName &&
             ruteDari(intent) == RUTE_KARTU_DARURAT
         setShowWhenLocked(darurat)
         setTurnScreenOn(darurat)
+    }
+
+    /// Token rahasia per pemasangan (tidak bisa ditebak aplikasi lain).
+    private fun tokenDarurat(): String {
+        val prefs = getSharedPreferences("lifeos_darurat", MODE_PRIVATE)
+        var t = prefs.getString("token", null)
+        if (t == null) {
+            t = java.util.UUID.randomUUID().toString()
+            prefs.edit().putString("token", t).apply()
+        }
+        return t
+    }
+
+    /// D6: pintasan kartu darurat dibuat DINAMIS supaya membawa token rahasia
+    /// (pintasan statis di shortcuts.xml tidak bisa membawa nilai per pemasangan).
+    private fun pasangPintasanDarurat() {
+        if (android.os.Build.VERSION.SDK_INT < 25) return
+        val sm = getSystemService(android.content.pm.ShortcutManager::class.java) ?: return
+        val niat = Intent(this, MainActivity::class.java).apply {
+            action = Intent.ACTION_VIEW
+            putExtra("rute", RUTE_KARTU_DARURAT)
+            putExtra(EXTRA_DARURAT, "1")
+            putExtra(EXTRA_DARURAT_TOKEN, tokenDarurat())
+        }
+        val info = android.content.pm.ShortcutInfo.Builder(this, "kartu_darurat")
+            .setShortLabel(getString(R.string.aksi_darurat_pendek))
+            .setLongLabel(getString(R.string.aksi_darurat_panjang))
+            .setIcon(android.graphics.drawable.Icon.createWithResource(
+                this, R.mipmap.ic_launcher))
+            .setIntent(niat)
+            .build()
+        sm.dynamicShortcuts = sm.dynamicShortcuts.filter { it.id != "kartu_darurat" } + info
     }
 
     /// Rute yang diminta niat — `null` bila kosong ATAU tidak ada di daftar
