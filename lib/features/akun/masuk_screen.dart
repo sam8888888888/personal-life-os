@@ -99,6 +99,9 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
             ),
           );
         }
+        if (hasil.status == StatusKunci.siap) {
+          await kunciG3.samakanKunciSinkron(ref.read(kunciSinkronProvider));
+        }
         if (hasil.status == StatusKunci.pulihGagal) {
           catatan += ' Catatan: ${hasil.pesan ?? 'kode pulih tidak cocok.'}';
         }

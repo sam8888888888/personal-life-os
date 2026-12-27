@@ -17,6 +17,7 @@ import '../akun/klien_akun.dart';
 import '../platform/brankas_rahasia.dart';
 import 'enkripsi_perangkat.dart';
 import 'enkripsi_sinkron.dart' show kunciDataBaru;
+import 'kunci_sinkron.dart';
 import 'pembungkus_perangkat.dart';
 import 'rotasi_kunci.dart';
 
@@ -95,6 +96,26 @@ class KunciGelombang3 {
   /// Kunci data lama yang masih tersimpan (kalau ada) — untuk penyelamatan.
   Future<List<int>?> mdekLamaTersimpan() => _baca(namaRahasiaMdekLama(email));
 
+  /// Nomor putaran (epoch) kunci yang dipegang HP ini.
+  static String namaRahasiaEpoch(String email) =>
+      'sinkron.mdek.epoch.${email.trim().toLowerCase()}';
+
+  /// Belum tercatat = 1 (belum pernah diputar).
+  Future<int> epochTersimpan() async =>
+      int.tryParse(await rahasia.baca(namaRahasiaEpoch(email)) ?? '') ?? 1;
+
+  Future<void> _simpanEpoch(int epoch) =>
+      rahasia.simpan(namaRahasiaEpoch(email), '$epoch');
+
+  static int _epochTertinggi(List<Map<String, dynamic>> daftar) {
+    var tertinggi = 0;
+    for (final a in daftar) {
+      final e = a['epoch'];
+      if (e is int && e > tertinggi) tertinggi = e;
+    }
+    return tertinggi;
+  }
+
   Future<List<int>?> _baca(String nama) async {
     final teks = await rahasia.baca(nama);
     if (teks == null || teks.isEmpty) return null;
@@ -165,7 +186,7 @@ class KunciGelombang3 {
   ///
   /// Amplop yang tidak bisa dibuka TIDAK menggagalkan kandidat lain — jadi
   /// amplop rusak (mis. ditulis pihak lain) tidak bisa mengunci pengguna.
-  Future<List<int>?> _bukaAmplopMilikSaya(
+  Future<({List<int> mdek, int epoch})?> _bukaAmplopMilikSaya(
       List<Map<String, dynamic>> daftar, List<int> kunciHp) async {
     final kandidat = daftar
         .where((a) =>
@@ -178,7 +199,8 @@ class KunciGelombang3 {
     for (final a in kandidat) {
       final amplop = a['amplop'] as String;
       final langsung = bukaBungkusMdek(amplop: amplop, kunci: kunciHp);
-      if (langsung != null) return langsung;
+      final epoch = (a['epoch'] as int?) ?? 1;
+      if (langsung != null) return (mdek: langsung, epoch: epoch);
       final nonce = a['nonce'];
       if (nonce is! String || nonce.isEmpty) continue;
       final pengirim = kunciPublikDariTeks(nonce);
@@ -188,7 +210,7 @@ class KunciGelombang3 {
       if (kunci == null) continue;
       final viaEcdh = bukaBungkusMdek(amplop: amplop, kunci: kunci);
       bersihkanKunci(kunci); // jangan tinggalkan kunci turunan di memori
-      if (viaEcdh != null) return viaEcdh;
+      if (viaEcdh != null) return (mdek: viaEcdh, epoch: epoch);
     }
     return null;
   }
@@ -256,6 +278,12 @@ class KunciGelombang3 {
   Future<HasilKunci> siapkan({required String token}) async {
     final tersimpan = await mdekTersimpan();
     if (tersimpan != null) {
+      try {
+        final segar = await segarkan(token: token);
+        if (segar != null) return segar;
+      } catch (_) {
+        // Tanpa jaringan: pakai kunci tersimpan. Sinkron memeriksa ulang.
+      }
       return HasilKunci(status: StatusKunci.siap, mdek: tersimpan);
     }
 
@@ -268,9 +296,12 @@ class KunciGelombang3 {
     // 1. Amplop perangkat ini ada → buka (kunci Keystore sendiri, atau hasil
     //    ECDH kalau amplopnya dibungkus perangkat lain saat rotasi).
     final mdekMilikSaya = await _bukaAmplopMilikSaya(daftar, kunciHp);
-    if (mdekMilikSaya != null) {
-      await _simpanMdek(mdekMilikSaya);
-      return HasilKunci(status: StatusKunci.siap, mdek: mdekMilikSaya);
+    // Amplop yang lebih lama dari putaran terbaru tidak dipakai.
+    if (mdekMilikSaya != null &&
+        mdekMilikSaya.epoch >= _epochTertinggi(daftar)) {
+      await _simpanMdek(mdekMilikSaya.mdek);
+      await _simpanEpoch(mdekMilikSaya.epoch);
+      return HasilKunci(status: StatusKunci.siap, mdek: mdekMilikSaya.mdek);
     }
     final adaAmplopMilikSaya = daftar.any((a) =>
         a['perangkat_uid'] == deviceUid &&
@@ -331,6 +362,65 @@ class KunciGelombang3 {
     );
   }
 
+  /// Periksa apakah kunci sudah diputar dari HP lain, lalu ambil yang baru.
+  ///
+  /// `null` = tidak ada yang perlu dilakukan (belum ada kunci dan belum pernah
+  /// diputar, atau server belum punya layanan amplop).
+  Future<HasilKunci?> segarkan({required String token}) async {
+    final List<Map<String, dynamic>> daftar;
+    try {
+      daftar = await klien.ambilAmplopMdek(token: token);
+    } on AkunGagal catch (e) {
+      if (e.kode == 404) return null;
+      rethrow;
+    }
+    const perluKode = HasilKunci(
+      status: StatusKunci.perluKodePulih,
+      pesan: 'Kunci data sudah diputar dari HP lain. Keluar lalu Masuk lagi, '
+          'kemudian masukkan kode pulih.',
+    );
+    final tertinggi = _epochTertinggi(daftar);
+    final tersimpan = await mdekTersimpan();
+    if (tersimpan == null) return tertinggi > 1 ? perluKode : null;
+
+    // HP yang masuk sebelum ada pembungkus kunci ikut didaftarkan di sini.
+    await daftarkanPembungkus(token);
+    if (tertinggi <= await epochTersimpan()) {
+      return HasilKunci(status: StatusKunci.siap, mdek: tersimpan);
+    }
+    final baru = await _bukaAmplopMilikSaya(daftar, await kunciPerangkat());
+    if (baru == null || baru.epoch < tertinggi) return perluKode;
+    await rahasia.simpan(namaRahasiaMdekLama(email), _keBase64(tersimpan));
+    await _simpanMdek(baru.mdek);
+    await _simpanEpoch(baru.epoch);
+    return HasilKunci(status: StatusKunci.siap, mdek: baru.mdek);
+  }
+
+  /// Kunci yang WAJIB dipakai mesin sinkron saat ini.
+  ///
+  /// Sebelum pernah diputar: kunci sinkron lama. Sesudah diputar: MDEK terbaru,
+  /// yang sekaligus disalin ke tempat kunci sinkron.
+  Future<List<int>?> kunciDataSinkron({
+    required KunciSinkron sinkron,
+    required String token,
+  }) async {
+    final segar = await segarkan(token: token);
+    if (segar != null && segar.status != StatusKunci.siap) {
+      throw AkunGagal(segar.pesan!);
+    }
+    return samakanKunciSinkron(sinkron);
+  }
+
+  /// Salin MDEK hasil putaran ke kunci sinkron (tanpa jaringan).
+  Future<List<int>?> samakanKunciSinkron(KunciSinkron sinkron) async {
+    final mdek = await mdekTersimpan();
+    if (mdek == null || await epochTersimpan() <= 1) {
+      return sinkron.kunciTersimpan(email);
+    }
+    await sinkron.simpanKunci(email, mdek);
+    return mdek;
+  }
+
   /// Pulihkan data di HP baru memakai kode pulih.
   Future<HasilKunci> pulihkanDenganKode({
     required String token,
@@ -378,11 +468,12 @@ class KunciGelombang3 {
     // berikutnya bisa membungkus ulang tanpa meminta kode lagi.
     await rahasia.simpan(namaRahasiaPulih(email), _keBase64(kunciPulih));
     final kunciHp = await kunciPerangkat();
+    final epoch = (amplopPulih['epoch'] as int?) ?? 1;
     await klien.simpanAmplopMdek(
       token: token,
       uid: 'amplop-perangkat-$deviceUid',
       jenis: _jenisPerangkat,
-      epoch: 1,
+      epoch: epoch,
       perangkatUid: deviceUid,
       kdf: _kdfTanpaTurunan,
       algo: 'AES-256-GCM',
@@ -390,6 +481,7 @@ class KunciGelombang3 {
       amplop: bungkusMdek(mdek: mdek, kunci: kunciHp),
     );
     await _simpanMdek(mdek);
+    await _simpanEpoch(epoch);
     // Perangkat ini sekarang punya kunci pembungkus sendiri → rotasi berikutnya
     // bisa melayaninya tanpa kode pulih (Poin 1, 10 Okt 2026).
     await daftarkanPembungkus(token);
@@ -446,6 +538,7 @@ class KunciGelombang3 {
     );
     await rahasia.simpan(namaRahasiaMdekLama(email), _keBase64(mdekLama));
     await _simpanMdek(mdekBaru);
+    await _simpanEpoch(epoch);
 
     // Poin 1 (keputusan Anda 10 Okt 2026): layani perangkat LAIN yang masih
     // terdaftar supaya mereka tidak dipaksa memakai kode pulih. Kegagalan per

@@ -117,6 +117,18 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
     final uidIni = await _uidBawaan();
     final kunci = ref.read(kunciGelombang3Provider)(sesi.email, uidIni);
 
+    // Samakan dulu isi HP ini dengan server. Kalau tidak, catatan dari HP lain
+    // yang belum sampai ke sini tertinggal tersandi dengan kunci lama.
+    final kunciSinkron = ref.read(kunciSinkronProvider);
+    final sinkron = ref.read(sinkronSemuaProvider);
+    final kunciKini = await kunci.kunciDataSinkron(
+        sinkron: kunciSinkron, token: sesi.token);
+    if (kunciKini == null) {
+      throw StateError('Kunci data belum siap. Keluar lalu Masuk lagi.');
+    }
+    sinkron.pakaiKunci(kunciKini);
+    await sinkron.jalan(token: sesi.token);
+
     // `baris: const []` — isi lokal tidak perlu diputar di sini: di HP isi
     // disimpan polos (dilindungi penyandian basis data) dan disandikan saat
     // MENGIRIM. Karena itu langkah wajibnya adalah putar kunci lalu kirim ulang.
@@ -126,17 +138,8 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
       baris: const [],
     );
 
-    // PENTING (temuan 10 Okt 2026): kunci yang dipakai mesin sinkron
-    // (`sinkron.kunci.<email>`) BERBEDA dari MDEK gelombang 3
-    // (`sinkron.mdek.utama.<email>`). Tanpa langkah ini, rotasi tidak akan
-    // berpengaruh pada isi yang dikirim — baris tetap tersandi kunci lama
-    // padahal amplop sudah menyiarkan epoch baru.
-    final mdekBaru = await kunci.mdekTersimpan();
-    final sinkron = ref.read(sinkronSemuaProvider);
-    if (mdekBaru != null) {
-      await ref.read(kunciSinkronProvider).simpanKunci(sesi.email, mdekBaru);
-      sinkron.pakaiKunci(mdekBaru);
-    }
+    // Mesin sinkron harus memakai kunci yang baru diputar.
+    sinkron.pakaiKunci(await kunci.samakanKunciSinkron(kunciSinkron));
 
     // Kirim ulang SEMUA isi dengan kunci baru.
     await sinkron.lupakanSidikSemua();
@@ -163,7 +166,8 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
           'Perangkat: $nama\n\n'
           'Setelah dicabut: HP itu tidak bisa masuk lagi, dan kunci data '
           'diputar supaya HP itu tidak bisa membuka data baru. '
-          'HP lain tetap bisa membuka data seperti biasa.',
+          'HP lain tetap bisa membuka data seperti biasa. '
+          'Pastikan semua HP sudah memakai aplikasi versi terbaru.',
         ),
         actions: [
           TextButton(

@@ -202,9 +202,14 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
       // yang disiapkan saat masuk. Tanpa kunci → jangan sinkron (kalau tidak,
       // data akan naik dalam bentuk polos).
       final sesi = await repo.sesiTersimpan();
+      // Kunci diperiksa dulu: bisa saja sudah diputar dari HP lain.
       final kunci = sesi == null
           ? null
-          : await ref.read(kunciSinkronProvider).kunciTersimpan(sesi.email);
+          : await ref
+              .read(kunciGelombang3Provider)(
+                  sesi.email, await ref.read(identitasPerangkatProvider).uid())
+              .kunciDataSinkron(
+                  sinkron: ref.read(kunciSinkronProvider), token: token);
       if (kunci == null) {
         setState(() => _hasilSinkron =
             'Masuk sekali lagi (layar Akun → Keluar, lalu Masuk) supaya '
