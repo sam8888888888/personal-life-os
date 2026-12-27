@@ -373,7 +373,7 @@ class KepalaLayar extends StatelessWidget {
                             ],
                           ),
                         ),
-                        if (tombolKanan != null) tombolKanan!,
+                        ?tombolKanan,
                       ],
                     ),
                     const SizedBox(height: 12),
