@@ -95,6 +95,15 @@ class _PotonganLampiranMasuk {
   final int revisi;
 }
 
+class _BarisMasuk {
+  const _BarisMasuk(this.jalur, this.uid, this.butir, this.isi);
+
+  final JalurSinkron jalur;
+  final String uid;
+  final Map<String, dynamic> butir;
+  final Map<String, Object?> isi;
+}
+
 class _PersiapanImporLampiran {
   final Map<String, Map<String, Object?>> sidikMetadata =
       <String, Map<String, Object?>>{};
@@ -798,6 +807,9 @@ class SinkronSemua {
     final Map<String, Map<String, dynamic>> metadataLampiran =
         <String, Map<String, dynamic>>{};
     final Set<String> sudah = <String>{};
+    // Baris anak bisa datang lebih dulu daripada induknya (induk diubah
+    // belakangan → nomor revisinya lebih besar). Kumpulkan dulu, terapkan sesudahnya.
+    final List<_BarisMasuk> antre = <_BarisMasuk>[];
     for (final Map<String, dynamic> butir in tarikan) {
       final String? nama = _teks(butir['tabel']);
       final String? uid = _teks(butir['id_lokal']);
@@ -827,8 +839,10 @@ class SinkronSemua {
         continue;
       }
       if (j.saring != null && !j.saring!(isiMasuk)) continue;
-      if (await _terapkan(j, uid, butir, isiTerbuka: isiMasuk)) diterapkan++;
+      antre.add(_BarisMasuk(j, uid, butir, isiMasuk));
     }
+    final int barisTertunda = await _terapkanAntrean(antre);
+    diterapkan += antre.length - barisTertunda;
 
     for (final MapEntry<String, Map<String, dynamic>> e
         in metadataLampiran.entries) {
@@ -992,19 +1006,29 @@ class SinkronSemua {
       diterapkan++;
     }
 
-    // Bila server belum memiliki semua potongan, pertahankan kursor sebelumnya
-    // agar sinkron berikutnya mengambil ulang data parsial tersebut.
-    final int revisiDisimpan = lampiranTertunda > 0 ? sejak : revisi;
+    // Pasang kaitan opsional yang induknya turun pada sinkron ini.
+    await _pulihkanTautan();
+
+    // Kursor hanya maju bila SEMUA yang ditarik sudah terpasang. Kalau ada yang
+    // tertahan (induk belum ada, tidak bisa dibuka, potongan belum lengkap),
+    // sinkron berikutnya harus mengambilnya lagi.
+    final bool adaTertunda =
+        lampiranTertunda > 0 || barisTertunda > 0 || tidakTerbuka > 0;
+    final int revisiDisimpan = adaTertunda ? sejak : revisi;
     await pengaturan.simpan(kunciRevisi, '$revisiDisimpan');
     await pengaturan.simpan(kunciTerakhir, DateTime.now().toIso8601String());
 
     final pesan =
-        (jumlahBerubah == 0 && diterapkan == 0 && tidakTerbuka == 0
+        (jumlahBerubah == 0 && diterapkan == 0 && tidakTerbuka == 0 &&
+                barisTertunda == 0
             ? 'Sudah sama di semua HP.'
             : 'Dikirim $jumlahBerubah · diterima server $diterima · dipasang '
                   'di HP ini $diterapkan'
                   '${konflik > 0 ? ' · $konflik bentrok (versi lama disimpan di server)' : ''}'
                   '${tidakTerbuka > 0 ? ' · $tidakTerbuka catatan tersandi tidak bisa dibuka' : ''}') +
+        (barisTertunda > 0
+            ? ' · $barisTertunda catatan menunggu data induknya'
+            : '') +
         (lampiranBelumSiap > 0
             ? ' · $lampiranBelumSiap lampiran lokal belum bisa dienkripsi/dibaca'
             : '') +
@@ -1023,6 +1047,31 @@ class SinkronSemua {
       konflik: konflik,
       pesan: pesan,
     );
+  }
+
+  /// Terapkan antrean; baris yang menunggu induk diulang selama masih ada
+  /// kemajuan. Mengembalikan jumlah baris yang tetap tertahan.
+  Future<int> _terapkanAntrean(
+    List<_BarisMasuk> antre, {
+    bool dariBerkas = false,
+  }) async {
+    var sisa = antre;
+    while (sisa.isNotEmpty) {
+      final List<_BarisMasuk> tertahan = <_BarisMasuk>[];
+      for (final _BarisMasuk b in sisa) {
+        final bool ok = await _terapkan(
+          b.jalur,
+          b.uid,
+          b.butir,
+          dariBerkas: dariBerkas,
+          isiTerbuka: b.isi,
+        );
+        if (!ok) tertahan.add(b);
+      }
+      if (tertahan.length == sisa.length) break;
+      sisa = tertahan;
+    }
+    return sisa.length;
   }
 
   /// Isi yang benar-benar dikirim ke server.
@@ -1288,7 +1337,7 @@ class SinkronSemua {
     late final int masuk;
     try {
       masuk = await db.transaction(() async {
-        var jumlahMasuk = 0;
+        final List<_BarisMasuk> antre = <_BarisMasuk>[];
         for (final dynamic b in butirMasuk) {
           if (b is! Map) {
             throw const FormatException('Baris berkas sinkron tidak sah.');
@@ -1307,18 +1356,11 @@ class SinkronSemua {
               (butir['isi'] as Map?)?.cast<String, Object?>() ?? const {};
           if (j.saring != null && !j.saring!(isiMasuk)) continue;
           butir['dihapus'] = butir['dihapus'] == true;
-          if (await _terapkan(
-            j,
-            uid,
-            butir,
-            dariBerkas: true,
-            isiTerbuka: isiMasuk,
-          )) {
-            jumlahMasuk++;
-          }
+          antre.add(_BarisMasuk(j, uid, butir, isiMasuk));
         }
+        final int tertunda = await _terapkanAntrean(antre, dariBerkas: true);
         await _pulihkanTautan();
-        return jumlahMasuk;
+        return antre.length - tertunda;
       });
     } catch (_) {
       for (final File file in siap.berkasBaru) {
