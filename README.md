@@ -1,64 +1,95 @@
 # Personal Life OS
 
-Asisten kehidupan pribadi (Android, Flutter): pengingat tagihan, keuangan, agendaris,
-vault dokumen, dan rutinitas. Dikembangkan bertahap (fase F0–F8).
+Aplikasi Android (Flutter) — pencatat tagihan, keuangan, aset, kesehatan, ibadah, dokumen,
+dan rutinitas keluarga. **Offline-first**: seluruh data tinggal di perangkat dalam SQLite
+terenkripsi; sinkron antar-perangkat memakai isi tersandi (AES-256-GCM) sehingga server
+tidak pernah bisa membaca catatan pengguna.
 
-- **PRD:** `/workspace/prd-pengingat-tagihan/PRD_PERSONAL_LIFE_OS.md`
-- **Laporan fase:** `/workspace/prd-pengingat-tagihan/LAPORAN_F*.md`
+- Versi rilis terakhir: **1.16.6 (build 32)** — `versionCode 32`
+- Paket: `com.personallifeos.personal_life_os`
+- PRD: `docs/PRD_PERSONAL_LIFE_OS_MASTER_v3.1.md` · status fitur: `docs/STATUS_FITUR.md`
+- Sinkron: `docs/SINKRON_SERVER.md`
 
-## Status saat ini
-| Fase | Isi | Status |
-|---|---|---|
-| F1 | Fondasi: skema DB, CRUD + rollover, uji unit | ✅ selesai |
-| F2 | UI inti: dasbor uang tersisa, daftar tagihan, form, kalender, pengaturan, tema, i18n id-ID | ✅ selesai (51 uji lulus) |
-| F3 | Pengingat: notifikasi H-x (lead kustom), aksi dari notifikasi, kanal Tagihan/Terlambat/Ringkasan, Workmanager 6 jam, panduan izin per merek, layar "Pengingat & izin" | ✅ selesai (79 uji lulus) — menunggu uji di HP Bapak |
+## Keadaan kode (27 Des 2026)
 
-## Menjalankan
+| Pemeriksaan | Hasil |
+|---|---|
+| Layar (`lib/features/**/*_screen.dart`) | 139 berkas, **131 rute** unik |
+| Rute dijelajah otomatis (DB kosong + berisi contoh) | **131/131 ok** |
+| Butir PRD (152) | 150 selesai · 1 sebagian (FR-59) · 1 belum (FR-39) |
+| Skema basis data | **v23** — 90 tabel |
+| Jalur sinkron (`JalurSinkron`) | **83** (77 + 6 yang ditutup di v1.16.6) |
+| Suite uji | **1585 lulus · 1 dilewati · 0 gagal** |
+| `flutter analyze lib test` | No issues found |
+| APK rilis | 135.060.074 byte, ditandatangani keystore rilis |
+
+Alat audit yang ikut di repo:
+
 ```bash
-# Siapkan lingkungan (bekas proyek mycampus)
-export PATH=/workspace/tools/flutter/bin:/workspace/tools/flutter/bin/cache/dart-sdk/bin:/workspace/jdk-17.0.20.1+1/bin:$PATH
-export JAVA_HOME=/workspace/jdk-17.0.20.1+1
-export ANDROID_HOME=/workspace/android-sdk
-export ANDROID_SDK_ROOT=/workspace/android-sdk
-
-flutter pub get
-flutter analyze          # harus: No issues found
-flutter test             # harus: All tests passed (80 uji, waktu dikunci)
-flutter run -d <device>  # jalankan di perangkat/emulator
-flutter build apk --debug   # hasil: build/app/outputs/flutter-apk/app-debug.apk
-
-# Tangkapan layar demo (butuh font Roboto dari Flutter SDK):
-flutter test test/tangkapan_layar_test.dart --update-goldens
-# hasil PNG: test/goldens/f2_*.png, test/goldens/f3_*.png
+flutter test tool/audit_semua_layar_test.dart   # buka 131 rute satu per satu (2 putaran)
+flutter test tool/audit_simpan_semua_test.dart  # 105 fungsi simpan: lolos / ditolak aturan / bug
 ```
 
-## Menguji pengingat di HP
-1. Pasang APK debug, buka **Pengaturan → Pengingat & izin**.
-2. Ketuk **Minta izin notifikasi** (dan **alarm presisi** bila ada).
-3. Ikuti panduan merek HP Anda (Xiaomi/OPPO/Vivo/Samsung/Huawei/Asus…).
-4. Ketuk **Uji notifikasi (10 detik)** lalu kunci HP — notifikasi muncul dengan
-   3 tombol aksi ("✓ Sudah bayar", "Tunda 1 jam", "Buka aplikasi").
-5. Jatuh tempo tagihan diatur oleh pengingat H-3/H-1/Hari-H pada jam pilihan
-   (bawaan 09.00), plus ringkasan tiap Senin 08.00 dan pengingat harian untuk
-   tagihan terlambat (maksimum 7 hari, maksimum 7 pengingat per siklus).
+## Menjalankan
+
+```bash
+export PATH=/home/aaron/flutter-sdk/bin:$PATH
+export ANDROID_HOME=/opt/android-sdk
+
+flutter pub get
+flutter analyze lib test         # harus: No issues found
+flutter test                     # harus: All tests passed
+flutter build apk --release      # build/app/outputs/flutter-apk/app-release.apk
+```
+
+Rilis bertanda tangan memerlukan `android/key.properties` + keystore — **tidak ada di repo**
+(lihat `android/key.properties.example` untuk bentuk berkasnya).
+
+### Kalau mengubah tabel basis data (codegen Drift)
+
+```bash
+flutter pub run build_runner build --build-filter="lib/data/database/database.g.dart"
+```
+
+> **Jebakan mahal:** jangan menyisipkan deklarasi top-level di antara anotasi
+> `@DriftDatabase(tables: [...])` dan `class AppDatabase`. Anotasinya akan menempel ke
+> deklarasi itu, drift_dev lalu menghasilkan **nol output** tanpa pesan galat, dan
+> `database.g.dart` hilang. Setiap perubahan skema wajib menaikkan `schemaVersion` **dan**
+> menambah blok `if (dari < N)` di `onUpgrade` yang tahan bila tabelnya belum ada.
 
 ## Struktur
-- `lib/core/utils/` — logika murni (tanggal/rollover, uang) yang diuji unit
-- `lib/core/utils/waktu.dart` — sumber waktu tunggal (bisa dikunci saat uji)
-- `lib/data/model/` — enum & model
-- `lib/data/database/` — tabel Drift, koneksi, migrasi, seed kategori
-- `lib/data/repository/` — CRUD, aturan pelunasan, pengaturan, pengisi data contoh
-- `lib/core/providers/` — provider Riverpod (database, repositori, pemasukan)
-- `lib/core/notifikasi/` — pengingat: perencana jadwal (murni), layanan notifikasi lokal,
-  penyinkron, penangan aksi, pekerja latar, jejak
-- `lib/features/` — layar per fitur: `ringkasan/`, `tagihan/`, `kalender/`, `pengaturan/`, `pengingat/`
-- `lib/widgets/` — widget bersama (kartu tagihan)
-- `lib/app_router.dart` — rute go_router + navigasi bawah 4 tab
-- `demo/` — tangkapan layar untuk README: salinan otomatis dari `test/goldens/`
-  (diperbarui sendiri setiap `flutter test test/tangkapan_layar_test.dart --update-goldens`)
-- `test/` — uji unit + uji UI + pembuat tangkapan layar
+
+| Jalur | Isi |
+|---|---|
+| `lib/core/` | akun, sinkron (registri jalur, mesin sinkron, enkripsi), notifikasi, waktu, tema, versi |
+| `lib/data/database/` | `tabel.dart` (Drift), `database.dart` (migrasi + seed + indeks), `database.g.dart` (terbangkit) |
+| `lib/data/repository/` | aturan bisnis per fitur |
+| `lib/features/` | layar per fitur (26 folder: uang, tagihan, kesehatan, ibadah, aset, keluarga, …) |
+| `lib/widgets/` | widget bersama |
+| `packages/lifeos_brankas/` | plugin kanal Keystore Android (kunci enkripsi) |
+| `test/` | 107 berkas uji unit + UI (`v*_test.dart` per batch fitur) |
+| `tool/` | alat audit + uji live (bukan bagian aplikasi) |
+| `android/` | proyek Android (Gradle KTS, proguard, contoh key.properties) |
+| `docs/` | PRD, status fitur, panduan sinkron, laporan audit keamanan |
+| `web/` | **kerangka bawaan Flutter saja — tidak dipakai.** Tidak ada versi web aplikasi ini |
+| `demo/` | tangkapan layar untuk dokumen |
+
+## Sengaja TIDAK ada di repo
+
+- `android/key.properties`, keystore rilis (`*.jks`) — rahasia tanda tangan rilis.
+- APK rilis dan pecahannya (dibagikan lewat halaman unduh, bukan repo).
+- Kode server API (`/v1/...` — daftar akun, amplop kunci, pencabutan perangkat) dan server
+  sinkron: keduanya berjalan di server terpisah, sumbernya tidak di repo ini.
+- Catatan kerja internal (`.gitignore`: `AARON_NOTES.md`, `RENCANA_AARON_V3.md`,
+  `docs/HANDOVER_*`, `docs/SERAHAN_TOTAL_*`) — memuat nama orang dan alamat server.
 
 ## Aturan emas
-1. Semua aturan tanggal memakai day-clamping (31 Jan → 28/29 Feb).
-2. Data pengguna tinggal di perangkat (offline-first); tidak ada sinkronisasi wajib.
-3. Setiap fase berakhir dengan demo + persetujuan sebelum fase berikutnya.
+
+1. Semua aturan tanggal memakai day-clamping (31 Jan → 28/29 Feb) dan sumber waktu tunggal
+   `lib/core/utils/waktu.dart` (bisa dikunci saat uji — uji tidak boleh bergantung tanggal nyata).
+2. Data pengguna tinggal di perangkat; sinkron bersifat pilihan, isinya tersandi di perangkat.
+3. Kaitan `*_uid` antar-tabel mengikuti urutan jalur sinkron (induk sebelum anak).
+4. Teks untuk pengguna memakai sapaan netral ("Anda") — tanpa nama pribadi, supaya layak
+   diunggah ke Play Store.
+5. Setiap rilis: naikkan versi di **dua** tempat (`pubspec.yaml` + `lib/core/versi.dart`),
+   analyze bersih, suite hijau, sidik SHA-256 APK dicatat.
