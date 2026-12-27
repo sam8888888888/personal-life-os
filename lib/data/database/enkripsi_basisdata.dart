@@ -215,10 +215,32 @@ int? _jumlahTabel(File berkas, String? kunci) {
 ///
 /// Mengembalikan catatan untuk pengguna, atau `null` bila tidak ada yang
 /// dikerjakan (sudah terenkripsi).
-Future<String?> _migrasiBilaPolos(File berkas, String kunci) async {
-  if (_jumlahTabel(berkas, kunci) != null) return null;
+Future<String?> _migrasiBilaPolos(File berkas, String kunci) =>
+    migrasiPolosKeTerenkripsi(berkas, kunci);
 
-  final int? jumlahSebelum = _jumlahTabel(berkas, null);
+/// Enkripsi berkas polos yang sudah berisi data pengguna (inti [migrasiPolosKeTerenkripsi]).
+///
+/// D2 (audit Claude 27 Des 2026): `PRAGMA rekey` pada basis data **polos**
+/// selalu gagal — rekey hanya berlaku untuk basis data yang SUDAH terenkripsi.
+/// Karena itu berkas lama tetap polos selamanya walau aplikasi mengira sudah
+/// terenkripsi. Jalur yang benar: `ATTACH` berkas baru dengan KEY, lalu
+/// `sqlcipher_export()` (menyalin seluruh skema + isi ke berkas terenkripsi),
+/// verifikasi jumlah tabel, baru ganti berkas.
+///
+/// [buka] dan [hitungTabel] bisa diganti saat pengujian (SQLCipher tidak
+/// tersedia di mesin uji Linux; yang diuji di sini alur SQL + penukaran berkas,
+/// sedangkan enkripsi nyata diuji di perangkat).
+Future<String?> migrasiPolosKeTerenkripsi(
+  File berkas,
+  String kunci, {
+  Database Function(String jalur)? buka,
+  int? Function(File berkas, String? kunci)? hitungTabel,
+}) async {
+  final Database Function(String jalur) bukaDb = buka ?? sqlite3.open;
+  final int? Function(File, String?) hitung = hitungTabel ?? _jumlahTabel;
+  if (hitung(berkas, kunci) != null) return null;
+
+  final int? jumlahSebelum = hitung(berkas, null);
   if (jumlahSebelum == null) {
     throw const GalatBasisData(
       'Basis data tidak bisa dibuka (bukan SQLite polos dan tidak cocok dengan '
@@ -236,25 +258,39 @@ Future<String?> _migrasiBilaPolos(File berkas, String kunci) async {
   }
 
   final File cadangan = File('${berkas.path}.cadangan-polos');
+  final File baru = File('${berkas.path}.enkripsi-baru');
   try {
     if (cadangan.existsSync()) cadangan.deleteSync();
     berkas.copySync(cadangan.path);
+    if (baru.existsSync()) baru.deleteSync();
 
-    final Database db = sqlite3.open(berkas.path);
+    final Database db = bukaDb(berkas.path);
     try {
       db.select('SELECT count(*) FROM sqlite_master'); // pastikan terbaca polos
-      db.execute("PRAGMA key = ''"); // mode polos (tanpa kunci)
-      db.execute("PRAGMA rekey = '${_aman(kunci)}'"); // enkripsi di tempat
+      db.execute("ATTACH DATABASE '${_aman(baru.path)}' AS terenkripsi "
+          "KEY '${_aman(kunci)}'");
+      db.select("SELECT sqlcipher_export('terenkripsi')");
+      db.execute('DETACH DATABASE terenkripsi');
     } finally {
       db.close();
     }
 
-    final int? jumlahSesudah = _jumlahTabel(berkas, kunci);
+    final int? jumlahSesudah = hitung(baru, kunci);
     if (jumlahSesudah == null || jumlahSesudah != jumlahSebelum) {
+      if (baru.existsSync()) baru.deleteSync();
       _pulihkanPolos(berkas, cadangan);
       return 'Enkripsi basis data gagal diverifikasi (jumlah tabel berbeda), '
           'jadi berkas dikembalikan ke keadaan semula: tetap jalan, belum '
           'terenkripsi.';
+    }
+
+    // Berkas terenkripsi sudah terverifikasi → ganti berkas lama (polos).
+    berkas.deleteSync();
+    baru.renameSync(berkas.path);
+    // Sisa jurnal berkas lama jangan tertinggal (isinya bisa memuat data polos).
+    for (final String ext in const <String>['-wal', '-shm', '-journal']) {
+      final File sisa = File('${berkas.path}$ext');
+      if (sisa.existsSync()) sisa.deleteSync();
     }
 
     // Terverifikasi → titik pulih polos TIDAK boleh ditinggal (isinya polos).
@@ -262,6 +298,7 @@ Future<String?> _migrasiBilaPolos(File berkas, String kunci) async {
     return 'Basis data sekarang terenkripsi (SQLCipher $jumlahSesudah tabel).';
   } catch (e) {
     catatGalatTertelan('basisdata.migrasi', e);
+    if (baru.existsSync()) baru.deleteSync();
     _pulihkanPolos(berkas, cadangan);
     return 'Enkripsi basis data gagal (${e.runtimeType}); berkas dikembalikan '
         'ke keadaan semula dan aplikasi tetap jalan tanpa enkripsi.';
