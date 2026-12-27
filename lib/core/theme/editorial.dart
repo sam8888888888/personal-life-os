@@ -295,7 +295,7 @@ class KepalaLayar extends StatelessWidget {
   final PasanganWarna? warna;
 
   /// Nama ikon besar samar di kanan (mis. `PhosphorIconsDuotone.houseLine`).
-  final IconData? ikonSamar;
+  final PhosphorDuotoneIconData? ikonSamar;
   final double tinggiMinimum;
 
   /// Bila diisi, tampil tombol "‹ [labelKembali]" di atas judul.
