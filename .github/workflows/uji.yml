@@ -2,7 +2,7 @@ name: uji
 
 on:
   push:
-    branches: [perbaikan-audit]
+    branches: [main, desain-baru, perbaikan-audit]
   pull_request:
   workflow_dispatch:
 

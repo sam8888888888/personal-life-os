@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'app_tema.dart';
 
@@ -206,6 +207,495 @@ class BarisAngka extends StatelessWidget {
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+
+// ════════════════════════════════════════════════════════════════════
+// Komponen desain baru (panduan 27 Des 2026, §3 & §4)
+// ════════════════════════════════════════════════════════════════════
+
+/// Ikon duotone Phosphor (lapisan kedua 0,32) — dipakai semua kotak ikon.
+class IkonDuo extends StatelessWidget {
+  const IkonDuo(
+    this.ikon, {
+    super.key,
+    this.ukuran = 25,
+    this.warna = Colors.white,
+    this.opasitasKedua = 0.32,
+  });
+
+  final IconData ikon;
+  final double ukuran;
+  final Color warna;
+  final double opasitasKedua;
+
+  @override
+  Widget build(BuildContext context) => PhosphorIcon(
+        ikon,
+        color: warna,
+        size: ukuran,
+        duotoneSecondaryOpacity: opasitasKedua,
+      );
+}
+
+/// Kotak ikon 44 (sudut 14) bergradasi 145° — [ukuran] 40 untuk baris Kerja.
+class KotakIkon extends StatelessWidget {
+  const KotakIkon({
+    super.key,
+    required this.ikon,
+    required this.warna,
+    this.ukuran = 44,
+    this.ukuranIkon = 25,
+  });
+
+  final IconData ikon;
+  final PasanganWarna warna;
+  final double ukuran;
+  final double ukuranIkon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: ukuran,
+      height: ukuran,
+      decoration: BoxDecoration(
+        gradient: warna.gradien(),
+        borderRadius: BorderRadius.circular(ukuran >= 44 ? 14 : 12),
+      ),
+      alignment: Alignment.center,
+      child: IkonDuo(ikon, ukuran: ukuranIkon),
+    );
+  }
+}
+
+/// Kepala layar: gradasi berwarna (atau zamrud), sudut bawah 28, garis hias
+/// emas, ikon besar samar di kanan, dan tombol kembali "‹ Lainnya".
+class KepalaLayar extends StatelessWidget {
+  const KepalaLayar({
+    super.key,
+    required this.judul,
+    this.keterangan,
+    this.warna,
+    this.ikonSamar,
+    this.tinggiMinimum = 176,
+    this.labelKembali,
+    this.onKembali,
+    this.anak,
+    this.tombolKanan,
+  });
+
+  final String judul;
+  final String? keterangan;
+
+  /// Warna gradasi kategori; `null` = zamrud (kepala Hari Ini/Uang/Ibadah).
+  final PasanganWarna? warna;
+
+  /// Nama ikon besar samar di kanan (mis. `PhosphorIcons.duotone.houseLine`).
+  final IconData? ikonSamar;
+  final double tinggiMinimum;
+
+  /// Bila diisi, tampil tombol "‹ [labelKembali]" di atas judul.
+  final String? labelKembali;
+  final VoidCallback? onKembali;
+
+  /// Isi tambahan di dalam kepala (mis. kartu ringkasan Hari Ini).
+  final Widget? anak;
+
+  /// Tombol bulat di kanan atas (mis. Ringkasan pagi di Hari Ini).
+  final Widget? tombolKanan;
+
+  @override
+  Widget build(BuildContext context) {
+    final PasanganWarna pasangan =
+        warna ?? const PasanganWarna(AppTema.zamrud, AppTema.zamrud);
+    final Gradient gradasi = warna == null
+        ? const LinearGradient(
+            colors: <Color>[AppTema.zamrud, AppTema.zamrud],
+          )
+        : pasangan.gradien(derajat: 135);
+    return ClipRRect(
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
+      child: Container(
+        constraints: BoxConstraints(minHeight: tinggiMinimum),
+        decoration: BoxDecoration(gradient: gradasi),
+        child: Stack(
+          children: [
+            if (ikonSamar != null)
+              Positioned(
+                right: -18,
+                bottom: -18,
+                child: IgnorePointer(
+                  child: PhosphorIcon(
+                    ikonSamar!,
+                    size: 150,
+                    color: Colors.white.withValues(alpha: 0.13),
+                  ),
+                ),
+              ),
+            SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(22, 10, 22, 22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (labelKembali != null)
+                      _TombolKembali(label: labelKembali!, onTap: onKembali),
+                    if (labelKembali != null) const SizedBox(height: 8),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                judul,
+                                style: AppTema.judul(
+                                    ukuran: 27, warna: Colors.white),
+                              ),
+                              if (keterangan != null) ...[
+                                const SizedBox(height: 6),
+                                Text(
+                                  keterangan!,
+                                  style: AppTema.isi(
+                                    ukuran: 12.5,
+                                    warna: Colors.white
+                                        .withValues(alpha: 0.86),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                        if (tombolKanan != null) tombolKanan!,
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    // Garis hias emas muda (panduan §1: #F5D78E).
+                    Container(
+                      width: 46,
+                      height: 3,
+                      decoration: BoxDecoration(
+                        color: AppTema.hiasKepala,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    if (anak != null) ...[const SizedBox(height: 14), anak!],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TombolKembali extends StatelessWidget {
+  const _TombolKembali({required this.label, this.onTap});
+
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IkonDuo(PhosphorIcons.duotone.caretLeft,
+                ukuran: 16, warna: Colors.white, opasitasKedua: 0.2),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: AppTema.isi(
+                  ukuran: 12.5,
+                  tebal: FontWeight.w600,
+                  warna: Colors.white.withValues(alpha: 0.92)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Baris menu: kotak ikon berwarna, judul, keterangan satu baris, chevron.
+/// Tinggi minimum 68 (60 bila layar punya lebih dari 7 baris).
+class BarisMenu extends StatelessWidget {
+  const BarisMenu({
+    super.key,
+    required this.judul,
+    required this.ikon,
+    required this.warna,
+    required this.onTap,
+    this.keterangan,
+    this.tinggiMinimum = 68,
+    this.kunci,
+    this.garisBawah = true,
+    this.garisAtas = false,
+    this.ukuranKotak = 44,
+    this.latarKartu = true,
+  });
+
+  final String judul;
+  final String? keterangan;
+  final IconData ikon;
+  final PasanganWarna warna;
+  final VoidCallback? onTap;
+  final double tinggiMinimum;
+  final Key? kunci;
+  final bool garisBawah;
+  final bool garisAtas;
+  final double ukuranKotak;
+  final bool latarKartu;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final Widget isi = InkWell(
+      key: kunci,
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        constraints: BoxConstraints(minHeight: tinggiMinimum),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        child: Row(
+          children: [
+            KotakIkon(
+              ikon: ikon,
+              warna: warna,
+              ukuran: ukuranKotak,
+              ukuranIkon: ukuranKotak >= 44 ? 25 : 22,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    judul,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTema.isi(
+                        ukuran: 14, tebal: FontWeight.w700, warna: AppTema.tinta),
+                  ),
+                  if (keterangan != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      keterangan!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTema.isi(
+                          ukuran: 11.5,
+                          warna: tema.colorScheme.onSurfaceVariant),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: 6),
+            IkonDuo(PhosphorIcons.duotone.caretRight,
+                ukuran: 17,
+                warna: tema.colorScheme.onSurfaceVariant,
+                opasitasKedua: 0.25),
+          ],
+        ),
+      ),
+    );
+
+    if (!latarKartu) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (garisAtas)
+            Divider(height: 1, thickness: 1, color: tema.dividerColor),
+          isi,
+          if (garisBawah)
+            Divider(
+              height: 1,
+              thickness: 1,
+              color: tema.dividerColor,
+              indent: 14,
+              endIndent: 14,
+            ),
+        ],
+      );
+    }
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: tema.colorScheme.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: tema.colorScheme.outlineVariant),
+      ),
+      child: isi,
+    );
+  }
+}
+
+/// Kartu kategori di layar induk Lainnya: tinggi min 134, sudut 22, gradasi
+/// 145°, ikon tembus pandang, judul, dan jumlah menu.
+class KartuKategori extends StatelessWidget {
+  const KartuKategori({
+    super.key,
+    required this.judul,
+    required this.jumlah,
+    required this.ikon,
+    required this.warna,
+    required this.onTap,
+    this.kunci,
+  });
+
+  final String judul;
+  final int jumlah;
+  final IconData ikon;
+  final PasanganWarna warna;
+  final VoidCallback? onTap;
+  final Key? kunci;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: kunci,
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(22),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 134),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: warna.gradien(),
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                alignment: Alignment.center,
+                child: IkonDuo(ikon, ukuran: 24),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                judul,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTema.judul(ukuran: 17, warna: Colors.white),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                '$jumlah menu',
+                style: AppTema.isi(
+                  ukuran: 11.5,
+                  warna: Colors.white.withValues(alpha: 0.88),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Kotak pintas (grid 2 kolom): kartu putih, kotak ikon berwarna, judul.
+class KotakPintas extends StatelessWidget {
+  const KotakPintas({
+    super.key,
+    required this.judul,
+    required this.ikon,
+    required this.warna,
+    required this.onTap,
+    this.kunci,
+  });
+
+  final String judul;
+  final IconData ikon;
+  final PasanganWarna warna;
+  final VoidCallback? onTap;
+  final Key? kunci;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: kunci,
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 96),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: tema.colorScheme.surface,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: tema.colorScheme.outlineVariant),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              KotakIkon(ikon: ikon, warna: warna, ukuran: 40, ukuranIkon: 22),
+              const SizedBox(height: 10),
+              Text(
+                judul,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTema.isi(
+                    ukuran: 12.5, tebal: FontWeight.w700, warna: AppTema.tinta),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Judul bagian desain baru: Fraunces 18–20/600 + aksi opsional di kanan.
+class JudulBagian extends StatelessWidget {
+  const JudulBagian(this.label, {super.key, this.aksi, this.padding});
+
+  final String label;
+  final Widget? aksi;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: padding ?? const EdgeInsets.fromLTRB(18, 20, 18, 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: AppTema.judul(ukuran: 19),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          ?aksi,
         ],
       ),
     );

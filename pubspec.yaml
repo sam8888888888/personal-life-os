@@ -14,7 +14,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.16.8+34
+version: 1.17.0+35
 
 environment:
   sdk: ^3.13.2
@@ -51,6 +51,8 @@ dependencies:
   pdf: ^3.13.0
   # FR-26: PBKDF2-HMAC-SHA256 untuk PIN kunci aplikasi.
   crypto: ^3.0.7
+  # Desain baru (27 Des 2026): ikon duotone Phosphor (MIT).
+  phosphor_flutter: 2.1.0
   # S-13: AES-256-GCM (murni Dart) untuk menyandikan isi data sinkron sebelum
   # naik ke server, dan untuk membungkus kunci data dengan sandi akun.
   pointycastle: ^4.0.0
@@ -89,6 +91,25 @@ flutter:
   # Logo Personal Life OS (dipasang 11 Okt 2026) — dipakai di layar Pengaturan.
   assets:
     - assets/logo/
+    - assets/fonts/
+
+  # Huruf desain baru (27 Des 2026) — dibundel di dalam APK, aplikasi offline-first.
+  # Fraunces (OFL) untuk judul & angka besar; Plus Jakarta Sans (OFL) untuk isi.
+  fonts:
+    - family: Fraunces
+      fonts:
+        - asset: assets/fonts/Fraunces9pt-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Fraunces9pt-Bold.ttf
+          weight: 700
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
