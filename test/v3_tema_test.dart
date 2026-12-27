@@ -1,4 +1,6 @@
-/// Uji tema — 12 Okt 2026: aplikasi SELALU putih (permintaan Papi).
+/// Uji tema — 12 Okt 2026 (putih), diperbarui 28 Des 2026: desain baru memakai
+/// latar gading `#F7F3EA` + kartu putih (panduan desain §1). Aplikasi tetap
+/// dipaku ke tema terang (mode gelap belum didesain).
 ///
 /// Riwayat: dulu ada pilihan Terang / Gelap / Ikuti sistem (FR-21). Papi minta
 /// "background aplikasi putih saja", jadi aplikasi dipaku ke tema terang dan
@@ -9,7 +11,7 @@
 /// penyimpanannya tetap dipertahankan.
 ///
 /// Yang dibuktikan di sini (bukan diklaim):
-/// 1. latar halaman & kartu benar-benar PUTIH dan teks tetap gelap (terbaca);
+/// 1. latar halaman gading `#F7F3EA`, kartu putih, teks tetap gelap;
 /// 2. aplikasi memakai tema terang walaupun pilihan "gelap" ada di basis data;
 /// 3. layar Pengaturan tidak lagi memuat pilihan tema (tidak ada pintu mati).
 library;
@@ -38,13 +40,14 @@ void main() {
 
   tearDown(() async => db.close());
 
-  group('Tema putih', () {
-    test('latar halaman & kartu benar-benar putih, teks tetap gelap', () {
+  group('Tema terang (gading)', () {
+    test('latar halaman gading, kartu putih, teks tetap gelap', () {
       final tema = AppTema.terang();
-      expect(tema.scaffoldBackgroundColor, Colors.white,
-          reason: 'permintaan Papi: background aplikasi putih');
-      expect(tema.canvasColor, Colors.white);
-      expect(tema.colorScheme.surface, Colors.white);
+      expect(tema.scaffoldBackgroundColor, const Color(0xFFF7F3EA),
+          reason: 'panduan desain 27 Des 2026 §1: latar halaman gading');
+      expect(tema.canvasColor, const Color(0xFFF7F3EA));
+      expect(tema.colorScheme.surface, Colors.white,
+          reason: 'kartu tetap putih');
       expect(tema.colorScheme.brightness, Brightness.light);
 
       // Kontras: teks utama gelap supaya terbaca di atas putih.

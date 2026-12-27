@@ -52,7 +52,9 @@ dependencies:
   # FR-26: PBKDF2-HMAC-SHA256 untuk PIN kunci aplikasi.
   crypto: ^3.0.7
   # Desain baru (27 Des 2026): ikon duotone Phosphor (MIT).
-  phosphor_flutter: 2.1.0
+  # phosphor_flutter 2.1.0 TIDAK bisa dikompilasi di Flutter 3.47.2
+  # (IconData sudah `final class`); phosphor_glyphs memakai IconData biasa.
+  phosphor_glyphs: 2.1.2+2
   # S-13: AES-256-GCM (murni Dart) untuk menyandikan isi data sinkron sebelum
   # naik ke server, dan untuk membungkus kunci data dengan sandi akun.
   pointycastle: ^4.0.0

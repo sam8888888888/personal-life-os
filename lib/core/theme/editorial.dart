@@ -6,7 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import 'app_tema.dart';
 
@@ -228,17 +228,17 @@ class IkonDuo extends StatelessWidget {
     this.opasitasKedua = 0.32,
   });
 
-  final IconData ikon;
+  final PhosphorDuotoneIconData ikon;
   final double ukuran;
   final Color warna;
   final double opasitasKedua;
 
   @override
-  Widget build(BuildContext context) => PhosphorIcon(
+  Widget build(BuildContext context) => PhosphorDuotoneIcon(
         ikon,
-        color: warna,
         size: ukuran,
-        duotoneSecondaryOpacity: opasitasKedua,
+        color: warna,
+        secondaryColor: warna.withValues(alpha: opasitasKedua),
       );
 }
 
@@ -252,7 +252,7 @@ class KotakIkon extends StatelessWidget {
     this.ukuranIkon = 25,
   });
 
-  final IconData ikon;
+  final PhosphorDuotoneIconData ikon;
   final PasanganWarna warna;
   final double ukuran;
   final double ukuranIkon;
@@ -329,8 +329,8 @@ class KepalaLayar extends StatelessWidget {
                 right: -18,
                 bottom: -18,
                 child: IgnorePointer(
-                  child: PhosphorIcon(
-                    ikonSamar!,
+                  child: Icon(
+                    ikonSamar!.primary,
                     size: 150,
                     color: Colors.white.withValues(alpha: 0.13),
                   ),
@@ -451,7 +451,7 @@ class BarisMenu extends StatelessWidget {
 
   final String judul;
   final String? keterangan;
-  final IconData ikon;
+  final PhosphorDuotoneIconData ikon;
   final PasanganWarna warna;
   final VoidCallback? onTap;
   final double tinggiMinimum;
@@ -561,7 +561,7 @@ class KartuKategori extends StatelessWidget {
 
   final String judul;
   final int jumlah;
-  final IconData ikon;
+  final PhosphorDuotoneIconData ikon;
   final PasanganWarna warna;
   final VoidCallback? onTap;
   final Key? kunci;
@@ -630,7 +630,7 @@ class KotakPintas extends StatelessWidget {
   });
 
   final String judul;
-  final IconData ikon;
+  final PhosphorDuotoneIconData ikon;
   final PasanganWarna warna;
   final VoidCallback? onTap;
   final Key? kunci;
