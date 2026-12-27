@@ -59,6 +59,18 @@ class JalurSinkron {
 /// anak tidak menemukan uid induk dan akan tertahan).
 List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // ── uang ──────────────────────────────────────────────────────────────
+  // Kategori tagihan ikut sinkron sejak v23 (27 Des 2026): kategori BAWAAN
+  // ber-uid tetap (`kat_bawaan_...`) sehingga tidak berlipat ganda antar HP.
+  JalurSinkron(
+    nama: 'kategori',
+    tabel: db.kategori,
+    kolomUid: db.kategori.uid,
+    kolomKunci: db.kategori.id,
+    // Kategori BAWAAN (uid `kat_bawaan_...`) sudah ada di tiap HP → tidak
+    // dikirim supaya tidak berlipat ganda dan tidak membebani kiriman.
+    // Kaitannya tetap benar: HP penerima sudah punya baris ber-uid sama.
+    saring: (r) => !('${r['uid'] ?? ''}'.startsWith('kat_bawaan_')),
+  ),
   JalurSinkron(
     nama: 'tagihan',
     tabel: db.tagihan,
@@ -68,6 +80,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: <String, String>{
       'pemilik_id': 'anggota_keluarga',
       'penanggung_jawab_id': 'anggota_keluarga',
+      'kategori_id': 'kategori',
     },
   ),
   JalurSinkron(
@@ -180,6 +193,17 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     // tidak ikut disinkronkan supaya tidak berlipat ganda.
     saring: (r) =>
         r['template_kode'] == null || '${r['template_kode']}'.isEmpty,
+  ),
+  JalurSinkron(
+    nama: 'riwayat_perawatan_aset',
+    tabel: db.riwayatPerawatanAset,
+    kolomUid: db.riwayatPerawatanAset.uid,
+    kolomKunci: db.riwayatPerawatanAset.id,
+    kolomDiubah: db.riwayatPerawatanAset.diubahPada,
+    kaitan: <String, String>{
+      'aset_id': 'aset',
+      'transaksi_id': 'transaksi',
+    },
   ),
 
   // ── hidup: visi → area → tujuan → proyek → tugas ──────────────────────
@@ -456,6 +480,35 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     tabel: db.hafalan,
     kolomUid: db.hafalan.uid,
     kolomKunci: db.hafalan.id,
+  ),
+  // Catatan ibadah harian (v23): puasa, tilawah, dzikir, muhasabah.
+  JalurSinkron(
+    nama: 'log_puasa',
+    tabel: db.logPuasa,
+    kolomUid: db.logPuasa.uid,
+    kolomKunci: db.logPuasa.id,
+    kolomDiubah: db.logPuasa.dicatatPada,
+  ),
+  JalurSinkron(
+    nama: 'log_quran',
+    tabel: db.logQuran,
+    kolomUid: db.logQuran.uid,
+    kolomKunci: db.logQuran.id,
+    kolomDiubah: db.logQuran.dicatatPada,
+  ),
+  JalurSinkron(
+    nama: 'log_dzikir',
+    tabel: db.logDzikir,
+    kolomUid: db.logDzikir.uid,
+    kolomKunci: db.logDzikir.id,
+    kolomDiubah: db.logDzikir.dicatatPada,
+  ),
+  JalurSinkron(
+    nama: 'refleksi_muhasabah',
+    tabel: db.refleksiMuhasabah,
+    kolomUid: db.refleksiMuhasabah.uid,
+    kolomKunci: db.refleksiMuhasabah.id,
+    kolomDiubah: db.refleksiMuhasabah.dicatatPada,
   ),
   JalurSinkron(
     nama: 'zakat_sedekah',

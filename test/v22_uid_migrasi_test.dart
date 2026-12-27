@@ -92,7 +92,9 @@ void main() {
     expect(uid.toSet(), hasLength(3));
 
     final versi = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(versi.data.values.first, 22);
+    // Basis data ini dibuka oleh versi skema TERKINI (v23 sejak 27 Des 2026);
+    // yang diuji di sini: kolom uid obat tetap ada setelah migrasi.
+    expect(versi.data.values.first, greaterThanOrEqualTo(22));
     final indeks = await db.customSelect(
       "SELECT name FROM sqlite_master WHERE type='index'",
     ).get();

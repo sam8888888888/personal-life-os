@@ -22,6 +22,15 @@ class $KategoriTable extends Kategori
       'PRIMARY KEY AUTOINCREMENT',
     ),
   );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _namaMeta = const VerificationMeta('nama');
   @override
   late final GeneratedColumn<String> nama = GeneratedColumn<String>(
@@ -66,7 +75,7 @@ class $KategoriTable extends Kategori
     defaultValue: const Constant(0),
   );
   @override
-  List<GeneratedColumn> get $columns => [id, nama, ikon, warna, urutan];
+  List<GeneratedColumn> get $columns => [id, uid, nama, ikon, warna, urutan];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -81,6 +90,12 @@ class $KategoriTable extends Kategori
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
     }
     if (data.containsKey('nama')) {
       context.handle(
@@ -121,6 +136,10 @@ class $KategoriTable extends Kategori
         DriftSqlType.int,
         data['${effectivePrefix}id'],
       )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      ),
       nama: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}nama'],
@@ -148,12 +167,18 @@ class $KategoriTable extends Kategori
 
 class KategoriData extends DataClass implements Insertable<KategoriData> {
   final int id;
+
+  /// Pengenal stabil antar HP (v23, 27 Des 2026) — supaya kategori ikut
+  /// sinkron tanpa berlipat ganda: kategori BAWAAN memakai uid tetap
+  /// (`kat_bawaan_...`), kategori buatan pengguna memakai uid acak.
+  final String? uid;
   final String nama;
   final String ikon;
   final String warna;
   final int urutan;
   const KategoriData({
     required this.id,
+    this.uid,
     required this.nama,
     required this.ikon,
     required this.warna,
@@ -163,6 +188,9 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
+    if (!nullToAbsent || uid != null) {
+      map['uid'] = Variable<String>(uid);
+    }
     map['nama'] = Variable<String>(nama);
     map['ikon'] = Variable<String>(ikon);
     map['warna'] = Variable<String>(warna);
@@ -173,6 +201,7 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
   KategoriCompanion toCompanion(bool nullToAbsent) {
     return KategoriCompanion(
       id: Value(id),
+      uid: uid == null && nullToAbsent ? const Value.absent() : Value(uid),
       nama: Value(nama),
       ikon: Value(ikon),
       warna: Value(warna),
@@ -187,6 +216,7 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return KategoriData(
       id: serializer.fromJson<int>(json['id']),
+      uid: serializer.fromJson<String?>(json['uid']),
       nama: serializer.fromJson<String>(json['nama']),
       ikon: serializer.fromJson<String>(json['ikon']),
       warna: serializer.fromJson<String>(json['warna']),
@@ -198,6 +228,7 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
+      'uid': serializer.toJson<String?>(uid),
       'nama': serializer.toJson<String>(nama),
       'ikon': serializer.toJson<String>(ikon),
       'warna': serializer.toJson<String>(warna),
@@ -207,12 +238,14 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
 
   KategoriData copyWith({
     int? id,
+    Value<String?> uid = const Value.absent(),
     String? nama,
     String? ikon,
     String? warna,
     int? urutan,
   }) => KategoriData(
     id: id ?? this.id,
+    uid: uid.present ? uid.value : this.uid,
     nama: nama ?? this.nama,
     ikon: ikon ?? this.ikon,
     warna: warna ?? this.warna,
@@ -221,6 +254,7 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
   KategoriData copyWithCompanion(KategoriCompanion data) {
     return KategoriData(
       id: data.id.present ? data.id.value : this.id,
+      uid: data.uid.present ? data.uid.value : this.uid,
       nama: data.nama.present ? data.nama.value : this.nama,
       ikon: data.ikon.present ? data.ikon.value : this.ikon,
       warna: data.warna.present ? data.warna.value : this.warna,
@@ -232,6 +266,7 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
   String toString() {
     return (StringBuffer('KategoriData(')
           ..write('id: $id, ')
+          ..write('uid: $uid, ')
           ..write('nama: $nama, ')
           ..write('ikon: $ikon, ')
           ..write('warna: $warna, ')
@@ -241,12 +276,13 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
   }
 
   @override
-  int get hashCode => Object.hash(id, nama, ikon, warna, urutan);
+  int get hashCode => Object.hash(id, uid, nama, ikon, warna, urutan);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is KategoriData &&
           other.id == this.id &&
+          other.uid == this.uid &&
           other.nama == this.nama &&
           other.ikon == this.ikon &&
           other.warna == this.warna &&
@@ -255,12 +291,14 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
 
 class KategoriCompanion extends UpdateCompanion<KategoriData> {
   final Value<int> id;
+  final Value<String?> uid;
   final Value<String> nama;
   final Value<String> ikon;
   final Value<String> warna;
   final Value<int> urutan;
   const KategoriCompanion({
     this.id = const Value.absent(),
+    this.uid = const Value.absent(),
     this.nama = const Value.absent(),
     this.ikon = const Value.absent(),
     this.warna = const Value.absent(),
@@ -268,6 +306,7 @@ class KategoriCompanion extends UpdateCompanion<KategoriData> {
   });
   KategoriCompanion.insert({
     this.id = const Value.absent(),
+    this.uid = const Value.absent(),
     required String nama,
     this.ikon = const Value.absent(),
     this.warna = const Value.absent(),
@@ -275,6 +314,7 @@ class KategoriCompanion extends UpdateCompanion<KategoriData> {
   }) : nama = Value(nama);
   static Insertable<KategoriData> custom({
     Expression<int>? id,
+    Expression<String>? uid,
     Expression<String>? nama,
     Expression<String>? ikon,
     Expression<String>? warna,
@@ -282,6 +322,7 @@ class KategoriCompanion extends UpdateCompanion<KategoriData> {
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
+      if (uid != null) 'uid': uid,
       if (nama != null) 'nama': nama,
       if (ikon != null) 'ikon': ikon,
       if (warna != null) 'warna': warna,
@@ -291,6 +332,7 @@ class KategoriCompanion extends UpdateCompanion<KategoriData> {
 
   KategoriCompanion copyWith({
     Value<int>? id,
+    Value<String?>? uid,
     Value<String>? nama,
     Value<String>? ikon,
     Value<String>? warna,
@@ -298,6 +340,7 @@ class KategoriCompanion extends UpdateCompanion<KategoriData> {
   }) {
     return KategoriCompanion(
       id: id ?? this.id,
+      uid: uid ?? this.uid,
       nama: nama ?? this.nama,
       ikon: ikon ?? this.ikon,
       warna: warna ?? this.warna,
@@ -310,6 +353,9 @@ class KategoriCompanion extends UpdateCompanion<KategoriData> {
     final map = <String, Expression>{};
     if (id.present) {
       map['id'] = Variable<int>(id.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
     }
     if (nama.present) {
       map['nama'] = Variable<String>(nama.value);
@@ -330,6 +376,7 @@ class KategoriCompanion extends UpdateCompanion<KategoriData> {
   String toString() {
     return (StringBuffer('KategoriCompanion(')
           ..write('id: $id, ')
+          ..write('uid: $uid, ')
           ..write('nama: $nama, ')
           ..write('ikon: $ikon, ')
           ..write('warna: $warna, ')
@@ -58939,6 +58986,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
 typedef $$KategoriTableCreateCompanionBuilder = KategoriCompanion Function({
   Value<int> id,
+  Value<String?> uid,
   required String nama,
   Value<String> ikon,
   Value<String> warna,
@@ -58946,6 +58994,7 @@ typedef $$KategoriTableCreateCompanionBuilder = KategoriCompanion Function({
 });
 typedef $$KategoriTableUpdateCompanionBuilder = KategoriCompanion Function({
   Value<int> id,
+  Value<String?> uid,
   Value<String> nama,
   Value<String> ikon,
   Value<String> warna,
@@ -58986,6 +59035,11 @@ class $$KategoriTableFilterComposer
   });
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -59049,6 +59103,11 @@ class $$KategoriTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get nama => $composableBuilder(
     column: $table.nama,
     builder: (column) => ColumnOrderings(column),
@@ -59081,6 +59140,9 @@ class $$KategoriTableAnnotationComposer
   });
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
 
   GeneratedColumn<String> get nama =>
       $composableBuilder(column: $table.nama, builder: (column) => column);
@@ -59149,12 +59211,14 @@ class $$KategoriTableTableManager
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 Value<String> nama = const Value.absent(),
                 Value<String> ikon = const Value.absent(),
                 Value<String> warna = const Value.absent(),
                 Value<int> urutan = const Value.absent(),
               }) => KategoriCompanion(
                 id: id,
+                uid: uid,
                 nama: nama,
                 ikon: ikon,
                 warna: warna,
@@ -59163,12 +59227,14 @@ class $$KategoriTableTableManager
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 required String nama,
                 Value<String> ikon = const Value.absent(),
                 Value<String> warna = const Value.absent(),
                 Value<int> urutan = const Value.absent(),
               }) => KategoriCompanion.insert(
                 id: id,
+                uid: uid,
                 nama: nama,
                 ikon: ikon,
                 warna: warna,

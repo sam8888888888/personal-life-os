@@ -824,9 +824,9 @@ void main() {
 
     tearDown(() => db.close());
 
-    test('schemaVersion 22 dan tabel batch 7 masih ada', () async {
-      // v22 menambah uid obat; dua tabel batch 7 tetap harus ada.
-      expect(db.schemaVersion, 22);
+    test('schemaVersion 23 dan tabel batch 7 masih ada', () async {
+      // v22 uid obat, v23 uid kategori; dua tabel batch 7 tetap harus ada.
+      expect(db.schemaVersion, 23);
       final tinjauan = await db.select(db.tinjauanMingguan).get();
       final arsip = await db.select(db.arsipLaporanBulanan).get();
       expect(tinjauan, isEmpty);

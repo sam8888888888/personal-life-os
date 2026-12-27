@@ -991,10 +991,10 @@ void main() {
   // Skema v17 & mesin sinkron FR-150
   // ══════════════════════════════════════════════════════════════════════════
   group('skema v17 & sinkron', () {
-    test('schemaVersion 22 dan 7 tabel batch 11 bisa ditulis', () async {
+    test('schemaVersion 23 dan 7 tabel batch 11 bisa ditulis', () async {
       final db = _db();
       addTearDown(db.close);
-      expect(db.schemaVersion, 22);
+      expect(db.schemaVersion, 23);
 
       final danaId = await DanaPersiapanRepository(db)
           .tambah(nama: 'Servis', targetSen: 100, tersediaSen: 10);

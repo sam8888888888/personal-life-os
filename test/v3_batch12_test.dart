@@ -613,7 +613,7 @@ void main() {
     test('versi skema terbaru dan tabel baru bisa ditulis', () async {
       final db = _db();
       addTearDown(db.close);
-      expect(db.schemaVersion, 22);
+      expect(db.schemaVersion, 23);
       await db.into(db.rumahTangga).insert(RumahTanggaCompanion.insert(
             nama: 'Rumah Uji',
           ));

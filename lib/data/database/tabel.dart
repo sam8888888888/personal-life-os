@@ -15,6 +15,12 @@ import 'package:drift/drift.dart';
 /// Kategori tagihan: PLN, PDAM, BPJS, internet, dll. Boleh kosong.
 class Kategori extends Table {
   IntColumn get id => integer().autoIncrement()();
+
+  /// Pengenal stabil antar HP (v23, 27 Des 2026) — supaya kategori ikut
+  /// sinkron tanpa berlipat ganda: kategori BAWAAN memakai uid tetap
+  /// (`kat_bawaan_...`), kategori buatan pengguna memakai uid acak.
+  TextColumn get uid => text().nullable()();
+
   TextColumn get nama => text().withLength(min: 1, max: 60)();
   TextColumn get ikon => text().withDefault(const Constant('receipt'))();
   TextColumn get warna => text().withDefault(const Constant('#4A90D9'))();

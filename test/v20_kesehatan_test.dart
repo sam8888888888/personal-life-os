@@ -94,8 +94,8 @@ void main() {
 
   // ─────────────────────────────────────────────────────────────── skema
   group('skema v20', () {
-    test('versi skema = 22', () {
-      expect(db.schemaVersion, 22);
+    test('versi skema = 23', () {
+      expect(db.schemaVersion, 23);
     });
 
     test('lima tabel kesehatan ada', () async {

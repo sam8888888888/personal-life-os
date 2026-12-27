@@ -127,9 +127,9 @@ void main() {
 
     // 3. Versi skema di database naik ke versi terakhir aplikasi:
     // v14-v16 menambah tinjauan, energi, perjalanan & rumah; v19-v21 menambah
-    // jaringan ikat, kesehatan lanjutan, lalu orang/temuan; v22 menambah uid obat.
+    // jaringan ikat, kesehatan lanjutan, lalu orang/temuan; v22 menambah uid obat; v23 menambah uid kategori.
     final versi = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(versi.data.values.first, 22);
+    expect(versi.data.values.first, 23);
     final tabel = await db
         .customSelect("SELECT name FROM sqlite_master WHERE type='table'")
         .get();

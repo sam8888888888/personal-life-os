@@ -14,6 +14,22 @@ import 'tabel.dart';
 
 part 'database.g.dart';
 
+/// UID TETAP untuk 10 kategori bawaan (sama di semua HP) — v23.
+/// Dipakai migrasi & seed supaya kategori bawaan tidak berlipat ganda saat
+/// sinkron, dan supaya kaitan `tagihan.kategori_id` menemukan induknya.
+const Map<String, String> uidKategoriBawaan = <String, String>{
+  'PLN': 'kat_bawaan_pln',
+  'PDAM': 'kat_bawaan_pdam',
+  'BPJS': 'kat_bawaan_bpjs',
+  'Internet & TV': 'kat_bawaan_internet_tv',
+  'Ponsel': 'kat_bawaan_ponsel',
+  'Kartu kredit': 'kat_bawaan_kartu_kredit',
+  'Langganan': 'kat_bawaan_langganan',
+  'Kendaraan': 'kat_bawaan_kendaraan',
+  'Sekolah': 'kat_bawaan_sekolah',
+  'Rumah tangga': 'kat_bawaan_rumah_tangga',
+};
+
 @DriftDatabase(tables: [
   Kategori,
   Tagihan,
@@ -142,7 +158,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 22;
+  int get schemaVersion => 23;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -156,6 +172,7 @@ class AppDatabase extends _$AppDatabase {
           await _pasangIndeksV20();
           await _pasangIndeksV21();
           await _pasangIndeksV22();
+          await _pasangIndeksV23();
           await _seedKategori();
           await seedKategoriTransaksi();
           await _seedPerawatanV4();
@@ -362,6 +379,41 @@ DELETE FROM pemasukan_bulanan WHERE id NOT IN (
             }
             await _pasangIndeksV22();
             debugPrint('migrasi v22 selesai (uid obat/jadwal_obat/minum_obat ditambahkan)');
+          }
+
+          if (dari < 23) {
+            // v23 (27 Des 2026): kolom `uid` untuk kategori tagihan (tabel v1)
+            // supaya ikut sinkron. Kategori BAWAAN memakai uid TETAP supaya
+            // HP kedua tidak menciptakan kategori kembar (tiap HP men-seed 10
+            // kategori yang sama); kategori buatan pengguna memakai uid acak.
+            final adaTabel = await customSelect(
+                    "SELECT name FROM sqlite_master WHERE type='table' "
+                    "AND name='kategori'")
+                .get();
+            if (adaTabel.isEmpty) {
+              debugPrint('migrasi v23: tabel kategori tidak ada — dilewati');
+            } else {
+            final kolom = await customSelect('PRAGMA table_info(kategori)').get();
+            final sudahAdaUid =
+                kolom.any((r) => (r.data['name'] as String?) == 'uid');
+            if (!sudahAdaUid) {
+              await customStatement('ALTER TABLE kategori ADD COLUMN uid TEXT');
+            }
+            for (final e in uidKategoriBawaan.entries) {
+              await customStatement(
+                'UPDATE kategori SET uid = ? WHERE id = ('
+                'SELECT MIN(id) FROM kategori WHERE nama = ? '
+                "AND (uid IS NULL OR uid = '')) "
+                'AND NOT EXISTS (SELECT 1 FROM kategori WHERE uid = ?)',
+                <Object?>[e.value, e.key, e.value],
+              );
+            }
+            await customStatement(
+                "UPDATE kategori SET uid = lower(hex(randomblob(16))) "
+                "WHERE uid IS NULL OR uid = ''");
+            await _pasangIndeksV23();
+            debugPrint('migrasi v23 selesai (uid kategori ditambahkan)');
+            }
           }
         },
       );
@@ -604,6 +656,7 @@ DELETE FROM pemasukan_bulanan WHERE id NOT IN (
     if (ada.isNotEmpty) return;
     for (final (i, s) in seed.indexed) {
       await into(kategori).insert(KategoriCompanion.insert(
+        uid: Value(uidKategoriBawaan[s.$1]),
         nama: s.$1,
         ikon: Value(s.$2),
         warna: Value(s.$3),
@@ -1135,6 +1188,12 @@ DELETE FROM pemasukan_bulanan WHERE id NOT IN (
     for (final String sql in daftar) {
       await customStatement(sql);
     }
+  }
+
+  /// Indeks v23: uid kategori harus unik (SQLite mengizinkan banyak NULL).
+  Future<void> _pasangIndeksV23() async {
+    await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_kategori_uid ON kategori(uid)');
   }
 
   static QueryExecutor _buka(String nama) => LazyDatabase(() async {
