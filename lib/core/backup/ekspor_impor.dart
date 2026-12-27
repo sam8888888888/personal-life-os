@@ -913,14 +913,27 @@ class LayananCadangan {
     final Directory folder = await _folder();
     final Map<String, List<Map<String, Object?>>> isiTabel =
         await bacaSemuaTabel();
+    final String? sandiEfektif = await _sandiEfektif(sandi);
+    // D1 (audit Claude 27 Des 2026): berkas pengaman WAJIB membawa isi lampiran.
+    // Sebelumnya `lampiranBiner` tidak ikut, sehingga memulihkan dari berkas
+    // pengaman mengosongkan tautan lampiran (lampiran hilang).
+    final List<Map<String, Object?>> barisLampiran =
+        isiTabel['lampiran'] ?? const <Map<String, Object?>>[];
+    if (barisLampiran.isNotEmpty && sandiEfektif == null) {
+      throw const GalatCadangan(
+          'Lampiran tidak dicadangkan karena perangkat tidak dapat mengenkripsi '
+          'berkas cadangan. Data Anda tidak diubah.');
+    }
+    final Map<String, String> lampiranBiner =
+        await _lampiranKeBase64(barisLampiran);
     final isi = <String, Object?>{
       'format': formatCadangan,
       'versiSkema': versiSkema,
       'versiAplikasi': versiAplikasi,
       'dibuatPada': waktu.toIso8601String(),
       'tabel': isiTabel,
+      if (lampiranBiner.isNotEmpty) 'lampiranBiner': lampiranBiner,
     };
-    final String? sandiEfektif = await _sandiEfektif(sandi);
     Object? isiBerkas = isi;
     if (sandiEfektif != null) {
       final amplop = await enkripsiDenganSandi(
