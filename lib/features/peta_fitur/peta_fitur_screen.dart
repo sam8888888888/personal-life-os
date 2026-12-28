@@ -29,7 +29,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
     StatusFitur.belum: 'Belum',
   };
 
-  static const Map<StatusFitur, IconData> _ikon = {
+  static const Map<StatusFitur, PhosphorDuotoneIconData> _ikon = {
     StatusFitur.selesai: PhosphorIconsDuotone.checkCircle,
     StatusFitur.sebagian: PhosphorIconsDuotone.circleHalf,
     StatusFitur.belum: PhosphorIconsDuotone.circle,

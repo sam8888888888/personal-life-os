@@ -459,7 +459,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
   }
 
   /// Ikon bawaan Material yang dikenali; nama lain memakai ikon `repeat`.
-  static IconData _ikonDari(String nama) => switch (nama) {
+  static PhosphorDuotoneIconData _ikonDari(String nama) => switch (nama) {
         'repeat' => PhosphorIconsDuotone.repeat,
         'water_drop' => PhosphorIconsDuotone.drop,
         'directions_run' => PhosphorIconsDuotone.personSimpleRun,

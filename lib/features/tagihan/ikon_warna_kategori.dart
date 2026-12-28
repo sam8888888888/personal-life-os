@@ -2,7 +2,7 @@
 ///
 /// Nilai disimpan sebagai teks di tabel `kategori` (`ikon`, `warna`) — ikon
 /// disimpan sebagai NAMA ikon Material (mis. `bolt`), warna sebagai teks heks
-/// `#RRGGBB`. Berkas ini yang menerjemahkannya ke [IconData] dan [Color]
+/// `#RRGGBB`. Berkas ini yang menerjemahkannya ke [PhosphorDuotoneIconData] dan [Color]
 /// untuk layar.
 ///
 /// AMAN TERHADAP NILAI TAK DIKENAL: selalu ada nilai cadangan

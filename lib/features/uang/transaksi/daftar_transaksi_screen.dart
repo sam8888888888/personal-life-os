@@ -270,7 +270,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
   Widget _barisAngka(
     String label,
     String nilai,
-    IconData ikon,
+    PhosphorDuotoneIconData ikon,
     Color warna, {
     bool tebal = false,
   }) =>

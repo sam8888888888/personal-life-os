@@ -132,7 +132,7 @@ class KartuTagihan extends StatelessWidget {
     return (fmtTanggalPendek(tagihan.jatuhTempo), skema.onSurfaceVariant);
   }
 
-  IconData _ikon({required String frekuensi}) {
+  PhosphorDuotoneIconData _ikon({required String frekuensi}) {
     switch (frekuensi) {
       case 'mingguan':
       case 'dua_mingguan':

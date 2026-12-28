@@ -154,7 +154,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
     );
   }
 
-  IconData _ikonJenis(JenisAsetFisik? j) => switch (j) {
+  PhosphorDuotoneIconData _ikonJenis(JenisAsetFisik? j) => switch (j) {
         JenisAsetFisik.rumah => PhosphorIconsDuotone.house,
         JenisAsetFisik.kendaraan => PhosphorIconsDuotone.car,
         JenisAsetFisik.perangkat => PhosphorIconsDuotone.deviceMobile,

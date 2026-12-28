@@ -1,7 +1,7 @@
 /// Peta nama ikon & warna kategori arus kas (FR-71).
 ///
 /// Nilai disimpan sebagai teks di tabel `kategori_transaksi` (`ikon`, `warna`),
-/// jadi berkas ini menerjemahkannya ke [IconData] dan [Color] untuk layar.
+/// jadi berkas ini menerjemahkannya ke [PhosphorDuotoneIconData] dan [Color] untuk layar.
 ///
 /// AMAN KALAU KOSONG / TIDAK DIKENAL: selalu ada nilai cadangan
 /// ([PhosphorIconsDuotone.squaresFour] dan [warnaKategoriBawaan]) supaya layar tidak rusak saat

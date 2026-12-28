@@ -8,6 +8,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
 
@@ -27,7 +28,7 @@ class KartuBagian extends StatelessWidget {
 
   final String judul;
   final Widget isi;
-  final IconData? ikon;
+  final PhosphorDuotoneIconData? ikon;
 
   @override
   Widget build(BuildContext context) {

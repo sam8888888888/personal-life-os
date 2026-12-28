@@ -402,7 +402,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
     );
   }
 
-  Widget _tombol(String label, IconData ikon, Key key, VoidCallback aksi) =>
+  Widget _tombol(String label, PhosphorDuotoneIconData ikon, Key key, VoidCallback aksi) =>
       TextButton.icon(
         key: key,
         onPressed: aksi,

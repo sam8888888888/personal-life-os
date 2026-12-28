@@ -18,7 +18,7 @@ Color warnaTingkat(TingkatPrioritas t, ThemeData tema) => switch (t) {
       TingkatPrioritas.netral => tema.colorScheme.outline,
     };
 
-IconData ikonPilar(Pilar p) => switch (p) {
+PhosphorDuotoneIconData ikonPilar(Pilar p) => switch (p) {
       Pilar.health => PhosphorIconsDuotone.heart,
       Pilar.money => PhosphorIconsDuotone.wallet,
       Pilar.productivity => PhosphorIconsDuotone.listChecks,
@@ -26,7 +26,7 @@ IconData ikonPilar(Pilar p) => switch (p) {
       Pilar.ibadah => PhosphorIconsDuotone.mosque,
     };
 
-IconData ikonButir(JenisButir j) => switch (j) {
+PhosphorDuotoneIconData ikonButir(JenisButir j) => switch (j) {
       JenisButir.tagihan => PhosphorIconsDuotone.receipt,
       JenisButir.dokumen => PhosphorIconsDuotone.fileText,
       JenisButir.janji => PhosphorIconsDuotone.calendarBlank,
