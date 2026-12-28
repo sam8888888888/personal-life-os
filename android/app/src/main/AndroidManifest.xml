@@ -24,7 +24,7 @@
          pengguna, termasuk token akun & hash PIN. Penggantinya: cadangan
          terenkripsi milik aplikasi sendiri (Pengaturan → Cadangan). -->
     <application
-        android:label="Personal Life OS"
+        android:label="SAM Life OS"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
