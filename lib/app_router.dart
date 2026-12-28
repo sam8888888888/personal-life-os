@@ -8,6 +8,10 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
+
+import 'core/theme/app_tema.dart';
+import 'core/theme/editorial.dart';
 
 import 'features/hari_ini/baca_catatan_sholat.dart';
 import 'features/hari_ini/briefing_pagi_screen.dart';
@@ -15,6 +19,7 @@ import 'features/hari_ini/hari_ini_screen.dart';
 import 'core/providers/app_providers.dart';
 import 'features/hari_ini/ibadah_hub_screen.dart';
 import 'features/hari_ini/kerja_screen.dart';
+import 'features/hari_ini/lainnya_data.dart';
 import 'features/hari_ini/lainnya_screen.dart';
 import 'features/catatan_harian/catatan_harian_screen.dart';
 import 'features/kotak_masuk/kotak_masuk_screen.dart';
@@ -159,6 +164,12 @@ GoRouter buatRouter({String awal = '/'}) => GoRouter(
         GoRoute(path: '/kerja', builder: (c, s) => const KerjaScreen()),
         GoRoute(path: '/ibadah', builder: (c, s) => const IbadahHubScreen()),
         GoRoute(path: '/lainnya', builder: (c, s) => const LainnyaScreen()),
+        // 8 layar kategori Lainnya (panduan §7) — satu widget, data bersama.
+        for (final k in kategoriLainnya)
+          GoRoute(
+            path: '/lainnya/${k.nama}',
+            builder: (c, s) => LainnyaKategoriScreen(nama: k.nama),
+          ),
         // Layar lama, sekarang menjadi sub-layar di dalam tab.
         GoRoute(path: '/ringkasan', builder: (c, s) => const RingkasanScreen()),
         GoRoute(path: '/tagihan', builder: (c, s) => const DaftarTagihanScreen()),
@@ -735,12 +746,13 @@ class KerangkaNavigasi extends StatelessWidget {
   const KerangkaNavigasi({super.key, required this.child});
   final Widget child;
 
+  // Desain baru (§5): ikon Phosphor duotone, warnanya tetap per tab.
   static const _tab = [
-    (path: '/today', label: 'Hari Ini', ikon: Icons.today_outlined, ikonAktif: Icons.today),
-    (path: '/uang', label: 'Uang', ikon: Icons.account_balance_wallet_outlined, ikonAktif: Icons.account_balance_wallet),
-    (path: '/kerja', label: 'Kerja', ikon: Icons.work_outline, ikonAktif: Icons.work),
-    (path: '/ibadah', label: 'Ibadah', ikon: Icons.mosque_outlined, ikonAktif: Icons.mosque),
-    (path: '/lainnya', label: 'Lainnya', ikon: Icons.more_horiz_outlined, ikonAktif: Icons.more_horiz),
+    (path: '/today', label: 'Hari Ini', ikon: PhosphorIconsDuotone.sunHorizon, warna: Color(0xFFC2510C)),
+    (path: '/uang', label: 'Uang', ikon: PhosphorIconsDuotone.wallet, warna: Color(0xFF047857)),
+    (path: '/kerja', label: 'Kerja', ikon: PhosphorIconsDuotone.briefcase, warna: Color(0xFF1D4ED8)),
+    (path: '/ibadah', label: 'Ibadah', ikon: PhosphorIconsDuotone.mosque, warna: Color(0xFF6D28D9)),
+    (path: '/lainnya', label: 'Lainnya', ikon: PhosphorIconsDuotone.squaresFour, warna: Color(0xFFBE185D)),
   ];
 
   /// FR-152 — label tab mengikuti bahasa yang dipilih di Pengaturan.
@@ -794,20 +806,53 @@ class KerangkaNavigasi extends StatelessWidget {
       floatingActionButton: i <= 1
           ? FloatingActionButton.extended(
               onPressed: () => context.push('/tambah'),
-              icon: const Icon(Icons.add),
+              backgroundColor: AppTema.zamrud,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+                side: const BorderSide(color: AppTema.emasDiZamrud, width: 1.5),
+              ),
+              icon: const IkonDuo(PhosphorIconsDuotone.plus, ukuran: 20),
               label: const Text('Tagihan'),
             )
           : null,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: i,
-        onDestinationSelected: (n) => context.go(_tab[n].path),
-        destinations: _tab
-            .map((t) => NavigationDestination(
-                  icon: Icon(t.ikon),
-                  selectedIcon: Icon(t.ikonAktif),
-                  label: _labelTab(t.label),
-                ))
-            .toList(),
+      // Menu bawah (panduan §5): latar putih, garis atas, garis emas 3 dp di tab aktif.
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(top: BorderSide(color: AppTema.garis)),
+        ),
+        child: LayoutBuilder(
+          builder: (context, batas) {
+            final lebarTab = batas.maxWidth / _tab.length;
+            return Stack(
+              children: <Widget>[
+                NavigationBar(
+                  selectedIndex: i,
+                  onDestinationSelected: (n) => context.go(_tab[n].path),
+                  destinations: _tab
+                      .map((t) => NavigationDestination(
+                            icon: IkonDuo(t.ikon,
+                                ukuran: 25, warna: t.warna, opasitasKedua: 0.2),
+                            selectedIcon: IkonDuo(t.ikon,
+                                ukuran: 25, warna: t.warna, opasitasKedua: 0.35),
+                            label: _labelTab(t.label),
+                          ))
+                      .toList(),
+                ),
+                Positioned(
+                  top: 0,
+                  left: lebarTab * i,
+                  width: lebarTab,
+                  child: Container(
+                    height: 3,
+                    color: AppTema.emasGarisMenu,
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
