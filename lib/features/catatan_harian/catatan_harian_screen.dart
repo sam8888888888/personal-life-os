@@ -19,6 +19,7 @@ import '../../core/providers/v19_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/catatan_harian_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class CatatanHarianScreen extends ConsumerStatefulWidget {
   const CatatanHarianScreen({super.key});
@@ -32,7 +33,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
   final TextEditingController _tulis = TextEditingController();
   final TextEditingController _sorotanBaru = TextEditingController();
 
-  DateTime _hari = DateTime.now();
+  DateTime _hari = waktuSekarang();
   CatatanHarianData? _halaman;
   List<SorotanData> _sorotan = const <SorotanData>[];
   List<TautanData> _rujukan = const <TautanData>[];
@@ -137,7 +138,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     final bool iniHariIni =
-        kunciTanggalHarian(_hari) == kunciTanggalHarian(DateTime.now());
+        kunciTanggalHarian(_hari) == kunciTanggalHarian(waktuSekarang());
     final List<String> sorotanTeks = _halaman == null
         ? const <String>[]
         : ref.read(repoCatatanHarianProvider).sorotanDari(_halaman!);

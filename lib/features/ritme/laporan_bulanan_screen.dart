@@ -19,6 +19,7 @@ import '../../core/laporan/pdf_laporan_hidup.dart';
 import '../../core/platform/bagikan.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../ritme/ritme_providers.dart';
+import '../../core/utils/waktu.dart';
 
 /// Batas tunggu pekerjaan berkas (sama pola dengan laporan lain).
 const Duration batasTungguLaporanHidup = Duration(seconds: 20);
@@ -35,7 +36,7 @@ class LaporanHidupScreen extends ConsumerStatefulWidget {
 }
 
 class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
-  late String _bulan = kunciBulanLaporan(DateTime.now());
+  late String _bulan = kunciBulanLaporan(waktuSekarang());
   LaporanHidupBulanan? _laporan;
   bool _siap = false;
   String? _galat;

@@ -11,6 +11,7 @@ import '../../core/laporan/proyeksi_arus_kas.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/utils/waktu.dart';
 
 class ProyeksiArusKasScreen extends ConsumerStatefulWidget {
   const ProyeksiArusKasScreen({super.key, this.acuan, this.jumlahBulan = 3});
@@ -42,7 +43,7 @@ class _ProyeksiArusKasScreenState
     final hasil = proyeksiArusKas(
       tagihan: tagihan,
       langganan: langganan,
-      mulai: widget.acuan ?? DateTime.now(),
+      mulai: widget.acuan ?? waktuSekarang(),
       jumlahBulan: widget.jumlahBulan,
     );
     if (!mounted) return;

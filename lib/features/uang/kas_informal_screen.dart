@@ -14,6 +14,7 @@ import '../../core/laporan/kas_informal.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/waktu.dart';
 
 class KasInformalScreen extends ConsumerStatefulWidget {
   const KasInformalScreen({super.key, this.db, this.sekarang});
@@ -39,7 +40,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
   List<KasInformalData> _daftar = const [];
   String? _pesan;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   @override
   void initState() {

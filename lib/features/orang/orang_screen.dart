@@ -21,6 +21,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/orang_repository.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 const String kunciSaklarUltah = 'ingatkan_ultah_orang';
 
@@ -90,7 +91,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
       context: context,
       initialDate: _ulangTahun ?? DateTime(1990, 1, 1),
       firstDate: DateTime(1900),
-      lastDate: DateTime(DateTime.now().year + 1),
+      lastDate: DateTime(waktuSekarang().year + 1),
     );
     if (pilih == null) return;
     setState(() => _ulangTahun = pilih);

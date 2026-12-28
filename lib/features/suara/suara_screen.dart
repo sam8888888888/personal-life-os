@@ -19,6 +19,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class SuaraScreen extends ConsumerStatefulWidget {
   const SuaraScreen({super.key});
@@ -239,7 +240,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
 
   Future<void> _simpanPengeluaran(DrafHasil d) async {
     final nominal = d.nominalSen!;
-    final waktu = d.tanggal ?? DateTime.now();
+    final waktu = d.tanggal ?? waktuSekarang();
     final db = ref.read(databaseProvider);
     final idTransaksi = 'suara-${waktu.millisecondsSinceEpoch}-$nominal';
     await db.into(db.transaksi).insert(

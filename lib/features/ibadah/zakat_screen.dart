@@ -17,6 +17,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
+import '../../core/utils/waktu.dart';
 
 /// Kunci pengaturan untuk acuan harga emas & awal haul.
 const String kunciHargaEmas = 'zakat_harga_emas';
@@ -76,7 +77,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
   List<ZakatSedekahData> _catatan = const [];
   String? _pesan;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   @override
   void initState() {

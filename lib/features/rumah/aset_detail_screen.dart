@@ -12,6 +12,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import 'rumah_providers.dart';
+import '../../core/utils/waktu.dart';
 
 class AsetDetailScreen extends ConsumerStatefulWidget {
   const AsetDetailScreen({super.key, required this.id});
@@ -76,7 +77,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
         ),
       );
     }
-    final sekarang = DateTime.now();
+    final sekarang = waktuSekarang();
     final garansi = periksaGaransi(a.garansiSampai, sekarang);
     final umur = perkiraanUmurPakai(
       tanggalBeli: a.tanggalBeli,
@@ -380,7 +381,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
       await ref.read(repoRumahProvider).tambahRiwayat(
             asetId: widget.id,
             uraian: uraian.text,
-            tanggal: DateTime.now(),
+            tanggal: waktuSekarang(),
             biayaSen: rupiah == null ? 0 : rupiahKeSen(rupiah),
           );
       await _muat();

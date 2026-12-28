@@ -22,6 +22,7 @@ import '../../data/model/enums.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
 import 'pengingat_kanal.dart';
+import '../../core/utils/waktu.dart';
 
 /// Kunci penyimpanan nomor tujuan per tagihan.
 const String kunciKontakPengingat = 'kontak_pengingat';
@@ -122,7 +123,7 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
     await _repo.ubah(
       TagihanCompanion(
         kanalPengingat: Value(teksKanal(kanal)),
-        diubahPada: Value(DateTime.now()),
+        diubahPada: Value(waktuSekarang()),
       ),
       id: t.id,
     );

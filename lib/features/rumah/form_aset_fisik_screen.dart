@@ -10,6 +10,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import 'rumah_providers.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 class FormAsetFisikScreen extends ConsumerStatefulWidget {
   const FormAsetFisikScreen({super.key, this.id});
@@ -81,7 +82,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
     final awal = garansi ? _garansiSampai : _tanggalBeli;
     final hasil = await showDatePicker(
       context: context,
-      initialDate: awal ?? DateTime.now(),
+      initialDate: awal ?? waktuSekarang(),
       firstDate: DateTime(1970),
       lastDate: DateTime(2100),
     );

@@ -38,7 +38,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
     try {
       final repo = ref.read(repoHidupProvider);
       // Sumber waktu tunggal aplikasi (bisa dikunci saat uji) — bukan
-      // DateTime.now() langsung. Lihat lib/core/utils/waktu.dart.
+      // waktuSekarang() langsung. Lihat lib/core/utils/waktu.dart.
       final sampai = waktuSekarang();
       final dari = sampai.subtract(Duration(days: _hari));
       final bahan = await repo.bahan(dari: dari, sampai: sampai, hari: _hari);

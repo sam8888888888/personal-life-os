@@ -21,6 +21,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/providers/v19_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/waktu.dart';
 
 class KotakMasukScreen extends ConsumerStatefulWidget {
   const KotakMasukScreen({super.key});
@@ -102,7 +103,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
   /// Pindahkan satu tangkapan ke halaman catatan harian hari ini.
   Future<void> _pindahkan(KotakMasukData baris) async {
     try {
-      final DateTime hari = DateTime.now();
+      final DateTime hari = waktuSekarang();
       final halaman =
           await ref.read(repoCatatanHarianProvider).halaman(hari);
       final String barisBaru = '• ${baris.isi}';

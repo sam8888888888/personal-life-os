@@ -13,6 +13,7 @@ import '../../core/providers/app_providers.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 /// Menulis berkas .ics ke [folder]. Dipisah dari layar supaya bisa diuji
 /// dengan berkas & database sungguhan (uji widget memakai waktu palsu).
@@ -60,7 +61,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
   String? _galat;
   ({String jalur, int acara, int tagihan})? _hasil;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   Future<void> _ekspor() async {
     setState(() {

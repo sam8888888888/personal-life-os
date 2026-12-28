@@ -19,6 +19,7 @@ import '../../core/providers/batch12_providers.dart';
 import '../../core/rumah/rumah_tangga.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/waktu.dart';
 
 class RumahTanggaScreen extends ConsumerStatefulWidget {
   const RumahTanggaScreen({super.key});
@@ -454,7 +455,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
     final judul = TextEditingController();
     final jumlah = TextEditingController();
     var pilihAnggota = {..._namaKeluarga};
-    var jatuhTempo = DateTime.now().add(const Duration(days: 7));
+    var jatuhTempo = waktuSekarang().add(const Duration(days: 7));
     final rumahId = _terpilih;
     if (rumahId == null) return;
     final rumah = _rumah.firstWhere((r) => r.id == rumahId);

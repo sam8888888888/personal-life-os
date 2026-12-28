@@ -18,6 +18,7 @@ import '../../core/providers/kesehatan_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/gejala_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class GejalaScreen extends ConsumerStatefulWidget {
   const GejalaScreen({super.key});
@@ -30,7 +31,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
   final TextEditingController _nama = TextEditingController();
   final TextEditingController _catatan = TextEditingController();
 
-  DateTime _mulai = DateTime.now();
+  DateTime _mulai = waktuSekarang();
   int? _berat;
   String? _lokasi;
 

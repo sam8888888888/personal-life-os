@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/analitik/tinjauan_tahun.dart';
 import '../../core/providers/batch9_providers.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/utils/waktu.dart';
 
 class TinjauanTahunScreen extends ConsumerStatefulWidget {
   const TinjauanTahunScreen({super.key, this.tahunAwal});
@@ -32,7 +33,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
   @override
   void initState() {
     super.initState();
-    _tahun = widget.tahunAwal ?? DateTime.now().year;
+    _tahun = widget.tahunAwal ?? waktuSekarang().year;
     muat();
   }
 
@@ -56,7 +57,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final tahunIni = DateTime.now().year;
+    final tahunIni = waktuSekarang().year;
     return Scaffold(
       appBar: AppBar(title: const Text('Tinjauan tahun')),
       body: ListView(

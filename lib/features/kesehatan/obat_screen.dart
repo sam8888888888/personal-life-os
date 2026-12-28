@@ -525,7 +525,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                     sisa: o.sisa,
                     dosisPerHari: dosisHari,
                     satuan: o.satuan,
-                    sekarang: widget.jamSekarang?.call() ?? DateTime.now(),
+                    sekarang: widget.jamSekarang?.call() ?? waktuSekarang(),
                   ),
                   key: Key('sisa_obat_${o.id}'),
                 ),

@@ -21,6 +21,7 @@ import '../../core/providers/kesehatan_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/hasil_lab_repository.dart';
+import '../../core/utils/waktu.dart';
 
 // ───────────────────────────────────────────────────────────── daftar panel
 class LabScreen extends ConsumerStatefulWidget {
@@ -34,7 +35,7 @@ class _LabScreenState extends ConsumerState<LabScreen> {
   final TextEditingController _panel = TextEditingController();
   final TextEditingController _laboratorium = TextEditingController();
 
-  DateTime _tanggal = DateTime.now();
+  DateTime _tanggal = waktuSekarang();
   List<HasilLabData> _daftar = const <HasilLabData>[];
   bool _memuat = true;
   String? _pesan;

@@ -15,6 +15,7 @@ import '../../core/rumah/aset_fisik.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import 'rumah_providers.dart';
+import '../../core/utils/waktu.dart';
 
 class RumahAsetScreen extends ConsumerStatefulWidget {
   const RumahAsetScreen({super.key});
@@ -83,7 +84,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
           }
           final daftar = snap.data ?? const <AsetData>[];
           final total = daftar.fold<int>(0, (a, b) => a + (b.hargaBeliSen ?? 0));
-          final sekarang = DateTime.now();
+          final sekarang = waktuSekarang();
           return ListView(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
             children: [

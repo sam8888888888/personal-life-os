@@ -18,6 +18,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
+import '../../core/utils/waktu.dart';
 
 /// Kunci pengaturan: satuan yang dipakai per jenis.
 const String kunciSatuanKesehatan = 'satuan_kesehatan';
@@ -84,7 +85,7 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
   Map<String, String> _satuanPeta = const {};
   String? _pesan;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   @override
   void initState() {

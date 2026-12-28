@@ -21,6 +21,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../data/repository/transaksi_repository.dart';
+import '../../core/utils/waktu.dart';
 
 /// Pilihan cara menyimpan hasil impor.
 enum CaraSimpanOcr {
@@ -317,7 +318,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
         });
         return;
       }
-      final draf = uraikanTeksOcr(hasil.teks, sekarang: DateTime.now());
+      final draf = uraikanTeksOcr(hasil.teks, sekarang: waktuSekarang());
       _nama.text = draf.nama;
       _nominal.text = draf.adaNominal
           ? (draf.nominalSen! ~/ 100).toString()
@@ -348,7 +349,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
   Future<void> _pilihTanggal() async {
     final pilih = await showDatePicker(
       context: context,
-      initialDate: _jatuhTempo ?? DateTime.now(),
+      initialDate: _jatuhTempo ?? waktuSekarang(),
       firstDate: DateTime(2015),
       lastDate: DateTime(2100),
     );
@@ -399,7 +400,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
             ));
         _selesai('Tagihan "$nama" disimpan.');
       } else {
-        final waktu = DateTime.now();
+        final waktu = waktuSekarang();
         final item = _draf?.item ?? const <ItemOcr>[];
         final catatan = StringBuffer('Dari foto');
         if (item.isNotEmpty) catatan.write(': ${item.length} barang terbaca');

@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/timeline/lini_masa.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../ritme/ritme_providers.dart';
+import '../../core/utils/waktu.dart';
 
 /// Modul yang bisa disaring di lini masa.
 const List<String> modulLiniMasa = [
@@ -49,7 +50,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
   Future<void> muat() async {
     try {
       final repo = ref.read(repoHidupProvider);
-      final sampai = DateTime.now();
+      final sampai = waktuSekarang();
       final dari = sampai.subtract(Duration(days: _hari));
       final kejadian = await repo.peristiwa(dari: dari, sampai: sampai);
       if (!mounted) return;
@@ -72,7 +73,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
   }
 
   String _labelModul(String m) =>
-      PeristiwaHidup(tanggal: DateTime.now(), modul: m, judul: '').labelModul;
+      PeristiwaHidup(tanggal: waktuSekarang(), modul: m, judul: '').labelModul;
 
   @override
   Widget build(BuildContext context) {

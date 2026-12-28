@@ -17,6 +17,7 @@ import '../../data/database/database.dart';
 import '../../widgets/kartu_tagihan.dart';
 import 'ikon_warna_kategori.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 enum FilterTagihan { semua, belumDibayar, sudahDibayar, nonaktif }
 
@@ -389,7 +390,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
 /// Bulan mendatang ikut ditampilkan karena tagihan berulang sering jatuh tempo
 /// bulan depan — tanpa itu pengguna tidak bisa melihatnya dari daftar.
 List<DateTime> pilihanBulan({DateTime? acuan, int mundur = 12, int maju = 6}) {
-  final kini = acuan ?? DateTime.now();
+  final kini = acuan ?? waktuSekarang();
   final bulan = <DateTime>[];
   for (var i = 0; i <= mundur; i++) {
     bulan.add(DateTime(kini.year, kini.month - i, 1));

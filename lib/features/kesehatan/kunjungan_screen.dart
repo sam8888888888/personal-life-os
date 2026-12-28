@@ -14,6 +14,7 @@ import '../../core/platform/bagikan.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/repository/kesehatan_pemantau_repository.dart';
+import '../../core/utils/waktu.dart';
 
 /// Batas tunggu pekerjaan berkas (dipakai uji & HP) — sama pola dengan laporan.
 const Duration batasTungguKunjungan = Duration(seconds: 20);
@@ -52,7 +53,7 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
     try {
       final repo = KesehatanPemantauRepository(ref.read(databaseProvider));
       final ringkas = susunRingkasanKunjungan(
-        sekarang: DateTime.now(),
+        sekarang: waktuSekarang(),
         hari: hari,
         berat: await repo.berat(hari: hari + 10),
         tidur: await repo.tidur(hari: hari + 10),
@@ -86,7 +87,7 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
       final isi = await bangunPdfKunjungan(ringkas, catatanPengguna: _catatan);
       final dir = await (widget.direktoriSementara ?? getTemporaryDirectory)();
       final berkas = File(
-          '${dir.path}/ringkasan-kunjungan-${fmtTanggalPendekAman(DateTime.now()).replaceAll('/', '-')}.pdf');
+          '${dir.path}/ringkasan-kunjungan-${fmtTanggalPendekAman(waktuSekarang()).replaceAll('/', '-')}.pdf');
       await berkas.writeAsBytes(isi, flush: true).timeout(batasTungguKunjungan);
       final terkirim = await bagikanBerkas(
         jalur: berkas.path,

@@ -24,6 +24,7 @@ import '../../core/platform/bagikan.dart';
 import '../../core/platform/kartu_gambar.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/waktu.dart';
 
 class RekapTahunanScreen extends ConsumerStatefulWidget {
   const RekapTahunanScreen({
@@ -65,7 +66,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
   List<PembayaranRingkas> _baris = const [];
   String? _pesan;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   @override
   void initState() {

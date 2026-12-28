@@ -18,6 +18,7 @@ import '../../core/akun/klien_akun.dart';
 import '../../core/providers/akun_providers.dart';
 import '../../core/sinkron/sinkron_semua.dart';
 import 'perangkat_screen.dart';
+import '../../core/utils/waktu.dart';
 
 class AkunScreen extends ConsumerStatefulWidget {
   const AkunScreen({super.key});
@@ -120,7 +121,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
     });
     try {
       final folder = await getApplicationDocumentsDirectory();
-      final stempel = DateTime.now()
+      final stempel = waktuSekarang()
           .toIso8601String()
           .replaceAll(':', '-')
           .split('.')

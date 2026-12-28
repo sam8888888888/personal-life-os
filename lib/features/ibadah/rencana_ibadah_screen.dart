@@ -13,6 +13,7 @@ import '../../core/ibadah/rencana_ibadah.dart';
 import '../../core/providers/batch9_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/utils/waktu.dart';
 
 /// Ubah ketikan rupiah ("1.500.000" / "1500000") menjadi sen.
 int? bacaRupiahKeSen(String teks) {
@@ -69,7 +70,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
     final target = TextEditingController();
     final terkumpul = TextEditingController(text: '0');
     var jenis = JenisRencanaIbadah.haji;
-    final kini = DateTime.now();
+    final kini = waktuSekarang();
     final tanggal = TextEditingController(
         text: DateTime(kini.year + 2, kini.month, kini.day)
             .toIso8601String()
@@ -287,7 +288,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
     if (!_siap) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final kini = DateTime.now();
+    final kini = waktuSekarang();
     return Scaffold(
       appBar: AppBar(title: const Text('Rencana Haji & Umrah')),
       floatingActionButton: FloatingActionButton.extended(

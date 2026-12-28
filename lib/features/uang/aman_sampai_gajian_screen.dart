@@ -14,6 +14,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 const String kunciTanggalGajian = 'gajian_tanggal';
 const String kunciSaldoSekarang = 'saldo_sekarang_sen';
@@ -72,7 +73,7 @@ class _AmanSampaiGajianScreenState
     final hasil = hitungAmanSampaiGajian(
       tagihan: tagihan,
       langganan: langganan,
-      hariIni: widget.hariIni ?? DateTime.now(),
+      hariIni: widget.hariIni ?? waktuSekarang(),
       tanggalGajian: _tanggalGajian,
       saldoSen: _saldoSen,
     );

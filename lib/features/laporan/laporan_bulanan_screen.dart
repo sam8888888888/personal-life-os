@@ -7,7 +7,7 @@
 /// Hal yang perlu diketahui pembaca kode:
 /// * Layar ini punya Scaffold + AppBar sendiri, bukan dibungkus HalamanJudul.
 /// * Waktu dibaca lewat `jamSekarang` (bawaan `waktuSekarang()`), tidak pernah
-///   memanggil `DateTime.now()` langsung — supaya bisa diuji.
+///   memanggil `waktuSekarang()` langsung — supaya bisa diuji.
 /// * Folder penyimpanan bisa disuntik lewat [folderLaporan]; bawaannya folder
 ///   dokumen aplikasi (`path_provider`). Uji widget memakai folder sementara.
 /// * Nama berkas: `plo_laporan_YYYYMM.pdf` dan `plo_laporan_YYYYMM.csv`.

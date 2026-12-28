@@ -23,6 +23,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/imunisasi_repository.dart';
 import '../../data/repository/tumbuh_kembang_repository.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 // ───────────────────────────────────────────────────────────── imunisasi
 class ImunisasiScreen extends ConsumerStatefulWidget {
@@ -37,7 +38,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
 
   int? _anggotaId;
   int _dosis = 1;
-  DateTime _tanggal = DateTime.now();
+  DateTime _tanggal = waktuSekarang();
   DateTime? _berikutnya;
   List<ImunisasiData> _riwayat = const <ImunisasiData>[];
   bool _memuat = true;
@@ -77,9 +78,9 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
   Future<void> _pilihTanggal({required bool berikutnya}) async {
     final DateTime? pilih = await showDatePicker(
       context: context,
-      initialDate: berikutnya ? (_berikutnya ?? DateTime.now()) : _tanggal,
+      initialDate: berikutnya ? (_berikutnya ?? waktuSekarang()) : _tanggal,
       firstDate: DateTime(2000),
-      lastDate: DateTime(DateTime.now().year + 20),
+      lastDate: DateTime(waktuSekarang().year + 20),
     );
     if (pilih == null) return;
     setState(() {
@@ -305,7 +306,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
   final TextEditingController _lingkar = TextEditingController();
 
   int? _anggotaId;
-  DateTime _tanggal = DateTime.now();
+  DateTime _tanggal = waktuSekarang();
   List<TumbuhKembangData> _deret = const <TumbuhKembangData>[];
   bool _memuat = true;
   String? _pesan;
@@ -353,7 +354,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
       context: context,
       initialDate: _tanggal,
       firstDate: DateTime(2000),
-      lastDate: DateTime(DateTime.now().year + 1),
+      lastDate: DateTime(waktuSekarang().year + 1),
     );
     if (pilih == null) return;
     setState(() => _tanggal = pilih);

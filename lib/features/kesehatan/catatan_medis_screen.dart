@@ -24,6 +24,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/medis_repository.dart';
 import 'kesehatan_medis_providers.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 class CatatanMedisScreen extends ConsumerStatefulWidget {
   const CatatanMedisScreen({super.key, this.kanal});
@@ -289,7 +290,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
       final dir = await getTemporaryDirectory();
       final tujuan = <String>[
         dir.path,
-        '${DateTime.now().millisecondsSinceEpoch}_${_namaBerkas(l.berkas)}',
+        '${waktuSekarang().millisecondsSinceEpoch}_${_namaBerkas(l.berkas)}',
       ].join(Platform.pathSeparator);
       final ok = await dekripsiBerkas(sumber: l.berkas, tujuan: tujuan);
       if (!ok) {
@@ -319,7 +320,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
     final tenaga = TextEditingController(text: lama?.tenagaKesehatan ?? '');
     final fasilitas = TextEditingController(text: lama?.fasilitas ?? '');
     var jenis = lama?.jenis ?? 'lab';
-    var tanggal = lama?.tanggal ?? DateTime.now();
+    var tanggal = lama?.tanggal ?? waktuSekarang();
     final simpan = await showDialog<bool>(
       context: context,
       builder: (c) => StatefulBuilder(

@@ -18,6 +18,7 @@ import '../../core/utils/bahasa.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../core/providers/batch11_providers.dart';
+import '../../core/utils/waktu.dart';
 
 class DanaPersiapanScreen extends ConsumerStatefulWidget {
   const DanaPersiapanScreen({super.key});
@@ -249,7 +250,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
   Future<void> _setor(DanaPersiapanData b) async {
     if (b.uid == null || b.uid!.isEmpty) return;
     final teks = TextEditingController();
-    final tanggal = ValueNotifier<DateTime>(DateTime.now());
+    final tanggal = ValueNotifier<DateTime>(waktuSekarang());
     final lanjut = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
@@ -372,7 +373,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
                   onPressed: () async {
                     final pilih = await showDatePicker(
                       context: c,
-                      initialDate: t ?? DateTime.now(),
+                      initialDate: t ?? waktuSekarang(),
                       firstDate: DateTime(2000),
                       lastDate: DateTime(2100),
                     );

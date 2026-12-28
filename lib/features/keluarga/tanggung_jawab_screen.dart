@@ -18,6 +18,7 @@ import '../../core/rumah/tanggung_jawab_rumah.dart';
 import '../../core/utils/bahasa.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/waktu.dart';
 
 /// Rentang ID notifikasi khusus fitur ini (jangan bertabrakan dengan tagihan,
 /// briefing, atau sholat — lihat `perencana_pengingat.dart`).
@@ -165,7 +166,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
       lunas: baris.lunas,
       diingatkanPada: baris.diingatkanPada,
     );
-    final sekarang = DateTime.now();
+    final sekarang = waktuSekarang();
     final alasan = alasanTidakBolehDiingatkan(item,
         sekarang: sekarang, persetujuanMenyala: _izin);
     if (alasan.isNotEmpty) {
@@ -330,7 +331,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
       diingatkanPada: b.diingatkanPada,
     );
     final alasan = alasanTidakBolehDiingatkan(item,
-        sekarang: DateTime.now(), persetujuanMenyala: _izin);
+        sekarang: waktuSekarang(), persetujuanMenyala: _izin);
     return Card(
       key: Key('rumah_${b.id}'),
       child: Padding(

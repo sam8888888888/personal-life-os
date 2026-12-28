@@ -18,6 +18,7 @@ import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../data/repository/pusat_bayar.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 /// Format waktu catatan: "21 Sep 2026 14:05".
 String capCatatan(DateTime w) {
@@ -156,7 +157,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
           catatan: hasil,
           catatanPada: hasil.trim().isEmpty
               ? null
-              : (widget.sekarang ?? DateTime.now()),
+              : (widget.sekarang ?? waktuSekarang()),
         ),
       );
     }

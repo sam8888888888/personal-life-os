@@ -9,6 +9,7 @@ import '../../core/kesehatan/peringatan_dini.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/repository/kesehatan_pemantau_repository.dart';
 import '../../data/repository/pengaturan_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class PeringatanDiniScreen extends ConsumerStatefulWidget {
   const PeringatanDiniScreen({super.key});
@@ -42,7 +43,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
       });
       final repo = KesehatanPemantauRepository(ref.read(databaseProvider));
       final hasil = susunPeringatanDini(
-        sekarang: DateTime.now(),
+        sekarang: waktuSekarang(),
         berat: await repo.berat(),
         tidur: await repo.tidur(),
         aktivitas: await repo.aktivitas(),

@@ -18,6 +18,7 @@ import '../../core/utils/bahasa.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/lampiran_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class JurnalPerjalananScreen extends ConsumerStatefulWidget {
   const JurnalPerjalananScreen({
@@ -78,7 +79,7 @@ class _JurnalPerjalananScreenState
     final cerita = TextEditingController();
     final pengeluaran = TextEditingController();
     int? nilai;
-    final hariIni = DateTime.now();
+    final hariIni = waktuSekarang();
     var tanggal = DateTime(hariIni.year, hariIni.month, hariIni.day);
     var jalurFoto = '';
 
