@@ -247,7 +247,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
           _chipKategori(
             kunci: 'kategori_semua',
             label: 'Semua kategori',
-            ikon: Icons.apps,
+            ikon: PhosphorIconsDuotone.squaresFour,
             warna: Theme.of(context).colorScheme.primary,
             dipilih: dipilih == null,
             onPilih: () => setState(() => _kategori = null),

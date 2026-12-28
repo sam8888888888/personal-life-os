@@ -665,7 +665,7 @@ void main() {
       await gulirKe(t, find.text('Kategori Misteri'));
 
       expect(find.text('Kategori Misteri'), findsOneWidget);
-      expect(find.byIcon(ikonTagihanBawaan), findsWidgets);
+      expect(find.byIcon(ikonTagihanBawaan.primary), findsWidgets);
       expect(t.takeException(), isNull, reason: 'layar tidak boleh rusak');
       await tutup(t);
     });

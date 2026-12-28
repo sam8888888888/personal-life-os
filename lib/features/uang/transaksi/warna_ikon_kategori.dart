@@ -4,7 +4,7 @@
 /// jadi berkas ini menerjemahkannya ke [IconData] dan [Color] untuk layar.
 ///
 /// AMAN KALAU KOSONG / TIDAK DIKENAL: selalu ada nilai cadangan
-/// ([Icons.category] dan [warnaKategoriBawaan]) supaya layar tidak rusak saat
+/// ([PhosphorIconsDuotone.squaresFour] dan [warnaKategoriBawaan]) supaya layar tidak rusak saat
 /// nama ikon baru dipakai seed tanpa didaftarkan di sini.
 library;
 
@@ -13,7 +13,7 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 /// Nama ikon Material yang dikenal (urutan = urutan tampil di pemilih ikon).
 const Map<String, PhosphorDuotoneIconData> petaIkonKategori = {
-  'category': Icons.category,
+  'category': PhosphorIconsDuotone.squaresFour,
   'home': PhosphorIconsDuotone.house,
   'restaurant': PhosphorIconsDuotone.forkKnife,
   'directions_bus': PhosphorIconsDuotone.bus,
@@ -26,7 +26,7 @@ const Map<String, PhosphorDuotoneIconData> petaIkonKategori = {
   'shopping_bag': PhosphorIconsDuotone.shoppingBag,
   'shopping_cart': PhosphorIconsDuotone.shoppingCart,
   'credit_card': PhosphorIconsDuotone.creditCard,
-  'receipt_long': Icons.receipt_long,
+  'receipt_long': PhosphorIconsDuotone.receipt,
   'payments': PhosphorIconsDuotone.money,
   'business_center': PhosphorIconsDuotone.briefcase,
   'storefront': PhosphorIconsDuotone.storefront,
@@ -62,11 +62,11 @@ const Map<String, PhosphorDuotoneIconData> petaIkonKategori = {
 final List<String> pilihanIkon =
     petaIkonKategori.keys.toList(growable: false);
 
-/// Ikon dari nama; [Icons.category] bila kosong atau tidak dikenal.
+/// Ikon dari nama; [PhosphorIconsDuotone.squaresFour] bila kosong atau tidak dikenal.
 PhosphorDuotoneIconData ikonKategori(String? nama) {
   final kunci = nama?.trim() ?? '';
-  if (kunci.isEmpty) return Icons.category;
-  return petaIkonKategori[kunci] ?? Icons.category;
+  if (kunci.isEmpty) return PhosphorIconsDuotone.squaresFour;
+  return petaIkonKategori[kunci] ?? PhosphorIconsDuotone.squaresFour;
 }
 
 /// Warna cadangan bila nama warna kosong atau tidak sah.

@@ -17,7 +17,7 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 /// Dipilih dari kebutuhan tagihan rumah tangga Indonesia.
 const Map<String, PhosphorDuotoneIconData> petaIkonTagihan = {
   'receipt': PhosphorIconsDuotone.receipt,
-  'receipt_long': Icons.receipt_long,
+  'receipt_long': PhosphorIconsDuotone.receipt,
   'bolt': PhosphorIconsDuotone.lightning,
   'water_drop': PhosphorIconsDuotone.drop,
   'local_fire_department': PhosphorIconsDuotone.fire,
@@ -59,7 +59,7 @@ final List<String> pilihanIkonTagihan =
     petaIkonTagihan.keys.toList(growable: false);
 
 /// Ikon cadangan: dipakai bila nama ikon kosong / belum dikenal.
-const PhosphorDuotoneIconData ikonTagihanBawaan = Icons.receipt_long;
+const PhosphorDuotoneIconData ikonTagihanBawaan = PhosphorIconsDuotone.receipt;
 
 /// Ikon dari nama; [ikonTagihanBawaan] bila kosong atau tidak dikenal.
 PhosphorDuotoneIconData ikonTagihan(String? nama) {
