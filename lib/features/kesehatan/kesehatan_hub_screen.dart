@@ -23,7 +23,6 @@ import '../../data/repository/obat_repository.dart';
 import 'grafik_batang_harian.dart';
 import 'label_hari.dart';
 import 'provider_kesehatan.dart';
-import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 class KesehatanHubScreen extends ConsumerStatefulWidget {
   const KesehatanHubScreen({super.key, this.jamSekarang});
@@ -447,7 +446,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
           children: [
             Row(
               children: [
-                KotakIkon(ikon: ikon, warna: AppTema.hijau, ukuran: 34, ukuranIkon: 20),
+                KotakIkon(ikon: ikon, warna: WarnaMenu.hijau, ukuran: 34, ukuranIkon: 20),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -481,7 +480,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
   }) =>
       ListTile(
         key: Key(kunci),
-        leading: KotakIkon(ikon: ikon, warna: AppTema.teal, ukuran: 40, ukuranIkon: 22),
+        leading: KotakIkon(ikon: ikon, warna: WarnaMenu.teal, ukuran: 40, ukuranIkon: 22),
         title: Text(judul),
         subtitle: Text(keterangan),
         trailing: const Icon(Icons.chevron_right),
