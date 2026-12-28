@@ -282,6 +282,8 @@ class KepalaLayar extends StatelessWidget {
     this.warna,
     this.ikonSamar,
     this.tinggiMinimum = 176,
+    this.ukuranJudul = 27,
+    this.labelAtas,
     this.labelKembali,
     this.onKembali,
     this.anak,
@@ -297,6 +299,12 @@ class KepalaLayar extends StatelessWidget {
   /// Nama ikon besar samar di kanan (mis. `PhosphorIconsDuotone.houseLine`).
   final PhosphorDuotoneIconData? ikonSamar;
   final double tinggiMinimum;
+
+  /// Ukuran judul Fraunces (27 = bawaan; 31/32 untuk sapaan & judul tab).
+  final double ukuranJudul;
+
+  /// Label kecil berhuruf jarang di atas judul (mis. "SAM LIFE OS").
+  final String? labelAtas;
 
   /// Bila diisi, tampil tombol "‹ [labelKembali]" di atas judul.
   final String? labelKembali;
@@ -354,10 +362,21 @@ class KepalaLayar extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              if (labelAtas != null) ...[
+                                Text(
+                                  labelAtas!,
+                                  style: AppTema.isi(
+                                    ukuran: 10.5,
+                                    tebal: FontWeight.w700,
+                                    warna: AppTema.emasDiZamrud,
+                                  ).copyWith(letterSpacing: 1.6),
+                                ),
+                                const SizedBox(height: 4),
+                              ],
                               Text(
                                 judul,
                                 style: AppTema.judul(
-                                    ukuran: 27, warna: Colors.white),
+                                    ukuran: ukuranJudul, warna: Colors.white),
                               ),
                               if (keterangan != null) ...[
                                 const SizedBox(height: 6),
