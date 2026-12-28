@@ -31,6 +31,7 @@ import 'kartu_pilar.dart';
 import 'pemetaan_tagihan.dart';
 import 'tinjauan_malam_screen.dart';
 import 'warna_tingkat.dart';
+import 'pilar_data_hari_ini.dart';
 
 class HariIniScreen extends ConsumerStatefulWidget {
   const HariIniScreen({
@@ -189,6 +190,9 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
             asetId: w.asetId,
           ),
       ],
+      // FR-61: kartu Kesehatan & Keluarga memakai angka modul yang sudah ada.
+      pilarKesehatan: ref.watch(pilarKesehatanProvider).value,
+      pilarKeluarga: ref.watch(pilarKeluargaProvider).value,
     );
     final ringkas = susunHariIni(data);
     final hijri = hijriahDariMasehi(_sekarang);
