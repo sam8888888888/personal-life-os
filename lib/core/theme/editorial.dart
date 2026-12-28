@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import 'app_tema.dart';
@@ -325,7 +326,10 @@ class KepalaLayar extends StatelessWidget {
             colors: <Color>[AppTema.zamrud, AppTema.zamrud],
           )
         : pasangan.gradien(derajat: 135);
-    return ClipRRect(
+    // Kepala gelap/berwarna: ikon status bar dibuat terang (panduan §5).
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: ClipRRect(
       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       child: Container(
         constraints: BoxConstraints(minHeight: tinggiMinimum),
@@ -412,6 +416,7 @@ class KepalaLayar extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

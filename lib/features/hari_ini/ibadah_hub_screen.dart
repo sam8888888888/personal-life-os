@@ -15,7 +15,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
-import '../../core/ibadah/kota_indonesia.dart';
 import '../../core/ibadah/model_sholat.dart';
 import '../../core/ibadah/penghitung_sholat.dart';
 import '../../core/providers/app_providers.dart';
@@ -271,10 +270,6 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
       ),
     );
   }
-
-  /// Dipakai bila nanti perlu daftar kota di layar ini.
-  static KotaSholat kotaBawaan() =>
-      daftarKotaIndonesia.firstWhere((KotaSholat k) => k.nama == 'Jakarta');
 }
 
 class _KisiPintas extends StatelessWidget {
