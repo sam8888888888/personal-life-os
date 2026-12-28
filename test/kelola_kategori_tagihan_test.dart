@@ -11,6 +11,7 @@
 /// "Tanpa kategori").
 library;
 
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Value, OrderingTerm;
@@ -317,10 +318,10 @@ void main() {
 
   group('FR-08 ikon & warna aman terhadap nilai tak dikenal', () {
     test('nama ikon dikenal diterjemahkan, yang lain memakai bawaan', () {
-      expect(ikonTagihan('bolt'), Icons.bolt);
-      expect(ikonTagihan('water_drop'), Icons.water_drop);
-      expect(ikonTagihan('  wifi '), Icons.wifi);
-      expect(ikonTagihan('receipt'), Icons.receipt);
+      expect(ikonTagihan('bolt'), PhosphorIconsDuotone.lightning);
+      expect(ikonTagihan('water_drop'), PhosphorIconsDuotone.drop);
+      expect(ikonTagihan('  wifi '), PhosphorIconsDuotone.wifiHigh);
+      expect(ikonTagihan('receipt'), PhosphorIconsDuotone.receipt);
 
       for (final aneh in <String?>[null, '', '   ', 'ikon_ajaib_999', 'BOLT']) {
         expect(ikonTagihan(aneh), ikonTagihanBawaan,
@@ -478,7 +479,7 @@ void main() {
       await gulirKe(t, find.text('Hobi Laut'));
       expect(find.text('Hobi Laut'), findsOneWidget);
       expect(find.text('1 tagihan memakai kategori ini'), findsOneWidget);
-      expect(find.byIcon(Icons.pets), findsOneWidget);
+      expect(find.byIcon(PhosphorIconsDuotone.pawPrint.primary), findsOneWidget);
       expect(t.takeException(), isNull);
       await tutup(t);
     });
@@ -552,8 +553,8 @@ void main() {
       await tampilkan(t, const KelolaKategoriTagihanScreen());
       await gulirKe(t, find.text('Hobi Laut'));
       expect(find.text('Hobi Laut'), findsOneWidget);
-      expect(find.byIcon(Icons.music_note), findsOneWidget);
-      expect(find.byIcon(Icons.pets), findsNothing);
+      expect(find.byIcon(PhosphorIconsDuotone.musicNote.primary), findsOneWidget);
+      expect(find.byIcon(PhosphorIconsDuotone.pawPrint.primary), findsNothing);
       await tutup(t);
     });
 
@@ -724,8 +725,8 @@ void main() {
 
       expect(find.text('3 tagihan'), findsOneWidget);
       expect(find.byKey(ValueKey('lencana_kategori_${t1.id}')), findsOneWidget);
-      expect(find.byIcon(Icons.bolt), findsWidgets);
-      expect(find.byIcon(Icons.water_drop), findsWidgets);
+      expect(find.byIcon(PhosphorIconsDuotone.lightning.primary), findsWidgets);
+      expect(find.byIcon(PhosphorIconsDuotone.drop.primary), findsWidgets);
       expect(find.text('Listrik rumah'), findsWidgets);
 
       // Saring: hanya tagihan kategori Listrik yang tersisa.
@@ -775,7 +776,7 @@ void main() {
       await ketuk(t, find.byKey(const Key('dropdown_kategori')));
       await t.pump(const Duration(milliseconds: 400));
       expect(find.text(hobi.nama), findsOneWidget);
-      expect(find.byIcon(Icons.water_drop), findsWidgets);
+      expect(find.byIcon(PhosphorIconsDuotone.drop.primary), findsWidgets);
 
       await t.tap(find.text(hobi.nama).last);
       await pumpDrift(t); // tunggu menu benar-benar tertutup
@@ -820,7 +821,7 @@ void main() {
           reason: 'kategori pilihan pengguna harus tersimpan');
       expect(find.text('Tambah Tagihan'), findsNothing);
       expect(find.byKey(ValueKey('lencana_kategori_${baris.id}')), findsOneWidget);
-      expect(find.byIcon(Icons.pets), findsWidgets);
+      expect(find.byIcon(PhosphorIconsDuotone.pawPrint.primary), findsWidgets);
       await tutup(t);
     });
   });

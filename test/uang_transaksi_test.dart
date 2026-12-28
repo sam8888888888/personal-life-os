@@ -9,6 +9,7 @@
 /// `tutup()` supaya timer stream drift tuntas.
 library;
 
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -372,10 +373,10 @@ void main() {
   // =========================================================================
   group('peta ikon & warna kategori', () {
     test('ikon dikenal dipetakan; kosong/tak dikenal memakai cadangan', () {
-      expect(ikonKategori('home'), Icons.home);
-      expect(ikonKategori('makan'), Icons.category); // tidak dikenal
-      expect(ikonKategori(''), Icons.category);
-      expect(ikonKategori(null), Icons.category);
+      expect(ikonKategori('home'), PhosphorIconsDuotone.house);
+      expect(ikonKategori('makan'), PhosphorIconsDuotone.squaresFour); // tidak dikenal
+      expect(ikonKategori(''), PhosphorIconsDuotone.squaresFour);
+      expect(ikonKategori(null), PhosphorIconsDuotone.squaresFour);
       expect(pilihanIkon, isNotEmpty);
       for (final nama in pilihanIkon) {
         expect(petaIkonKategori.containsKey(nama), isTrue,
