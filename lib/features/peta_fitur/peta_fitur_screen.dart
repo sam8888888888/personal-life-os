@@ -218,7 +218,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
                                   if (j > 0) const Divider(height: 1),
                                   ListTile(
                                     key: Key('peta_${butir[j].id}'),
-                                    leading: PhosphorDuotoneIcon(_ikon[butir[j].status],
+                                    leading: PhosphorDuotoneIcon(_ikon[butir[j].status]!,
                                         color: _warna(c, butir[j].status)),
                                     title: Text(butir[j].nama),
                                     subtitle: Text(
@@ -250,7 +250,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
   Widget _legenda(BuildContext c, StatusFitur s, int n) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          PhosphorDuotoneIcon(_ikon[s], size: 16, color: _warna(c, s)),
+          PhosphorDuotoneIcon(_ikon[s]!, size: 16, color: _warna(c, s)),
           const SizedBox(width: 6),
           Text('${_label[s]} $n'),
         ],
