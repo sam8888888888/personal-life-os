@@ -9,51 +9,52 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 /// Nama ikon Material yang dikenal (urutan = urutan tampil di pemilih ikon).
-const Map<String, IconData> petaIkonKategori = {
+const Map<String, PhosphorDuotoneIconData> petaIkonKategori = {
   'category': Icons.category,
-  'home': Icons.home,
-  'restaurant': Icons.restaurant,
-  'directions_bus': Icons.directions_bus,
-  'directions_car': Icons.directions_car,
-  'school': Icons.school,
-  'family_restroom': Icons.family_restroom,
-  'movie': Icons.movie,
-  'health_and_safety': Icons.health_and_safety,
-  'medical_services': Icons.medical_services,
-  'shopping_bag': Icons.shopping_bag,
-  'shopping_cart': Icons.shopping_cart,
-  'credit_card': Icons.credit_card,
+  'home': PhosphorIconsDuotone.house,
+  'restaurant': PhosphorIconsDuotone.forkKnife,
+  'directions_bus': PhosphorIconsDuotone.bus,
+  'directions_car': PhosphorIconsDuotone.car,
+  'school': PhosphorIconsDuotone.graduationCap,
+  'family_restroom': PhosphorIconsDuotone.users,
+  'movie': PhosphorIconsDuotone.filmSlate,
+  'health_and_safety': PhosphorIconsDuotone.shieldCheck,
+  'medical_services': PhosphorIconsDuotone.firstAidKit,
+  'shopping_bag': PhosphorIconsDuotone.shoppingBag,
+  'shopping_cart': PhosphorIconsDuotone.shoppingCart,
+  'credit_card': PhosphorIconsDuotone.creditCard,
   'receipt_long': Icons.receipt_long,
-  'payments': Icons.payments,
-  'business_center': Icons.business_center,
-  'storefront': Icons.storefront,
-  'sell': Icons.sell,
-  'account_balance': Icons.account_balance,
-  'account_balance_wallet': Icons.account_balance_wallet,
-  'card_giftcard': Icons.card_giftcard,
-  'redeem': Icons.redeem,
-  'trending_up': Icons.trending_up,
-  'savings': Icons.savings,
-  'subscriptions': Icons.subscriptions,
-  'laptop_mac': Icons.laptop_mac,
-  'work': Icons.work,
-  'home_work': Icons.home_work,
-  'wifi': Icons.wifi,
-  'phone_android': Icons.phone_android,
-  'bolt': Icons.bolt,
-  'water_drop': Icons.water_drop,
-  'coffee': Icons.coffee,
-  'pets': Icons.pets,
-  'fitness_center': Icons.fitness_center,
-  'book': Icons.book,
-  'music_note': Icons.music_note,
-  'flight': Icons.flight,
-  'sports_esports': Icons.sports_esports,
-  'checkroom': Icons.checkroom,
-  'celebration': Icons.celebration,
-  'volunteer_activism': Icons.volunteer_activism,
+  'payments': PhosphorIconsDuotone.money,
+  'business_center': PhosphorIconsDuotone.briefcase,
+  'storefront': PhosphorIconsDuotone.storefront,
+  'sell': PhosphorIconsDuotone.tag,
+  'account_balance': PhosphorIconsDuotone.bank,
+  'account_balance_wallet': PhosphorIconsDuotone.wallet,
+  'card_giftcard': PhosphorIconsDuotone.gift,
+  'redeem': PhosphorIconsDuotone.gift,
+  'trending_up': PhosphorIconsDuotone.trendUp,
+  'savings': PhosphorIconsDuotone.piggyBank,
+  'subscriptions': PhosphorIconsDuotone.repeat,
+  'laptop_mac': PhosphorIconsDuotone.laptop,
+  'work': PhosphorIconsDuotone.briefcase,
+  'home_work': PhosphorIconsDuotone.buildings,
+  'wifi': PhosphorIconsDuotone.wifiHigh,
+  'phone_android': PhosphorIconsDuotone.deviceMobile,
+  'bolt': PhosphorIconsDuotone.lightning,
+  'water_drop': PhosphorIconsDuotone.drop,
+  'coffee': PhosphorIconsDuotone.coffee,
+  'pets': PhosphorIconsDuotone.pawPrint,
+  'fitness_center': PhosphorIconsDuotone.barbell,
+  'book': PhosphorIconsDuotone.book,
+  'music_note': PhosphorIconsDuotone.musicNote,
+  'flight': PhosphorIconsDuotone.airplane,
+  'sports_esports': PhosphorIconsDuotone.gameController,
+  'checkroom': PhosphorIconsDuotone.coatHanger,
+  'celebration': PhosphorIconsDuotone.confetti,
+  'volunteer_activism': PhosphorIconsDuotone.handHeart,
 };
 
 /// Pilihan ikon untuk pengguna — seluruh isi [petaIkonKategori], jadi tidak
@@ -62,7 +63,7 @@ final List<String> pilihanIkon =
     petaIkonKategori.keys.toList(growable: false);
 
 /// Ikon dari nama; [Icons.category] bila kosong atau tidak dikenal.
-IconData ikonKategori(String? nama) {
+PhosphorDuotoneIconData ikonKategori(String? nama) {
   final kunci = nama?.trim() ?? '';
   if (kunci.isEmpty) return Icons.category;
   return petaIkonKategori[kunci] ?? Icons.category;

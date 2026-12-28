@@ -269,7 +269,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
       onTap: () => _ubah(k),
       leading: CircleAvatar(
         backgroundColor: warna.withValues(alpha: 0.15),
-        child: Icon(ikonKategori(k.ikon), color: warna, size: 20),
+        child: PhosphorDuotoneIcon(ikonKategori(k.ikon), color: warna, size: 20),
       ),
       title: Text(
         k.nama,
@@ -401,7 +401,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                           tooltip: nama,
                           isSelected: _ikon == nama,
                           onPressed: () => setState(() => _ikon = nama),
-                          icon: Icon(ikonKategori(nama)),
+                          icon: PhosphorDuotoneIcon(ikonKategori(nama)),
                         ),
                     ],
                   ),

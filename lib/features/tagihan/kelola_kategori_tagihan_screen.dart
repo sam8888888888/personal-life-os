@@ -396,7 +396,7 @@ class _KelolaKategoriTagihanScreenState
       onTap: () => _ubah(k),
       leading: CircleAvatar(
         backgroundColor: warna.withValues(alpha: 0.15),
-        child: Icon(ikonTagihan(k.ikon), color: warna, size: 20),
+        child: PhosphorDuotoneIcon(ikonTagihan(k.ikon), color: warna, size: 20),
       ),
       title: Text(k.nama, overflow: TextOverflow.ellipsis),
       subtitle: Text(
@@ -506,7 +506,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                   CircleAvatar(
                     key: const Key('pratinjau_kategori'),
                     backgroundColor: warnaPratinjau.withValues(alpha: 0.15),
-                    child: Icon(ikonTagihan(_ikon), color: warnaPratinjau, size: 20),
+                    child: PhosphorDuotoneIcon(ikonTagihan(_ikon), color: warnaPratinjau, size: 20),
                   ),
                   const SizedBox(width: 10),
                   Text('Contoh tampilan', style: tema.textTheme.bodySmall),
@@ -547,7 +547,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                           tooltip: nama,
                           isSelected: _ikon == nama,
                           onPressed: () => setState(() => _ikon = nama),
-                          icon: Icon(ikonTagihan(nama)),
+                          icon: PhosphorDuotoneIcon(ikonTagihan(nama)),
                         ),
                     ],
                   ),

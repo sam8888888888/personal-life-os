@@ -11,46 +11,47 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 /// Nama ikon Material yang dikenal (urutan = urutan tampil di pemilih ikon).
 /// Dipilih dari kebutuhan tagihan rumah tangga Indonesia.
-const Map<String, IconData> petaIkonTagihan = {
-  'receipt': Icons.receipt,
+const Map<String, PhosphorDuotoneIconData> petaIkonTagihan = {
+  'receipt': PhosphorIconsDuotone.receipt,
   'receipt_long': Icons.receipt_long,
-  'bolt': Icons.bolt,
-  'water_drop': Icons.water_drop,
-  'local_fire_department': Icons.local_fire_department,
-  'wifi': Icons.wifi,
-  'smartphone': Icons.smartphone,
-  'phone_android': Icons.phone_android,
-  'credit_card': Icons.credit_card,
-  'subscriptions': Icons.subscriptions,
-  'directions_car': Icons.directions_car,
-  'two_wheeler': Icons.two_wheeler,
-  'local_gas_station': Icons.local_gas_station,
-  'school': Icons.school,
-  'home': Icons.home,
-  'health_and_safety': Icons.health_and_safety,
-  'medical_services': Icons.medical_services,
-  'pets': Icons.pets,
-  'movie': Icons.movie,
-  'music_note': Icons.music_note,
-  'sports_esports': Icons.sports_esports,
-  'fitness_center': Icons.fitness_center,
-  'shopping_bag': Icons.shopping_bag,
-  'shopping_cart': Icons.shopping_cart,
-  'restaurant': Icons.restaurant,
-  'flight': Icons.flight,
-  'card_giftcard': Icons.card_giftcard,
-  'savings': Icons.savings,
-  'business_center': Icons.business_center,
-  'family_restroom': Icons.family_restroom,
-  'park': Icons.park,
-  'security': Icons.security,
-  'cleaning_services': Icons.cleaning_services,
-  'book': Icons.book,
-  'laptop_mac': Icons.laptop_mac,
-  'volunteer_activism': Icons.volunteer_activism,
+  'bolt': PhosphorIconsDuotone.lightning,
+  'water_drop': PhosphorIconsDuotone.drop,
+  'local_fire_department': PhosphorIconsDuotone.fire,
+  'wifi': PhosphorIconsDuotone.wifiHigh,
+  'smartphone': PhosphorIconsDuotone.deviceMobile,
+  'phone_android': PhosphorIconsDuotone.deviceMobile,
+  'credit_card': PhosphorIconsDuotone.creditCard,
+  'subscriptions': PhosphorIconsDuotone.repeat,
+  'directions_car': PhosphorIconsDuotone.car,
+  'two_wheeler': PhosphorIconsDuotone.scooter,
+  'local_gas_station': PhosphorIconsDuotone.gasPump,
+  'school': PhosphorIconsDuotone.graduationCap,
+  'home': PhosphorIconsDuotone.house,
+  'health_and_safety': PhosphorIconsDuotone.shieldCheck,
+  'medical_services': PhosphorIconsDuotone.firstAidKit,
+  'pets': PhosphorIconsDuotone.pawPrint,
+  'movie': PhosphorIconsDuotone.filmSlate,
+  'music_note': PhosphorIconsDuotone.musicNote,
+  'sports_esports': PhosphorIconsDuotone.gameController,
+  'fitness_center': PhosphorIconsDuotone.barbell,
+  'shopping_bag': PhosphorIconsDuotone.shoppingBag,
+  'shopping_cart': PhosphorIconsDuotone.shoppingCart,
+  'restaurant': PhosphorIconsDuotone.forkKnife,
+  'flight': PhosphorIconsDuotone.airplane,
+  'card_giftcard': PhosphorIconsDuotone.gift,
+  'savings': PhosphorIconsDuotone.piggyBank,
+  'business_center': PhosphorIconsDuotone.briefcase,
+  'family_restroom': PhosphorIconsDuotone.users,
+  'park': PhosphorIconsDuotone.treeEvergreen,
+  'security': PhosphorIconsDuotone.shield,
+  'cleaning_services': PhosphorIconsDuotone.broom,
+  'book': PhosphorIconsDuotone.book,
+  'laptop_mac': PhosphorIconsDuotone.laptop,
+  'volunteer_activism': PhosphorIconsDuotone.handHeart,
 };
 
 /// Pilihan ikon untuk pengguna — urut seperti [petaIkonTagihan].
@@ -58,10 +59,10 @@ final List<String> pilihanIkonTagihan =
     petaIkonTagihan.keys.toList(growable: false);
 
 /// Ikon cadangan: dipakai bila nama ikon kosong / belum dikenal.
-const IconData ikonTagihanBawaan = Icons.receipt_long;
+const PhosphorDuotoneIconData ikonTagihanBawaan = Icons.receipt_long;
 
 /// Ikon dari nama; [ikonTagihanBawaan] bila kosong atau tidak dikenal.
-IconData ikonTagihan(String? nama) {
+PhosphorDuotoneIconData ikonTagihan(String? nama) {
   final kunci = nama?.trim() ?? '';
   if (kunci.isEmpty) return ikonTagihanBawaan;
   return petaIkonTagihan[kunci] ?? ikonTagihanBawaan;

@@ -302,7 +302,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(ikonTagihan(k.ikon), size: 14, color: warna),
+          PhosphorDuotoneIcon(ikonTagihan(k.ikon), size: 14, color: warna),
           const SizedBox(width: 5),
           Flexible(
             child: Text(

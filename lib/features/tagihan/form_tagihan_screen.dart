@@ -272,7 +272,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                 ...kategori.map((k) => DropdownMenuItem(
                       value: k.id,
                       child: Row(children: [
-                        Icon(ikonTagihan(k.ikon),
+                        PhosphorDuotoneIcon(ikonTagihan(k.ikon),
                             size: 18, color: warnaTagihan(k.warna)),
                         const SizedBox(width: 8),
                         Flexible(

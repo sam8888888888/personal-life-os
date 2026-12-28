@@ -258,7 +258,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                           value: k.id,
                           child: Row(
                             children: [
-                              Icon(ikonKategori(k.ikon),
+                              PhosphorDuotoneIcon(ikonKategori(k.ikon),
                                   size: 18, color: warnaKategori(k.warna)),
                               const SizedBox(width: 8),
                               Expanded(child: Text(k.nama)),

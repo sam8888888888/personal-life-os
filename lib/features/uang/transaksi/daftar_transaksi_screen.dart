@@ -399,7 +399,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
         child: ListTile(
           leading: CircleAvatar(
             backgroundColor: warna.withValues(alpha: 0.15),
-            child: Icon(ikonKategori(k?.ikon), color: warna, size: 20),
+            child: PhosphorDuotoneIcon(ikonKategori(k?.ikon), color: warna, size: 20),
           ),
           title: Text(judul),
           subtitle: Text('$namaKategori · ${jenis.label}'),
@@ -441,7 +441,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Row(
             children: [
-              Icon(ikonKategori(k?.ikon), size: 16, color: warnaKategori(k?.warna)),
+              PhosphorDuotoneIcon(ikonKategori(k?.ikon), size: 16, color: warnaKategori(k?.warna)),
               const SizedBox(width: 8),
               Expanded(child: Text(k?.nama ?? 'Tanpa kategori')),
               Text(fmtRpDariSen(e.value)),
