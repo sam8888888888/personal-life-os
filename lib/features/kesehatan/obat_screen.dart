@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -214,7 +215,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
               children: [
                 KartuBagian(
                   judul: 'Hari ini',
-                  ikon: Icons.today_outlined,
+                  ikon: PhosphorIconsDuotone.calendarBlank,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaJadwal)
                       const TeksBelumAdaData()
@@ -239,7 +240,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                 ),
                 KartuBagian(
                   judul: 'Tambah obat / vitamin',
-                  ikon: Icons.add_circle_outline,
+                  ikon: PhosphorIconsDuotone.plusCircle,
                   anak: [
                     TextField(
                       key: const Key('input_nama_obat'),
@@ -356,7 +357,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                 ),
                 KartuBagian(
                   judul: 'Daftar obat',
-                  ikon: Icons.medication_outlined,
+                  ikon: PhosphorIconsDuotone.pill,
                   anak: [
                     if (_semuaObat.isEmpty)
                       const TeksBelumAdaData()
@@ -366,7 +367,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                 ),
                 KartuBagian(
                   judul: 'Riwayat 7 hari',
-                  ikon: Icons.history_outlined,
+                  ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_riwayat.isEmpty)
                       const TeksBelumAdaData()

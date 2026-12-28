@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -170,7 +171,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
               children: [
                 KartuBagian(
                   judul: 'Catat aktivitas',
-                  ikon: Icons.add_task_outlined,
+                  ikon: PhosphorIconsDuotone.listChecks,
                   anak: [
                     TextField(
                       key: const Key('input_jenis_aktivitas'),
@@ -274,7 +275,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                 ),
                 KartuBagian(
                   judul: 'Total menit',
-                  ikon: Icons.timeline_outlined,
+                  ikon: PhosphorIconsDuotone.chartLine,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaCatatan)
                       const TeksBelumAdaData()
@@ -302,7 +303,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                 ),
                 KartuBagian(
                   judul: 'Riwayat 7 hari',
-                  ikon: Icons.history_outlined,
+                  ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_daftar.isEmpty)
                       const TeksBelumAdaData()

@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -246,7 +247,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
           _chipKategori(
             kunci: 'kategori_semua',
             label: 'Semua kategori',
-            ikon: Icons.apps,
+            ikon: PhosphorIconsDuotone.squaresFour,
             warna: Theme.of(context).colorScheme.primary,
             dipilih: dipilih == null,
             onPilih: () => setState(() => _kategori = null),
@@ -263,7 +264,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
           _chipKategori(
             kunci: 'kategori_tanpa',
             label: 'Tanpa kategori',
-            ikon: Icons.label_off_outlined,
+            ikon: PhosphorIconsDuotone.tagSimple,
             warna: Theme.of(context).colorScheme.outline,
             dipilih: dipilih == saringTanpaKategori,
             onPilih: () => setState(() => _kategori = saringTanpaKategori),

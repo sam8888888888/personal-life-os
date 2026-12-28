@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -146,7 +147,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                 if (_pilihan.isNotEmpty)
                   KartuBagian(
                     judul: 'Pilih bulan',
-                    ikon: Icons.calendar_month_outlined,
+                    ikon: PhosphorIconsDuotone.calendarBlank,
                     anak: [
                       DropdownButtonFormField<DateTime>(style: AppTema.gayaIsiIsian, 
                         key: const Key('pilih_bulan'),
@@ -173,7 +174,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                 else ...[
                   KartuBagian(
                     judul: l.judulBulan,
-                    ikon: Icons.summarize_outlined,
+                    ikon: PhosphorIconsDuotone.fileText,
                     anak: [
                       Text('Hari ada catatan: ${l.hariAdaCatatan} '
                           'dari ${l.jumlahHari} hari'),

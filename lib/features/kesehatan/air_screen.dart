@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -178,7 +179,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
               children: [
                 KartuBagian(
                   judul: 'Hari ini',
-                  ikon: Icons.water_drop_outlined,
+                  ikon: PhosphorIconsDuotone.drop,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaCatatan)
                       const TeksBelumAdaData()
@@ -257,7 +258,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                 ),
                 KartuBagian(
                   judul: 'Pengaturan air',
-                  ikon: Icons.tune_outlined,
+                  ikon: PhosphorIconsDuotone.sliders,
                   anak: [
                     Row(
                       children: [
@@ -294,7 +295,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                 ),
                 KartuBagian(
                   judul: 'Riwayat 7 hari',
-                  ikon: Icons.history_outlined,
+                  ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_hariIni.isEmpty &&
                         _riwayat.every((b) => b.totalMl == 0))

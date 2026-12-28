@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/theme/app_tema.dart';
 
@@ -18,7 +19,7 @@ class KartuBagian extends StatelessWidget {
   });
 
   final String judul;
-  final IconData? ikon;
+  final PhosphorDuotoneIconData? ikon;
   final List<Widget> anak;
 
   @override
@@ -34,8 +35,12 @@ class KartuBagian extends StatelessWidget {
             Row(
               children: [
                 if (ikon != null) ...[
-                  Icon(ikon, size: 20, color: AppTema.seed),
-                  const SizedBox(width: 8),
+                  KotakIkon(
+                      ikon: ikon!,
+                      warna: WarnaMenu.hijau,
+                      ukuran: 30,
+                      ukuranIkon: 18),
+                  const SizedBox(width: 10),
                 ],
                 Expanded(child: Text(judul, style: tema.textTheme.titleSmall)),
               ],
