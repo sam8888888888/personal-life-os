@@ -227,7 +227,7 @@ class _Blok extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(ikonButir(b.jenis), size: 16, color: warnaTingkat(b.tingkat, tema)),
+                      PhosphorDuotoneIcon(ikonButir(b.jenis), size: 16, color: warnaTingkat(b.tingkat, tema)),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Column(

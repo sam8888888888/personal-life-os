@@ -212,7 +212,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                 setState(() => _terpilih = r.id);
                 _muat();
               },
-              leading: Icon(r.id == _terpilih
+              leading: PhosphorDuotoneIcon(r.id == _terpilih
                   ? PhosphorIconsDuotone.record
                   : PhosphorIconsDuotone.circle),
               title: Text(r.nama),

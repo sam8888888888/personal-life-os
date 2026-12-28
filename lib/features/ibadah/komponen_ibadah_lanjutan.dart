@@ -43,7 +43,7 @@ class KartuBagian extends StatelessWidget {
             Row(
               children: <Widget>[
                 if (ikon != null) ...<Widget>[
-                  Icon(ikon, size: 18, color: tema.colorScheme.primary),
+                  PhosphorDuotoneIcon(ikon, size: 18, color: tema.colorScheme.primary),
                   const SizedBox(width: 6),
                 ],
                 Expanded(

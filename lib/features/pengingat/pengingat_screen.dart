@@ -138,7 +138,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
           children: [
             Row(
               children: [
-                Icon(siap ? PhosphorIconsDuotone.bellRinging : PhosphorIconsDuotone.bellSlash,
+                PhosphorDuotoneIcon(siap ? PhosphorIconsDuotone.bellRinging : PhosphorIconsDuotone.bellSlash,
                     color: siap ? Theme.of(context).colorScheme.primary : Colors.orange),
                 const SizedBox(width: 8),
                 const Expanded(
@@ -170,7 +170,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(
           children: [
-            Icon(ok ? PhosphorIconsDuotone.checkCircle : PhosphorIconsDuotone.warningCircle,
+            PhosphorDuotoneIcon(ok ? PhosphorIconsDuotone.checkCircle : PhosphorIconsDuotone.warningCircle,
                 size: 18, color: ok ? Colors.green : Colors.orange),
             const SizedBox(width: 8),
             Expanded(child: Text(label)),
@@ -251,7 +251,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Icon(
+            child: PhosphorDuotoneIcon(
               p.kanal == KanalNotifikasi.ringkasan ? PhosphorIconsDuotone.fileText : PhosphorIconsDuotone.alarm,
               size: 16,
               color: warna,

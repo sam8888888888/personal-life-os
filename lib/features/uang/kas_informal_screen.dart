@@ -296,7 +296,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                   for (final d in _daftar)
                     ListTile(
                       key: Key('kas_${d.id}'),
-                      leading: Icon(d.lunas
+                      leading: PhosphorDuotoneIcon(d.lunas
                           ? PhosphorIconsDuotone.checkCircle
                           : PhosphorIconsDuotone.receipt),
                       title: Text('${d.pihak} · ${rupiahKas(d.jumlahSen)}'),
@@ -315,7 +315,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                           IconButton(
                             key: Key('lunas_kas_${d.id}'),
                             tooltip: d.lunas ? 'Tandai belum lunas' : 'Tandai lunas',
-                            icon: Icon(d.lunas
+                            icon: PhosphorDuotoneIcon(d.lunas
                                 ? PhosphorIconsDuotone.arrowCounterClockwise
                                 : PhosphorIconsDuotone.checkSquare),
                             onPressed: () => _tandaiLunas(d, !d.lunas),

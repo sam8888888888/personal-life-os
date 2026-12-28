@@ -287,7 +287,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
             key: ValueKey('arsip_${k.id}'),
             tooltip: k.arsip ? 'Tampilkan' : 'Sembunyikan',
             onPressed: () => _ubahArsip(k),
-            icon: Icon(k.arsip
+            icon: PhosphorDuotoneIcon(k.arsip
                 ? PhosphorIconsDuotone.eye
                 : PhosphorIconsDuotone.eyeClosed),
           ),

@@ -55,7 +55,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
                 _future = _muat();
               });
             },
-            icon: Icon(_sertakanArsip ? PhosphorIconsDuotone.eye : PhosphorIconsDuotone.eyeClosed),
+            icon: PhosphorDuotoneIcon(_sertakanArsip ? PhosphorIconsDuotone.eye : PhosphorIconsDuotone.eyeClosed),
           ),
         ],
       ),
@@ -135,7 +135,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
     return Card(
       child: ListTile(
         key: Key('aset_baris_${a.id}'),
-        leading: Icon(_ikonJenis(jenis)),
+        leading: PhosphorDuotoneIcon(_ikonJenis(jenis)),
         title: Text(a.nama),
         subtitle: Text(bagian.isEmpty ? 'Belum ada keterangan' : bagian.join(' · ')),
         trailing: garansi.perluPerhatian

@@ -92,7 +92,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
             Card(
               key: Key('profil_${p.id}'),
               child: ListTile(
-                leading: Icon(p.jenis == JenisProfil.usaha
+                leading: PhosphorDuotoneIcon(p.jenis == JenisProfil.usaha
                     ? PhosphorIconsDuotone.storefront
                     : p.jenis == JenisProfil.keluarga
                         ? PhosphorIconsDuotone.users

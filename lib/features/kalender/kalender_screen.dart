@@ -109,7 +109,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                               style: AppTema.judul(ukuran: 16)),
                         ),
                         ...terpilih.map((b) => ListTile(
-                              leading: Icon(
+                              leading: PhosphorDuotoneIcon(
                                   b.lunas ? PhosphorIconsDuotone.checkCircle : PhosphorIconsDuotone.circle,
                                   color: b.lunas ? skema.primary : skema.error),
                               title: Text(b.nama),

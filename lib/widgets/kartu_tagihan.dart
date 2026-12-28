@@ -49,7 +49,7 @@ class KartuTagihan extends StatelessWidget {
               CircleAvatar(
                 radius: 22,
                 backgroundColor: skema.primaryContainer,
-                child: Icon(
+                child: PhosphorDuotoneIcon(
                   tagihan.lunas ? PhosphorIconsDuotone.checkCircle : _ikon(frekuensi: tagihan.frekuensi),
                   color: skema.onPrimaryContainer,
                 ),

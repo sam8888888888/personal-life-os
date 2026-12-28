@@ -315,7 +315,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
         key: Key('perangkat_$uid'),
-        leading: Icon(
+        leading: PhosphorDuotoneIcon(
           milikSaya ? PhosphorIconsDuotone.deviceMobile : PhosphorIconsDuotone.devices,
           color: dicabut ? Theme.of(context).colorScheme.outline : null,
         ),

@@ -359,7 +359,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
           children: [
             Row(
               children: [
-                Icon(
+                PhosphorDuotoneIcon(
                   switch (tingkat) {
                     TingkatNotifikasi.mendesak => PhosphorIconsDuotone.warning,
                     TingkatNotifikasi.penting => PhosphorIconsDuotone.warningCircle,

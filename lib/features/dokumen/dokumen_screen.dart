@@ -560,7 +560,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   key: Key('arsip_dokumen_${d.id}'),
                   tooltip: d.arsip ? 'Kembalikan ke daftar' : 'Arsipkan',
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(
+                  icon: PhosphorDuotoneIcon(
                       d.arsip ? PhosphorIconsDuotone.boxArrowUp : PhosphorIconsDuotone.archive,
                       size: 20),
                   onPressed: () => ubahArsip(d),

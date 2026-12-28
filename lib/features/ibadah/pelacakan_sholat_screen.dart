@@ -380,7 +380,7 @@ class _BarisPelacakan extends StatelessWidget {
             const SizedBox(width: 8),
             ActionChip(
               key: Key('status_${waktu.name}'),
-              avatar: Icon(
+              avatar: PhosphorDuotoneIcon(
                 tercatat
                     ? PhosphorIconsDuotone.checkCircle
                     : PhosphorIconsDuotone.circle,

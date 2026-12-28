@@ -276,7 +276,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
   }) =>
       Row(
         children: [
-          Icon(ikon, size: 18, color: warna),
+          PhosphorDuotoneIcon(ikon, size: 18, color: warna),
           const SizedBox(width: 8),
           Expanded(child: Text(label)),
           Text(

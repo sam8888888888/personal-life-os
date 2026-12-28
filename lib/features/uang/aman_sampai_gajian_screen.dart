@@ -234,7 +234,7 @@ class _AmanSampaiGajianScreenState
                       // kunci kembar membuat Flutter melempar
                       // "Duplicate keys found." (audit 27 Des 2026).
                       key: Key('gajian_butir_$i'),
-                      leading: Icon(b.sudahLewat
+                      leading: PhosphorDuotoneIcon(b.sudahLewat
                           ? PhosphorIconsDuotone.warningCircle
                           : (b.langganan
                               ? PhosphorIconsDuotone.arrowsClockwise

@@ -112,7 +112,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
           Card(
             key: Key('anggota_baris_${d.anggota.id}'),
             child: ListTile(
-              leading: Icon(d.anggota.pribadi
+              leading: PhosphorDuotoneIcon(d.anggota.pribadi
                   ? PhosphorIconsDuotone.lock
                   : PhosphorIconsDuotone.user),
               title: Text(d.anggota.nama),

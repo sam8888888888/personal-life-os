@@ -425,7 +425,7 @@ class _BarisWaktu extends StatelessWidget {
     return Card(
       color: aktif ? tema.colorScheme.primaryContainer : null,
       child: ListTile(
-        leading: Icon(
+        leading: PhosphorDuotoneIcon(
           waktu.wajib ? PhosphorIconsDuotone.clock : PhosphorIconsDuotone.sun,
           color: aktif ? tema.colorScheme.primary : null,
         ),

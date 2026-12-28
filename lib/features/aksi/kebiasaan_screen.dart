@@ -278,7 +278,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
             key: Key('baris_kebiasaan_${k.id}'),
             leading: CircleAvatar(
               backgroundColor: _warnaDari(k.warna),
-              child: Icon(_ikonDari(k.ikon), color: Colors.white, size: 20),
+              child: PhosphorDuotoneIcon(_ikonDari(k.ikon), color: Colors.white, size: 20),
             ),
             title: Text(
               k.nama,

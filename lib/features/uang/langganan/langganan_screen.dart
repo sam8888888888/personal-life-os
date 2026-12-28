@@ -406,7 +406,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
       TextButton.icon(
         key: key,
         onPressed: aksi,
-        icon: Icon(ikon, size: 18),
+        icon: PhosphorDuotoneIcon(ikon, size: 18),
         label: Text(label),
         style: TextButton.styleFrom(
           visualDensity: VisualDensity.compact,

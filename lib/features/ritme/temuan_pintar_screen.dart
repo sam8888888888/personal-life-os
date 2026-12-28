@@ -91,7 +91,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
               Card(
                 key: Key('temuan_${t.kode}'),
                 child: ListTile(
-                  leading: Icon(t.penting
+                  leading: PhosphorDuotoneIcon(t.penting
                       ? PhosphorIconsDuotone.warning
                       : PhosphorIconsDuotone.checkCircle),
                   title: Text(t.judul),

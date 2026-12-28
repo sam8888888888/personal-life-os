@@ -338,7 +338,7 @@ class _DetailPerjalananScreenState
                       await _muat();
                     },
                   )
-                : Icon(jenis == JenisItemPerjalanan.tiket
+                : PhosphorDuotoneIcon(jenis == JenisItemPerjalanan.tiket
                     ? PhosphorIconsDuotone.ticket
                     : jenis == JenisItemPerjalanan.hotel
                         ? PhosphorIconsDuotone.bed

@@ -301,7 +301,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                   for (final j in _daftar)
                     ListTile(
                       key: Key('janji_${j.id}'),
-                      leading: Icon(j.selesai
+                      leading: PhosphorDuotoneIcon(j.selesai
                           ? PhosphorIconsDuotone.checkCircle
                           : PhosphorIconsDuotone.calendarCheck),
                       title: Text('${j.judul} · ${labelJenisJanji(j.jenis)}'),
@@ -321,7 +321,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                             tooltip: j.selesai
                                 ? 'Tandai belum selesai'
                                 : 'Tandai selesai',
-                            icon: Icon(j.selesai
+                            icon: PhosphorDuotoneIcon(j.selesai
                                 ? PhosphorIconsDuotone.arrowCounterClockwise
                                 : PhosphorIconsDuotone.checkSquare),
                             onPressed: () => _tandaiSelesai(j, !j.selesai),
