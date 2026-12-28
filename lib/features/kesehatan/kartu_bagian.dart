@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/theme/app_tema.dart';
+import '../../core/theme/editorial.dart';
 
 /// Kartu bagian dengan judul + ikon kecil.
 class KartuBagian extends StatelessWidget {
