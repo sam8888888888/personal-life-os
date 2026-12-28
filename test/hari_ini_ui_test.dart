@@ -229,6 +229,7 @@ void main() {
       // Air 500 ml tercatat "hari ini" (jamPagi = 13 Sep 2026 09.00) dan satu
       // anggota keluarga — kartu pilar harus membaca modulnya, bukan tulisan
       // "modul menyusul".
+      pakaiSumberWaktu(() => jamPagi);
       await KesehatanRepository(db)
           .catatAir(jumlahMl: 500, waktu: DateTime(2026, 9, 13, 7));
       await KeluargaRepository(db).simpanAnggota(nama: 'Farrah', hubungan: 'istri');
@@ -242,6 +243,7 @@ void main() {
       await gulirKe(t, find.textContaining('anggota ·'));
       expect(find.textContaining('1 anggota · 0 tugas belum selesai'), findsOneWidget);
       await tutup(t);
+      pakaiWaktuAsli();
     });
 
     testWidgets('pilar Ibadah memakai catatan FR-88 yang disuntik', (t) async {
