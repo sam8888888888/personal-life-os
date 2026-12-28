@@ -22,6 +22,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/repository/kalender_keuangan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Warna penanda tiap jenis peristiwa (dipakai titik di sel tanggal dan
 /// keterangan warna di bawah kalender).
@@ -162,8 +163,7 @@ class _KalenderKeuanganScreenState
                 Text(
                   fmtBulanId(_bulan),
                   key: const Key('label_bulan'),
-                  style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w700),
+                  style: AppTema.judul(ukuran: 18),
                 ),
                 Text(
                   '${ringkasan.jumlahPeristiwa} peristiwa · $kedua hari',
@@ -385,7 +385,7 @@ class _KalenderKeuanganScreenState
             hariTerpilih == null
                 ? 'Pilih satu tanggal untuk melihat peristiwanya.'
                 : fmtTanggalPendekAman(hariTerpilih),
-            style: const TextStyle(fontWeight: FontWeight.w700),
+            style: AppTema.judul(ukuran: 16),
           ),
           const SizedBox(height: 4),
           if (hariTerpilih == null)
