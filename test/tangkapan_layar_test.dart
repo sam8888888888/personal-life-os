@@ -145,10 +145,11 @@ void main() {
       'PlusJakartaSans-Bold.ttf',
     ]);
     // Ikon Phosphor (paket phosphor_glyphs) — tanpa ini ikon jadi kotak kosong.
-    await _muatFontPaket('Phosphor-Duotone', 'phosphor_glyphs',
-        'fonts/Phosphor-Duotone.ttf');
-    await _muatFontPaket('Phosphor-Regular', 'phosphor_glyphs',
-        'fonts/Phosphor-Regular.ttf');
+    // Huruf dari paket terdaftar sebagai "packages/<paket>/<family>".
+    await _muatFontPaket('packages/phosphor_glyphs/Phosphor-Duotone',
+        'phosphor_glyphs', 'fonts/Phosphor-Duotone.ttf');
+    await _muatFontPaket('packages/phosphor_glyphs/Phosphor-Regular',
+        'phosphor_glyphs', 'fonts/Phosphor-Regular.ttf');
   });
 
   setUp(() async {
