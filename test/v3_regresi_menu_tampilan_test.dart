@@ -12,18 +12,6 @@ import 'package:personal_life_os/features/hari_ini/lainnya_data.dart';
 import 'bantuan_lainnya.dart';
 
 void main() {
-  /// Daftar ••• kini 8 kelompok / 45 butir dan dibangun malas (lazy), jadi butir
-  /// yang diperiksa harus digulirkan dulu. Urutan pemeriksaan sengaja menuruni
-  /// daftar (atas → bawah) karena pembantu ini hanya menggulir satu arah.
-  Future<void> gulirKe(WidgetTester t, Key key) async {
-    final target = find.byKey(key);
-    for (var i = 0; i < 40 && target.evaluate().isEmpty; i++) {
-      await t.drag(find.byType(Scrollable).first, const Offset(0, -240));
-      await t.pump(const Duration(milliseconds: 100));
-    }
-    await t.ensureVisible(target);
-    await t.pump(const Duration(milliseconds: 100));
-  }
   testWidgets('Semua Fitur terbuka dari menu Lainnya', (tester) async {
     final router = buatRouter(awal: '/lainnya');
     await tester.pumpWidget(

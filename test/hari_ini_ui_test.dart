@@ -34,6 +34,8 @@ import 'package:personal_life_os/features/pengaturan/backup_screen.dart';
 import 'package:personal_life_os/features/hari_ini/lainnya_data.dart';
 import 'package:personal_life_os/features/hari_ini/lainnya_screen.dart';
 
+import 'package:personal_life_os/core/theme/editorial.dart';
+
 import 'bantuan_lainnya.dart';
 import 'package:personal_life_os/features/uang/uang_hub_screen.dart';
 
@@ -334,12 +336,14 @@ void main() {
       await bukaKategoriLainnya(t, 'waktu');
       expect(find.text('Pengingat & Izin'), findsOneWidget);
       expect(find.text('Riwayat Notifikasi'), findsOneWidget);
-      await t.pageBack();
+      await t.tap(find.descendant(
+          of: find.byType(KepalaLayar), matching: find.text('Lainnya')));
       await t.pumpAndSettle();
       await bukaKategoriLainnya(t, 'belajar');
       await gulirKeMenuLainnya(t, 'buka_pengetahuan_keputusan');
       expect(find.byKey(const Key('buka_pengetahuan_keputusan')), findsOneWidget);
-      await t.pageBack();
+      await t.tap(find.descendant(
+          of: find.byType(KepalaLayar), matching: find.text('Lainnya')));
       await t.pumpAndSettle();
       await bukaKategoriLainnya(t, 'aplikasi');
       await gulirKeMenuLainnya(t, 'buka_pengaturan');
@@ -784,18 +788,14 @@ void main() {
         'buka_strategi_pelunasan',
       ];
       for (final String k in kunci) {
-        await gulirKe(t, find.byKey(Key(k)), maks: 20);
+        await t.scrollUntilVisible(find.byKey(Key(k)), 200,
+            scrollable: find.byType(Scrollable).first, maxScrolls: 30);
         expect(find.byKey(Key(k)), findsOneWidget, reason: k);
       }
       // Kembali ke atas untuk membuka Laporan bulanan.
-      for (var i = 0; i < 20; i++) {
-        if (find.byKey(const Key('buka_laporan_bulanan')).evaluate().isNotEmpty) {
-          break;
-        }
-        await t.drag(find.byType(Scrollable).first, const Offset(0, 400));
-        await t.pump(const Duration(milliseconds: 100));
-      }
-      await t.ensureVisible(find.byKey(const Key('buka_laporan_bulanan')));
+      await t.scrollUntilVisible(
+          find.byKey(const Key('buka_laporan_bulanan')), -200,
+          scrollable: find.byType(Scrollable).first, maxScrolls: 30);
       await t.tap(find.byKey(const Key('buka_laporan_bulanan')));
       await t.pump();
       await t.pump(const Duration(milliseconds: 700));
