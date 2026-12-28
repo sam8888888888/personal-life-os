@@ -774,17 +774,28 @@ void main() {
     testWidgets('Uang hub punya pintu modul uang lanjutan & laporan',
         (t) async {
       await bukaRouter(t, awal: '/uang');
+      // Urutan mengikuti tampilan baru (§6 Uang): 3 kotak pintas di atas,
+      // lalu daftar — gulirKe hanya bergulir ke bawah.
       const kunci = [
         'buka_kewajiban',
+        'buka_laporan_bulanan',
+        'buka_kalender_keuangan',
         'buka_pengeluaran_terencana',
         'buka_strategi_pelunasan',
-        'buka_kalender_keuangan',
-        'buka_laporan_bulanan',
       ];
       for (final String k in kunci) {
-        await gulirKe(t, find.byKey(Key(k)), maks: 16);
+        await gulirKe(t, find.byKey(Key(k)), maks: 20);
         expect(find.byKey(Key(k)), findsOneWidget, reason: k);
       }
+      // Kembali ke atas untuk membuka Laporan bulanan.
+      for (var i = 0; i < 20; i++) {
+        if (find.byKey(const Key('buka_laporan_bulanan')).evaluate().isNotEmpty) {
+          break;
+        }
+        await t.drag(find.byType(Scrollable).first, const Offset(0, 400));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await t.ensureVisible(find.byKey(const Key('buka_laporan_bulanan')));
       await t.tap(find.byKey(const Key('buka_laporan_bulanan')));
       await t.pump();
       await t.pump(const Duration(milliseconds: 700));
