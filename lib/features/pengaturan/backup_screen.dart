@@ -28,6 +28,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../ibadah/pengaturan_ibadah.dart';
 import 'cadangan_otomatis_layanan.dart';
+import '../../core/theme/app_tema.dart';
 
 class BackupScreen extends ConsumerStatefulWidget {
   const BackupScreen({
@@ -585,7 +586,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           const Text('Jeda'),
           const SizedBox(width: 12),
           Expanded(
-            child: DropdownButtonFormField<int>(
+            child: DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
               key: const Key('jeda_cadangan_otomatis'),
               initialValue: _autoJeda,
               isExpanded: true,

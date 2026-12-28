@@ -23,6 +23,7 @@ import '../../data/repository/aksi_repository.dart';
 import 'aksi_providers.dart';
 import 'navigasi_aksi.dart';
 import 'proyek_screen.dart';
+import '../../core/theme/app_tema.dart';
 
 class TujuanScreen extends ConsumerStatefulWidget {
   const TujuanScreen({super.key});
@@ -350,7 +351,7 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
               decoration: const InputDecoration(labelText: 'Nama tujuan'),
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: const Key('form_area_tujuan'),
               initialValue: _area,
               decoration: const InputDecoration(labelText: 'Area hidup'),

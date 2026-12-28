@@ -32,6 +32,7 @@ import 'komponen_ibadah_lanjutan.dart';
 import 'logika_ramadan.dart';
 import 'pengaturan_ibadah.dart';
 import 'setelan_ibadah_lanjutan.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Layar Ramadan (FR-91).
 class RamadanScreen extends ConsumerStatefulWidget {
@@ -223,7 +224,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                           const Expanded(child: Text('Acuan Hijriah')),
                           SizedBox(
                             width: 190,
-                            child: DropdownButtonFormField<AcuanHijriah>(
+                            child: DropdownButtonFormField<AcuanHijriah>(style: AppTema.gayaIsiIsian, 
                               isExpanded: true,
                               key: const Key('acuan_hijriah'),
                               initialValue: _acuan,

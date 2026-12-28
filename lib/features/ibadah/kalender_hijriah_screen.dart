@@ -9,6 +9,7 @@ import 'package:personal_life_os/core/utils/waktu.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
 import '../../core/ibadah/model_sholat.dart';
+import '../../core/theme/app_tema.dart';
 
 class KalenderHijriahScreen extends StatefulWidget {
   const KalenderHijriahScreen({
@@ -123,7 +124,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
               children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                  child: DropdownButtonFormField<AcuanHijriah>(
+                  child: DropdownButtonFormField<AcuanHijriah>(style: AppTema.gayaIsiIsian, 
                     initialValue: _acuan,
                     isExpanded: true,
                     decoration: const InputDecoration(

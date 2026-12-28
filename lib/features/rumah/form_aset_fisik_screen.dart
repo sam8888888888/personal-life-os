@@ -8,6 +8,7 @@ import '../../core/rumah/aset_fisik.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import 'rumah_providers.dart';
+import '../../core/theme/app_tema.dart';
 
 class FormAsetFisikScreen extends ConsumerStatefulWidget {
   const FormAsetFisikScreen({super.key, this.id});
@@ -146,7 +147,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<JenisAsetFisik>(
+          DropdownButtonFormField<JenisAsetFisik>(style: AppTema.gayaIsiIsian, 
             key: const Key('form_aset_jenis'),
             initialValue: _jenis,
             decoration: const InputDecoration(labelText: 'Jenis'),

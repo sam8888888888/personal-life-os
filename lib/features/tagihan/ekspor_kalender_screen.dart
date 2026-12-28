@@ -11,6 +11,7 @@ import '../../core/laporan/ekspor_ics.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Menulis berkas .ics ke [folder]. Dipisah dari layar supaya bisa diuji
 /// dengan berkas & database sungguhan (uji widget memakai waktu palsu).
@@ -111,7 +112,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
                       'di HP lalu pilih Kalender. Setiap acara sudah memuat '
                       'pengingat sesuai lead hari tagihan.'),
                   const SizedBox(height: 12),
-                  DropdownButtonFormField<int>(
+                  DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_rentang_bulan'),
                     initialValue: _bulanKeDepan,
                     decoration: const InputDecoration(

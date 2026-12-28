@@ -22,6 +22,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/medis_repository.dart';
 import 'kesehatan_medis_providers.dart';
+import '../../core/theme/app_tema.dart';
 
 class CatatanMedisScreen extends ConsumerStatefulWidget {
   const CatatanMedisScreen({super.key, this.kanal});
@@ -327,7 +328,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                DropdownButtonFormField<String>(
+                DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                   key: const Key('form_medis_jenis'),
                   initialValue: jenis,
                   decoration: const InputDecoration(labelText: 'Jenis'),

@@ -20,6 +20,7 @@ import '../../../core/utils/uang_utils.dart';
 import '../../../core/utils/waktu.dart';
 import '../../../data/repository/pembayaran_kewajiban_repository.dart';
 import '../kewajiban/provider_uang_lanjutan.dart';
+import '../../../core/theme/app_tema.dart';
 
 class StrategiPelunasanScreen extends ConsumerStatefulWidget {
   const StrategiPelunasanScreen({super.key, this.jamSekarang});
@@ -161,7 +162,7 @@ class StrategiPelunasanScreenState
                           ),
                         ),
                         const SizedBox(height: 12),
-                        DropdownButtonFormField<MetodePelunasan>(
+                        DropdownButtonFormField<MetodePelunasan>(style: AppTema.gayaIsiIsian, 
                           key: const Key('metode_pelunasan'),
                           initialValue: metode,
                           isExpanded: true,

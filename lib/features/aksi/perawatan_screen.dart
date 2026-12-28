@@ -22,6 +22,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/perawatan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Repositori perawatan untuk layar ini.
 ///
@@ -345,7 +346,7 @@ class _StateDialogPerawatanBaru extends State<_DialogPerawatanBaru> {
               ),
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: const Key('perawatan_kategori'),
               initialValue: _kategori,
               isExpanded: true,

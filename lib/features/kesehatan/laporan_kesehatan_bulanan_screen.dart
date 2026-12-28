@@ -16,6 +16,7 @@ import '../pengetahuan/komponen_pengetahuan.dart';
 import '../pengetahuan/provider_pengetahuan.dart';
 import 'kartu_bagian.dart';
 import 'provider_kesehatan.dart';
+import '../../core/theme/app_tema.dart';
 
 class LaporanKesehatanBulananScreen extends ConsumerStatefulWidget {
   const LaporanKesehatanBulananScreen({super.key, this.jamSekarang});
@@ -147,7 +148,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                     judul: 'Pilih bulan',
                     ikon: Icons.calendar_month_outlined,
                     anak: [
-                      DropdownButtonFormField<DateTime>(
+                      DropdownButtonFormField<DateTime>(style: AppTema.gayaIsiIsian, 
                         key: const Key('pilih_bulan'),
                         initialValue: _bulan,
                         items: [

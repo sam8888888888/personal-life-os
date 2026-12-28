@@ -19,6 +19,7 @@ import '../../core/providers/pola_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/orang_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 const String kunciSaklarUltah = 'ingatkan_ultah_orang';
 
@@ -162,7 +163,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<String>(
+                  DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                     key: const Key('orang_hubungan'),
                     initialValue: _hubungan,
                     decoration: const InputDecoration(

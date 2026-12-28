@@ -13,6 +13,7 @@ import '../../../core/utils/uang_utils.dart';
 import '../../../data/database/database.dart';
 import '../../../data/model/enums.dart';
 import '../../../data/repository/aset_repository.dart';
+import '../../../core/theme/app_tema.dart';
 
 class FormAsetScreen extends ConsumerStatefulWidget {
   const FormAsetScreen({super.key, this.aset, this.jamSekarang});
@@ -92,7 +93,7 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
                     : null,
               ),
               const SizedBox(height: 12),
-              DropdownButtonFormField<JenisAset>(
+              DropdownButtonFormField<JenisAset>(style: AppTema.gayaIsiIsian, 
                 initialValue: _jenis,
                 decoration: const InputDecoration(labelText: 'Jenis aset'),
                 items: JenisAset.values

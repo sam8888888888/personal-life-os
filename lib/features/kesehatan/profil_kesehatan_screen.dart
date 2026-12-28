@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/repository/medis_repository.dart';
 import 'kesehatan_medis_providers.dart';
+import '../../core/theme/app_tema.dart';
 
 class ProfilKesehatanScreen extends ConsumerStatefulWidget {
   const ProfilKesehatanScreen({super.key});
@@ -102,7 +103,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
                   'Rincian sensitif bisa disembunyikan saat perangkat terkunci.'),
             ),
           ),
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
             key: const Key('profil_darah'),
             initialValue: _golongan.contains(_darah.text) ? _darah.text : null,
             decoration: const InputDecoration(labelText: 'Golongan darah'),
@@ -120,7 +121,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
           Text('Kontak darurat',
               style: Theme.of(context).textTheme.titleMedium),
           _bidang('profil_kontak_nama', _kontakNama, 'Nama kontak'),
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
             key: const Key('profil_kontak_hubungan'),
             initialValue: _hubungan,
             decoration: const InputDecoration(labelText: 'Hubungan kontak'),

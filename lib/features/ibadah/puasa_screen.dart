@@ -17,6 +17,7 @@ import '../../data/repository/ibadah_lanjutan_repository.dart';
 import 'ibadah_lanjutan_provider.dart';
 import 'komponen_ibadah_lanjutan.dart';
 import 'setelan_ibadah_lanjutan.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Layar catatan puasa (FR-92).
 class PuasaScreen extends ConsumerStatefulWidget {
@@ -169,7 +170,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                DropdownButtonFormField<JenisPuasa>(
+                DropdownButtonFormField<JenisPuasa>(style: AppTema.gayaIsiIsian, 
                   isExpanded: true,
                   key: const Key('jenis_puasa'),
                   initialValue: _jenis,

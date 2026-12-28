@@ -15,6 +15,7 @@ import '../../core/providers/app_providers.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 class MataUangScreen extends ConsumerStatefulWidget {
   const MataUangScreen({super.key, this.db, this.sekarang});
@@ -225,7 +226,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
               subtitle: Text(t.jumlahSen == null
                   ? 'nominal belum diisi'
                   : fmtMataUang(t.jumlahSen!, t.kodeMataUang)),
-              trailing: DropdownButton<String>(
+              trailing: DropdownButton<String>(style: AppTema.gayaIsiIsian, 
                 key: Key('pilih_mata_uang_${t.id}'),
                 value: infoMataUang(t.kodeMataUang)?.kode ?? 'IDR',
                 items: [

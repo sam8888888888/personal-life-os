@@ -21,6 +21,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/bahasa.dart';
 import '../../data/repository/masjid_repository.dart';
 import '../../data/repository/pengaturan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 const String kunciKotaKiblat = 'kiblat.kota';
 
@@ -169,7 +170,7 @@ class _KiblatScreenState extends ConsumerState<KiblatScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                DropdownButtonFormField<KotaSholat>(
+                DropdownButtonFormField<KotaSholat>(style: AppTema.gayaIsiIsian, 
                   key: const Key('kiblat_kota'),
                   isExpanded: true,
                   initialValue: _kota,

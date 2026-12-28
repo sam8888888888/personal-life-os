@@ -21,6 +21,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/keluarga_repository.dart';
 import 'keluarga_providers.dart';
+import '../../core/theme/app_tema.dart';
 
 class AnggotaScreen extends ConsumerStatefulWidget {
   const AnggotaScreen({super.key});
@@ -227,7 +228,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                   decoration: const InputDecoration(labelText: 'Nama'),
                 ),
                 const SizedBox(height: 8),
-                DropdownButtonFormField<String>(
+                DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                   key: const Key('form_anggota_hubungan'),
                   initialValue: hubungan,
                   decoration: const InputDecoration(labelText: 'Hubungan'),

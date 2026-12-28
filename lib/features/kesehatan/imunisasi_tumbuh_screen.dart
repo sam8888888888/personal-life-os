@@ -21,6 +21,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/imunisasi_repository.dart';
 import '../../data/repository/tumbuh_kembang_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 // ───────────────────────────────────────────────────────────── imunisasi
 class ImunisasiScreen extends ConsumerStatefulWidget {
@@ -154,7 +155,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                             'Keluarga.',
                             key: Key('imun_tanpa_anggota'),
                           )
-                        : DropdownButtonFormField<int>(
+                        : DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                             key: const Key('imun_anggota'),
                             initialValue: _anggotaId,
                             decoration: const InputDecoration(
@@ -198,7 +199,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                   Row(
                     children: <Widget>[
                       Expanded(
-                        child: DropdownButtonFormField<int>(
+                        child: DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                           key: const Key('imun_dosis'),
                           initialValue: _dosis,
                           decoration: const InputDecoration(
@@ -437,7 +438,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                             'Keluarga.',
                             key: Key('tk_tanpa_anggota'),
                           )
-                        : DropdownButtonFormField<int>(
+                        : DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                             key: const Key('tk_anggota'),
                             initialValue: _anggotaId,
                             decoration: const InputDecoration(

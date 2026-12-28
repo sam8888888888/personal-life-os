@@ -17,6 +17,7 @@ import '../../data/repository/template_pribadi.dart';
 import '../../data/repository/template_tagihan.dart';
 import 'ikon_warna_kategori.dart';
 import 'kelola_kategori_tagihan_screen.dart';
+import '../../core/theme/app_tema.dart';
 
 class FormTagihanScreen extends ConsumerStatefulWidget {
   const FormTagihanScreen({super.key, this.id});
@@ -251,7 +252,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           // Ikon & warna kategori ikut terlihat (FR-08).
           KeyedSubtree(
             key: const Key('dropdown_kategori'),
-            child: DropdownButtonFormField<int?>(
+            child: DropdownButtonFormField<int?>(style: AppTema.gayaIsiIsian, 
               // Kunci ikut nilai: saat data kategori berubah, kolom ini dibuat
               // ulang dengan nilai yang sah (tidak tertinggal di kategori yang
               // sudah tidak ada).
@@ -307,7 +308,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<Frekuensi>(
+          DropdownButtonFormField<Frekuensi>(style: AppTema.gayaIsiIsian, 
             initialValue: _frekuensi,
             decoration: const InputDecoration(labelText: 'Pengulangan'),
             items: Frekuensi.values
@@ -351,7 +352,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<PrioritasTagihan>(
+          DropdownButtonFormField<PrioritasTagihan>(style: AppTema.gayaIsiIsian, 
             initialValue: _prioritas,
             decoration: const InputDecoration(labelText: 'Prioritas'),
             items: PrioritasTagihan.values

@@ -12,6 +12,7 @@ import '../../core/laporan/aman_sampai_gajian.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/theme/app_tema.dart';
 
 const String kunciTanggalGajian = 'gajian_tanggal';
 const String kunciSaldoSekarang = 'saldo_sekarang_sen';
@@ -128,7 +129,7 @@ class _AmanSampaiGajianScreenState
                   Row(
                     children: [
                       const Expanded(child: Text('Tanggal gajian tiap bulan')),
-                      DropdownButton<int>(
+                      DropdownButton<int>(style: AppTema.gayaIsiIsian, 
                         key: const Key('pilih_tanggal_gajian'),
                         value: _tanggalGajian,
                         items: [

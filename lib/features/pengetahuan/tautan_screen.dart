@@ -14,6 +14,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/waktu.dart';
 import 'komponen_pengetahuan.dart';
 import 'provider_pengetahuan.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Jenis butir yang bisa ditautkan (FR-123: catatan ↔ tujuan ↔ proyek ↔ tugas
 /// ↔ dokumen, ditambah butir modul pengetahuan sendiri).
@@ -104,7 +105,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
                     child: Text(judul,
                         style: const TextStyle(fontWeight: FontWeight.w700)),
                   ),
-                  DropdownButtonFormField<PilihanButir>(
+                  DropdownButtonFormField<PilihanButir>(style: AppTema.gayaIsiIsian, 
                     key: Key('pilih_${judul.replaceAll(' ', '_')}'),
                     initialValue: terpilih,
                     isExpanded: true,

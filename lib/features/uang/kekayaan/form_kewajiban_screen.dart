@@ -13,6 +13,7 @@ import '../../../core/utils/uang_utils.dart';
 import '../../../data/database/database.dart';
 import '../../../data/model/enums.dart';
 import '../../../data/repository/aset_repository.dart';
+import '../../../core/theme/app_tema.dart';
 
 class FormKewajibanScreen extends ConsumerStatefulWidget {
   const FormKewajibanScreen({super.key, this.kewajiban, this.jamSekarang});
@@ -96,7 +97,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                     : null,
               ),
               const SizedBox(height: 12),
-              DropdownButtonFormField<JenisKewajiban>(
+              DropdownButtonFormField<JenisKewajiban>(style: AppTema.gayaIsiIsian, 
                 initialValue: _jenis,
                 decoration: const InputDecoration(labelText: 'Jenis kewajiban'),
                 items: JenisKewajiban.values

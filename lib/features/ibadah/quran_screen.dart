@@ -20,6 +20,7 @@ import '../../data/repository/ibadah_lanjutan_repository.dart';
 import 'ibadah_lanjutan_provider.dart';
 import 'komponen_ibadah_lanjutan.dart';
 import 'setelan_ibadah_lanjutan.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Layar catatan Quran (FR-93).
 class QuranScreen extends ConsumerStatefulWidget {
@@ -203,7 +204,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                     ),
                   ),
                 ),
-                DropdownButtonFormField<JenisQuran>(
+                DropdownButtonFormField<JenisQuran>(style: AppTema.gayaIsiIsian, 
                   isExpanded: true,
                   key: const Key('jenis_quran'),
                   initialValue: _jenis,
@@ -227,7 +228,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                DropdownButtonFormField<SatuanQuran>(
+                DropdownButtonFormField<SatuanQuran>(style: AppTema.gayaIsiIsian, 
                   isExpanded: true,
                   key: const Key('satuan_quran'),
                   initialValue: _satuan,
@@ -271,7 +272,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                DropdownButtonFormField<SatuanQuran>(
+                DropdownButtonFormField<SatuanQuran>(style: AppTema.gayaIsiIsian, 
                   isExpanded: true,
                   key: const Key('satuan_target_quran'),
                   initialValue: _satuanTarget,

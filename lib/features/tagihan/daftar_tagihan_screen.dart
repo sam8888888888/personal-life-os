@@ -125,7 +125,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  DropdownButton<DateTime?>(
+                  DropdownButton<DateTime?>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_bulan_tagihan'),
                     value: _bulan,
                     hint: const Text('Semua bulan'),

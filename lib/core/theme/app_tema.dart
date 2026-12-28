@@ -272,12 +272,10 @@ class AppTema {
       headlineMedium: judulW(dasar.headlineMedium, 27, FontWeight.w600),
       headlineSmall: judulW(dasar.headlineSmall, 22, FontWeight.w600),
       titleLarge: judulW(dasar.titleLarge, 18, FontWeight.w600),
-      // Isi (bukan judul): judul bagian yang serif ditulis di layarnya sendiri
-      // lewat JudulBagian/AppTema.judul — titleMedium/titleSmall dipakai juga
-      // untuk nilai dropdown & kepanjangan baris, jadi tetap Plus Jakarta Sans.
-      titleMedium:
-          isiW(dasar.titleMedium, 15, FontWeight.w700, tinggi: 1.3),
-      titleSmall: isiW(dasar.titleSmall, 13.5, FontWeight.w700, tinggi: 1.3),
+      // Judul bagian: serif Fraunces. Nilai dropdown/isian diberi
+      // AppTema.gayaIsiIsian supaya tetap Plus Jakarta Sans.
+      titleMedium: judulW(dasar.titleMedium, 17, FontWeight.w600),
+      titleSmall: judulW(dasar.titleSmall, 15, FontWeight.w600),
       bodyLarge: isiW(dasar.bodyLarge, 15, FontWeight.w500, tinggi: 1.48),
       bodyMedium: isiW(dasar.bodyMedium, 13.5, FontWeight.w500, tinggi: 1.45),
       bodySmall: isiW(dasar.bodySmall, 12, FontWeight.w500,

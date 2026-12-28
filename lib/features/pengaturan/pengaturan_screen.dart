@@ -131,7 +131,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           keterangan: 'Dipakai untuk semua angka uang di aplikasi. '
               'Bawaan: Rupiah (Rp).',
           anak: <Widget>[
-            DropdownButtonFormField<MataUang>(
+            DropdownButtonFormField<MataUang>(style: AppTema.gayaIsiIsian, 
               key: const Key('pilih_mata_uang'),
               isExpanded: true,
               initialValue: mataUangSekarang,

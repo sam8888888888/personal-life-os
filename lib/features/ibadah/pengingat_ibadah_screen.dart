@@ -18,6 +18,7 @@ import '../../core/notifikasi/perencana_pengingat.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/waktu.dart';
 import 'pengaturan_ibadah.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Jam yang bisa dipilih langsung (tanpa pemilih waktu sistem).
 const List<String> jamBriefingPilihan = <String>[
@@ -217,7 +218,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
               key: const Key('pilih_jam_briefing'),
               title: const Text('Jam ringkasan'),
               subtitle: const Text('Waktu notifikasi setiap hari'),
-              trailing: DropdownButton<String>(
+              trailing: DropdownButton<String>(style: AppTema.gayaIsiIsian, 
                 key: const Key('daftar_jam'),
                 value: jamBriefingPilihan.contains(_jam) ? _jam : null,
                 hint: Text(_jam),
@@ -381,7 +382,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
               children: <Widget>[
                 const Text('Geser'),
                 const SizedBox(width: 8),
-                DropdownButton<int>(
+                DropdownButton<int>(style: AppTema.gayaIsiIsian, 
                   key: Key('geser_${w.name}'),
                   value: (_geser[w] ?? 0),
                   items: <DropdownMenuItem<int>>[

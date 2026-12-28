@@ -16,6 +16,7 @@ import '../../core/utils/bahasa.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../core/providers/batch11_providers.dart';
+import '../../core/theme/app_tema.dart';
 
 class DelegasiScreen extends ConsumerStatefulWidget {
   const DelegasiScreen({super.key});
@@ -151,7 +152,7 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             ValueListenableBuilder<TagihanData?>(
               valueListenable: pilihan,
-              builder: (_, v, _) => DropdownButtonFormField<int>(
+              builder: (_, v, _) => DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                 key: const Key('delegasi_sumber'),
                 initialValue: v?.id,
                 decoration: const InputDecoration(
@@ -199,7 +200,7 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
             const SizedBox(height: 8),
             ValueListenableBuilder<KanalDelegasi>(
               valueListenable: kanal,
-              builder: (_, v, _) => DropdownButtonFormField<KanalDelegasi>(
+              builder: (_, v, _) => DropdownButtonFormField<KanalDelegasi>(style: AppTema.gayaIsiIsian, 
                 key: const Key('delegasi_kanal'),
                 initialValue: v,
                 decoration: const InputDecoration(labelText: 'Kanal'),

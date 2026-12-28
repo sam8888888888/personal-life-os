@@ -22,6 +22,7 @@ import '../../data/model/enums.dart';
 import '../../data/repository/dokumen_repository.dart';
 import 'dokumen_providers.dart';
 import 'teks_dokumen.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Label kanal pengingat yang dipakai form.
 const Map<KanalPengingat, String> labelKanalPengingatDokumen =
@@ -113,7 +114,7 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
             key: const Key('form_dokumen_jenis'),
             initialValue: jenis,
             isExpanded: true,
@@ -168,7 +169,7 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<KanalPengingat>(
+          DropdownButtonFormField<KanalPengingat>(style: AppTema.gayaIsiIsian, 
             key: const Key('form_dokumen_kanal'),
             initialValue: kanal,
             isExpanded: true,

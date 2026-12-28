@@ -16,6 +16,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../data/repository/pusat_bayar.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Format waktu catatan: "21 Sep 2026 14:05".
 String capCatatan(DateTime w) {
@@ -228,7 +229,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
             Text('Jatuh tempo ${fmtTanggalId(t.jatuhTempo)}',
                 style: tema.textTheme.bodySmall),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: Key('aplikasi_${t.id}'),
               initialValue:
                   aplikasiBayarBawaan.contains(p.aplikasi) && p.aplikasi.isNotEmpty

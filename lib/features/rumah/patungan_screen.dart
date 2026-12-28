@@ -19,6 +19,7 @@ import '../../core/utils/bahasa.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../core/providers/batch11_providers.dart';
+import '../../core/theme/app_tema.dart';
 
 class PatunganScreen extends ConsumerStatefulWidget {
   const PatunganScreen({super.key});
@@ -438,7 +439,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
             const SizedBox(height: 8),
             ValueListenableBuilder<String>(
               valueListenable: pembayar,
-              builder: (_, v, _) => DropdownButtonFormField<String>(
+              builder: (_, v, _) => DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                 key: const Key('belanja_pembayar'),
                 initialValue: v,
                 decoration: const InputDecoration(labelText: 'Dibayar oleh'),

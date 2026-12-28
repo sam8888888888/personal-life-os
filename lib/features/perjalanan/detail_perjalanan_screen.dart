@@ -11,6 +11,7 @@ import '../../core/utils/bahasa.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import 'jurnal_perjalanan_screen.dart';
+import '../../core/theme/app_tema.dart';
 
 class DetailPerjalananScreen extends ConsumerStatefulWidget {
   const DetailPerjalananScreen({super.key, required this.id});
@@ -81,7 +82,7 @@ class _DetailPerjalananScreenState
           title: const Text('Tambah isi perjalanan'),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              DropdownButtonFormField<JenisItemPerjalanan>(
+              DropdownButtonFormField<JenisItemPerjalanan>(style: AppTema.gayaIsiIsian, 
                 key: const Key('itm_jenis'),
                 initialValue: jenis,
                 isExpanded: true,

@@ -16,6 +16,7 @@ import '../../core/ibadah/model_sholat.dart';
 import '../../core/ibadah/penghitung_sholat.dart';
 import '../../core/ibadah/penyimpanan_jadwal.dart';
 import 'pengaturan_ibadah.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Layar **satu pintu** untuk pilihan hitungan sholat.
 ///
@@ -285,7 +286,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: DropdownButtonFormField<MetodeHitungSholat>(
+                  child: DropdownButtonFormField<MetodeHitungSholat>(style: AppTema.gayaIsiIsian, 
                     initialValue: _metode,
                     // isExpanded wajib: label metode terpanjang membuat
                     // deretan meluber di layar HP (ditemukan uji UI).

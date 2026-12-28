@@ -24,6 +24,7 @@ import '../../../data/model/enums.dart';
 import '../../../data/repository/kategori_transaksi_repository.dart';
 import '../../../data/repository/transaksi_repository.dart';
 import 'warna_ikon_kategori.dart';
+import '../../../core/theme/app_tema.dart';
 
 /// Kategori aktif (belum disembunyikan) untuk pilihan di form.
 final kategoriFormProvider =
@@ -243,7 +244,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                   errorText: _galatKategori,
                 ),
                 child: DropdownButtonHideUnderline(
-                  child: DropdownButton<int?>(
+                  child: DropdownButton<int?>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_kategori_transaksi'),
                     isExpanded: true,
                     value: pilihan.any((k) => k.id == _kategoriId)

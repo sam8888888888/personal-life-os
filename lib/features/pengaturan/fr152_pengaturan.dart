@@ -58,7 +58,7 @@ class PilihanBahasa extends ConsumerWidget {
           'berbahasa Indonesia (dicatat apa adanya, bukan diklaim tuntas).',
           style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
       const SizedBox(height: 12),
-      DropdownButtonFormField<Bahasa>(
+      DropdownButtonFormField<Bahasa>(style: AppTema.gayaIsiIsian, 
         key: const Key('pilih_bahasa'),
         isExpanded: true,
         initialValue: sekarang,

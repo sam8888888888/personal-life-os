@@ -20,6 +20,7 @@ import '../../core/utils/waktu.dart';
 import '../../data/repository/aksi_repository.dart';
 import 'aksi_providers.dart';
 import 'tugas_cepat_sheet.dart';
+import '../../core/theme/app_tema.dart';
 
 class TugasScreen extends ConsumerStatefulWidget {
   const TugasScreen({
@@ -365,7 +366,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
               },
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: const Key('form_prioritas_tugas'),
               isExpanded: true,
               initialValue: _prioritas,
@@ -380,7 +381,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
               onChanged: (v) => setState(() => _prioritas = v ?? _prioritas),
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: const Key('form_frekuensi_tugas'),
               isExpanded: true,
               initialValue: _frekuensi,
