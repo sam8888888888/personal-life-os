@@ -79,6 +79,27 @@ Future<void> _muatFont(String nama, List<String> berkas) async {
   await loader.load();
 }
 
+/// Muat huruf dari paket di `.dart_tool/package_config.json`
+/// (mis. `Phosphor-Duotone` milik `phosphor_glyphs`).
+Future<void> _muatFontPaket(String nama, String paket, String berkas) async {
+  final cfg = File('.dart_tool/package_config.json');
+  if (!cfg.existsSync()) return;
+  final data = jsonDecode(cfg.readAsStringSync()) as Map<String, dynamic>;
+  for (final dynamic isi in (data['packages'] as List<dynamic>)) {
+    final p = isi as Map<String, dynamic>;
+    if (p['name'] != paket) continue;
+    final akar = p['rootUri'] as String;
+    final uri = Uri.parse(akar.endsWith('/') ? akar : '$akar/').resolve(berkas);
+    final f = File.fromUri(uri);
+    if (!f.existsSync()) return;
+    final bytes = f.readAsBytesSync();
+    final loader = FontLoader(nama)
+      ..addFont(Future.value(ByteData.view(bytes.buffer)));
+    await loader.load();
+    return;
+  }
+}
+
 /// Muat huruf desain baru dari folder proyek (`assets/fonts/`) supaya gambar
 /// golden memakai Fraunces & Plus Jakarta Sans asli, bukan kotak-kotak.
 Future<void> _muatFontProyek(String nama, List<String> berkas) async {
@@ -123,6 +144,11 @@ void main() {
       'PlusJakartaSans-SemiBold.ttf',
       'PlusJakartaSans-Bold.ttf',
     ]);
+    // Ikon Phosphor (paket phosphor_glyphs) — tanpa ini ikon jadi kotak kosong.
+    await _muatFontPaket('Phosphor-Duotone', 'phosphor_glyphs',
+        'fonts/Phosphor-Duotone.ttf');
+    await _muatFontPaket('Phosphor-Regular', 'phosphor_glyphs',
+        'fonts/Phosphor-Regular.ttf');
   });
 
   setUp(() async {
