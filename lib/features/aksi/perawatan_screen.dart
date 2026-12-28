@@ -203,7 +203,7 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
               child: TextButton.icon(
                 key: Key('sudah_dilakukan_${p.id}'),
                 onPressed: () => _tandaiDilakukan(p),
-                icon: const Icon(Icons.check_circle_outline, size: 18),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle, size: 18),
                 label: const Text('Sudah dilakukan hari ini'),
                 style: TextButton.styleFrom(
                   visualDensity: VisualDensity.compact,

@@ -102,7 +102,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
                     ? '${p.jenis.label} · sedang dipakai'
                     : p.jenis.label),
                 trailing: p.id == daftar.aktif
-                    ? const Icon(Icons.check_circle)
+                    ? const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle)
                     : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [

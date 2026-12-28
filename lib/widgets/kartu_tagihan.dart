@@ -98,7 +98,7 @@ class KartuTagihan extends StatelessWidget {
                     IconButton(
                       tooltip: 'Tandai sudah dibayar',
                       onPressed: onTandaiLunas,
-                      icon: const Icon(Icons.task_alt, color: Color(0xFF2E7D32)),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle, color: Color(0xFF2E7D32)),
                     ),
                   if (onUndoLunas != null && tagihan.lunas)
                     IconButton(
@@ -111,7 +111,7 @@ class KartuTagihan extends StatelessWidget {
                       key: Key('duplikat_tagihan_${tagihan.id}'),
                       tooltip: 'Duplikat tagihan',
                       onPressed: onDuplikat,
-                      icon: Icon(Icons.copy_outlined, color: skema.onSurfaceVariant),
+                      icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.copy, color: skema.onSurfaceVariant),
                     ),
                 ],
                 ),

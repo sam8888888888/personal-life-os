@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -279,13 +280,13 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
                 OutlinedButton.icon(
                   key: Key('salin_${t.id}'),
                   onPressed: () => _salin(t),
-                  icon: const Icon(Icons.copy_outlined, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy, size: 18),
                   label: const Text('Salin nomor'),
                 ),
                 OutlinedButton.icon(
                   key: Key('catatan_${t.id}'),
                   onPressed: () => _tulisCatatan(t),
-                  icon: const Icon(Icons.edit_note_outlined, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil, size: 18),
                   label: Text(p.adaCatatan ? 'Ubah catatan' : 'Catatan konfirmasi'),
                 ),
               ],

@@ -149,7 +149,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                         FilledButton.icon(
                           key: const Key('tombol_tugas_cepat_hub'),
                           onPressed: _tugasCepat,
-                          icon: const Icon(Icons.bolt_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lightning),
                           label: const Text('Tugas cepat'),
                         ),
                       ],
@@ -165,7 +165,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                     children: <Widget>[
                       ListTile(
                         key: const Key('buka_tujuan'),
-                        leading: const Icon(Icons.flag_outlined),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
                         title: const Text('Tujuan'),
                         subtitle: Text(
                           '${_angka(_tujuanAktif, (n) => '$n tujuan aktif')} · '
@@ -208,7 +208,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                     children: <Widget>[
                       ListTile(
                         key: const Key('buka_kebiasaan'),
-                        leading: const Icon(Icons.repeat_outlined),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.repeat),
                         title: const Text('Kebiasaan'),
                         subtitle: Text(
                           _angka(
@@ -227,7 +227,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                       const Divider(height: 1),
                       ListTile(
                         key: const Key('buka_visi'),
-                        leading: const Icon(Icons.flag_outlined),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
                         title: const Text('Visi & Area hidup'),
                         subtitle: const Text(
                             'Rantai: Visi → Area → Tujuan → Proyek → Tugas'),

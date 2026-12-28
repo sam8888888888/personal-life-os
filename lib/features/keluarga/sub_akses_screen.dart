@@ -141,7 +141,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
               ),
               TextButton.icon(
                 onPressed: () => _cabutAkses(context, a),
-                icon: const Icon(Icons.block),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.prohibit),
                 label: const Text('Cabut semua akses'),
               ),
             ],

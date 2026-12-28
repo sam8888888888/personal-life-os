@@ -264,7 +264,7 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
                           if (c.disematkan)
                             const Padding(
                               padding: EdgeInsets.only(right: 6),
-                              child: Icon(Icons.push_pin, size: 16),
+                              child: PhosphorDuotoneIcon(PhosphorIconsDuotone.pushPin, size: 16),
                             ),
                           Expanded(
                             child: Text(c.judul,

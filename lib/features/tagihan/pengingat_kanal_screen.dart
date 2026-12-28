@@ -8,6 +8,7 @@ library;
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:drift/drift.dart' hide Column;
@@ -274,7 +275,7 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
                   FilledButton.tonalIcon(
                     key: Key('teruskan_${k.nilaiDb}_${t.id}'),
                     onPressed: () => _teruskan(t, k),
-                    icon: const Icon(Icons.send_outlined, size: 18),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.paperPlaneTilt, size: 18),
                     label: Text('Kirim ke ${k.label}'),
                   ),
               ],

@@ -771,7 +771,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       padding: EdgeInsets.zero,
       // Tombol dibuat ringkas supaya judul baris tetap punya ruang.
       constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-      icon: const Icon(Icons.edit_calendar_outlined),
+      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
       onPressed: onPressed,
     );
   }

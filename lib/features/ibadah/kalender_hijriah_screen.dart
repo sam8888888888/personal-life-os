@@ -160,7 +160,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
                         onPressed: _koreksi <= -_batasKoreksi
                             ? null
                             : () => setState(() => _koreksi -= 1),
-                        icon: const Icon(Icons.remove_circle_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minusCircle),
                       ),
                       IconButton(
                         tooltip: 'Majukan satu hari',
@@ -196,7 +196,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
             for (final ({HariPentingHijriah hari, DateTime masehi}) p in b.peringatan)
               Card(
                 child: ListTile(
-                  leading: const Icon(Icons.star_outline),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.star),
                   title: Text(p.hari.nama),
                   subtitle: Text('${p.hari.hari} ${b.namaBulan} - '
                       '${tanggalPendek(p.masehi)}\n${p.hari.keterangan}'),
@@ -284,7 +284,7 @@ class _SelHari extends StatelessWidget {
               Text('${sel.masehi.day}/${sel.masehi.month}',
                   style: tema.textTheme.bodySmall),
               if (sel.adaPeringatan)
-                Icon(Icons.star, size: 10, color: tema.colorScheme.primary),
+                PhosphorDuotoneIcon(PhosphorIconsDuotone.star, size: 10, color: tema.colorScheme.primary),
             ],
           ),
         ),

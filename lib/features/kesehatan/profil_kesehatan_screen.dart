@@ -98,7 +98,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
         children: [
           const Card(
             child: ListTile(
-              leading: Icon(Icons.badge_outlined),
+              leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.identificationBadge),
               title: Text('Dipakai untuk kartu darurat'),
               subtitle: Text('Kartu darurat membuka data ini tanpa internet. '
                   'Rincian sensitif bisa disembunyikan saat perangkat terkunci.'),

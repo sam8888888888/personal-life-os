@@ -96,7 +96,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
               key: const Key('ramalan_peringatan'),
               color: Theme.of(context).colorScheme.errorContainer,
               child: ListTile(
-                leading: const Icon(Icons.warning_amber_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.warning),
                 title: Text('Saldo bisa minus pada ${minus.label}'),
                 subtitle: Text(
                     'Hitungan pesimis ${fmtRpDariSen(minus.saldoPesimisSen)}. '

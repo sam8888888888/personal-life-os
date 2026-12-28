@@ -216,7 +216,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                         FilledButton.icon(
                           key: const Key('tambah_gelas'),
                           onPressed: () => _tambah(_ukuranGelasMl),
-                          icon: const Icon(Icons.local_drink_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.coffee),
                           label: Text('Tambah gelas ($_ukuranGelasMl ml)'),
                         ),
                         OutlinedButton.icon(

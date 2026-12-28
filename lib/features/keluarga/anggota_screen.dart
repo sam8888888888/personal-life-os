@@ -75,7 +75,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
             : IconButton(
                 key: const Key('anggota_kembali'),
                 onPressed: () => setState(() => _pilihAnggota = null),
-                icon: const Icon(Icons.arrow_back),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowLeft),
               ),
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -102,7 +102,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
         if (!_sertakanPribadi)
           const Card(
             child: ListTile(
-              leading: Icon(Icons.lock_outline),
+              leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
               title: Text('Sebagian data disembunyikan'),
               subtitle: Text('Anggota bertanda pribadi hanya tampil setelah '
                   'perangkat dibuka (kunci layar dilepas).'),

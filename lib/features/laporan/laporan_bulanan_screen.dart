@@ -550,7 +550,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             child: OutlinedButton.icon(
               key: const Key('unduh_csv'),
               onPressed: () => unduhCsv(),
-              icon: const Icon(Icons.table_chart_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.table),
               label: const Text('Unduh CSV'),
             ),
           ),
@@ -564,7 +564,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             child: OutlinedButton.icon(
               key: const Key('bagikan_pdf'),
               onPressed: () => bagikanPdf(),
-              icon: const Icon(Icons.share_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.shareNetwork),
               label: const Text('Bagikan PDF'),
             ),
           ),
@@ -573,7 +573,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             child: OutlinedButton.icon(
               key: const Key('bagikan_csv'),
               onPressed: () => bagikanCsv(),
-              icon: const Icon(Icons.ios_share_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
               label: const Text('Bagikan CSV'),
             ),
           ),

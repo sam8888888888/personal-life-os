@@ -305,7 +305,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
                     ListTile(
                       key: Key('rumah_riwayat_${h.nama}'),
                       dense: true,
-                      leading: const Icon(Icons.check_circle_outline),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
                       title: Text(h.nama),
                       subtitle: Text([
                         fmtRingkasRp(h.jumlahSen),
@@ -364,7 +364,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
               TextButton.icon(
                 key: Key('rumah_lunas_${b.id}'),
                 onPressed: () => _lunas(b),
-                icon: const Icon(Icons.check, size: 18),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.check, size: 18),
                 label: Text(tr('rumah.lunas')),
               )
             else

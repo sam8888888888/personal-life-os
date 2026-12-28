@@ -322,7 +322,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                       ListTile(
                         key: Key('transfer_$i'),
                         dense: true,
-                        leading: const Icon(Icons.swap_horiz),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsLeftRight),
                         title: Text(hasil.transferTeks(hasil.transfer[i])),
                       ),
                   for (final w in hasil.peringatan)
@@ -351,7 +351,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                               content: Text('Ringkasan patungan disalin.')),
                         );
                       },
-                      icon: const Icon(Icons.copy),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
                       label: const Text('Salin ringkasan'),
                     ),
                     OutlinedButton.icon(
@@ -370,7 +370,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                           );
                         }
                       },
-                      icon: const Icon(Icons.share_outlined),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.shareNetwork),
                       label: const Text('Bagikan'),
                     ),
                   ]),

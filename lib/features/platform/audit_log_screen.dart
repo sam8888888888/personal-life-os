@@ -188,7 +188,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
             key: const Key('bersihkan_audit'),
             tooltip: 'Bersihkan catatan lebih tua dari $lamaSimpanAuditHari hari',
             onPressed: _bersihkan,
-            icon: const Icon(Icons.cleaning_services_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.broom),
           ),
         ],
       ),
@@ -244,7 +244,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.phonelink_lock_outlined, size: 18),
+              const PhosphorDuotoneIcon(PhosphorIconsDuotone.devices, size: 18),
               const SizedBox(width: 8),
               Expanded(child: Text(catatanLokalAudit)),
             ],
@@ -303,7 +303,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
           OutlinedButton.icon(
             key: const Key('ekspor_json'),
             onPressed: _sibuk ? null : () => _ekspor(json: true),
-            icon: const Icon(Icons.data_object),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bracketsCurly),
             label: const Text('Ekspor JSON'),
           ),
           OutlinedButton.icon(

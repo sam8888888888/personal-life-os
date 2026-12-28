@@ -203,7 +203,7 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
           child: OutlinedButton.icon(
             key: const Key('kurs_manual_tombol'),
             onPressed: _sibuk ? null : _manual,
-            icon: const Icon(Icons.edit),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
             label: Text(tr('kurs.manual')),
           ),
         ),

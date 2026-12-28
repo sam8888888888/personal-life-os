@@ -228,7 +228,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
             FilledButton.icon(
               key: const Key('laporan_simpan'),
               onPressed: simpanArsip,
-              icon: const Icon(Icons.archive_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.archive),
               label: const Text('Simpan ke arsip'),
             ),
             const SizedBox(height: 8),

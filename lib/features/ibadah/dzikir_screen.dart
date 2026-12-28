@@ -315,7 +315,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                                 ListTile(
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
-                                  leading: const Icon(Icons.radio_button_checked),
+                                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.record),
                                   title: Text(
                                       '${JenisDzikir.dariDb(b.jenis).label} · ${b.nama}'),
                                   subtitle: Text('Tercatat ${b.tercatat} dari '

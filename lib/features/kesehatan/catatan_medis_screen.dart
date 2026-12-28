@@ -78,7 +78,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('medis_tambah'),
         onPressed: _form,
-        icon: const Icon(Icons.note_add_outlined),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil),
         label: const Text('Tambah catatan'),
       ),
       body: ListView(
@@ -132,7 +132,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
             const Card(
               key: Key('medis_kosong'),
               child: ListTile(
-                leading: Icon(Icons.folder_open_outlined),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.folderOpen),
                 title: Text('Belum ada catatan'),
                 subtitle: Text('Simpan hasil lab, resep, atau catatan dokter — '
                     'semuanya bisa dicari dengan kata.'),
@@ -177,7 +177,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                       OutlinedButton.icon(
                         key: Key('medis_lampir_${c.id}'),
                         onPressed: () => _lampirkan(c),
-                        icon: const Icon(Icons.attach_file),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.paperclip),
                         label: const Text('Lampirkan berkas'),
                       ),
                       const SizedBox(width: 8),
@@ -196,7 +196,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                       ListTile(
                         key: Key('medis_lampiran_${l.id}'),
                         dense: true,
-                        leading: const Icon(Icons.lock, size: 18),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock, size: 18),
                         title: Text(l.keterangan.isEmpty
                             ? _namaBerkas(l.berkas)
                             : l.keterangan),
@@ -205,7 +205,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                           key: Key('medis_buka_${l.id}'),
                           tooltip: 'Buka (didekripsi sementara)',
                           onPressed: () => _bukaLampiran(l),
-                          icon: const Icon(Icons.open_in_new),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowSquareOut),
                         ),
                       ),
                   ],

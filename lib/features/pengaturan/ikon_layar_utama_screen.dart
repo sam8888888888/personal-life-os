@@ -165,7 +165,7 @@ class _IkonLayarUtamaScreenState
                                   setState(() => _pesan = hasil.pesan);
                                 }
                               },
-                        icon: const Icon(Icons.check),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.check),
                         label: const Text('Tandai lunas'),
                       ),
                       OutlinedButton.icon(

@@ -93,7 +93,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                       ButtonSegment(
                           value: JenisOcr.struk,
                           label: Text('Struk/nota'),
-                          icon: Icon(Icons.shopping_bag_outlined)),
+                          icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.shoppingBag)),
                     ],
                     selected: {_mode},
                     onSelectionChanged: (s) => setState(() => _mode = s.first),
@@ -109,7 +109,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                       ),
                       OutlinedButton.icon(
                         onPressed: _sibuk ? null : () => _pilih(false),
-                        icon: const Icon(Icons.photo_library_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.images),
                         label: const Text('Pilih dari galeri'),
                       ),
                       if (_jalurGambar != null)
@@ -244,7 +244,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                   ),
                 TextButton.icon(
                   onPressed: () => _ubahTeks(d),
-                  icon: const Icon(Icons.text_fields),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.textT),
                   label: const Text('Lihat teks hasil baca'),
                 ),
               ],

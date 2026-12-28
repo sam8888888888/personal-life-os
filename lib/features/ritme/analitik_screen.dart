@@ -104,7 +104,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
             Card(
               key: const Key('analitik_kosong'),
               child: ListTile(
-                leading: const Icon(Icons.query_stats_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
                 title: const Text('Belum ada angka pada rentang ini'),
                 subtitle: Text('Catat aktivitas, transaksi, atau tugas dulu — '
                     'analitik mengikuti data yang ada (${labelRentang(_hari)}).'),

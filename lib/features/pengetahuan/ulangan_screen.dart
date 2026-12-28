@@ -260,7 +260,7 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
                 FilledButton.icon(
                   key: const Key('mulai_ulangan'),
                   onPressed: ringkas.jatuhTempo == 0 ? null : _mulaiSesi,
-                  icon: const Icon(Icons.play_arrow),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.play),
                   label: Text(ringkas.jatuhTempo == 0
                       ? 'Belum ada kartu yang siap diulang'
                       : 'Mulai ulangan (${ringkas.jatuhTempo} kartu)'),

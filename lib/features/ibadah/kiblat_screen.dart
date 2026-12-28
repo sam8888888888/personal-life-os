@@ -212,7 +212,7 @@ class _KiblatScreenState extends ConsumerState<KiblatScreen> {
                     ListTile(
                       key: Key('masjid_${m.nama}'),
                       dense: true,
-                      leading: const Icon(Icons.mosque_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.mosque),
                       title: Text(m.nama),
                       subtitle: Text('${m.jarakTeks}'
                           '${(m.alamat ?? '').isEmpty ? '' : ' · ${m.alamat}'}'),

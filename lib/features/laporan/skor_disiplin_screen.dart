@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/skor_disiplin.dart';
@@ -113,7 +114,7 @@ class _SkorDisiplinScreenState extends ConsumerState<SkorDisiplinScreen> {
                   for (final c in h.capaian)
                     ListTile(
                       key: Key('capaian_${c.judul}'),
-                      leading: const Icon(Icons.emoji_events_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trophy),
                       title: Text(c.judul),
                       subtitle: Text(c.keterangan),
                     ),

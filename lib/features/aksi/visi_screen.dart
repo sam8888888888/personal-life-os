@@ -261,7 +261,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_visi'),
         onPressed: _tambahVisi,
-        icon: const Icon(Icons.flag_outlined),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
         label: const Text('Visi'),
       ),
       body: ListView(
@@ -317,7 +317,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
         children: [
           ListTile(
             key: Key('visi_${v.id}'),
-            leading: const Icon(Icons.flag_outlined),
+            leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
             title: Text(v.nama),
             subtitle: Text([
               if ((v.keterangan ?? '').isNotEmpty) v.keterangan!,

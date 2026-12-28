@@ -308,7 +308,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                       FilledButton.icon(
                         key: const Key('buka_masuk'),
                         onPressed: () => context.push('/akun/masuk'),
-                        icon: const Icon(Icons.login),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.signIn),
                         label: const Text('Masuk'),
                       ),
                       const SizedBox(height: 8),
@@ -328,14 +328,14 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.person_outline),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.user),
                       title: Text(s.nama),
                       subtitle: Text(s.email),
                     ),
                     const Divider(height: 1),
                     ListTile(
                       key: const Key('periksa_server'),
-                      leading: const Icon(Icons.cloud_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.cloud),
                       title: const Text('Periksa server akun'),
                       subtitle: Text(_catatanServer ??
                           'Menyambung ke server untuk memastikan akun dikenali.'),
@@ -350,7 +350,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                     const Divider(height: 1),
                     ListTile(
                       key: const Key('sinkron_sekarang'),
-                      leading: const Icon(Icons.sync),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
                       title: const Text('Sinkron sekarang'),
                       subtitle: Text(_hasilSinkron ??
                           'Samakan tagihan di semua HP yang memakai akun ini.'),
@@ -359,7 +359,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                               width: 18,
                               height: 18,
                               child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Icon(Icons.play_arrow),
+                          : const PhosphorDuotoneIcon(PhosphorIconsDuotone.play),
                       onTap: _menyinkron ? null : _sinkronSekarang,
                     ),
                     const Divider(height: 1),
@@ -379,7 +379,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                     const Divider(height: 1),
                     ListTile(
                       key: const Key('keluar_akun'),
-                      leading: const Icon(Icons.logout),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.signOut),
                       title: const Text('Keluar dari akun'),
                       onTap: () => _keluar(s),
                     ),
@@ -428,7 +428,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                         OutlinedButton.icon(
                           key: const Key('impor_berkas_sinkron'),
                           onPressed: _menyinkron ? null : _imporBerkas,
-                          icon: const Icon(Icons.file_open_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileArrowUp),
                           label: const Text('Impor berkas'),
                         ),
                       ],

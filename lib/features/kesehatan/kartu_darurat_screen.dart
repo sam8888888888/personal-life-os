@@ -142,7 +142,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
               Card(
                 key: const Key('kartu_rincian_terkunci'),
                 child: const ListTile(
-                  leading: Icon(Icons.lock_outline),
+                  leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
                   title: Text('Rincian disembunyikan'),
                   subtitle: Text('Perangkat sedang terkunci. Buka kunci '
                       'perangkat untuk melihat kondisi & obat penting.'),

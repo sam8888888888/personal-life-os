@@ -205,7 +205,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                       OutlinedButton.icon(
                         key: const Key('orang_ultah'),
                         onPressed: _pilihUltah,
-                        icon: const Icon(Icons.cake_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.cake),
                         label: Text(_ulangTahun == null
                             ? 'Ulang tahun (boleh kosong)'
                             : fmtTanggalAman(_ulangTahun!)),
@@ -321,7 +321,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
               key: Key('orang_baris_${o.id}'),
               margin: const EdgeInsets.only(top: 12),
               child: ListTile(
-                leading: const Icon(Icons.person_outline),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.user),
                 title: Text(o.nama),
                 subtitle: Text(<String>[
                   o.hubungan,
@@ -453,7 +453,7 @@ class _OrangDetailScreenState extends ConsumerState<OrangDetailScreen> {
                           FilledButton.icon(
                             key: const Key('orang_tandai_dihubungi'),
                             onPressed: _tandaiDihubungi,
-                            icon: const Icon(Icons.phone_in_talk_outlined),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.phone),
                             label: const Text('Tandai baru dihubungi hari ini'),
                           ),
                         ],

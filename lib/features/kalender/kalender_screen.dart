@@ -91,7 +91,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.event_busy,
+                          PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarX,
                               size: 40, color: skema.outline),
                           const SizedBox(height: 6),
                           Text(_pilih == null

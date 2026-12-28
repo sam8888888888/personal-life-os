@@ -208,13 +208,13 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
                 FilledButton.icon(
                   key: const Key('tandai_semua'),
                   onPressed: () => unawaited(_tandaiSemua()),
-                  icon: const Icon(Icons.done_all),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checks),
                   label: const Text('Tandai semua tercatat'),
                 ),
                 OutlinedButton.icon(
                   key: const Key('kosongkan_hari'),
                   onPressed: () => unawaited(_kosongkanHari()),
-                  icon: const Icon(Icons.remove_done),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.xCircle),
                   label: const Text('Kosongkan catatan hari ini'),
                 ),
               ],

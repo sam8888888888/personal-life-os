@@ -157,7 +157,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                   OutlinedButton.icon(
                     key: const Key('gejala_mulai'),
                     onPressed: _pilihMulai,
-                    icon: const Icon(Icons.schedule),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock),
                     label: Text('Mulai: ${fmtTanggalAman(_mulai)}'),
                   ),
                   const SizedBox(height: 8),

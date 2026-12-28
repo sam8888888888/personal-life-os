@@ -261,7 +261,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                const Icon(Icons.auto_awesome, size: 16),
+                                const PhosphorDuotoneIcon(PhosphorIconsDuotone.sparkle, size: 16),
                                 const SizedBox(width: 6),
                                 Expanded(child: Text(s)),
                               ],
@@ -273,7 +273,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                const Icon(Icons.format_quote, size: 16),
+                                const PhosphorDuotoneIcon(PhosphorIconsDuotone.quotes, size: 16),
                                 const SizedBox(width: 6),
                                 Expanded(child: Text(s.kutipan)),
                               ],
@@ -318,7 +318,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                           ListTile(
                             dense: true,
                             contentPadding: EdgeInsets.zero,
-                            leading: const Icon(Icons.link, size: 18),
+                            leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.link, size: 18),
                             title: Text(t.judulA.isEmpty
                                 ? t.entitasA
                                 : t.judulA),

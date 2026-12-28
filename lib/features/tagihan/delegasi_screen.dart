@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -66,7 +67,7 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('delegasi_tambah'),
         onPressed: _buat,
-        icon: const Icon(Icons.send_outlined),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.paperPlaneTilt),
         label: Text(tr('delegasi.kirim')),
       ),
       body: !_siap

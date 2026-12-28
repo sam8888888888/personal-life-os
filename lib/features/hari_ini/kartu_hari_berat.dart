@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/hari_ini/hari_berat.dart';
 import '../../core/hari_ini/model_hari_ini.dart';
@@ -44,7 +45,7 @@ class KartuHariBerat extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.stacked_line_chart, size: 18, color: warna),
+                PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp, size: 18, color: warna),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text('Hari ini padat: ${hasil.jumlah} hal',

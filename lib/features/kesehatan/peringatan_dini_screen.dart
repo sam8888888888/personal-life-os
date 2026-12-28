@@ -110,7 +110,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
             const Card(
               key: Key('peringatan_kosong'),
               child: ListTile(
-                leading: Icon(Icons.check_circle_outline),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
                 title: Text('Belum ada yang perlu diperhatikan'),
                 subtitle: Text('Belum ada pola yang melewati ambang. Ini bukan '
                     'berarti sehat atau tidak sehat — hanya belum ada polanya.'),

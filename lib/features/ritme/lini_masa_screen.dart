@@ -87,7 +87,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
           Card(
             child: ListTile(
               key: const Key('lini_ringkas'),
-              leading: const Icon(Icons.auto_awesome_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sparkle),
               title: const Text('Apa yang terjadi bulan ini'),
               subtitle: Text(_ringkas),
             ),

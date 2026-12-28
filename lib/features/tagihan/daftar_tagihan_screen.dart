@@ -187,7 +187,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.inbox,
+                          PhosphorDuotoneIcon(PhosphorIconsDuotone.tray,
                               size: 48,
                               color: Theme.of(context).colorScheme.outline),
                           const SizedBox(height: 8),

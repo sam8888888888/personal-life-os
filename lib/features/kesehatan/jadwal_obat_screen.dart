@@ -120,7 +120,7 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
                 Card(
                   key: const Key('kelola_obat'),
                   child: ListTile(
-                    leading: const Icon(Icons.medication_liquid_outlined),
+                    leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flask),
                     title: const Text('Kelola obat & jam minum'),
                     subtitle: const Text('Tambah obat, dosis, dan jam minum'),
                     trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),

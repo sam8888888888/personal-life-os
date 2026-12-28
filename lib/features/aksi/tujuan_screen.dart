@@ -93,7 +93,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
               ListTile(
                 key: Key('pilih_status_$s'),
                 title: Text(AksiRepository.labelStatus(s)),
-                trailing: s == t.status ? const Icon(Icons.check) : null,
+                trailing: s == t.status ? const PhosphorDuotoneIcon(PhosphorIconsDuotone.check) : null,
                 onTap: () => Navigator.of(ctx).pop(s),
               ),
           ],
@@ -250,7 +250,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
             children: <Widget>[
               TextButton.icon(
                 key: Key('buka_proyek_${t.id}'),
-                icon: const Icon(Icons.folder_open_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.folderOpen),
                 label: const Text('Buka proyek'),
                 onPressed: () => bukaLayarAksi(
                   context,

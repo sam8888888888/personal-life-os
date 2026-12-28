@@ -112,7 +112,7 @@ class FormPembayaranKewajibanScreenState
           children: [
             Card(
               child: ListTile(
-                leading: const Icon(Icons.credit_score_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.gauge),
                 title: Text(widget.namaKewajiban),
                 subtitle: Text(
                     'Sisa utang ${fmtRpDariSen(widget.sisaSen)}'),

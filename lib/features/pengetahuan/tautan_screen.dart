@@ -238,7 +238,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
                   Card(
                     key: Key('tautan_${t.jenisA}_${t.idA}_${t.jenisB}_${t.idB}'),
                     child: ListTile(
-                      leading: const Icon(Icons.link),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.link),
                       title: Text('${t.judulA} ↔ ${t.judulB}'),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

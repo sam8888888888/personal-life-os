@@ -197,7 +197,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
               Card(
                 key: const Key('tinjauan_pekan_fokus_disarankan'),
                 child: ListTile(
-                  leading: const Icon(Icons.flag_outlined),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
                   title: const Text('Yang menunggu pekan depan'),
                   subtitle: Text(r.fokusDisarankan.join('\n')),
                 ),
@@ -251,7 +251,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
           FilledButton.icon(
             key: const Key('tinjauan_pekan_simpan'),
             onPressed: () => simpan(),
-            icon: const Icon(Icons.check),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.check),
             label: const Text('Simpan tinjauan pekan'),
           ),
           if (_pesan.isNotEmpty)

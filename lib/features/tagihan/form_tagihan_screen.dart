@@ -172,7 +172,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                         padding: const EdgeInsets.only(right: 8),
                         child: ActionChip(
                           label: Text(t.nama),
-                          avatar: const Icon(Icons.auto_awesome, size: 16),
+                          avatar: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sparkle, size: 16),
                           onPressed: () => setState(() {
                             _nama.text = t.nama;
                             _jumlah.text = (t.perkiraanSen / 100).round().toString();
@@ -200,7 +200,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                       child: InputChip(
                         key: Key('template_pribadi_${t.nama}'),
                         label: Text(t.nama),
-                        avatar: const Icon(Icons.person_outline, size: 16),
+                        avatar: const PhosphorDuotoneIcon(PhosphorIconsDuotone.user, size: 16),
                         deleteIcon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.x, size: 16),
                         onDeleted: () => _hapusTemplatePribadi(t.nama),
                         onPressed: () => setState(() {
@@ -224,7 +224,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
             child: OutlinedButton.icon(
               key: const Key('simpan_template_pribadi'),
               onPressed: _simpanTemplatePribadi,
-              icon: const Icon(Icons.bookmark_add_outlined, size: 18),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bookmarkSimple, size: 18),
               label: const Text('Simpan isian sebagai template'),
             ),
           ),
@@ -347,7 +347,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                 children: [
                   Text('${_jam.hour.toString().padLeft(2, '0')}:'
                       '${_jam.minute.toString().padLeft(2, '0')}'),
-                  const Icon(Icons.alarm),
+                  const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
                 ],
               ),
             ),

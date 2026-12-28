@@ -301,7 +301,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
         children: [
           const Card(
             child: ListTile(
-              leading: Icon(Icons.mosque_outlined),
+              leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.mosque),
               title: Text('Target dana & persiapan'),
               subtitle: Text('Aplikasi hanya menghitung: persen tercapai, sisa, '
                   'dan perkiraan sisihan per bulan. Tidak ada saran produk '
@@ -421,7 +421,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
               child: TextButton.icon(
                 key: Key('ibadah_dana_$kunci'),
                 onPressed: () => _tambahDana(r),
-                icon: const Icon(Icons.add_card_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.creditCard),
                 label: const Text('Tambah dana'),
               ),
             ),

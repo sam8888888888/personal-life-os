@@ -511,7 +511,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       FilledButton.icon(
         key: const Key('ekspor_sekarang'),
         onPressed: _sibuk ? null : _eksporSekarang,
-        icon: const Icon(Icons.save_alt),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.downloadSimple),
         label: const Text('Buat cadangan sekarang'),
       ),
       if (hasil != null) ...[
@@ -641,7 +641,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           OutlinedButton.icon(
             key: const Key('periksa_keutuhan_cadangan'),
             onPressed: _sibuk ? null : _periksaKeutuhan,
-            icon: const Icon(Icons.fact_check_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clipboardText),
             label: const Text('Periksa keutuhan berkas'),
           ),
         ],
@@ -769,7 +769,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 FilledButton.icon(
                   key: const Key('pulihkan_berkas'),
                   onPressed: _sibuk ? null : _mintaKonfirmasi,
-                  icon: const Icon(Icons.restore),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowUUpLeft),
                   label: const Text('Pulihkan…'),
                 ),
                 OutlinedButton(

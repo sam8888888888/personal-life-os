@@ -90,7 +90,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
               Card(
                 child: ListTile(
                   key: const Key('aset_total'),
-                  leading: const Icon(Icons.account_balance_wallet_outlined),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wallet),
                   title: const Text('Total nilai aset fisik'),
                   subtitle: Text('${daftar.length} aset · masuk ke Kekayaan Bersih'),
                   trailing: Text(fmtRpDariSen(total),

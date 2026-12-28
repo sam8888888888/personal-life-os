@@ -155,7 +155,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
               margin: EdgeInsets.zero,
               child: ListTile(
                 key: const Key('berkas_ics'),
-                leading: const Icon(Icons.insert_drive_file_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.file),
                 title: Text(namaBerkasIcs),
                 subtitle: Text('${_hasil!.acara} acara · ${_hasil!.tagihan} '
                     'tagihan\n${_hasil!.jalur}'),

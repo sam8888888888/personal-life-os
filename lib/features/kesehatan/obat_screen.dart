@@ -532,7 +532,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                 TextButton.icon(
                   key: Key('isi_sisa_${o.id}'),
                   onPressed: () => _dialogSisa(o, dosisHari),
-                  icon: const Icon(Icons.inventory_2_outlined, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.package, size: 18),
                   label: Text(o.sisa == null
                       ? 'Isi sisa obat'
                       : 'Ubah sisa (${o.sisa} ${o.satuan})'),

@@ -179,7 +179,7 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
             FilledButton.icon(
               key: const Key('pasang_kunci'),
               onPressed: _sibuk ? null : _pasang,
-              icon: const Icon(Icons.lock_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
               label: const Text('Pasang kunci'),
             ),
           ] else ...[
@@ -228,14 +228,14 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
             FilledButton.icon(
               key: const Key('ganti_kunci'),
               onPressed: _sibuk ? null : _gantiPin,
-              icon: const Icon(Icons.password),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.password),
               label: const Text('Ganti PIN'),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               key: const Key('matikan_kunci'),
               onPressed: _sibuk ? null : _matikan,
-              icon: const Icon(Icons.lock_open),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lockOpen),
               label: const Text('Matikan kunci'),
             ),
             const SizedBox(height: 8),

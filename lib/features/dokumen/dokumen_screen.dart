@@ -519,7 +519,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   tooltip: _lampiran.containsKey(d.id)
                       ? 'Lampiran terenkripsi (${_lampiran[d.id]!.length})'
                       : 'Lampiran terenkripsi',
-                  icon: const Icon(Icons.lock_outline, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock, size: 18),
                   visualDensity: VisualDensity.compact,
                 ),
                 if (d.nomor != null && d.nomor!.isNotEmpty)
@@ -532,7 +532,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                 TextButton.icon(
                   key: Key('bagikan_tersamar_${d.id}'),
                   onPressed: () => bagikanTersamar(d),
-                  icon: const Icon(Icons.share_outlined, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.shareNetwork, size: 18),
                   label: const Text('Bagikan tersamar'),
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
@@ -584,7 +584,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   child: TextButton.icon(
                     key: Key('tambah_lampiran_${d.id}'),
                     onPressed: () => _tambahLampiran(d),
-                    icon: const Icon(Icons.attach_file),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.paperclip),
                     label: const Text('Lampirkan berkas'),
                   ),
                 ),
@@ -595,7 +595,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                 ListTile(
                   key: Key('lampiran_dokumen_item_${l.id}'),
                   dense: true,
-                  leading: const Icon(Icons.lock, size: 18),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock, size: 18),
                   title: Text(l.keterangan.isEmpty ? 'Lampiran' : l.keterangan),
                   subtitle: Text(
                       '${LampiranRepository.ukuranRapi(l.ukuranByte)} · terenkripsi di HP ini'),
@@ -605,7 +605,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                         key: Key('lihat_lampiran_dokumen_${l.id}'),
                         tooltip: 'Buka sementara',
                         onPressed: () => _lihatLampiran(l),
-                        icon: const Icon(Icons.open_in_new),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowSquareOut),
                       ),
                       IconButton(
                         key: Key('hapus_lampiran_dokumen_${l.id}'),

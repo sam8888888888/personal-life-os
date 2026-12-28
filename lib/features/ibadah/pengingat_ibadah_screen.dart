@@ -324,7 +324,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
             alignment: Alignment.centerLeft,
             child: OutlinedButton.icon(
               key: const Key('buka_jadwal_sholat'),
-              icon: const Icon(Icons.schedule_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock),
               label: const Text('Atur kota & cara perhitungan'),
               onPressed: () async {
                 await context.push('/ibadah/jadwal-sholat');

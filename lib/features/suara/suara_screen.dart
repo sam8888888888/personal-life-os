@@ -74,7 +74,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                                 height: 16,
                                 child:
                                     CircularProgressIndicator(strokeWidth: 2))
-                            : const Icon(Icons.mic),
+                            : const PhosphorDuotoneIcon(PhosphorIconsDuotone.microphone),
                         label: const Text('Dengar'),
                       ),
                       TextButton(
@@ -185,7 +185,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                           ? '/tagihan'
                           : '/uang')
                       : null,
-                  icon: const Icon(Icons.list_alt),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.listBullets),
                   label: const Text('Lihat daftarnya'),
                 ),
               ],

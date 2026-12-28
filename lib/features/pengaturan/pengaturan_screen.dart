@@ -161,7 +161,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _hapusSemua,
-              icon: const Icon(Icons.delete_forever),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
               label: const Text('Hapus semua data tagihan'),
             ),
           ],
@@ -174,7 +174,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             FilledButton.icon(
               key: const Key('buka_cadangan'),
               onPressed: () => context.push('/cadangan'),
-              icon: const Icon(Icons.backup_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.cloudArrowUp),
               label: const Text('Cadangan & pemulihan'),
             ),
           ],
@@ -186,7 +186,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           anak: <Widget>[
             FilledButton.icon(
               onPressed: () => context.push('/pengingat'),
-              icon: const Icon(Icons.notifications_active),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging),
               label: const Text('Pengingat & izin'),
             ),
             const SizedBox(height: 12),
@@ -205,7 +205,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           anak: <Widget>[
             FilledButton.icon(
               onPressed: () => context.push('/ibadah/jadwal-sholat'),
-              icon: const Icon(Icons.access_time),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock),
               label: const Text('Jadwal sholat'),
             ),
             const SizedBox(height: 8),
@@ -224,7 +224,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             OutlinedButton.icon(
               key: const Key('atur_nama_panggilan'),
               onPressed: _aturNamaPanggilan,
-              icon: const Icon(Icons.badge_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.identificationBadge),
               label: Text('Nama panggilan: '
                   '${ref.watch(namaPanggilanProvider).value ?? namaPanggilanBawaan}'),
             ),
@@ -238,19 +238,19 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           anak: <Widget>[
             FilledButton.icon(
               onPressed: () => context.push('/pengaturan/kunci'),
-              icon: const Icon(Icons.lock_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
               label: const Text('Kunci aplikasi'),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => context.push('/pengaturan/profil'),
-              icon: const Icon(Icons.people_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.users),
               label: const Text('Profil (pribadi / keluarga / usaha)'),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => context.push('/pengaturan/ikon-widget'),
-              icon: const Icon(Icons.widgets_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.appWindow),
               label: const Text('Ikon & widget layar utama'),
             ),
           ],

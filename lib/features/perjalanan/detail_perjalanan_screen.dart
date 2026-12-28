@@ -234,7 +234,7 @@ class _DetailPerjalananScreenState
                   Card(
                     child: ListTile(
                       key: const Key('detail_prj_jurnal'),
-                      leading: const Icon(Icons.auto_stories_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bookOpenText),
                       title: Text(tr('perjalanan.jurnal')),
                       subtitle: const Text('Foto, pengeluaran, tempat, penilaian, '
                           'kenangan — pengeluaran langsung masuk laporan keuangan.'),

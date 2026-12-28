@@ -332,14 +332,14 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                     children: [
                       IconButton(
                         tooltip: 'Catat bayar penuh',
-                        icon: const Icon(Icons.check_circle_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
                         onPressed: b.lunas
                             ? null
                             : () => _catatBayar(context, t, b),
                       ),
                       IconButton(
                         tooltip: 'Siapkan pengingat',
-                        icon: const Icon(Icons.chat_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chatCircle),
                         onPressed: () => _pengingat(context, t, b),
                       ),
                     ],

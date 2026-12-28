@@ -102,7 +102,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
             key: const Key('aset_arsipkan'),
             tooltip: 'Sembunyikan aset',
             onPressed: _arsipkan,
-            icon: const Icon(Icons.archive_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.archive),
           ),
         ],
       ),
@@ -130,7 +130,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
           Card(
             key: const Key('aset_garansi_kartu'),
             child: ListTile(
-              leading: const Icon(Icons.verified_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sealCheck),
               title: const Text('Garansi'),
               subtitle: Text(garansi.keterangan),
             ),
@@ -138,7 +138,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
           Card(
             key: const Key('aset_umur_kartu'),
             child: ListTile(
-              leading: const Icon(Icons.timelapse_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.timer),
               title: const Text('Perkiraan umur pakai (estimasi)'),
               subtitle: Text(umur == null
                   ? 'Isi tanggal beli & masa pakai (bulan) supaya bisa diperkirakan.'
@@ -152,7 +152,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
             TextButton.icon(
               key: const Key('jadwal_tambah'),
               onPressed: _tambahJadwal,
-              icon: const Icon(Icons.add_alarm_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
               label: const Text('Tambah jadwal'),
             ),
           ]),
@@ -239,7 +239,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
                 await ref.read(repoRumahProvider).tandaiJadwalSelesai(p.id);
                 await _muat();
               },
-              icon: const Icon(Icons.check_circle_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
             ),
             IconButton(
               key: Key('jadwal_hapus_${p.id}'),

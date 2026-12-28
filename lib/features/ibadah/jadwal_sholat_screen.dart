@@ -273,7 +273,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
             child: Column(
               children: <Widget>[
                 ListTile(
-                  leading: const Icon(Icons.location_city_outlined),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.buildings),
                   title: const Text('Kota'),
                   subtitle: Text(_kota.labelLengkap),
                   trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
@@ -343,7 +343,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                         onPressed: _ihtiyati <= -_batasIhtiyati
                             ? null
                             : () => _ubahIhtiyati(-1),
-                        icon: const Icon(Icons.remove_circle_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minusCircle),
                       ),
                       IconButton(
                         tooltip: 'Tambah satu menit',
@@ -501,7 +501,7 @@ class _StateSheetKota extends State<_SheetPilihKota> {
                       title: Text(k.nama),
                       subtitle: Text('${k.provinsi} - ${k.zona.label}'),
                       trailing: k.nama == widget.kotaTerpilih.nama
-                          ? const Icon(Icons.check)
+                          ? const PhosphorDuotoneIcon(PhosphorIconsDuotone.check)
                           : null,
                       onTap: () => Navigator.of(context).pop(k),
                     );

@@ -197,7 +197,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                       OutlinedButton.icon(
                         key: const Key('jam_janji'),
                         onPressed: _pilihJam,
-                        icon: const Icon(Icons.schedule_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock),
                         label: Text(
                             '${_waktu.hour.toString().padLeft(2, '0')}:${_waktu.minute.toString().padLeft(2, '0')}'),
                       ),

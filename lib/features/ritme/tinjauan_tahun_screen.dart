@@ -92,7 +92,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
             Card(
               key: const Key('tinjauan_belum_cukup'),
               child: ListTile(
-                leading: const Icon(Icons.hourglass_empty),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.hourglass),
                 title: const Text('Datanya belum cukup'),
                 subtitle: Text(_hasil!.pesan),
               ),

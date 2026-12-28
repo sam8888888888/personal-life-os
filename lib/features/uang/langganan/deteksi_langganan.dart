@@ -176,7 +176,7 @@ class PanelPerhatianLangganan extends StatelessWidget {
                       TextButton.icon(
                         key: Key('tandai_dipakai_${t.baris.first.id}'),
                         onPressed: () => onTandaiDipakai(t.baris.first),
-                        icon: const Icon(Icons.check_circle_outline, size: 18),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle, size: 18),
                         label: const Text('Masih dipakai'),
                       ),
                     if (t.jenis == JenisTemuanLangganan.tarifNaik)

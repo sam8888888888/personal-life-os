@@ -410,14 +410,14 @@ class _KelolaKategoriTagihanScreenState
             tooltip: 'Naikkan urutan',
             visualDensity: VisualDensity.compact,
             onPressed: pertama ? null : () => _geser(k, naik: true),
-            icon: const Icon(Icons.arrow_upward, size: 18),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowUp, size: 18),
           ),
           IconButton(
             key: ValueKey('turun_${k.id}'),
             tooltip: 'Turunkan urutan',
             visualDensity: VisualDensity.compact,
             onPressed: terakhir ? null : () => _geser(k, naik: false),
-            icon: const Icon(Icons.arrow_downward, size: 18),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowDown, size: 18),
           ),
           IconButton(
             key: ValueKey('hapus_${k.id}'),

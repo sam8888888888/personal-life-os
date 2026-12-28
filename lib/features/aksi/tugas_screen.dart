@@ -155,7 +155,7 @@ class _StateTugas extends ConsumerState<TugasScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_tugas_cepat'),
         onPressed: _tugasCepat,
-        icon: const Icon(Icons.bolt_outlined),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lightning),
         label: const Text('Tugas cepat'),
       ),
       body: _memuat

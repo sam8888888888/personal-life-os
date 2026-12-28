@@ -236,7 +236,7 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
               OutlinedButton.icon(
                 key: const Key('lampiran_pilih_foto'),
                 onPressed: !didukung || _sibuk ? null : () => _tambah('foto', _kanal.pilihFoto),
-                icon: const Icon(Icons.photo_library_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.images),
                 label: const Text('Album'),
               ),
               OutlinedButton.icon(

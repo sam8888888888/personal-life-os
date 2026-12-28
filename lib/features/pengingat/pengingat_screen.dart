@@ -184,7 +184,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
   Widget _pintuPusatNotifikasi() => Card(
         child: ListTile(
           key: const Key('buka_pusat_notifikasi'),
-          leading: const Icon(Icons.notifications_none),
+          leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellSimple),
           title: const Text('Pusat notifikasi'),
           subtitle: const Text(
               'Riwayat pengingat: tandai dibaca, tandai selesai, atau tunda.'),
@@ -203,7 +203,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               await _pesan(ok ? 'Izin notifikasi diberikan.' : 'Izin notifikasi belum diberikan.');
               await _muatStatus();
             },
-            icon: const Icon(Icons.notifications),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bell),
             label: const Text('Minta izin notifikasi'),
           ),
           OutlinedButton.icon(
@@ -214,7 +214,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                   : 'Izin alarm tepat belum aktif. Notifikasi tetap jalan, waktu bisa bergeser.');
               await _muatStatus();
             },
-            icon: const Icon(Icons.alarm),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
             label: const Text('Izin alarm tepat'),
           ),
           OutlinedButton.icon(
@@ -223,7 +223,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                   .tampilkanUji(tunda: const Duration(seconds: 10));
               await _pesan('Notifikasi uji dijadwalkan 10 detik lagi. Kunci HP untuk mengujinya.');
             },
-            icon: const Icon(Icons.science),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flask),
             label: const Text('Uji notifikasi (10 detik)'),
           ),
           OutlinedButton.icon(

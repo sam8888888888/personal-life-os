@@ -10,6 +10,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/copilot.dart';
@@ -125,7 +126,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
                             OutlinedButton.icon(
                               key: const Key('copilot_atur'),
                               onPressed: _atur,
-                              icon: const Icon(Icons.settings_outlined),
+                              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.gear),
                               label: const Text('Atur layanan & kunci'),
                             ),
                             TextButton.icon(
@@ -134,7 +135,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
                                 await ref.read(repoCopilotProvider).hapusKunci();
                                 await _muat();
                               },
-                              icon: const Icon(Icons.key_off_outlined),
+                              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.key),
                               label: const Text('Hapus kunci'),
                             ),
                           ]),
@@ -182,7 +183,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
                   FilledButton.icon(
                     key: const Key('copilot_tanya'),
                     onPressed: (_sibuk || !r.siap) ? null : _kirim,
-                    icon: const Icon(Icons.question_answer_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chatsCircle),
                     label: Text(tr('copilot.tanya')),
                   ),
                   const SizedBox(height: 8),

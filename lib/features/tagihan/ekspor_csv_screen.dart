@@ -4,6 +4,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -98,7 +99,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
                         ? const SizedBox(
                             width: 16, height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2))
-                        : const Icon(Icons.table_view_outlined),
+                        : const PhosphorDuotoneIcon(PhosphorIconsDuotone.table),
                     label: const Text('Buat berkas CSV'),
                   ),
                 ],
@@ -120,7 +121,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
                   for (final b in _hasil)
                     ListTile(
                       key: Key('berkas_${b.nama}'),
-                      leading: const Icon(Icons.insert_drive_file_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.file),
                       title: Text(b.nama),
                       subtitle: Text('${b.baris} baris · ${b.jalur}'),
                     ),
