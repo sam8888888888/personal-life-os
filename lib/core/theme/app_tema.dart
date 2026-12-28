@@ -168,6 +168,15 @@ class AppTema {
         fontFeatures: angka,
       );
 
+  /// Gaya isian/nilai (dropdown, kolom pilihan) — tetap Plus Jakarta Sans
+  /// supaya nilai pilihan tidak ikut jadi serif seperti judul bagian.
+  static const TextStyle gayaIsiIsian = TextStyle(
+    fontFamily: hurufIsi,
+    fontSize: 14.5,
+    fontWeight: FontWeight.w500,
+    color: tinta,
+  );
+
   /// Gaya isi Plus Jakarta Sans siap pakai.
   static TextStyle isi({
     double ukuran = 14,
