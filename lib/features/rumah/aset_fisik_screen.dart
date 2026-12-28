@@ -55,7 +55,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
                 _future = _muat();
               });
             },
-            icon: Icon(_sertakanArsip ? Icons.visibility : Icons.visibility_off),
+            icon: Icon(_sertakanArsip ? PhosphorIconsDuotone.eye : PhosphorIconsDuotone.eyeClosed),
           ),
         ],
       ),
@@ -155,11 +155,11 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
   }
 
   IconData _ikonJenis(JenisAsetFisik? j) => switch (j) {
-        JenisAsetFisik.rumah => Icons.home_outlined,
-        JenisAsetFisik.kendaraan => Icons.directions_car_outlined,
-        JenisAsetFisik.perangkat => Icons.smartphone_outlined,
-        JenisAsetFisik.furnitur => Icons.chair_outlined,
-        JenisAsetFisik.elektronik => Icons.tv_outlined,
-        _ => Icons.inventory_2_outlined,
+        JenisAsetFisik.rumah => PhosphorIconsDuotone.house,
+        JenisAsetFisik.kendaraan => PhosphorIconsDuotone.car,
+        JenisAsetFisik.perangkat => PhosphorIconsDuotone.deviceMobile,
+        JenisAsetFisik.furnitur => PhosphorIconsDuotone.chair,
+        JenisAsetFisik.elektronik => PhosphorIconsDuotone.television,
+        _ => PhosphorIconsDuotone.package,
       };
 }

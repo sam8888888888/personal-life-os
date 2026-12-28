@@ -376,23 +376,23 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
               spacing: 2,
               children: [
                 if (status != StatusLangganan.aktif)
-                  _tombol('Aktifkan', Icons.play_arrow_outlined,
+                  _tombol('Aktifkan', PhosphorIconsDuotone.play,
                       Key('aksi_aktifkan_${l.id}'), () => _aktifkan(l)),
                 if (status != StatusLangganan.pause)
-                  _tombol('Pause', Icons.pause_circle_outline,
+                  _tombol('Pause', PhosphorIconsDuotone.pauseCircle,
                       Key('aksi_pause_${l.id}'), () => _pause(l)),
                 if (status != StatusLangganan.berhenti)
-                  _tombol('Berhenti', Icons.stop_circle_outlined,
+                  _tombol('Berhenti', PhosphorIconsDuotone.stopCircle,
                       Key('aksi_berhenti_${l.id}'), () => _berhentikan(l)),
                 if (tagihanId == null)
-                  _tombol('Tautkan ke tagihan', Icons.link,
+                  _tombol('Tautkan ke tagihan', PhosphorIconsDuotone.link,
                       Key('aksi_tautkan_${l.id}'), () => _tautkan(l, semua))
                 else
-                  _tombol('Lepas tautan', Icons.link_off,
+                  _tombol('Lepas tautan', PhosphorIconsDuotone.linkBreak,
                       Key('aksi_lepas_${l.id}'), () => _lepasTautan(l)),
-                _tombol('Ubah', Icons.edit_outlined, Key('aksi_ubah_${l.id}'),
+                _tombol('Ubah', PhosphorIconsDuotone.pencilSimple, Key('aksi_ubah_${l.id}'),
                     () => _bukaForm(id: l.id)),
-                _tombol('Hapus', Icons.delete_outline, Key('aksi_hapus_${l.id}'),
+                _tombol('Hapus', PhosphorIconsDuotone.trash, Key('aksi_hapus_${l.id}'),
                     () => _hapusDenganKonfirmasi(l)),
               ],
             ),

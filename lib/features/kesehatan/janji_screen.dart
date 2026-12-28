@@ -302,8 +302,8 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                     ListTile(
                       key: Key('janji_${j.id}'),
                       leading: Icon(j.selesai
-                          ? Icons.check_circle_outline
-                          : Icons.event_available_outlined),
+                          ? PhosphorIconsDuotone.checkCircle
+                          : PhosphorIconsDuotone.calendarCheck),
                       title: Text('${j.judul} · ${labelJenisJanji(j.jenis)}'),
                       subtitle: Text([
                         '${fmtTanggalId(j.waktu)} '
@@ -322,8 +322,8 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                                 ? 'Tandai belum selesai'
                                 : 'Tandai selesai',
                             icon: Icon(j.selesai
-                                ? Icons.undo_outlined
-                                : Icons.check_outlined),
+                                ? PhosphorIconsDuotone.arrowCounterClockwise
+                                : PhosphorIconsDuotone.checkSquare),
                             onPressed: () => _tandaiSelesai(j, !j.selesai),
                           ),
                           IconButton(

@@ -460,16 +460,16 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
 
   /// Ikon bawaan Material yang dikenali; nama lain memakai ikon `repeat`.
   static IconData _ikonDari(String nama) => switch (nama) {
-        'repeat' => Icons.repeat,
-        'water_drop' => Icons.water_drop,
-        'directions_run' => Icons.directions_run,
-        'menu_book' => Icons.menu_book,
-        'self_improvement' => Icons.self_improvement,
-        'bedtime' => Icons.bedtime,
-        'fitness_center' => Icons.fitness_center,
-        'savings' => Icons.savings,
-        'edit_note' => Icons.edit_note,
-        _ => Icons.repeat,
+        'repeat' => PhosphorIconsDuotone.repeat,
+        'water_drop' => PhosphorIconsDuotone.drop,
+        'directions_run' => PhosphorIconsDuotone.personSimpleRun,
+        'menu_book' => PhosphorIconsDuotone.bookOpen,
+        'self_improvement' => PhosphorIconsDuotone.personSimpleTaiChi,
+        'bedtime' => PhosphorIconsDuotone.moon,
+        'fitness_center' => PhosphorIconsDuotone.barbell,
+        'savings' => PhosphorIconsDuotone.piggyBank,
+        'edit_note' => PhosphorIconsDuotone.notePencil,
+        _ => PhosphorIconsDuotone.repeat,
       };
 
   /// Warna hex "#RRGGBB" dari basis data; bila bentuknya tidak dikenal,

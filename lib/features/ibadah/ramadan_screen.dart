@@ -177,7 +177,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
         children: <Widget>[
           KartuBagian(
             judul: 'Hitungan hari',
-            ikon: Icons.nightlight_outlined,
+            ikon: PhosphorIconsDuotone.moonStars,
             isi: _memuat
                 ? const Text('Menghitung...')
                 : Column(
@@ -267,7 +267,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
           ),
           KartuBagian(
             judul: 'Imsak & iftar hari ini',
-            ikon: Icons.wb_twilight_outlined,
+            ikon: PhosphorIconsDuotone.sunHorizon,
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -315,7 +315,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
           ),
           KartuBagian(
             judul: 'Pengingat sahur & iftar',
-            ikon: Icons.notifications_none_outlined,
+            ikon: PhosphorIconsDuotone.bellSimple,
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -344,7 +344,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
           ),
           KartuBagian(
             judul: 'Ringkasan puasa bulan ini',
-            ikon: Icons.event_available_outlined,
+            ikon: PhosphorIconsDuotone.calendarCheck,
             isi: ringkas.kosong
                 ? const BarisKosong(
                     keterangan: 'Catat lewat layar Puasa.')

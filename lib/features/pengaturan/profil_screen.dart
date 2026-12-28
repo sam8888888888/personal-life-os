@@ -93,10 +93,10 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
               key: Key('profil_${p.id}'),
               child: ListTile(
                 leading: Icon(p.jenis == JenisProfil.usaha
-                    ? Icons.storefront
+                    ? PhosphorIconsDuotone.storefront
                     : p.jenis == JenisProfil.keluarga
-                        ? Icons.family_restroom
-                        : Icons.person),
+                        ? PhosphorIconsDuotone.users
+                        : PhosphorIconsDuotone.user),
                 title: Text(p.nama),
                 subtitle: Text(p.id == daftar.aktif
                     ? '${p.jenis.label} · sedang dipakai'

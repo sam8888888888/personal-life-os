@@ -361,9 +361,9 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
               children: [
                 Icon(
                   switch (tingkat) {
-                    TingkatNotifikasi.mendesak => Icons.priority_high,
-                    TingkatNotifikasi.penting => Icons.error_outline,
-                    TingkatNotifikasi.biasa => Icons.notifications_none,
+                    TingkatNotifikasi.mendesak => PhosphorIconsDuotone.warning,
+                    TingkatNotifikasi.penting => PhosphorIconsDuotone.warningCircle,
+                    TingkatNotifikasi.biasa => PhosphorIconsDuotone.bellSimple,
                   },
                   size: 18,
                   color: baru

@@ -242,7 +242,7 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
               OutlinedButton.icon(
                 key: const Key('lampiran_rekam'),
                 onPressed: !didukung || _sibuk ? null : _rekam,
-                icon: Icon(_merekam ? Icons.stop_circle_outlined : Icons.mic_none),
+                icon: Icon(_merekam ? PhosphorIconsDuotone.stopCircle : PhosphorIconsDuotone.microphone),
                 label: Text(_merekam ? 'Stop rekam' : 'Rekam suara'),
               ),
             ],
@@ -294,8 +294,8 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
                               key: Key('putar_lampiran_${baris.id}'),
                               onPressed: () => _putar(baris),
                               icon: Icon(_diputar == baris.id
-                                  ? Icons.stop_circle_outlined
-                                  : Icons.play_circle_outline),
+                                  ? PhosphorIconsDuotone.stopCircle
+                                  : PhosphorIconsDuotone.playCircle),
                               label: Text(_diputar == baris.id ? 'Stop' : 'Putar'),
                             ),
                           const Spacer(),

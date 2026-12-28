@@ -245,17 +245,17 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
                 style: tema.textTheme.titleMedium),
             const SizedBox(height: 8),
             _barisAngka('Pemasukan', fmtRpDariSen(masuk),
-                Icons.south_west, warnaArusMasuk),
+                PhosphorIconsDuotone.arrowDownLeft, warnaArusMasuk),
             const SizedBox(height: 4),
             _barisAngka('Pengeluaran', fmtRpDariSen(keluar),
-                Icons.north_east, warnaArusKeluar),
+                PhosphorIconsDuotone.arrowUpRight, warnaArusKeluar),
             const Divider(height: 16),
             _barisAngka(
                 'Arus kas bersih',
                 fmtRpDariSen(bersih),
                 bersih < 0
-                    ? Icons.trending_down_outlined
-                    : Icons.trending_up_outlined,
+                    ? PhosphorIconsDuotone.trendDown
+                    : PhosphorIconsDuotone.trendUp,
                 tema.colorScheme.primary,
                 tebal: true),
             const SizedBox(height: 6),

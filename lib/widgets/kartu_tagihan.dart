@@ -50,7 +50,7 @@ class KartuTagihan extends StatelessWidget {
                 radius: 22,
                 backgroundColor: skema.primaryContainer,
                 child: Icon(
-                  tagihan.lunas ? Icons.check_circle : _ikon(frekuensi: tagihan.frekuensi),
+                  tagihan.lunas ? PhosphorIconsDuotone.checkCircle : _ikon(frekuensi: tagihan.frekuensi),
                   color: skema.onPrimaryContainer,
                 ),
               ),
@@ -136,13 +136,13 @@ class KartuTagihan extends StatelessWidget {
     switch (frekuensi) {
       case 'mingguan':
       case 'dua_mingguan':
-        return Icons.event_repeat;
+        return PhosphorIconsDuotone.repeat;
       case 'tahunan':
-        return Icons.event_available;
+        return PhosphorIconsDuotone.calendarCheck;
       case 'sekali':
-        return Icons.looks_one;
+        return PhosphorIconsDuotone.numberOne;
       default:
-        return Icons.receipt_long;
+        return PhosphorIconsDuotone.receipt;
     }
   }
 }

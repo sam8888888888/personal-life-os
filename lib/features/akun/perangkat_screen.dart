@@ -316,7 +316,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
       child: ListTile(
         key: Key('perangkat_$uid'),
         leading: Icon(
-          milikSaya ? Icons.phone_iphone : Icons.devices_other,
+          milikSaya ? PhosphorIconsDuotone.deviceMobile : PhosphorIconsDuotone.devices,
           color: dicabut ? Theme.of(context).colorScheme.outline : null,
         ),
         title: Text(nama),

@@ -235,10 +235,10 @@ class _AmanSampaiGajianScreenState
                       // "Duplicate keys found." (audit 27 Des 2026).
                       key: Key('gajian_butir_$i'),
                       leading: Icon(b.sudahLewat
-                          ? Icons.error_outline
+                          ? PhosphorIconsDuotone.warningCircle
                           : (b.langganan
-                              ? Icons.autorenew
-                              : Icons.receipt_long_outlined)),
+                              ? PhosphorIconsDuotone.arrowsClockwise
+                              : PhosphorIconsDuotone.receipt)),
                       title: Text(b.nama),
                       subtitle: Text(b.sudahLewat
                           ? 'Sudah lewat jatuh tempo (${fmtTanggalAman(b.tanggal)})'

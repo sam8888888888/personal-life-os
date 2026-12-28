@@ -213,8 +213,8 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                 _muat();
               },
               leading: Icon(r.id == _terpilih
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_off),
+                  ? PhosphorIconsDuotone.record
+                  : PhosphorIconsDuotone.circle),
               title: Text(r.nama),
               subtitle: Text('Kode undangan: ${r.kodeUndangan ?? '-'}'),
               trailing: IconButton(

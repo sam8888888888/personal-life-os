@@ -339,12 +339,12 @@ class _DetailPerjalananScreenState
                     },
                   )
                 : Icon(jenis == JenisItemPerjalanan.tiket
-                    ? Icons.confirmation_number_outlined
+                    ? PhosphorIconsDuotone.ticket
                     : jenis == JenisItemPerjalanan.hotel
-                        ? Icons.hotel_outlined
+                        ? PhosphorIconsDuotone.bed
                         : jenis == JenisItemPerjalanan.dokumen
-                            ? Icons.folder_outlined
-                            : Icons.event_outlined),
+                            ? PhosphorIconsDuotone.folder
+                            : PhosphorIconsDuotone.calendarBlank),
             title: Text(i.judul),
             subtitle: Text([
               if (i.tempat != null && i.tempat!.isNotEmpty) i.tempat!,

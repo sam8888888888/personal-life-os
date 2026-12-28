@@ -113,8 +113,8 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
             key: Key('anggota_baris_${d.anggota.id}'),
             child: ListTile(
               leading: Icon(d.anggota.pribadi
-                  ? Icons.lock_person_outlined
-                  : Icons.person_outline),
+                  ? PhosphorIconsDuotone.lock
+                  : PhosphorIconsDuotone.user),
               title: Text(d.anggota.nama),
               subtitle: Text('${d.anggota.hubungan} · '
                   '${d.jumlahTagihan} tagihan'

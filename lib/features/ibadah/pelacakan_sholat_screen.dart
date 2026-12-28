@@ -382,8 +382,8 @@ class _BarisPelacakan extends StatelessWidget {
               key: Key('status_${waktu.name}'),
               avatar: Icon(
                 tercatat
-                    ? Icons.check_circle_outline
-                    : Icons.radio_button_unchecked,
+                    ? PhosphorIconsDuotone.checkCircle
+                    : PhosphorIconsDuotone.circle,
                 size: 18,
                 color: tercatat
                     ? tema.colorScheme.primary

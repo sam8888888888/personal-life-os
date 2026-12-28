@@ -426,7 +426,7 @@ class _BarisWaktu extends StatelessWidget {
       color: aktif ? tema.colorScheme.primaryContainer : null,
       child: ListTile(
         leading: Icon(
-          waktu.wajib ? Icons.schedule : Icons.wb_sunny_outlined,
+          waktu.wajib ? PhosphorIconsDuotone.clock : PhosphorIconsDuotone.sun,
           color: aktif ? tema.colorScheme.primary : null,
         ),
         title: Text(waktu.label,

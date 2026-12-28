@@ -19,19 +19,19 @@ Color warnaTingkat(TingkatPrioritas t, ThemeData tema) => switch (t) {
     };
 
 IconData ikonPilar(Pilar p) => switch (p) {
-      Pilar.health => Icons.favorite_outline,
-      Pilar.money => Icons.account_balance_wallet_outlined,
-      Pilar.productivity => Icons.checklist_outlined,
-      Pilar.family => Icons.people_outline,
-      Pilar.ibadah => Icons.mosque_outlined,
+      Pilar.health => PhosphorIconsDuotone.heart,
+      Pilar.money => PhosphorIconsDuotone.wallet,
+      Pilar.productivity => PhosphorIconsDuotone.listChecks,
+      Pilar.family => PhosphorIconsDuotone.users,
+      Pilar.ibadah => PhosphorIconsDuotone.mosque,
     };
 
 IconData ikonButir(JenisButir j) => switch (j) {
-      JenisButir.tagihan => Icons.receipt_long_outlined,
-      JenisButir.dokumen => Icons.description_outlined,
-      JenisButir.janji => Icons.event_outlined,
-      JenisButir.tugas => Icons.task_alt_outlined,
-      JenisButir.sholat => Icons.mosque_outlined,
+      JenisButir.tagihan => PhosphorIconsDuotone.receipt,
+      JenisButir.dokumen => PhosphorIconsDuotone.fileText,
+      JenisButir.janji => PhosphorIconsDuotone.calendarBlank,
+      JenisButir.tugas => PhosphorIconsDuotone.checkCircle,
+      JenisButir.sholat => PhosphorIconsDuotone.mosque,
     };
 
 /// Warna & ikon pilar gaya baru (panduan §6 Hari Ini).

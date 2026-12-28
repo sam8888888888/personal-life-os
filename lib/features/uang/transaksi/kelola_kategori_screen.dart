@@ -288,8 +288,8 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
             tooltip: k.arsip ? 'Tampilkan' : 'Sembunyikan',
             onPressed: () => _ubahArsip(k),
             icon: Icon(k.arsip
-                ? Icons.visibility_outlined
-                : Icons.visibility_off_outlined),
+                ? PhosphorIconsDuotone.eye
+                : PhosphorIconsDuotone.eyeClosed),
           ),
           if (!k.bawaanSistem)
             IconButton(

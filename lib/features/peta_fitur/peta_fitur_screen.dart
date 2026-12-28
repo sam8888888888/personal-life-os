@@ -30,9 +30,9 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
   };
 
   static const Map<StatusFitur, IconData> _ikon = {
-    StatusFitur.selesai: Icons.check_circle,
-    StatusFitur.sebagian: Icons.contrast,
-    StatusFitur.belum: Icons.radio_button_unchecked,
+    StatusFitur.selesai: PhosphorIconsDuotone.checkCircle,
+    StatusFitur.sebagian: PhosphorIconsDuotone.circleHalf,
+    StatusFitur.belum: PhosphorIconsDuotone.circle,
   };
 
   List<ButirFitur> get _tampil {
