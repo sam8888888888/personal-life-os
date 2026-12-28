@@ -272,9 +272,10 @@ class AppTema {
       headlineMedium: judulW(dasar.headlineMedium, 27, FontWeight.w600),
       headlineSmall: judulW(dasar.headlineSmall, 22, FontWeight.w600),
       titleLarge: judulW(dasar.titleLarge, 18, FontWeight.w600),
-      titleMedium:
-          isiW(dasar.titleMedium, 15, FontWeight.w700, tinggi: 1.3),
-      titleSmall: isiW(dasar.titleSmall, 13.5, FontWeight.w700, tinggi: 1.3),
+      // Judul bagian (dipakai banyak layar lewat titleSmall/titleMedium) →
+      // Fraunces 600 (panduan §2: judul bagian 18–20, kartu 14).
+      titleMedium: judulW(dasar.titleMedium, 17, FontWeight.w600),
+      titleSmall: judulW(dasar.titleSmall, 15, FontWeight.w600),
       bodyLarge: isiW(dasar.bodyLarge, 15, FontWeight.w500, tinggi: 1.48),
       bodyMedium: isiW(dasar.bodyMedium, 13.5, FontWeight.w500, tinggi: 1.45),
       bodySmall: isiW(dasar.bodySmall, 12, FontWeight.w500,
@@ -342,7 +343,9 @@ class AppTema {
       inputDecorationTheme: InputDecorationTheme(
         isDense: true,
         filled: true,
-        fillColor: skema.surfaceContainerLow,
+        // Kolom putih di atas latar gading, garis krem, fokus emas (panduan §1).
+        fillColor: skema.surface,
+        labelStyle: TextStyle(fontSize: 13, color: redup, fontFamily: hurufIsi),
         border: const OutlineInputBorder(
           borderRadius: radiusKendali,
           borderSide: BorderSide.none,
@@ -353,7 +356,8 @@ class AppTema {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: radiusKendali,
-          borderSide: BorderSide(color: skema.primary, width: 1.6),
+          borderSide: BorderSide(
+              color: gelap ? skema.primary : emasTeks, width: 1.6),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       ),
