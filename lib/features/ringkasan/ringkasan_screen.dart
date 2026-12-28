@@ -130,12 +130,12 @@ class RingkasanScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(positif ? 'UANG TERSISA BULAN INI' : 'UANG BULAN INI KURANG',
+          Text(positif ? 'Uang tersisa bulan ini' : 'Uang bulan ini kurang',
               style: AppTema.isi(
                 ukuran: 10.5,
                 tebal: FontWeight.w700,
                 warna: AppTema.emasDiZamrud,
-              ).copyWith(letterSpacing: 1.6)),
+              ).copyWith(letterSpacing: 1.2)),
           const SizedBox(height: 8),
           Text(
             fmtRp(sisa / 100),
