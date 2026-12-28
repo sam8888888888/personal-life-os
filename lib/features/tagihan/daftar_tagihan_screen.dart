@@ -277,7 +277,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
   Widget _chipKategori({
     required String kunci,
     required String label,
-    required IconData ikon,
+    required PhosphorDuotoneIconData ikon,
     required Color warna,
     required bool dipilih,
     required VoidCallback onPilih,
@@ -286,7 +286,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
         padding: const EdgeInsets.only(right: 8),
         child: FilterChip(
           key: ValueKey(kunci),
-          avatar: Icon(ikon, size: 16, color: warna),
+          avatar: PhosphorDuotoneIcon(ikon, size: 16, color: warna),
           label: Text(label),
           selected: dipilih,
           onSelected: (_) => onPilih(),
