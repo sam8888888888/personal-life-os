@@ -82,7 +82,7 @@ String teksDelegasiTagihan({
       'Jatuh tempo: ${jatuhTempo.day}/${jatuhTempo.month}/${jatuhTempo.year}'
       '${sisaHari >= 0 ? ' ($sisaHari hari lagi)' : ' (sudah lewat)'}\n'
       'Mohon dibantu untuk pembayarannya. Terima kasih.\n'
-      '— dikirim dari Personal Life OS';
+      '— dikirim dari SAM Life OS';
 }
 
 /// Teks pengingat kegiatan/tugas umum.
@@ -101,7 +101,7 @@ String teksDelegasiTugas({
       'Kegiatan: $judul\n'
       '$w\n'
       'Mohon dibantu ya. Terima kasih.\n'
-      '— dikirim dari Personal Life OS';
+      '— dikirim dari SAM Life OS';
 }
 
 /// Satu catatan delegasi yang sudah dikirim (atau disalin).

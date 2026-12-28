@@ -27,13 +27,13 @@ import '../utils/uang_utils.dart';
 import 'ringkasan_bulanan.dart';
 
 /// Kalimat kaki berkas: menyebut pembuatnya apa adanya.
-const String catatanKakiLaporan = 'Dibuat otomatis oleh Personal Life OS.';
+const String catatanKakiLaporan = 'Dibuat otomatis oleh SAM Life OS.';
 
 /// Kalimat pengingat asal angka - ditulis di PDF supaya pembaca tidak salah
 /// sangka bahwa angkanya berasal dari bank atau pihak lain.
 const String pengingatAsalAngka =
     'Angka pada laporan ini diambil dari catatan yang Anda isi sendiri di '
-    'aplikasi Personal Life OS - bukan dari mutasi rekening atau pihak lain '
+    'aplikasi SAM Life OS - bukan dari mutasi rekening atau pihak lain '
     'mana pun.';
 
 /// Bangun berkas PDF laporan bulanan dari [r].
@@ -49,8 +49,8 @@ Future<Uint8List> bangunPdfLaporanBulanan(
   final periode = namaBulanTahunId(r.bulan);
   final dokumen = pw.Document(
     title: '$judul - $periode',
-    author: 'Personal Life OS',
-    creator: 'Personal Life OS',
+    author: 'SAM Life OS',
+    creator: 'SAM Life OS',
     subject: 'Ringkasan keuangan bulan $periode',
   );
 

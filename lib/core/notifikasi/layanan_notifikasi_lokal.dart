@@ -251,7 +251,7 @@ class LayananNotifikasiLokal implements LayananNotifikasi {
       waktu: DateTime.now().add(tunda),
       kanal: KanalNotifikasi.tagihan,
       judul: 'Notifikasi uji berhasil',
-      isi: 'Kalau Anda melihat ini, pengingat Personal Life OS aktif di HP ini. '
+      isi: 'Kalau Anda melihat ini, pengingat SAM Life OS aktif di HP ini. '
           'Coba tombol "✓ Sudah bayar" untuk melatih aksinya.',
     );
     await _jadwalkan(p);

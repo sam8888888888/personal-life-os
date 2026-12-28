@@ -223,7 +223,7 @@ class AuditRepository {
     final total = await jumlah(modul: modul);
     final baris = await daftar(modul: modul, batas: maksBarisEksporAudit);
     final b = StringBuffer()
-      ..writeln('Catatan aktivitas Personal Life OS')
+      ..writeln('Catatan aktivitas SAM Life OS')
       ..writeln('Dibuat: ${fmtTanggalAman(waktu)} ${fmtJam(waktu)}')
       ..writeln('Saringan modul: ${modul == null || modul.isEmpty ? 'semua' : modul}')
       ..writeln('Jumlah baris di berkas ini: ${baris.length}')

@@ -18,8 +18,8 @@ Future<Uint8List> bangunPdfLaporanHidup(
 }) async {
   final dokumen = pw.Document(
     title: 'Laporan bulanan ${l.label}',
-    author: 'Personal Life OS',
-    creator: 'Personal Life OS',
+    author: 'SAM Life OS',
+    creator: 'SAM Life OS',
   );
   final waktu = dicetak ?? DateTime.now();
   dokumen.addPage(

@@ -85,7 +85,7 @@ void main() {
       expect(hasil.isi, contains('DTEND;VALUE=DATE:20260925'));
       expect(hasil.isi, contains('DTSTART;VALUE=DATE:20261024'));
       expect(hasil.isi, contains('DTSTAMP:20260921T120000Z'));
-      expect(hasil.isi, contains('X-WR-CALNAME:Tagihan Personal Life OS'));
+      expect(hasil.isi, contains('X-WR-CALNAME:Tagihan SAM Life OS'));
       expect(hasil.isi.split('BEGIN:VEVENT').length - 1, 3);
       expect(hasil.isi.split('END:VEVENT').length - 1, 3);
     });

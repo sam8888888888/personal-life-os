@@ -37,7 +37,7 @@ String pesanPengingat(TagihanData t, {DateTime? sekarang}) {
     '$nominal — jatuh tempo ${fmtTanggalId(t.jatuhTempo)}',
     if (t.catatan != null && t.catatan!.trim().isNotEmpty)
       'Catatan: ${t.catatan!.trim()}',
-    'Dikirim dari Personal Life OS',
+    'Dikirim dari SAM Life OS',
   ];
   return bagian.join('\n');
 }

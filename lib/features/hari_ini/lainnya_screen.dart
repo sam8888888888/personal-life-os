@@ -186,7 +186,7 @@ class LainnyaKategoriScreen extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(18, 6, 18, 0),
                 child: Text(
-                  'Personal Life OS · versi $versiAplikasi (build $nomorBuild)',
+                  'SAM Life OS · versi $versiAplikasi (build $nomorBuild)',
                   textAlign: TextAlign.center,
                   style: tema.textTheme.bodySmall
                       ?.copyWith(color: tema.colorScheme.outline),

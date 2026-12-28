@@ -81,10 +81,10 @@ HasilIcs susunIcsTagihan(
   final baris = <String>[
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Personal Life OS//Tagihan//ID',
+    'PRODID:-//SAM Life OS//Tagihan//ID',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:Tagihan Personal Life OS',
+    'X-WR-CALNAME:Tagihan SAM Life OS',
   ];
 
   var jumlahAcara = 0;
@@ -125,7 +125,7 @@ HasilIcs susunIcsTagihan(
         if (t.catatan != null && t.catatan!.trim().isNotEmpty)
           t.catatan!.trim(),
         'Frekuensi: ${f.nilaiDb.replaceAll('_', ' ')}',
-        'Dibuat oleh Personal Life OS',
+        'Dibuat oleh SAM Life OS',
       ].join(' — ');
 
       final uid = 'tagihan-${t.uid ?? t.id}-${_capTanggal(tanggal)}'

@@ -20,8 +20,8 @@ Future<Uint8List> bangunPdfKunjungan(
 }) async {
   final dokumen = pw.Document(
     title: 'Ringkasan kunjungan',
-    author: 'Personal Life OS',
-    creator: 'Personal Life OS',
+    author: 'SAM Life OS',
+    creator: 'SAM Life OS',
   );
   final waktu = dicetak ?? DateTime.now();
   dokumen.addPage(
@@ -85,7 +85,7 @@ Future<Uint8List> bangunPdfKunjungan(
         pw.SizedBox(height: 18),
         pw.Divider(color: PdfColors.grey400),
         pw.Text(
-          'Sumber: catatan pribadi di Personal Life OS — bukan rekam medis '
+          'Sumber: catatan pribadi di SAM Life OS — bukan rekam medis '
           'resmi, bukan diagnosis.',
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
         ),

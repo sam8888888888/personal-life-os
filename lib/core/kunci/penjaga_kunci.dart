@@ -322,7 +322,7 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                     _rusak
                         ? 'PIN tidak bisa diperiksa di perangkat ini. Atur ulang PIN '
                             'untuk masuk kembali — data Anda tidak dihapus.'
-                        : 'Masukkan PIN Anda untuk membuka Personal Life OS.',
+                        : 'Masukkan PIN Anda untuk membuka SAM Life OS.',
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),

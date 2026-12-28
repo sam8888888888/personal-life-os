@@ -1,4 +1,4 @@
-/// Tema aplikasi Personal Life OS — arah desain baru (panduan 27 Des 2026).
+/// Tema aplikasi SAM Life OS — arah desain baru (panduan 27 Des 2026).
 ///
 /// Prinsip:
 /// - Latar gading `#F7F3EA`, kartu putih bergaris `#E6DDC8`, kepala zamrud

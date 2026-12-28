@@ -261,12 +261,12 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
               child: Image.asset(
                 'assets/logo/logo_lifeos.png',
                 width: 200,
-                semanticLabel: 'Logo Personal Life OS',
+                semanticLabel: 'Logo SAM Life OS',
               ),
             ),
             const SizedBox(height: 10),
             const Text(
-                'Personal Life OS · versi $versiAplikasi (build $nomorBuild) · $jalurPengembangan'),
+                'SAM Life OS · versi $versiAplikasi (build $nomorBuild) · $jalurPengembangan'),
             const Text('Zona waktu & format: Indonesia (id-ID), Rupiah'),
             const SizedBox(height: 6),
             const Text('Pengingat berjalan di perangkat (tanpa internet).',

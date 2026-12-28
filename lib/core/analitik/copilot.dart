@@ -153,7 +153,7 @@ KonteksCopilot susunKonteksCopilot(BahanKonteksCopilot bahan) {
 
   final teks = baris.isEmpty
       ? 'Belum ada data pengguna yang bisa dipakai sebagai konteks.'
-      : 'Data pengguna (ringkas, dari aplikasi Personal Life OS):\n'
+      : 'Data pengguna (ringkas, dari aplikasi SAM Life OS):\n'
           '${baris.map((b) => '- $b').join('\n')}';
 
   return KonteksCopilot(

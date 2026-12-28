@@ -34,7 +34,7 @@ class KanalMedia {
     } on PlatformException catch (e) {
       final pesan = switch (e.code) {
         'izin_ditolak' => 'Izin tidak diberikan — buka Pengaturan HP lalu izinkan '
-            'kamera/mikrofon untuk Personal Life OS.',
+            'kamera/mikrofon untuk SAM Life OS.',
         'tidak_ada' => 'Berkasnya tidak ditemukan di HP ini.',
         'tidak_merekam' => 'Tidak ada rekaman yang sedang berjalan.',
         'gagal_rekam' => 'Gagal merekam suara: ${e.message ?? "sebab tidak diketahui"}',

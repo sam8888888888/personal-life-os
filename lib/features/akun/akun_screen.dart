@@ -131,7 +131,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
       try {
         await const MethodChannel('lifeos/bagikan').invokeMethod<bool>('bagikan', {
           'jalur': berkas.path,
-          'judul': 'Berkas sinkron Personal Life OS',
+          'judul': 'Berkas sinkron SAM Life OS',
           'jenis': 'application/json',
         });
       } catch (_) {

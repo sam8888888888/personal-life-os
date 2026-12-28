@@ -206,7 +206,7 @@ class _IkonLayarUtamaScreenState
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           const Text('1. Tekan lama area kosong di layar utama HP.\n'
-              '2. Pilih "Widget" → cari "Personal Life OS".\n'
+              '2. Pilih "Widget" → cari "SAM Life OS".\n'
               '3. Tarik widget "Tagihan 7 hari" ke layar utama.'),
           const SizedBox(height: 6),
           const Text(
