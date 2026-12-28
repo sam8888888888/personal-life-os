@@ -362,7 +362,8 @@ class _KartuKepala extends StatelessWidget {
         ),
         child: Row(
           children: <Widget>[
-            Text('$jumlah',
+            // III-11: tanpa perhatian tulis "—", bukan angka 0.
+            Text(jumlah > 0 ? '$jumlah' : '—',
                 style: AppTema.judul(ukuran: 45, warna: Colors.white)),
             const SizedBox(width: 14),
             Expanded(

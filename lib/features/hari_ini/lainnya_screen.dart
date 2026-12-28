@@ -152,6 +152,7 @@ class LainnyaKategoriScreen extends ConsumerWidget {
         ref,
         k.butir[i],
         garisBawah: i < k.butir.length - 1,
+        tinggiMinimum: k.butir.length > 7 ? 60 : 68,
       ));
     }
 
@@ -203,6 +204,7 @@ class LainnyaKategoriScreen extends ConsumerWidget {
     WidgetRef ref,
     ButirLainnya b, {
     required bool garisBawah,
+    required double tinggiMinimum,
   }) {
     String? keterangan = b.keterangan;
     if (b.kunci == 'buka_akun') {
@@ -221,6 +223,7 @@ class LainnyaKategoriScreen extends ConsumerWidget {
       ikon: b.ikon,
       warna: b.warna,
       garisBawah: garisBawah,
+      tinggiMinimum: tinggiMinimum,
       latarKartu: false,
       onTap: () => context.push(b.rute),
     );

@@ -18,6 +18,8 @@ import 'package:personal_life_os/data/database/database.dart';
 import 'package:personal_life_os/data/repository/catatan_harian_repository.dart';
 import 'package:personal_life_os/data/repository/kotak_masuk_repository.dart';
 
+import 'bantuan_lainnya.dart';
+
 void main() {
   late AppDatabase db;
   late KotakMasukRepository kotakMasuk;
@@ -51,18 +53,6 @@ void main() {
     addTearDown(router.dispose);
   }
 
-  /// Daftar ••• kini 8 kelompok / 45 butir dan dibangun malas: butir yang
-  /// diperiksa harus digulirkan dulu (pembantu ini menggulir ke bawah).
-  Future<void> gulirKe(WidgetTester t, Key key) async {
-    final target = find.byKey(key);
-    for (var i = 0; i < 40 && target.evaluate().isEmpty; i++) {
-      await t.drag(find.byType(Scrollable).first, const Offset(0, -240));
-      await t.pump(const Duration(milliseconds: 100));
-    }
-    await t.ensureVisible(target);
-    await t.pump(const Duration(milliseconds: 100));
-  }
-
   Future<void> tulis(WidgetTester t, Key isi, Key simpan, String teks) async {
     await t.enterText(find.byKey(isi), teks);
     await t.ensureVisible(find.byKey(simpan));
@@ -79,9 +69,7 @@ void main() {
         (t) async {
       await bukaMenu(t);
 
-      await gulirKe(t, const Key('buka_peta_fitur'));
-      await t.tap(find.byKey(const Key('buka_peta_fitur')));
-      await t.pumpAndSettle();
+      await bukaMenuLainnya(t, 'buka_peta_fitur');
 
       expect(find.text('Semua Fitur'), findsWidgets);
       expect(find.byKey(const Key('peta_ringkas')), findsOneWidget);
@@ -91,8 +79,7 @@ void main() {
     testWidgets('Catat Cepat membuka layarnya dan menyimpan isian', (t) async {
       await bukaMenu(t);
 
-      await t.tap(find.byKey(const Key('buka_kotak_masuk')));
-      await t.pumpAndSettle();
+      await bukaMenuLainnya(t, 'buka_kotak_masuk');
       expect(find.byKey(const Key('km_judul_antrean')), findsOneWidget);
 
       await tulis(t, const Key('km_isi'), const Key('km_simpan'), 'beli galon');
@@ -106,8 +93,7 @@ void main() {
         (t) async {
       await bukaMenu(t);
 
-      await t.tap(find.byKey(const Key('buka_catatan_harian')));
-      await t.pumpAndSettle();
+      await bukaMenuLainnya(t, 'buka_catatan_harian');
       expect(find.byKey(const Key('ch_tanggal')), findsOneWidget);
 
       await tulis(
@@ -126,9 +112,7 @@ void main() {
         (t) async {
       await bukaMenu(t);
 
-      await gulirKe(t, const Key('buka_orang'));
-      await t.tap(find.byKey(const Key('buka_orang')));
-      await t.pumpAndSettle();
+      await bukaMenuLainnya(t, 'buka_orang');
       expect(find.byKey(const Key('orang_nama')), findsOneWidget);
 
       await tulis(

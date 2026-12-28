@@ -31,7 +31,10 @@ import 'package:personal_life_os/features/hari_ini/ibadah_hub_screen.dart';
 import 'package:personal_life_os/features/hari_ini/kerja_screen.dart';
 import 'package:personal_life_os/features/ibadah/pelacakan_sholat_screen.dart';
 import 'package:personal_life_os/features/pengaturan/backup_screen.dart';
+import 'package:personal_life_os/features/hari_ini/lainnya_data.dart';
 import 'package:personal_life_os/features/hari_ini/lainnya_screen.dart';
+
+import 'bantuan_lainnya.dart';
 import 'package:personal_life_os/features/uang/uang_hub_screen.dart';
 
 late AppDatabase db;
@@ -305,29 +308,43 @@ void main() {
       await tutup(t);
     });
 
-    testWidgets('Lainnya: pengingat, pengaturan, kelompok Belajar & Pikiran',
+    testWidgets('Lainnya: layar induk berisi 8 kategori + 45 menu di 8 layarnya',
         (t) async {
       await tampilkan(t, const LainnyaScreen());
-      // Daftar ••• dibangun malas (lazy) dan kini 8 kelompok, jadi tiap sasaran
-      // digulirkan dulu; urutan pemeriksaan mengikuti posisi dari atas ke bawah.
-      await gulirKe(t, find.byKey(const Key('buka_cari')));
-      expect(find.byKey(const Key('buka_cari')), findsOneWidget);
-      await gulirKe(t, find.byKey(const Key('buka_pengingat')));
-      expect(find.text('Setelan Pengingat & Izin'), findsOneWidget);
+      // Desain baru §7: induk = 8 kartu kategori, kolom cari, lalu satu layar
+      // per kategori (diperiksa lewat router pada uji di bawah).
+      expect(find.text('Cari catatan dan data'), findsOneWidget);
+      for (final KategoriLainnya k in kategoriLainnya) {
+        await gulirKe(t, find.byKey(Key('kategori_${k.nama}')));
+        expect(find.byKey(Key('kategori_${k.nama}')), findsOneWidget,
+            reason: k.nama);
+      }
+      expect(kategoriLainnya.length, 8);
+      expect(
+        kategoriLainnya.fold<int>(0, (a, k) => a + k.butir.length),
+        45,
+        reason: '45 menu Lainnya harus tetap lengkap',
+      );
+      await tutup(t);
+    });
+
+    testWidgets('Lainnya: tiap kategori membuka menunya (pengingat, Belajar, '
+        'pengaturan + versi)', (t) async {
+      await bukaRouter(t, awal: '/lainnya');
+      await bukaKategoriLainnya(t, 'waktu');
+      expect(find.text('Pengingat & Izin'), findsOneWidget);
       expect(find.text('Riwayat Notifikasi'), findsOneWidget);
-      await gulirKe(t, find.byKey(const Key('buka_kesehatan')));
-      expect(find.byKey(const Key('buka_kesehatan')), findsOneWidget);
-      // Kelompok 7: enam modul Pengetahuan yang sebelumnya tanpa pintu masuk.
-      // Judul kelompok dirender sebagai "7 · Belajar & Pikiran", jadi dicari
-      // dengan textContaining; digulir lebih dulu karena posisinya DI ATAS
-      // butirnya (daftar dibangun malas).
-      await gulirKe(t, find.textContaining('Belajar & Pikiran'));
-      expect(find.textContaining('Belajar & Pikiran'), findsOneWidget);
-      await gulirKe(t, find.byKey(const Key('buka_pengetahuan_keputusan')));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await bukaKategoriLainnya(t, 'belajar');
+      await gulirKeMenuLainnya(t, 'buka_pengetahuan_keputusan');
       expect(find.byKey(const Key('buka_pengetahuan_keputusan')), findsOneWidget);
-      // Kelompok 8 (paling bawah) + catatan versi yang dibaca dari kode.
-      await gulirKe(t, find.byKey(const Key('buka_pengaturan')));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await bukaKategoriLainnya(t, 'aplikasi');
+      await gulirKeMenuLainnya(t, 'buka_pengaturan');
       expect(find.byKey(const Key('buka_pengaturan')), findsOneWidget);
+      // Catatan versi pindah ke bawah layar Aplikasi & Data (panduan §7).
       await gulirKe(t, find.textContaining('versi $versiAplikasi'));
       expect(find.textContaining('versi $versiAplikasi'), findsOneWidget);
       await tutup(t);
@@ -340,10 +357,12 @@ void main() {
       expect(find.text('Dasbor uang'), findsOneWidget);
       expect(find.text('Daftar tagihan'), findsOneWidget);
       expect(find.text('Kalender uang'), findsOneWidget);
-      await gulirKe(t, find.text('Kekayaan bersih'));
-      expect(find.text('Arus kas'), findsOneWidget);
+      expect(find.text('Arus kas'), findsOneWidget); // tombol di kepala
+      await gulirKe(t, find.text('Anggaran bulanan'));
       expect(find.text('Anggaran bulanan'), findsOneWidget);
+      await gulirKe(t, find.text('Langganan'));
       expect(find.text('Langganan'), findsOneWidget);
+      await gulirKe(t, find.text('Kekayaan bersih'));
       expect(find.text('Kekayaan bersih'), findsOneWidget);
       await tutup(t);
     });
@@ -517,26 +536,25 @@ void main() {
       await bukaRouter(t);
       expect(find.text('Pilar hari ini'), findsOneWidget);
 
-      Finder tabIkon(IconData i) => find.descendant(
-          of: find.byType(NavigationBar), matching: find.byIcon(i));
+      Finder tab(String label) => find.descendant(
+          of: find.byType(NavigationBar), matching: find.text(label));
 
-      await t.tap(tabIkon(Icons.account_balance_wallet_outlined));
+      await t.tap(tab('Uang'));
       await t.pumpAndSettle(const Duration(milliseconds: 50));
       expect(find.text('Dasbor uang'), findsOneWidget);
 
-      await t.tap(tabIkon(Icons.work_outline));
+      await t.tap(tab('Kerja'));
       await t.pumpAndSettle(const Duration(milliseconds: 50));
       expect(find.text('Agenda 7 hari ke depan'), findsOneWidget);
 
-      await t.tap(tabIkon(Icons.mosque_outlined));
+      await t.tap(tab('Ibadah'));
       await t.pumpAndSettle(const Duration(milliseconds: 50));
       expect(find.text('Jadwal sholat'), findsOneWidget);
 
-      await t.tap(tabIkon(Icons.more_horiz_outlined));
+      await t.tap(tab('Lainnya'));
       await t.pumpAndSettle(const Duration(milliseconds: 50));
-      // Daftar ••• panjang (8 kelompok), jadi butirnya digulirkan dulu.
-      await gulirKe(t, find.text('Setelan Pengingat & Izin'));
-      expect(find.text('Setelan Pengingat & Izin'), findsOneWidget);
+      // Induk Lainnya: 8 kartu kategori (desain baru §7).
+      expect(find.text('Catat & Cari'), findsOneWidget);
       await tutup(t);
     });
 
@@ -783,10 +801,7 @@ void main() {
 
     testWidgets('Lainnya punya pintu Dokumen penting (FR-128)', (t) async {
       await bukaRouter(t, awal: '/lainnya');
-      await gulirKe(t, find.byKey(const Key('buka_dokumen')), maks: 14);
-      expect(find.byKey(const Key('buka_dokumen')), findsOneWidget);
-      await t.tap(find.byKey(const Key('buka_dokumen')));
-      await t.pump();
+      await bukaMenuLainnya(t, 'buka_dokumen');
       await t.pump(const Duration(milliseconds: 700));
       expect(find.text('Dokumen penting'), findsOneWidget);
       await tutup(t);
