@@ -10,6 +10,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 class KalenderScreen extends ConsumerStatefulWidget {
   const KalenderScreen({super.key});
@@ -66,8 +67,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                     child: Column(
                       children: [
                         Text(fmtBulanId(_bulan),
-                            style: const TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.w700)),
+                            style: AppTema.judul(ukuran: 18)),
                         Text('${barisBulan.length} tagihan · ${fmtRpDariSen(totalBulan)}',
                             style:
                                 TextStyle(fontSize: 12, color: skema.onSurfaceVariant)),
@@ -105,7 +105,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                           child: Text(fmtTanggalId(_pilih!),
-                              style: const TextStyle(fontWeight: FontWeight.w600)),
+                              style: AppTema.judul(ukuran: 16)),
                         ),
                         ...terpilih.map((b) => ListTile(
                               leading: Icon(
@@ -115,7 +115,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                               subtitle: Text(
                                   b.lunas ? 'Sudah dibayar' : 'Belum dibayar'),
                               trailing: Text(fmtRpDariSen(b.jumlahSen),
-                                  style: const TextStyle(fontWeight: FontWeight.w600)),
+                                  style: AppTema.judul(ukuran: 15)),
                               onTap: () => context.push('/ubah/${b.tagihanId}'),
                             )),
                       ],
