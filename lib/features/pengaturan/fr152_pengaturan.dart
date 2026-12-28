@@ -13,6 +13,7 @@ import '../../core/utils/kurs.dart';
 import '../../core/providers/batch10_providers.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/kurs_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Kunci baris bahasa di tabel `pengaturan`.
 const String kunciBahasa = 'bahasa';
@@ -49,13 +50,14 @@ class PilihanBahasa extends ConsumerWidget {
     final sekarang = ref.watch(bahasaProvider).value ?? bahasaAktif;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(tr('pengaturan.bahasa'),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 4),
+          style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
+      const SizedBox(height: 6),
       Text('${tr('pengaturan.bahasa')}: teks kerangka aplikasi, Pengaturan, dan '
           'layar baru mengikuti pilihan ini. $jumlahKunciKamus kalimat sudah '
           'diterjemahkan; layar lama yang dibuat sebelum lapisan bahasa masih '
-          'berbahasa Indonesia (dicatat apa adanya, bukan diklaim tuntas).'),
-      const SizedBox(height: 8),
+          'berbahasa Indonesia (dicatat apa adanya, bukan diklaim tuntas).',
+          style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
+      const SizedBox(height: 12),
       DropdownButtonFormField<Bahasa>(
         key: const Key('pilih_bahasa'),
         isExpanded: true,
@@ -167,11 +169,12 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
     final k = _kurs;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(tr('pengaturan.kurs'),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 4),
+          style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
+      const SizedBox(height: 6),
       Text('Dipakai untuk menampilkan nilai Rupiah dalam Ringgit/USD. Setiap '
-          'angka kurs selalu menyebut sumber dan waktu pembaruannya.'),
-      const SizedBox(height: 8),
+          'angka kurs selalu menyebut sumber dan waktu pembaruannya.',
+          style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
+      const SizedBox(height: 12),
       if (k == null)
         const Text('Belum ada kurs tersimpan di perangkat ini.',
             key: Key('kurs_kosong'))
