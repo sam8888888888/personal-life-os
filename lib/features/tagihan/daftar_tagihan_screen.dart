@@ -15,6 +15,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../widgets/kartu_tagihan.dart';
 import 'ikon_warna_kategori.dart';
+import '../../core/theme/app_tema.dart';
 
 enum FilterTagihan { semua, belumDibayar, sudahDibayar, nonaktif }
 
@@ -165,13 +166,15 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 children: [
-                  Text('${terfilter.length} tagihan'),
+                  Text('${terfilter.length} tagihan',
+                      style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
                   const Spacer(),
                   Flexible(
                     child: Text('Belum dibayar: ${fmtRpDariSen(total)}',
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.right,
-                        style: const TextStyle(fontWeight: FontWeight.w600)),
+                        style: AppTema.isi(
+                            ukuran: 13, tebal: FontWeight.w700, warna: AppTema.emasTeks)),
                   ),
                 ],
               ),

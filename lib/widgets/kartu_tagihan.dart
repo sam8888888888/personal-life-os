@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../core/utils/tanggal_utils.dart';
 import '../core/utils/uang_utils.dart';
 import '../data/database/database.dart';
+import '../core/theme/app_tema.dart';
 
 class KartuTagihan extends StatelessWidget {
   const KartuTagihan({
@@ -57,8 +58,7 @@ class KartuTagihan extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(judul,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                    Text(judul, style: AppTema.judul(ukuran: 15.5)),
                     const SizedBox(height: 2),
                     Text(
                       fmtTanggalId(tagihan.jatuhTempo) +
@@ -91,7 +91,7 @@ class KartuTagihan extends StatelessWidget {
                 children: [
                   Text(tagihan.jumlahSen == null ? '—' : fmtRpDariSen(tagihan.jumlahSen!),
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                      style: AppTema.judul(ukuran: 16)),
                   const SizedBox(height: 6),
                   if (onTandaiLunas != null && !tagihan.lunas)
                     IconButton(
