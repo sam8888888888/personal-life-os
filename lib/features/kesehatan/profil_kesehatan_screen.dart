@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/repository/medis_repository.dart';
@@ -147,14 +148,14 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
           FilledButton.icon(
             key: const Key('profil_simpan'),
             onPressed: _simpan,
-            icon: const Icon(Icons.save_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
             label: const Text('Simpan profil'),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             key: const Key('profil_buka_kartu'),
             onPressed: () => Navigator.of(context).pushNamed('/kesehatan/kartu-darurat'),
-            icon: const Icon(Icons.emergency_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.siren),
             label: const Text('Buka kartu darurat'),
           ),
           if (_pesan != null)

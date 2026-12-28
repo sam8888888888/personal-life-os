@@ -8,6 +8,7 @@ library;
 
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/janji.dart';
@@ -190,7 +191,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                       OutlinedButton.icon(
                         key: const Key('tanggal_janji'),
                         onPressed: _pilihTanggal,
-                        icon: const Icon(Icons.event_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                         label: Text(fmtTanggalId(_waktu)),
                       ),
                       OutlinedButton.icon(
@@ -271,7 +272,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                   FilledButton.icon(
                     key: const Key('simpan_janji'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.add),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     label: const Text('Simpan janji'),
                   ),
                   if (_pesan != null) ...[
@@ -327,7 +328,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                           IconButton(
                             key: Key('hapus_janji_${j.id}'),
                             tooltip: 'Hapus',
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             onPressed: () => _hapus(j),
                           ),
                         ],

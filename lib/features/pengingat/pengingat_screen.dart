@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -187,7 +188,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
           title: const Text('Pusat notifikasi'),
           subtitle: const Text(
               'Riwayat pengingat: tandai dibaca, tandai selesai, atau tunda.'),
-          trailing: const Icon(Icons.chevron_right),
+          trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           onTap: () => context.push('/notifikasi'),
         ),
       );
@@ -233,7 +234,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                   '${hasil.galat != null ? ' Gagal: ${hasil.galat}' : ''}');
               await _muatStatus();
             },
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             label: const Text('Segarkan jadwal'),
           ),
         ],

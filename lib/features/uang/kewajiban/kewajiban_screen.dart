@@ -17,6 +17,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/uang/jadwal_kewajiban.dart';
@@ -121,7 +122,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
                   Card(
                     key: const Key('pesan_galat'),
                     child: ListTile(
-                      leading: const Icon(Icons.inbox_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text(galat!),
                       subtitle: const Text(
                           'Data kewajiban belum bisa dibaca sekarang.'),
@@ -157,7 +158,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
                 FilledButton.icon(
                   key: const Key('tambah_kewajiban'),
                   onPressed: bukaFormTambah,
-                  icon: const Icon(Icons.add),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                   label: const Text('Tambah kewajiban'),
                 ),
                 if (daftar.isEmpty) ...[
@@ -165,7 +166,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
                   Card(
                     key: const Key('kosong_kewajiban'),
                     child: const ListTile(
-                      leading: Icon(Icons.inbox_outlined),
+                      leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text('Belum ada data'),
                       subtitle: Text('Belum ada kewajiban yang dicatat.'),
                     ),
@@ -211,7 +212,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
             if (r.lunas) const Text('Sudah tuntas'),
           ],
         ),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
       ),
     );
   }

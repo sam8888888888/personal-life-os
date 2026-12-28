@@ -14,6 +14,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -197,7 +198,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
                 child: FilledButton.icon(
                   key: const Key('bagikan_wrapped'),
                   onPressed: () => _bagikan(rekap),
-                  icon: const Icon(Icons.ios_share),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
                   label: const Text('Bagikan kartu'),
                 ),
               ),

@@ -9,6 +9,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -142,7 +143,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
             children: [
               IconButton(
                 key: const Key('laporan_bulan_sebelum'),
-                icon: const Icon(Icons.chevron_left),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
                 onPressed: () {
                   _bulan = bulanSebelum(_bulan);
                   muat();
@@ -158,7 +159,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
               ),
               IconButton(
                 key: const Key('laporan_bulan_sesudah'),
-                icon: const Icon(Icons.chevron_right),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onPressed: () {
                   final r = rentangBulan(_bulan);
                   _bulan = kunciBulanLaporan(DateTime(r.dari.year, r.dari.month + 1, 1));
@@ -175,7 +176,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
           if (l != null) ...[
             Card(
               child: ListTile(
-                leading: const Icon(Icons.summarize_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
                 title: Text('Ringkasan ${l.label}'),
                 subtitle: Text('Periode ${fmtTanggalPendekAman(l.dari)} – '
                     '${fmtTanggalPendekAman(l.sampai)}'),
@@ -242,14 +243,14 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
                   duration: const Duration(seconds: 4),
                 ));
               },
-              icon: const Icon(Icons.picture_as_pdf_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.filePdf),
               label: const Text('Buat PDF & bagikan'),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               key: const Key('laporan_salin'),
               onPressed: salinTeks,
-              icon: const Icon(Icons.copy_all_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
               label: const Text('Salin teks laporan'),
             ),
             if (_pesan.isNotEmpty)
@@ -260,7 +261,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
             Card(
               key: const Key('laporan_arsip'),
               child: ListTile(
-                leading: const Icon(Icons.history_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clockCounterClockwise),
                 title: const Text('Arsip tersimpan'),
                 subtitle: Text(_arsip.isEmpty
                     ? 'belum ada laporan yang disimpan'

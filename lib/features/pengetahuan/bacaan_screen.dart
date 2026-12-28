@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -179,7 +180,7 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_bacaan'),
         onPressed: () => _form(),
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Bacaan baru'),
       ),
       body: _memuat

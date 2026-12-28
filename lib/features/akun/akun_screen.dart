@@ -7,6 +7,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -314,7 +315,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                       OutlinedButton.icon(
                         key: const Key('buka_daftar'),
                         onPressed: () => context.push('/akun/masuk?daftar=1'),
-                        icon: const Icon(Icons.person_add_alt),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.userPlus),
                         label: const Text('Daftar akun baru'),
                       ),
                     ],
@@ -343,7 +344,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                               width: 18,
                               height: 18,
                               child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Icon(Icons.refresh),
+                          : const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
                       onTap: _memeriksa ? null : _periksaServer,
                     ),
                     const Divider(height: 1),
@@ -364,7 +365,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                     const Divider(height: 1),
                     ListTile(
                       key: const Key('perangkat_screen'),
-                      leading: const Icon(Icons.devices_other),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.devices),
                       title: const Text('Perangkat & pencabutan'),
                       subtitle: const Text(
                           'Kalau ada HP hilang, cabut dari sini — kunci data '
@@ -395,7 +396,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.info_outline, size: 20),
+                        const PhosphorDuotoneIcon(PhosphorIconsDuotone.info, size: 20),
                         const SizedBox(width: 8),
                         Text('Keadaan sinkron',
                             style: TextStyle(
@@ -421,7 +422,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                         FilledButton.icon(
                           key: const Key('ekspor_berkas_sinkron'),
                           onPressed: _menyinkron ? null : _eksporBerkas,
-                          icon: const Icon(Icons.ios_share),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
                           label: const Text('Ekspor berkas'),
                         ),
                         OutlinedButton.icon(

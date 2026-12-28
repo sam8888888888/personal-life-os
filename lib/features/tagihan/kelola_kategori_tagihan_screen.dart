@@ -14,6 +14,7 @@ library;
 import 'package:drift/drift.dart'
     show Value, OrderingTerm, Selectable, BaseAggregate;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/app_providers.dart';
@@ -330,7 +331,7 @@ class _KelolaKategoriTagihanScreenState
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_kategori_tagihan'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Kategori'),
       ),
       body: Column(
@@ -423,7 +424,7 @@ class _KelolaKategoriTagihanScreenState
             tooltip: 'Hapus kategori',
             visualDensity: VisualDensity.compact,
             onPressed: () => _hapus(k),
-            icon: const Icon(Icons.delete_outline, size: 20),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, size: 20),
           ),
         ],
       ),

@@ -385,7 +385,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('segarkan_kesehatan'),
         onPressed: _muat,
-        icon: const Icon(Icons.refresh),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
         label: const Text('Segarkan'),
       ),
     );
@@ -483,7 +483,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
         leading: KotakIkon(ikon: ikon, warna: WarnaMenu.teal, ukuran: 40, ukuranIkon: 22),
         title: Text(judul),
         subtitle: Text(keterangan),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
         onTap: () => context.push(tujuan),
       );
 }

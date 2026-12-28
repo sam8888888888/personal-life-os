@@ -22,6 +22,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -105,7 +106,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
           IconButton(
             key: const Key('ekspor_dokumen'),
             tooltip: 'Salin daftar',
-            icon: const Icon(Icons.ios_share),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
             onPressed:
                 (semua ?? const <DokumenData>[]).isEmpty ? null : dialogEkspor,
           ),
@@ -114,7 +115,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_dokumen_baru'),
         onPressed: () => bukaForm(null),
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Dokumen'),
       ),
       body: isi(),
@@ -525,7 +526,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   TextButton.icon(
                     key: Key('salin_nomor_${d.id}'),
                     onPressed: () => salinNomor(d),
-                    icon: const Icon(Icons.copy_all_outlined, size: 18),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy, size: 18),
                     label: const Text('Salin nomor'),
                   ),
                 TextButton.icon(
@@ -541,7 +542,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                 TextButton.icon(
                   key: Key('diperpanjang_${d.id}'),
                   onPressed: () => tandaiDiperpanjang(d),
-                  icon: const Icon(Icons.event_repeat, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.repeat, size: 18),
                   label: const Text('Sudah diperpanjang'),
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
@@ -552,7 +553,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   key: Key('ubah_dokumen_${d.id}'),
                   tooltip: 'Ubah',
                   visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.edit_outlined, size: 20),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple, size: 20),
                   onPressed: () => bukaForm(d),
                 ),
                 IconButton(
@@ -568,7 +569,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   key: Key('hapus_dokumen_${d.id}'),
                   tooltip: 'Hapus',
                   visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.delete_outline, size: 20),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, size: 20),
                   onPressed: () => hapus(d),
                 ),
               ],
@@ -610,7 +611,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                         key: Key('hapus_lampiran_dokumen_${l.id}'),
                         tooltip: 'Hapus lampiran',
                         onPressed: () => _hapusLampiran(d, l),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                       ),
                     ],
                   ),

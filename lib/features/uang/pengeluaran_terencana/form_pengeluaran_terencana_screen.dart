@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/utils/tanggal_utils.dart';
@@ -178,7 +179,7 @@ class FormPengeluaranTerencanaScreenState
             OutlinedButton.icon(
               key: const Key('tanggal_pengeluaran'),
               onPressed: pilihTanggal,
-              icon: const Icon(Icons.event),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
               label: Text(fmtTanggalAman(tanggal)),
             ),
             const SizedBox(height: 12),
@@ -202,7 +203,7 @@ class FormPengeluaranTerencanaScreenState
             FilledButton.icon(
               key: const Key('simpan_pengeluaran'),
               onPressed: simpan,
-              icon: const Icon(Icons.save),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
               label: Text(baru ? 'Simpan rencana' : 'Simpan perubahan'),
             ),
           ],

@@ -4,6 +4,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -135,7 +136,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
                             width: 16,
                             height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2))
-                        : const Icon(Icons.event_outlined),
+                        : const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                     label: const Text('Buat berkas .ics'),
                   ),
                 ],

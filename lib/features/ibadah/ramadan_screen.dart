@@ -18,6 +18,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
@@ -248,7 +249,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                             onPressed: _koreksi <= -koreksiHijriahMaksimal
                                 ? null
                                 : () => _ubahKoreksi(-1),
-                            icon: const Icon(Icons.remove),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minus),
                           ),
                           Text('${_koreksi > 0 ? '+' : ''}$_koreksi'),
                           IconButton(
@@ -256,7 +257,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                             onPressed: _koreksi >= koreksiHijriahMaksimal
                                 ? null
                                 : () => _ubahKoreksi(1),
-                            icon: const Icon(Icons.add),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                           ),
                         ],
                       ),
@@ -285,13 +286,13 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                     IconButton(
                       key: const Key('imsak_kurang'),
                       onPressed: () => _ubahImsak(-1),
-                      icon: const Icon(Icons.remove),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minus),
                     ),
                     Text('$_imsakMenit menit'),
                     IconButton(
                       key: const Key('imsak_tambah'),
                       onPressed: () => _ubahImsak(1),
-                      icon: const Icon(Icons.add),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     ),
                   ],
                 ),

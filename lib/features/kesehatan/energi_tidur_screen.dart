@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/kesehatan/energi_tidur.dart';
@@ -222,7 +223,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
             const Card(
               key: Key('energi_kosong'),
               child: ListTile(
-                leading: Icon(Icons.bedtime_outlined),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.moon),
                 title: Text('Belum ada catatan tidur'),
                 subtitle: Text('Catat tidur dulu di menu Tidur, lalu isi energi '
                     '& jam produktifnya di sini.'),
@@ -236,7 +237,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
                 subtitle: Text('Tidur ${(hari.menitTidur / 60).toStringAsFixed(1)} jam · '
                     'energi ${hari.energi ?? '—'}/5 · fokus ${hari.fokus ?? '—'}/5 · '
                     'jam produktif ${_jam(hari.jamProduktifMenit)}'),
-                trailing: const Icon(Icons.edit_outlined),
+                trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
                 onTap: () => _isi(hari),
               ),
             ),

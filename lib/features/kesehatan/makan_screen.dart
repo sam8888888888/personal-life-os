@@ -229,7 +229,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
                           '${(m.mutu ?? '').isEmpty ? '' : ' · menurut saya: ${m.mutu}'}'),
                       trailing: IconButton(
                         key: Key('hapus_makan_${m.id}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapus(m),
                       ),
                     ),

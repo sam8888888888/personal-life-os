@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -95,7 +96,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
               await context.push<bool>('/rumah/aset/form?id=${a.id}');
               await _muat();
             },
-            icon: const Icon(Icons.edit_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
           ),
           IconButton(
             key: const Key('aset_arsipkan'),
@@ -165,7 +166,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
             TextButton.icon(
               key: const Key('riwayat_tambah'),
               onPressed: _tambahRiwayat,
-              icon: const Icon(Icons.add_circle_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plusCircle),
               label: const Text('Catat perbaikan'),
             ),
           ]),
@@ -221,7 +222,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
     return Card(
       key: Key('jadwal_baris_${p.id}'),
       child: ListTile(
-        leading: const Icon(Icons.build_outlined),
+        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wrench),
         title: Text(p.nama),
         subtitle: Text(sisa < 0
             ? 'Jadwal lewat ${-sisa} hari · ${fmtTanggalPendekAman(p.berikutnya)}'
@@ -247,7 +248,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
                 await ref.read(repoRumahProvider).hapusJadwal(p.id);
                 await _muat();
               },
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             ),
           ],
         ),
@@ -258,7 +259,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
   Widget _barisRiwayat(RiwayatPerawatanAsetData r) => Card(
         key: Key('riwayat_baris_${r.id}'),
         child: ListTile(
-          leading: const Icon(Icons.receipt_long_outlined),
+          leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt),
           title: Text(r.uraian),
           subtitle: Text('${fmtTanggalPendekAman(r.tanggal)} · '
               '${fmtRpDariSen(r.biayaSen)}'
@@ -270,7 +271,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
               await ref.read(repoRumahProvider).hapusRiwayat(r.id);
               await _muat();
             },
-            icon: const Icon(Icons.delete_outline),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
           ),
         ),
       );

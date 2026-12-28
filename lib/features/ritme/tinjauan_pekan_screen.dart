@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -129,7 +130,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
             children: [
               IconButton(
                 key: const Key('tinjauan_pekan_sebelum'),
-                icon: const Icon(Icons.chevron_left),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
                 onPressed: () {
                   _mulai = _mulai.subtract(const Duration(days: 7));
                   muat();
@@ -145,7 +146,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
               ),
               IconButton(
                 key: const Key('tinjauan_pekan_sesudah'),
-                icon: const Icon(Icons.chevron_right),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onPressed: () {
                   _mulai = _mulai.add(const Duration(days: 7));
                   muat();
@@ -162,7 +163,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
             if (!r.adaPerbandingan)
               const Card(
                 child: ListTile(
-                  leading: Icon(Icons.info_outline),
+                  leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
                   title: Text('Belum banyak yang bisa dibandingkan'),
                   subtitle: Text('Rekap ini membandingkan pekan ini dengan '
                       'pekan lalu dari catatan yang ada. Tambah catatan dulu '
@@ -204,12 +205,12 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
             Card(
               key: const Key('tinjauan_pekan_ringkas_notifikasi'),
               child: ListTile(
-                leading: const Icon(Icons.notifications_active_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging),
                 title: const Text('Ringkas untuk notifikasi'),
                 subtitle: Text(_teksRingkas()),
                 trailing: IconButton(
                   key: const Key('tinjauan_pekan_salin'),
-                  icon: const Icon(Icons.copy_all_outlined),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
                   tooltip: 'Salin teks ringkas',
                   onPressed: salinRingkas,
                 ),

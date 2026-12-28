@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -122,7 +123,7 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
                     leading: const Icon(Icons.medication_liquid_outlined),
                     title: const Text('Kelola obat & jam minum'),
                     subtitle: const Text('Tambah obat, dosis, dan jam minum'),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                     onTap: () => context.push('/kesehatan/obat'),
                   ),
                 ),

@@ -372,7 +372,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
                 child: FilledButton.icon(
                   key: const Key('tambah_aset'),
                   onPressed: () => _bukaFormAset(null),
-                  icon: const Icon(Icons.add),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                   label: const Text('Tambah aset'),
                 ),
               ),
@@ -381,7 +381,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
                 child: OutlinedButton.icon(
                   key: const Key('tambah_kewajiban'),
                   onPressed: () => _bukaFormKewajiban(null),
-                  icon: const Icon(Icons.add),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                   label: const Text('Tambah kewajiban'),
                 ),
               ),
@@ -419,7 +419,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
             IconButton(
               key: const Key('bulan_sebelum'),
               tooltip: 'Bulan sebelumnya',
-              icon: const Icon(Icons.chevron_left),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
               onPressed: () => _geserBulan(-1),
             ),
             Expanded(
@@ -434,7 +434,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
             IconButton(
               key: const Key('bulan_berikut'),
               tooltip: 'Bulan berikutnya',
-              icon: const Icon(Icons.chevron_right),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
               // Bulan depan belum terjadi: cukup sampai bulan berjalan.
               onPressed: _bulan.compareTo(_bulanSekarang) >= 0
                   ? null

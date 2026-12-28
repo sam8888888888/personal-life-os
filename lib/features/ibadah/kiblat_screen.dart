@@ -10,6 +10,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ibadah/kiblat.dart';
@@ -190,7 +191,7 @@ class _KiblatScreenState extends ConsumerState<KiblatScreen> {
                 FilledButton.icon(
                   key: const Key('kiblat_cari_masjid'),
                   onPressed: _memuatMasjid ? null : _cariMasjid,
-                  icon: const Icon(Icons.search),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                   label: const Text('Cari masjid di sekitar kota ini'),
                 ),
                 if (_memuatMasjid)

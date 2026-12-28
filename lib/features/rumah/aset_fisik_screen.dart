@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -63,7 +64,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
           final tersimpan = await context.push<bool>('/rumah/aset/form');
           if (tersimpan == true) _muatUlang();
         },
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Tambah aset'),
       ),
       body: FutureBuilder<List<AsetData>>(
@@ -143,7 +144,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
                     : 'Garansi dekat'),
                 visualDensity: VisualDensity.compact,
               )
-            : const Icon(Icons.chevron_right),
+            : const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
         onTap: () async {
           await context.push('/rumah/aset/${a.id}');
           _muatUlang();

@@ -8,6 +8,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -160,7 +161,7 @@ class KartuIbadahPagiState extends ConsumerState<KartuIbadahPagi> {
           children: [
             Row(
               children: [
-                const Icon(Icons.menu_book_outlined, size: 18),
+                const PhosphorDuotoneIcon(PhosphorIconsDuotone.bookOpen, size: 18),
                 const SizedBox(width: 8),
                 Text('Ibadah pagi', style: tema.textTheme.titleSmall),
               ],

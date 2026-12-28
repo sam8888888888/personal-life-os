@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/rumah/aset_fisik.dart';
@@ -222,7 +223,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
           FilledButton.icon(
             key: const Key('form_aset_simpan'),
             onPressed: _simpan,
-            icon: const Icon(Icons.save_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
             label: const Text('Simpan'),
           ),
         ],

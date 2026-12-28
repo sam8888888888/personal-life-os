@@ -552,7 +552,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
           ),
           IconButton(
             key: Key('hapus_obat_${o.id}'),
-            icon: const Icon(Icons.delete_outline),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             tooltip: 'Hapus obat',
             onPressed: () => _hapusObat(o),
           ),

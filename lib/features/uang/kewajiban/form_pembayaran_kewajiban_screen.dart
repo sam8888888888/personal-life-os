@@ -11,6 +11,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/utils/tanggal_utils.dart';
@@ -123,7 +124,7 @@ class FormPembayaranKewajibanScreenState
             OutlinedButton.icon(
               key: const Key('tanggal_pembayaran'),
               onPressed: pilihTanggal,
-              icon: const Icon(Icons.event),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
               label: Text(fmtTanggalAman(tanggal)),
             ),
             const SizedBox(height: 12),
@@ -178,7 +179,7 @@ class FormPembayaranKewajibanScreenState
             FilledButton.icon(
               key: const Key('simpan_pembayaran'),
               onPressed: simpan,
-              icon: const Icon(Icons.save),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
               label: const Text('Simpan pembayaran'),
             ),
           ],

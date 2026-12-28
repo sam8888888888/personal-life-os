@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:personal_life_os/core/utils/waktu.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
@@ -94,7 +95,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
               IconButton(
                 tooltip: 'Bulan sebelumnya',
                 onPressed: () => _geser(-1),
-                icon: const Icon(Icons.chevron_left),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
               ),
               Expanded(
                 child: Center(
@@ -106,7 +107,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
               IconButton(
                 tooltip: 'Bulan berikutnya',
                 onPressed: () => _geser(1),
-                icon: const Icon(Icons.chevron_right),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
               ),
             ],
           ),
@@ -146,7 +147,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
                 ),
                 const SizedBox(height: 8),
                 ListTile(
-                  leading: const Icon(Icons.tune),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders),
                   title: const Text('Koreksi hari'),
                   subtitle: Text(_koreksi == 0
                       ? 'Tanpa koreksi'
@@ -166,7 +167,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
                         onPressed: _koreksi >= _batasKoreksi
                             ? null
                             : () => setState(() => _koreksi += 1),
-                        icon: const Icon(Icons.add_circle_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plusCircle),
                       ),
                     ],
                   ),
@@ -187,7 +188,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
           if (b.peringatan.isEmpty)
             const Card(
               child: ListTile(
-                leading: Icon(Icons.info_outline),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
                 title: Text('Belum ada data hari besar pada bulan ini'),
               ),
             )

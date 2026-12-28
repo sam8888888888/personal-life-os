@@ -11,6 +11,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/uang/jadwal_kewajiban.dart';
@@ -201,7 +202,7 @@ class DetailKewajibanScreenState
               key: const Key('ubah_kewajiban'),
               tooltip: 'Ubah kewajiban',
               onPressed: bukaFormUbah,
-              icon: const Icon(Icons.edit_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
             ),
         ],
       ),
@@ -214,7 +215,7 @@ class DetailKewajibanScreenState
                   Card(
                     key: const Key('pesan_galat'),
                     child: ListTile(
-                      leading: const Icon(Icons.inbox_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text(galat ?? 'Belum ada data'),
                       subtitle:
                           const Text('Kewajiban itu belum bisa dibaca.'),
@@ -226,7 +227,7 @@ class DetailKewajibanScreenState
                   FilledButton.icon(
                     key: const Key('catat_pembayaran'),
                     onPressed: bukaFormPembayaran,
-                    icon: const Icon(Icons.payments_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.money),
                     label: const Text('Catat pembayaran'),
                   ),
                   const SizedBox(height: 16),
@@ -236,7 +237,7 @@ class DetailKewajibanScreenState
                     const Card(
                       key: Key('kosong_riwayat'),
                       child: ListTile(
-                        leading: Icon(Icons.inbox_outlined),
+                        leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                         title: Text('Belum ada data'),
                         subtitle:
                             Text('Belum ada pembayaran tercatat untuk '
@@ -249,7 +250,7 @@ class DetailKewajibanScreenState
                   OutlinedButton.icon(
                     key: const Key('hapus_kewajiban'),
                     onPressed: hapusKewajiban,
-                    icon: const Icon(Icons.delete_outline),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                     label: const Text('Hapus kewajiban ini'),
                   ),
                 ],
@@ -324,7 +325,7 @@ class DetailKewajibanScreenState
           key: Key('hapus_pembayaran_${p.id}'),
           tooltip: 'Hapus pembayaran',
           onPressed: () => hapusPembayaran(p),
-          icon: Icon(Icons.delete_outline, color: tema.colorScheme.error),
+          icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, color: tema.colorScheme.error),
         ),
       ),
     );

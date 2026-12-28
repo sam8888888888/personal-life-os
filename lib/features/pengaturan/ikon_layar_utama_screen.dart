@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/lencana/lencana_ikon.dart';
@@ -176,7 +177,7 @@ class _IkonLayarUtamaScreenState
                                   aksi: 'tambah-pengeluaran'));
                           if (mounted) setState(() => _pesan = hasil.pesan);
                         },
-                        icon: const Icon(Icons.add),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                         label: const Text('Catat pengeluaran'),
                       ),
                     ],
@@ -198,7 +199,7 @@ class _IkonLayarUtamaScreenState
                     _pesan = 'Isi widget dikirim ulang ke layar utama.');
               }
             },
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             label: const Text('Kirim ulang isi widget'),
           ),
           const Divider(height: 32),

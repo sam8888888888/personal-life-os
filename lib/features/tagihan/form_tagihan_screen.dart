@@ -4,6 +4,7 @@ library;
 import '../../core/utils/waktu.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -200,7 +201,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                         key: Key('template_pribadi_${t.nama}'),
                         label: Text(t.nama),
                         avatar: const Icon(Icons.person_outline, size: 16),
-                        deleteIcon: const Icon(Icons.close, size: 16),
+                        deleteIcon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.x, size: 16),
                         onDeleted: () => _hapusTemplatePribadi(t.nama),
                         onPressed: () => setState(() {
                           _nama.text = t.nama;
@@ -264,7 +265,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                 const DropdownMenuItem(
                     value: null,
                     child: Row(children: [
-                      Icon(Icons.label_off_outlined, size: 18),
+                      PhosphorDuotoneIcon(PhosphorIconsDuotone.tagSimple, size: 18),
                       SizedBox(width: 8),
                       Text('Tanpa kategori'),
                     ])),
@@ -289,7 +290,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
             child: TextButton.icon(
               key: const Key('buka_kelola_kategori'),
               onPressed: _bukaKelolaKategori,
-              icon: const Icon(Icons.tune, size: 18),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders, size: 18),
               label: const Text('Kelola kategori'),
             ),
           ),
@@ -302,7 +303,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(fmtTanggalId(_jatuhTempo)),
-                  const Icon(Icons.calendar_month),
+                  const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                 ],
               ),
             ),
@@ -379,14 +380,14 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           const SizedBox(height: 20),
           FilledButton.icon(
             onPressed: _simpan,
-            icon: const Icon(Icons.save),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
             label: Text(widget.id == null ? 'Simpan tagihan' : 'Simpan perubahan'),
           ),
           if (widget.id != null) ...[
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _hapus,
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
               label: const Text('Hapus tagihan ini'),
             ),
           ],

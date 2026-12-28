@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/notifikasi/model_pengingat.dart';
@@ -235,7 +236,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('rumah_tambah'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('umum.tambah')),
       ),
       body: !_siap
@@ -356,7 +357,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
             TextButton.icon(
               key: Key('rumah_ingat_${b.id}'),
               onPressed: b.lunas ? null : () => _ingatkan(b),
-              icon: const Icon(Icons.notifications_active_outlined, size: 18),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging, size: 18),
               label: Text(tr('rumah.ingatkan')),
             ),
             if (!b.lunas)
@@ -373,13 +374,13 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
                   await ref.read(repoTanggungJawabProvider).batalkanLunas(b.id);
                   await _muat();
                 },
-                icon: const Icon(Icons.undo, size: 18),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowCounterClockwise, size: 18),
                 label: const Text('Batalkan lunas'),
               ),
             const Spacer(),
             IconButton(
               key: Key('rumah_hapus_${b.id}'),
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
               tooltip: tr('umum.hapus'),
               onPressed: () async {
                 await ref.read(repoTanggungJawabProvider).hapus(b.id);

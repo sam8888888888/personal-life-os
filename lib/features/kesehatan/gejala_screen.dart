@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -202,7 +203,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                   FilledButton.icon(
                     key: const Key('gejala_simpan'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.save_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                     label: const Text('Simpan gejala'),
                   ),
                   if (_pesan != null) ...<Widget>[
@@ -262,7 +263,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
               key: Key('gejala_baris_${g.id}'),
               margin: const EdgeInsets.only(top: 12),
               child: ListTile(
-                leading: const Icon(Icons.healing_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bandaids),
                 title: Text(g.nama),
                 subtitle: Text(
                   '${fmtTanggalAman(g.mulai)}'
@@ -272,7 +273,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                 ),
                 trailing: IconButton(
                   key: Key('gejala_hapus_${g.id}'),
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                   tooltip: 'Hapus catatan ini',
                   onPressed: () async {
                     await ref.read(repoGejalaProvider).hapus(g.id);

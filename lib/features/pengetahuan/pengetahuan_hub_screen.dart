@@ -73,7 +73,7 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
           key: Key('pengetahuan_$rute'),
           title: Text(judul, style: const TextStyle(fontWeight: FontWeight.w700)),
           subtitle: Text(keterangan),
-          trailing: const Icon(Icons.chevron_right),
+          trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           onTap: () => c.push(rute),
         ),
       );

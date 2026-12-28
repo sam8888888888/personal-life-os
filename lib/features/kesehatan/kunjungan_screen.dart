@@ -4,6 +4,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -114,7 +115,7 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
         children: [
           const Card(
             child: ListTile(
-              leading: Icon(Icons.description_outlined),
+              leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
               title: Text('Satu halaman, angka sama dengan aplikasi'),
               subtitle: Text('Ringkasan 30 hari terakhir — berat, tekanan darah, '
                   'tidur, aktivitas, suasana hati, dan keluhan yang pernah '
@@ -176,7 +177,7 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
                 ));
                 setState(() => _pesanTerakhir = '$pesan ${jalur ?? ''}'.trim());
               },
-              icon: const Icon(Icons.picture_as_pdf_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.filePdf),
               label: const Text('Buat PDF 1 halaman & bagikan'),
             ),
             if (_pesanTerakhir.isNotEmpty)

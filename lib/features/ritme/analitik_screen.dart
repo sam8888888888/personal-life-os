@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/analitik_hidup.dart';
@@ -72,7 +73,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
         children: [
           Card(
             child: ListTile(
-              leading: const Icon(Icons.insights_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
               title: Text('Ringkasan ${labelRentang(_hari)} terakhir'),
               subtitle: const Text('Semua angka dihitung dari catatan aplikasi. '
                   'Setiap kartu menyebut tabel asalnya.'),

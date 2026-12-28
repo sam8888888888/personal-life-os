@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ibadah/rencana_ibadah.dart';
@@ -292,7 +293,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('ibadah_tambah'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Rencana'),
       ),
       body: ListView(
@@ -316,7 +317,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
             const Card(
               key: Key('ibadah_kosong'),
               child: ListTile(
-                leading: Icon(Icons.savings_outlined),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
                 title: Text('Belum ada rencana'),
                 subtitle: Text('Tekan tombol "Rencana" di bawah untuk mulai.'),
               ),
@@ -347,7 +348,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                   key: Key('ibadah_hapus_$kunci'),
                   tooltip: 'Hapus rencana',
                   onPressed: () => _hapus(r),
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                 ),
               ],
             ),

@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/peta_fitur/data_peta_fitur.dart';
@@ -157,7 +158,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
               key: const Key('peta_cari'),
               decoration: const InputDecoration(
                 isDense: true,
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                 hintText: 'Cari fitur (mis. listrik, langganan, tidur)',
                 border: OutlineInputBorder(),
               ),
@@ -229,7 +230,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
                                     ),
                                     trailing: butir[j].rute == null
                                         ? null
-                                        : const Icon(Icons.chevron_right),
+                                        : const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                                     onTap: () => _buka(butir[j]),
                                   ),
                                 ],

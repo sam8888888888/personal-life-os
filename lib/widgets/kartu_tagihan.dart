@@ -3,6 +3,7 @@ library;
 
 import '../core/utils/waktu.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../core/utils/tanggal_utils.dart';
 import '../core/utils/uang_utils.dart';
@@ -103,7 +104,7 @@ class KartuTagihan extends StatelessWidget {
                     IconButton(
                       tooltip: 'Batalkan status lunas',
                       onPressed: onUndoLunas,
-                      icon: Icon(Icons.undo, color: skema.onSurfaceVariant),
+                      icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowCounterClockwise, color: skema.onSurfaceVariant),
                     ),
                   if (onDuplikat != null)
                     IconButton(

@@ -323,7 +323,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                           ),
                           trailing: IconButton(
                             key: Key('hapus_aktivitas_${a.id}'),
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             tooltip: 'Hapus catatan',
                             onPressed: () => _hapus(a),
                           ),

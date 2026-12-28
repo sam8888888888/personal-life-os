@@ -215,7 +215,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                         ),
                       );
                     },
-                    icon: const Icon(Icons.copy_all_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
                     label: const Text('Salin teks laporan'),
                   ),
                 ],

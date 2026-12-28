@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/tanggal_utils.dart';
@@ -146,7 +147,7 @@ class _StateTugas extends ConsumerState<TugasScreen> {
           IconButton(
             key: const Key('tombol_tugas_baru'),
             tooltip: 'Tambah tugas lengkap',
-            icon: const Icon(Icons.add),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
             onPressed: _dialogTugas,
           ),
         ],
@@ -349,7 +350,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
             const SizedBox(height: 12),
             OutlinedButton.icon(
               key: const Key('form_jatuh_tempo_tugas'),
-              icon: const Icon(Icons.event_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
               label: Text(
                 _jatuhTempo == null
                     ? 'Pilih jatuh tempo (opsional)'

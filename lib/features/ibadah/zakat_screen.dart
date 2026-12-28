@@ -9,6 +9,7 @@ library;
 
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/zakat.dart';
@@ -287,7 +288,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                   FilledButton.icon(
                     key: const Key('simpan_zakat'),
                     onPressed: _simpanSedekah,
-                    icon: const Icon(Icons.add),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     label: const Text('Simpan catatan'),
                   ),
                   if (_pesan != null) ...[
@@ -405,7 +406,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                       OutlinedButton.icon(
                         key: const Key('pilih_mulai_haul'),
                         onPressed: _pilihHaul,
-                        icon: const Icon(Icons.event_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                         label: Text(_mulaiHaul == null
                             ? 'Tanggal mulai haul'
                             : 'Haul sejak ${fmtTanggalId(_mulaiHaul!)}'),
@@ -501,7 +502,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                       ].join(' · ')),
                       trailing: IconButton(
                         key: Key('hapus_catatan_zakat_${d.id}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapusSedekah(d),
                       ),
                     ),

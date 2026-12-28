@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:personal_life_os/core/utils/waktu.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
@@ -198,7 +199,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
         actions: <Widget>[
           IconButton(
             tooltip: 'Hitung ulang',
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             onPressed: () {
               setState(_hitungUlang);
               _simpanKeCache();
@@ -275,12 +276,12 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                   leading: const Icon(Icons.location_city_outlined),
                   title: const Text('Kota'),
                   subtitle: Text(_kota.labelLengkap),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                   onTap: _pilihKota,
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.calculate_outlined),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calculator),
                   title: const Text('Metode perhitungan'),
                   subtitle: Text(_metode.label),
                 ),
@@ -329,7 +330,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.tune),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders),
                   title: const Text('Koreksi kehati-hatian'),
                   subtitle: Text(_ihtiyati == 0
                       ? 'Tanpa koreksi'
@@ -349,7 +350,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                         onPressed: _ihtiyati >= _batasIhtiyati
                             ? null
                             : () => _ubahIhtiyati(1),
-                        icon: const Icon(Icons.add_circle_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plusCircle),
                       ),
                     ],
                   ),
@@ -484,7 +485,7 @@ class _StateSheetKota extends State<_SheetPilihKota> {
                   autofocus: true,
                   decoration: const InputDecoration(
                     labelText: 'Cari kota atau provinsi',
-                    prefixIcon: Icon(Icons.search),
+                    prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                     border: OutlineInputBorder(),
                   ),
                   onChanged: (String v) => setState(() => _kata = v),

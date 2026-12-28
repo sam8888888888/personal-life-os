@@ -389,7 +389,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                           ),
                           trailing: IconButton(
                             key: Key('hapus_tidur_${t.id}'),
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             tooltip: 'Hapus catatan',
                             onPressed: () => _hapus(t),
                           ),

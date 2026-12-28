@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/kunci/kunci_aplikasi.dart';
@@ -241,7 +242,7 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
             TextButton.icon(
               key: const Key('kunci_sekarang'),
               onPressed: _sibuk ? null : _kunciSekarang,
-              icon: const Icon(Icons.info_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
               label: const Text('Kapan aplikasi terkunci?'),
             ),
           ],

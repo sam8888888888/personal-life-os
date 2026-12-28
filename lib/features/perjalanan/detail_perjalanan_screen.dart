@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/perjalanan/perjalanan.dart';
@@ -183,7 +184,7 @@ class _DetailPerjalananScreenState
             IconButton(
               key: const Key('detail_prj_hapus'),
               tooltip: 'Hapus perjalanan',
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
               onPressed: () async {
                 final nav = Navigator.of(context);
                 final yakin = await showDialog<bool>(
@@ -213,7 +214,7 @@ class _DetailPerjalananScreenState
       floatingActionButton: FilledButton.icon(
         key: const Key('detail_prj_tambah_item'),
         onPressed: _tambahItem,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Isi perjalanan'),
       ),
       body: !_siap
@@ -237,7 +238,7 @@ class _DetailPerjalananScreenState
                       title: Text(tr('perjalanan.jurnal')),
                       subtitle: const Text('Foto, pengeluaran, tempat, penilaian, '
                           'kenangan — pengeluaran langsung masuk laporan keuangan.'),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                       onTap: () async {
                         final nav = Navigator.of(context);
                         await nav.push(MaterialPageRoute(
@@ -356,7 +357,7 @@ class _DetailPerjalananScreenState
             ].join(' · ')),
             trailing: IconButton(
               key: Key('item_hapus_${i.id}'),
-              icon: const Icon(Icons.close),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.x),
               tooltip: 'Hapus item',
               onPressed: () async {
                 await ref.read(repoPerjalananProvider).hapusItem(i.id);

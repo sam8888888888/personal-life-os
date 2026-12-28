@@ -12,6 +12,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -219,7 +220,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                         child: OutlinedButton.icon(
                           key: const Key('imun_tanggal'),
                           onPressed: () => _pilihTanggal(berikutnya: false),
-                          icon: const Icon(Icons.event),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                           label: Text('Diberikan:\n${fmtTanggalAman(_tanggal)}'),
                         ),
                       ),
@@ -229,7 +230,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                   OutlinedButton.icon(
                     key: const Key('imun_berikutnya'),
                     onPressed: () => _pilihTanggal(berikutnya: true),
-                    icon: const Icon(Icons.event_repeat),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.repeat),
                     label: Text(_berikutnya == null
                         ? 'Dosis berikutnya (boleh dikosongkan)'
                         : 'Berikutnya: ${fmtTanggalAman(_berikutnya!)}'),
@@ -238,7 +239,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                   FilledButton.icon(
                     key: const Key('imun_simpan'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.save_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                     label: const Text('Simpan imunisasi'),
                   ),
                   if (_pesan != null) ...<Widget>[
@@ -275,7 +276,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
               key: Key('imun_baris_${i.id}'),
               margin: const EdgeInsets.only(top: 12),
               child: ListTile(
-                leading: const Icon(Icons.vaccines_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.syringe),
                 title: Text('${i.namaVaksin} · dosis ${i.dosisKe}'),
                 subtitle: Text(
                   '${fmtTanggalAman(i.tanggal)}'
@@ -462,7 +463,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                   OutlinedButton.icon(
                     key: const Key('tk_tanggal'),
                     onPressed: _pilihTanggal,
-                    icon: const Icon(Icons.event),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                     label: Text('Tanggal ukur: ${fmtTanggalAman(_tanggal)}'),
                   ),
                   const SizedBox(height: 8),
@@ -512,7 +513,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                   FilledButton.icon(
                     key: const Key('tk_simpan'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.save_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                     label: const Text('Simpan pengukuran'),
                   ),
                   if (_pesan != null) ...<Widget>[
@@ -588,7 +589,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
               margin: const EdgeInsets.only(top: 12),
               child: ListTile(
                 dense: true,
-                leading: const Icon(Icons.straighten_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.ruler),
                 title: Text(
                   '${t.beratKg == null ? '-' : '${t.beratKg} kg'} · '
                   '${t.tinggiCm == null ? '-' : '${t.tinggiCm} cm'}',

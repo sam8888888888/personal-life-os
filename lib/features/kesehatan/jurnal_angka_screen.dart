@@ -10,6 +10,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/kesehatan_ukur.dart';
@@ -287,7 +288,7 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
                   FilledButton.icon(
                     key: const Key('simpan_catatan_kesehatan'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.add),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     label: const Text('Simpan catatan'),
                   ),
                   if (_pesan != null) ...[
@@ -359,7 +360,7 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
                           '${b.catatan == null || b.catatan!.isEmpty ? '' : ' · ${b.catatan}'}'),
                       trailing: IconButton(
                         key: Key('hapus_catatan_kesehatan_${b.id}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapus(b),
                       ),
                     ),

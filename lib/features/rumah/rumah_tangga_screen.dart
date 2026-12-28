@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 
@@ -148,7 +149,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
             ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _dialogRumahBaru(context),
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Rumah baru'),
       ),
     );
@@ -187,7 +188,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: const [
-            Icon(Icons.home_outlined, size: 40),
+            PhosphorDuotoneIcon(PhosphorIconsDuotone.house, size: 40),
             SizedBox(height: 8),
             Text('Belum ada rumah tangga.',
                 style: TextStyle(fontWeight: FontWeight.bold)),
@@ -217,7 +218,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
               subtitle: Text('Kode undangan: ${r.kodeUndangan ?? '-'}'),
               trailing: IconButton(
                 tooltip: 'Hapus rumah tangga',
-                icon: const Icon(Icons.delete_outline),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                 onPressed: () => _konfirmasiHapusRumah(context, r),
               ),
             ),
@@ -241,7 +242,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                 children: [
                   FilledButton.tonalIcon(
                     onPressed: () => _dialogTagihanBaru(context, hasil),
-                    icon: const Icon(Icons.receipt_long),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt),
                     label: const Text('Tambah tagihan bersama'),
                   ),
                 ],
@@ -482,7 +483,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                   title: const Text('Jatuh tempo'),
                   subtitle: Text(
                       '${jatuhTempo.day}/${jatuhTempo.month}/${jatuhTempo.year}'),
-                  trailing: const Icon(Icons.calendar_month),
+                  trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                   onTap: () async {
                     final pilih = await showDatePicker(
                       context: c,

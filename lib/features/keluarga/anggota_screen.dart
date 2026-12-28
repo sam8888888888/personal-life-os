@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/platform/berkas_medis.dart';
@@ -80,7 +81,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('anggota_tambah'),
         onPressed: () => _formAnggota(),
-        icon: const Icon(Icons.person_add_alt),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.userPlus),
         label: const Text('Tambah anggota'),
       ),
       body: terpilih == null ? _daftarAnggota() : _rincianAnggota(terpilih),
@@ -119,7 +120,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                   '${d.jumlahTagihan} tagihan'
                   '${d.totalTagihanSen == 0 ? '' : ' (${fmtRpDariSen(d.totalTagihanSen)})'}'
                   ' · ${d.jumlahTugas} tugas terbuka'),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
               onTap: () => setState(() => _pilihAnggota = d.anggota.id),
               onLongPress: () => _formAnggota(d.anggota),
             ),
@@ -187,7 +188,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
             OutlinedButton.icon(
               key: const Key('anggota_ubah'),
               onPressed: () => _formAnggota(d.anggota),
-              icon: const Icon(Icons.edit_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
               label: const Text('Ubah anggota'),
             ),
           ],

@@ -8,6 +8,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/platform/kanal_media.dart';
@@ -229,7 +230,7 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
               FilledButton.icon(
                 key: const Key('lampiran_ambil_foto'),
                 onPressed: !didukung || _sibuk ? null : () => _tambah('foto', _kanal.ambilFoto),
-                icon: const Icon(Icons.photo_camera_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.camera),
                 label: const Text('Foto'),
               ),
               OutlinedButton.icon(
@@ -301,7 +302,7 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
                           TextButton.icon(
                             key: Key('hapus_lampiran_${baris.id}'),
                             onPressed: () => _hapus(baris),
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             label: const Text('Hapus'),
                           ),
                         ],

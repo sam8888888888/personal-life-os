@@ -14,6 +14,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/app_providers.dart';
@@ -168,7 +169,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_langganan'),
         onPressed: () => _bukaForm(),
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Langganan'),
       ),
       body: async.when(

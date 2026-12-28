@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -203,7 +204,7 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_catatan'),
         onPressed: () => _simpan(),
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Catatan baru'),
       ),
       body: _memuat
@@ -225,7 +226,7 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
                     onChanged: (v) => setState(() => _kunci = v),
                     decoration: const InputDecoration(
                       labelText: 'Cari catatan',
-                      prefixIcon: Icon(Icons.search),
+                      prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                       border: OutlineInputBorder(),
                     ),
                   ),

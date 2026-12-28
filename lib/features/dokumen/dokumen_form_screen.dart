@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/tanggal_utils.dart';
@@ -280,7 +281,7 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
         IconButton(
           key: Key(kunciTombol),
           tooltip: 'Pilih tanggal',
-          icon: const Icon(Icons.calendar_month),
+          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
           onPressed: () => _pilihTanggal(kendali),
         ),
       ],

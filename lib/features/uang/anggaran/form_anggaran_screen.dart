@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audit/audit_log.dart';
@@ -242,7 +243,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                     const SizedBox(height: 20),
                     FilledButton.icon(
                       onPressed: _simpan,
-                      icon: const Icon(Icons.save),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                       label: Text(ubah ? 'Simpan perubahan' : 'Simpan anggaran'),
                     ),
                     if (ubah) ...[
@@ -250,7 +251,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                       OutlinedButton.icon(
                         key: const Key('hapus_anggaran'),
                         onPressed: _hapus,
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         label: const Text('Hapus anggaran ini'),
                       ),
                     ],

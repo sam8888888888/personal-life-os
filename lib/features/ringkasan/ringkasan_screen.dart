@@ -4,6 +4,7 @@ library;
 
 import '../../core/utils/waktu.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -192,7 +193,7 @@ class RingkasanScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Icon(Icons.receipt_long, size: 48, color: Theme.of(context).colorScheme.outline),
+            PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt, size: 48, color: Theme.of(context).colorScheme.outline),
             const SizedBox(height: 8),
             const Text('Belum ada tagihan tercatat.'),
             const SizedBox(height: 4),
@@ -204,7 +205,7 @@ class RingkasanScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: () => context.push('/tambah'),
-              icon: const Icon(Icons.add),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
               label: const Text('Tambah tagihan'),
             ),
             if (belumAdaApaPun) ...[
@@ -217,7 +218,7 @@ class RingkasanScreen extends ConsumerWidget {
                         SnackBar(content: Text('$n tagihan contoh ditambahkan')));
                   }
                 },
-                icon: const Icon(Icons.playlist_add),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.playlist),
                 label: const Text('Isi dari template (contoh)'),
               ),
             ],

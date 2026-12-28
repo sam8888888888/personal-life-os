@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -212,7 +213,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                       FilledButton.icon(
                         key: const Key('orang_simpan'),
                         onPressed: _simpan,
-                        icon: const Icon(Icons.save_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                         label: const Text('Simpan'),
                       ),
                     ],
@@ -294,7 +295,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
                         key: const Key('orang_cari_tombol'),
-                        icon: const Icon(Icons.search),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                         onPressed: _muat,
                       ),
                     ),
@@ -327,7 +328,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                   if (o.peran != null) o.peran!,
                   if (o.telepon != null) o.telepon!,
                 ].join(' · ')),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onTap: () => context.push('/orang/${o.id}'),
               ),
             ),

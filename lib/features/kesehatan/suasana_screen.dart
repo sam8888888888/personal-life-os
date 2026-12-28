@@ -156,7 +156,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_suasana'),
         onPressed: _catat,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Catat'),
       ),
       body: _memuat
@@ -259,7 +259,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                       ),
                       trailing: IconButton(
                         key: Key('hapus_suasana_${s.id}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapus(s),
                       ),
                     ),

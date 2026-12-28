@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/aksi/pemulihan_kebiasaan.dart';
@@ -147,7 +148,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_kebiasaan_baru'),
         onPressed: _bukaDialogBaru,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Tambah'),
       ),
       body: _isiLayar(),

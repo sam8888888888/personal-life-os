@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -91,7 +92,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
             Card(
               key: const Key('kartu_kosong'),
               child: ListTile(
-                leading: const Icon(Icons.info_outline),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
                 title: const Text('Profil kesehatan belum diisi'),
                 subtitle: const Text('Isi golongan darah, alergi, dan kontak '
                     'darurat dulu supaya kartu ini berguna.'),
@@ -158,7 +159,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
                     content: Text('Teks kartu disalin — bisa ditempel di '
                         'catatan atau dikirim ke penolong.')));
               },
-              icon: const Icon(Icons.copy_all_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
               label: const Text('Salin teks kartu'),
             ),
             const SizedBox(height: 8),

@@ -11,6 +11,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -159,13 +160,13 @@ class _LabScreenState extends ConsumerState<LabScreen> {
                       OutlinedButton.icon(
                         key: const Key('lab_tanggal'),
                         onPressed: _pilihTanggal,
-                        icon: const Icon(Icons.event),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                         label: Text(fmtTanggalAman(_tanggal)),
                       ),
                       FilledButton.icon(
                         key: const Key('lab_simpan'),
                         onPressed: _simpan,
-                        icon: const Icon(Icons.save_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                         label: const Text('Simpan panel'),
                       ),
                     ],
@@ -206,13 +207,13 @@ class _LabScreenState extends ConsumerState<LabScreen> {
               key: Key('lab_baris_${h.id}'),
               margin: const EdgeInsets.only(top: 12),
               child: ListTile(
-                leading: const Icon(Icons.science_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flask),
                 title: Text(h.namaPanel),
                 subtitle: Text(
                   '${fmtTanggalAman(h.tanggal)}'
                   '${h.laboratorium == null ? '' : ' · ${h.laboratorium}'}',
                 ),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onTap: () => context.push('/kesehatan/lab/${h.id}'),
               ),
             ),
@@ -345,7 +346,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                   Card(
                     margin: EdgeInsets.zero,
                     child: ListTile(
-                      leading: const Icon(Icons.event_note_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil),
                       title: Text(fmtTanggalAman(_panel!.tanggal)),
                       subtitle: Text(_panel!.laboratorium ??
                           'Laboratorium belum diisi'),
@@ -448,7 +449,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                         FilledButton.icon(
                           key: const Key('an_simpan'),
                           onPressed: _simpanAnalit,
-                          icon: const Icon(Icons.add),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                           label: const Text('Simpan analit'),
                         ),
                         if (_pesan != null) ...<Widget>[
@@ -610,7 +611,7 @@ class _TrenAnalitScreenState extends ConsumerState<TrenAnalitScreen> {
                       title: Text(t.tampil),
                       subtitle: Text(fmtTanggalAman(t.tanggal)),
                       trailing: t.diLuarRentang
-                          ? const Icon(Icons.info_outline, size: 18)
+                          ? const PhosphorDuotoneIcon(PhosphorIconsDuotone.info, size: 18)
                           : null,
                     ),
                   ),

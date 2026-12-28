@@ -15,6 +15,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/app_providers.dart';
@@ -102,7 +103,7 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_perawatan_baru'),
         onPressed: _dialogPerawatanBaru,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Perawatan'),
       ),
       body: _isi(),

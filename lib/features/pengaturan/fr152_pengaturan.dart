@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/bahasa.dart';
@@ -193,7 +194,7 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
           child: FilledButton.icon(
             key: const Key('kurs_ambil'),
             onPressed: _sibuk ? null : _ambil,
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             label: Text(tr('kurs.ambil')),
           ),
         ),

@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audit/audit_log.dart';
@@ -146,7 +147,7 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
               FilledButton.icon(
                 key: const Key('simpan_aset'),
                 onPressed: _simpan,
-                icon: const Icon(Icons.save),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                 label: Text(_baru ? 'Simpan aset' : 'Simpan perubahan'),
               ),
               if (!_baru) ...[
@@ -154,7 +155,7 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
                 OutlinedButton.icon(
                   key: const Key('hapus_aset_form'),
                   onPressed: _hapus,
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                   label: const Text('Hapus aset ini'),
                 ),
               ],

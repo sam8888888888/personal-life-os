@@ -12,6 +12,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -231,7 +232,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
                       FilledButton.icon(
                         key: const Key('km_simpan'),
                         onPressed: _simpan,
-                        icon: const Icon(Icons.inbox_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                         label: const Text('Simpan ke kotak masuk'),
                       ),
                     ],

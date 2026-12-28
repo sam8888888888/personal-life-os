@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/dana_persiapan.dart';
@@ -82,7 +83,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('dana_tambah'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('umum.tambah')),
       ),
       body: !_siap
@@ -180,7 +181,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
               IconButton(
                 key: Key('dana_hapus_${b.id}'),
                 tooltip: tr('umum.hapus'),
-                icon: const Icon(Icons.delete_outline),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                 onPressed: () => _hapus(b),
               ),
             ]),
@@ -201,13 +202,13 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
               OutlinedButton.icon(
                 key: Key('dana_setor_${b.id}'),
                 onPressed: () => _setor(b),
-                icon: const Icon(Icons.savings_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
                 label: Text(tr('dana.setor')),
               ),
               TextButton.icon(
                 key: Key('dana_ubah_${b.id}'),
                 onPressed: () => _ubah(b),
-                icon: const Icon(Icons.edit_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
                 label: Text(tr('umum.ubah')),
               ),
             ]),

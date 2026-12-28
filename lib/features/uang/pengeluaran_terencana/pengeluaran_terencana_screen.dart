@@ -14,6 +14,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/utils/tanggal_utils.dart';
@@ -177,7 +178,7 @@ class PengeluaranTerencanaScreenState
                   Card(
                     key: const Key('pesan_galat'),
                     child: ListTile(
-                      leading: const Icon(Icons.inbox_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text(galat!),
                       subtitle: const Text('Daftar belum bisa dibaca sekarang.'),
                     ),
@@ -239,7 +240,7 @@ class PengeluaranTerencanaScreenState
                     ),
                     ActionChip(
                       key: const Key('pilih_batas'),
-                      avatar: const Icon(Icons.event, size: 18),
+                      avatar: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
                       label: const Text('Pilih tanggal'),
                       onPressed: pilihBatas,
                     ),
@@ -249,7 +250,7 @@ class PengeluaranTerencanaScreenState
                 FilledButton.icon(
                   key: const Key('tambah_pengeluaran'),
                   onPressed: () => bukaForm(null),
-                  icon: const Icon(Icons.add),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                   label: const Text('Tambah pengeluaran terencana'),
                 ),
                 const SizedBox(height: 16),
@@ -259,7 +260,7 @@ class PengeluaranTerencanaScreenState
                   const Card(
                     key: Key('kosong_pengeluaran'),
                     child: ListTile(
-                      leading: Icon(Icons.inbox_outlined),
+                      leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text('Belum ada data'),
                       subtitle: Text('Belum ada pengeluaran terencana '
                           'yang dicatat.'),

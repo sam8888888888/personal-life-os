@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/tinjauan_tahun.dart';
@@ -99,7 +100,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
           if (_siap && _hasil != null && _hasil!.cukupData) ...[
             Card(
               child: ListTile(
-                leading: const Icon(Icons.event_note_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil),
                 title: Text('Sepanjang $_tahun'),
                 subtitle: Text(_hasil!.pesan),
               ),

@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/temuan_pintar.dart';
@@ -70,7 +71,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
             Card(
               key: const Key('temuan_galat'),
               child: ListTile(
-                leading: const Icon(Icons.error_outline),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.warningCircle),
                 title: const Text('Belum bisa dihitung'),
                 subtitle: Text(_galat!),
               ),

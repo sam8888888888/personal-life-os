@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/aman_sampai_gajian.dart';
@@ -156,7 +157,7 @@ class _AmanSampaiGajianScreenState
                   FilledButton.icon(
                     key: const Key('simpan_pengaturan_gajian'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.save_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                     label: const Text('Simpan & hitung'),
                   ),
                 ],

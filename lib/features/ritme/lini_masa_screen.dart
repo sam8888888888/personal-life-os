@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/timeline/lini_masa.dart';
@@ -95,7 +96,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
             key: const Key('lini_cari'),
             decoration: const InputDecoration(
               labelText: 'Cari kejadian',
-              prefixIcon: Icon(Icons.search),
+              prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
               border: OutlineInputBorder(),
             ),
             onChanged: (v) {
@@ -153,7 +154,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
           if (_bulan.isEmpty)
             const Card(
               child: ListTile(
-                leading: Icon(Icons.timeline_outlined),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLine),
                 title: Text('Belum ada kejadian pada rentang ini'),
                 subtitle: Text('Catatan dari semua modul akan tersusun di sini '
                     'secara otomatis.'),

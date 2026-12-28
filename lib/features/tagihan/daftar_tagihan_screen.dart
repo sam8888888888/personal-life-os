@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -117,7 +118,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                       key: const Key('cari_tagihan'),
                       decoration: const InputDecoration(
                         isDense: true,
-                        prefixIcon: Icon(Icons.search, size: 20),
+                        prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass, size: 20),
                         hintText: 'Cari nama tagihan atau catatan',
                         border: OutlineInputBorder(),
                       ),

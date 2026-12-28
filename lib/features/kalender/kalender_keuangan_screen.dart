@@ -14,6 +14,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/kalender_keuangan/peristiwa_keuangan.dart';
@@ -155,7 +156,7 @@ class _KalenderKeuanganScreenState
             key: const Key('bulan_sebelum'),
             tooltip: 'Bulan sebelumnya',
             onPressed: () => _ubahBulan(-1),
-            icon: const Icon(Icons.chevron_left),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
           ),
           Expanded(
             child: Column(
@@ -176,7 +177,7 @@ class _KalenderKeuanganScreenState
             key: const Key('bulan_berikut'),
             tooltip: 'Bulan berikutnya',
             onPressed: () => _ubahBulan(1),
-            icon: const Icon(Icons.chevron_right),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           ),
         ],
       ),

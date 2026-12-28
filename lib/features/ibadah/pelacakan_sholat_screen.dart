@@ -13,6 +13,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:personal_life_os/core/utils/waktu.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
@@ -223,7 +224,7 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
               key: const Key('buka_rekap'),
               onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
                   builder: (_) => const RekapSholatScreen())),
-              icon: const Icon(Icons.insights_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
               label: const Text('Lihat riwayat 7 hari'),
             ),
             const SizedBox(height: 12),

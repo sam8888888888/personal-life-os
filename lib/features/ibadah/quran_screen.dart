@@ -12,6 +12,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/waktu.dart';
@@ -193,7 +194,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Row(
                       children: <Widget>[
-                        const Icon(Icons.event_outlined, size: 18),
+                        const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
                         const SizedBox(width: 8),
                         Text('Tanggal: ${teksTanggal(_tanggal)}'),
                         const Spacer(),
@@ -397,7 +398,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                           key: Key('baris_quran_${b.id}'),
                           contentPadding: EdgeInsets.zero,
                           dense: true,
-                          leading: const Icon(Icons.menu_book_outlined),
+                          leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bookOpen),
                           title: Text('${teksTanggal(b.tanggal)} · '
                               '${JenisQuran.dariDb(b.jenis).label} · '
                               '${teksAngkaDesimal(b.jumlah)} '
@@ -411,7 +412,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                           trailing: IconButton(
                             key: Key('hapus_quran_${b.id}'),
                             onPressed: () => _hapus(b),
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             tooltip: 'Hapus catatan',
                           ),
                         ),

@@ -13,6 +13,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/waktu.dart';
@@ -144,7 +145,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Row(
                       children: <Widget>[
-                        const Icon(Icons.event_outlined, size: 18),
+                        const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
                         const SizedBox(width: 8),
                         Text('Tanggal: ${teksTanggal(_tanggal)}'),
                         const Spacer(),

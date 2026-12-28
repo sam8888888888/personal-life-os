@@ -4,6 +4,7 @@ library;
 import '../../core/versi.dart';
 import '../../core/utils/waktu.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -121,7 +122,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: _simpanPemasukan,
-              icon: const Icon(Icons.savings),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
               label: const Text('Simpan pemasukan'),
             ),
           ],
@@ -154,7 +155,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           anak: <Widget>[
             OutlinedButton.icon(
               onPressed: _isiContoh,
-              icon: const Icon(Icons.playlist_add),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.playlist),
               label: const Text('Isi contoh data (7 template)'),
             ),
             const SizedBox(height: 8),
@@ -210,7 +211,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => context.push('/ibadah/kalender-hijriah'),
-              icon: const Icon(Icons.calendar_month),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
               label: const Text('Kalender Hijriah'),
             ),
           ],

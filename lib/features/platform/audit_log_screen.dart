@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -308,7 +309,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
           OutlinedButton.icon(
             key: const Key('ekspor_teks'),
             onPressed: _sibuk ? null : () => _ekspor(json: false),
-            icon: const Icon(Icons.description_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
             label: const Text('Ekspor teks'),
           ),
         ],

@@ -8,6 +8,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/tanggal_utils.dart';
@@ -122,7 +123,7 @@ class _StateProyek extends ConsumerState<ProyekScreen> {
           IconButton(
             key: const Key('tombol_proyek_baru'),
             tooltip: 'Tambah proyek',
-            icon: const Icon(Icons.add),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
             onPressed: _dialogProyek,
           ),
         ],
@@ -183,7 +184,7 @@ class _StateProyek extends ConsumerState<ProyekScreen> {
             children: <Widget>[
               TextButton.icon(
                 key: Key('buka_tugas_${p.id}'),
-                icon: const Icon(Icons.checklist_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.listChecks),
                 label: const Text('Buka tugas'),
                 onPressed: () => bukaLayarAksi(
                   context,
@@ -263,7 +264,7 @@ class _StateDialogProyek extends ConsumerState<_DialogProyek> {
           const SizedBox(height: 12),
           OutlinedButton.icon(
             key: const Key('form_tenggat_proyek'),
-            icon: const Icon(Icons.event_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
             label: Text(
               _tenggat == null
                   ? 'Pilih tenggat (opsional)'

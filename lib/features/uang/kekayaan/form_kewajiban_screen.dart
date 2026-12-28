@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audit/audit_log.dart';
@@ -182,7 +183,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
               FilledButton.icon(
                 key: const Key('simpan_kewajiban'),
                 onPressed: _simpan,
-                icon: const Icon(Icons.save),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                 label: Text(_baru ? 'Simpan kewajiban' : 'Simpan perubahan'),
               ),
               if (!_baru) ...[
@@ -190,7 +191,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                 OutlinedButton.icon(
                   key: const Key('hapus_kewajiban_form'),
                   onPressed: _hapus,
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                   label: const Text('Hapus kewajiban ini'),
                 ),
               ],

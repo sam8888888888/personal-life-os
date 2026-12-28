@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -147,13 +148,13 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
           IconButton(
             key: const Key('ch_prev'),
             onPressed: () => _geserHari(-1),
-            icon: const Icon(Icons.chevron_left),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
             tooltip: 'Hari sebelumnya',
           ),
           IconButton(
             key: const Key('ch_next'),
             onPressed: () => _geserHari(1),
-            icon: const Icon(Icons.chevron_right),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
             tooltip: 'Hari berikutnya',
           ),
         ],
@@ -167,7 +168,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                   margin: EdgeInsets.zero,
                   child: ListTile(
                     key: const Key('ch_tanggal'),
-                    leading: const Icon(Icons.event_note_outlined),
+                    leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil),
                     title: Text(fmtTanggalAman(_hari)),
                     subtitle: Text(iniHariIni
                         ? 'Hari ini'
@@ -197,7 +198,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                         FilledButton.icon(
                           key: const Key('ch_simpan'),
                           onPressed: _simpan,
-                          icon: const Icon(Icons.save_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                           label: const Text('Simpan catatan'),
                         ),
                         if (_pesan != null) ...<Widget>[

@@ -16,6 +16,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -634,7 +635,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           OutlinedButton.icon(
             key: const Key('jalankan_cadangan_otomatis'),
             onPressed: _sibuk ? null : _jalankanOtomatis,
-            icon: const Icon(Icons.autorenew),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             label: const Text('Jalankan sekarang'),
           ),
           OutlinedButton.icon(
@@ -705,11 +706,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
                 key: Key('impor_berkas_${b.nama}'),
-                leading: const Icon(Icons.description_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
                 title: Text(b.nama),
                 subtitle: Text('Diubah ${fmtTanggalAman(b.diubahPada)} pukul '
                     '${fmtJam(b.diubahPada)} · ${_ukuran(b.ukuranByte)}'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onTap: _sibuk ? null : () => _pilihBerkas(b),
               ),
             )),

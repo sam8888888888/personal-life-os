@@ -222,7 +222,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                         OutlinedButton.icon(
                           key: const Key('tambah_botol'),
                           onPressed: () => _tambah(botolMl),
-                          icon: const Icon(Icons.water_drop_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.drop),
                           label: Text('Tambah botol ($botolMl ml)'),
                         ),
                         OutlinedButton(

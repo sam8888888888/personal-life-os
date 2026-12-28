@@ -9,6 +9,7 @@ library;
 
 import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audit/audit_log.dart';
@@ -188,7 +189,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_kategori'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Kategori'),
       ),
       body: Column(
@@ -295,7 +296,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
               key: ValueKey('hapus_kategori_${k.id}'),
               tooltip: 'Hapus',
               onPressed: () => _hapus(k),
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             ),
         ],
       ),

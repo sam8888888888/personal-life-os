@@ -7,6 +7,7 @@ library;
 
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/kesehatan_ukur.dart';
@@ -278,7 +279,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
                       subtitle: Text(fmtTanggalId(r.tanggal)),
                       trailing: IconButton(
                         key: Key('hapus_ukuran_${r.id}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapus(r),
                       ),
                     ),

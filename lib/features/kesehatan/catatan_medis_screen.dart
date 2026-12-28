@@ -12,6 +12,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -89,7 +90,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
             onChanged: (_) => muat(),
             decoration: InputDecoration(
               labelText: 'Cari kata (mis. kolesterol, dokter, lab)',
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
               border: const OutlineInputBorder(),
             ),
           ),
@@ -151,7 +152,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ListTile(
-            leading: const Icon(Icons.description_outlined),
+            leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
             title: Text('${JenisCatatanMedis.labelDari(c.jenis)} · ${c.judul}'),
             subtitle: Text('${fmtTanggalPendekAman(c.tanggal)}'
                 '${c.tenagaKesehatan == null ? '' : ' · ${c.tenagaKesehatan}'}'

@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -82,7 +83,7 @@ class _PatunganScreenState extends ConsumerState<PatunganScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('patungan_tambah'),
         onPressed: _tambahGrup,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('umum.tambah')),
       ),
       body: !_siap
@@ -113,7 +114,7 @@ class _PatunganScreenState extends ConsumerState<PatunganScreen> {
                       title: Text(g.nama),
                       subtitle: Text('Kode undangan: '
                           '${(g.kodeUndangan ?? '').isEmpty ? '—' : g.kodeUndangan}'),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                       onTap: () async {
                         final nav = Navigator.of(context);
                         await nav.push(MaterialPageRoute(
@@ -250,7 +251,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                   TextButton.icon(
                     key: const Key('grup_anggota_tambah'),
                     onPressed: _tambahAnggota,
-                    icon: const Icon(Icons.person_add_alt),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.userPlus),
                     label: Text(tr('umum.tambah')),
                   ),
                 ]),
@@ -263,7 +264,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                     dense: true,
                     title: Text(a.nama),
                     trailing: IconButton(
-                      icon: const Icon(Icons.close),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.x),
                       tooltip: tr('umum.hapus'),
                       onPressed: () async {
                         await ref.read(repoPatunganProvider).hapusAnggota(a.id);
@@ -280,7 +281,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                   TextButton.icon(
                     key: const Key('grup_belanja_tambah'),
                     onPressed: _anggota.isEmpty ? null : _tambahBelanja,
-                    icon: const Icon(Icons.add),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     label: Text(tr('umum.tambah')),
                   ),
                 ]),
@@ -294,7 +295,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                     subtitle: Text('${fmtRpDariSen(b.totalSen)} · dibayar '
                         '${b.pembayar} · ${b.tanggal.day}/${b.tanggal.month}'),
                     trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                       tooltip: tr('umum.hapus'),
                       onPressed: () async {
                         await ref.read(repoPatunganProvider).hapusBelanja(b.id);

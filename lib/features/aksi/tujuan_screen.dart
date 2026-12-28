@@ -14,6 +14,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/tanggal_utils.dart';
@@ -159,7 +160,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
           IconButton(
             key: const Key('tombol_tujuan_baru'),
             tooltip: 'Tambah tujuan',
-            icon: const Icon(Icons.add),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
             onPressed: _dialogTujuan,
           ),
         ],
@@ -396,7 +397,7 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
             const SizedBox(height: 12),
             OutlinedButton.icon(
               key: const Key('form_tanggal_target'),
-              icon: const Icon(Icons.event_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
               label: Text(
                 _tanggalTarget == null
                     ? 'Pilih tanggal target (opsional)'

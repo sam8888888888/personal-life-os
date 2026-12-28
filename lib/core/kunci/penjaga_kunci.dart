@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
@@ -172,7 +173,7 @@ class LayarKunciBermasalah extends StatelessWidget {
                   FilledButton.icon(
                     key: const Key('kunci_coba_lagi'),
                     onPressed: onCobaLagi,
-                    icon: const Icon(Icons.refresh),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
                     label: const Text('Coba lagi'),
                   ),
                 ],

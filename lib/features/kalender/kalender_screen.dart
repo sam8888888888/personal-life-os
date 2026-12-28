@@ -3,6 +3,7 @@ library;
 
 import '../../core/utils/waktu.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -61,7 +62,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                   IconButton(
                     onPressed: () => setState(
                         () => _bulan = DateTime(_bulan.year, _bulan.month - 1)),
-                    icon: const Icon(Icons.chevron_left),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
                   ),
                   Expanded(
                     child: Column(
@@ -77,7 +78,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                   IconButton(
                     onPressed: () => setState(
                         () => _bulan = DateTime(_bulan.year, _bulan.month + 1)),
-                    icon: const Icon(Icons.chevron_right),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                   ),
                 ],
               ),
