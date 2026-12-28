@@ -25,6 +25,8 @@ import 'package:personal_life_os/core/utils/waktu.dart';
 import 'package:personal_life_os/core/theme/app_tema.dart';
 import 'package:personal_life_os/data/database/database.dart';
 import 'package:personal_life_os/data/repository/tagihan_repository.dart';
+import 'package:personal_life_os/data/repository/kesehatan_repository.dart';
+import 'package:personal_life_os/data/repository/keluarga_repository.dart';
 import 'package:personal_life_os/features/hari_ini/briefing_pagi_screen.dart';
 import 'package:personal_life_os/features/hari_ini/hari_ini_screen.dart';
 import 'package:personal_life_os/features/hari_ini/ibadah_hub_screen.dart';
@@ -220,6 +222,25 @@ void main() {
 
       await tampilkan(t, HariIniScreen(jamSekarang: () => jamMalam));
       expect(find.text('Ringkasan pagi'), findsNothing);
+      await tutup(t);
+    });
+
+    testWidgets('kartu Kesehatan & Keluarga memakai data asli modul', (t) async {
+      // Air 500 ml tercatat "hari ini" (jamPagi = 13 Sep 2026 09.00) dan satu
+      // anggota keluarga — kartu pilar harus membaca modulnya, bukan tulisan
+      // "modul menyusul".
+      await KesehatanRepository(db)
+          .catatAir(jumlahMl: 500, waktu: DateTime(2026, 9, 13, 7));
+      await KeluargaRepository(db).simpanAnggota(nama: 'Farrah', hubungan: 'istri');
+      await tampilkan(t, HariIniScreen(jamSekarang: () => jamPagi));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text('Modul kesehatan menyusul'), findsNothing);
+      expect(find.text('Modul keluarga menyusul'), findsNothing);
+      await gulirKe(t, find.textContaining('Catatan hari ini:'));
+      expect(find.textContaining('Catatan hari ini: 1 dari 3'), findsOneWidget);
+      expect(find.textContaining('Air 500 ml'), findsOneWidget);
+      await gulirKe(t, find.textContaining('anggota ·'));
+      expect(find.textContaining('1 anggota · 0 tugas belum selesai'), findsOneWidget);
       await tutup(t);
     });
 
