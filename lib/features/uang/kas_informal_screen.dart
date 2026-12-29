@@ -15,6 +15,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class KasInformalScreen extends ConsumerStatefulWidget {
   const KasInformalScreen({super.key, this.db, this.sekarang});
@@ -138,7 +139,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
     final ringkas = ringkasKas(_daftar, _sekarang);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kas & utang informal')),
+      appBar: AppBar(title: Text(tr('Kas & utang informal'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -148,7 +149,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Catat baru', style: tema.textTheme.titleSmall),
+                  Text(tr('Catat baru'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -264,7 +265,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Jatuh tempo dekat',
+                    Text(tr('Jatuh tempo dekat'),
                         style: tema.textTheme.titleSmall),
                     const SizedBox(height: 6),
                     for (final d in ringkas.jatuhTempoDekat.take(6))

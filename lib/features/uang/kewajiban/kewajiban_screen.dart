@@ -28,6 +28,7 @@ import '../../../data/repository/pembayaran_kewajiban_repository.dart';
 import '../kekayaan/form_kewajiban_screen.dart';
 import 'detail_kewajiban_screen.dart';
 import 'provider_uang_lanjutan.dart';
+import '../../../core/utils/bahasa.dart';
 
 class KewajibanScreen extends ConsumerStatefulWidget {
   const KewajibanScreen({super.key, this.jamSekarang});
@@ -112,7 +113,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Hutang & kewajiban')),
+      appBar: AppBar(title: Text(tr('Hutang & kewajiban'))),
       body: memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -165,15 +166,15 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
                   const SizedBox(height: 16),
                   Card(
                     key: const Key('kosong_kewajiban'),
-                    child: const ListTile(
+                    child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text('Belum ada data'),
-                      subtitle: Text('Belum ada kewajiban yang dicatat.'),
+                      subtitle: Text(tr('Belum ada kewajiban yang dicatat.')),
                     ),
                   ),
                 ] else ...[
                   const SizedBox(height: 16),
-                  Text('Daftar kewajiban', style: tema.textTheme.titleSmall),
+                  Text(tr('Daftar kewajiban'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   for (final r in daftar) _kartuKewajiban(r),
                 ],

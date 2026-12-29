@@ -24,6 +24,7 @@ import '../../../data/database/database.dart';
 import '../../../data/repository/pengeluaran_terencana_repository.dart';
 import 'form_pengeluaran_terencana_screen.dart';
 import '../kewajiban/provider_uang_lanjutan.dart';
+import '../../../core/utils/bahasa.dart';
 
 class PengeluaranTerencanaScreen extends ConsumerStatefulWidget {
   const PengeluaranTerencanaScreen({super.key, this.jamSekarang});
@@ -180,7 +181,7 @@ class PengeluaranTerencanaScreenState
                     child: ListTile(
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text(galat!),
-                      subtitle: const Text('Daftar belum bisa dibaca sekarang.'),
+                      subtitle: Text(tr('Daftar belum bisa dibaca sekarang.')),
                     ),
                   ),
                 Card(
@@ -254,7 +255,7 @@ class PengeluaranTerencanaScreenState
                   label: const Text('Tambah pengeluaran terencana'),
                 ),
                 const SizedBox(height: 16),
-                Text('Daftar rencana', style: tema.textTheme.titleSmall),
+                Text(tr('Daftar rencana'), style: tema.textTheme.titleSmall),
                 const SizedBox(height: 8),
                 if (daftar.isEmpty)
                   const Card(

@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/skor_disiplin.dart';
 import '../../core/providers/app_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 class SkorDisiplinScreen extends ConsumerStatefulWidget {
   const SkorDisiplinScreen({super.key, this.acuan});
@@ -108,7 +109,7 @@ class _SkorDisiplinScreenState extends ConsumerState<SkorDisiplinScreen> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                    child: Text('Capaian',
+                    child: Text(tr('Capaian'),
                         style: Theme.of(context).textTheme.titleMedium),
                   ),
                   for (final c in h.capaian)

@@ -19,6 +19,7 @@ import '../../../data/model/enums.dart';
 import '../../../data/repository/kategori_transaksi_repository.dart';
 import '../../../data/repository/langganan_repository.dart';
 import '../../../core/theme/app_tema.dart';
+import '../../../core/utils/bahasa.dart';
 
 /// Label siklus langganan untuk tampilan (daftar & form memakai ini).
 String labelSiklusLangganan(Frekuensi f) => switch (f) {
@@ -110,9 +111,9 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                     TextFormField(
                       key: const Key('form_nama'),
                       controller: _nama,
-                      decoration: const InputDecoration(
-                        labelText: 'Nama langganan *',
-                        hintText: 'Contoh: Netflix',
+                      decoration: InputDecoration(
+                        labelText: tr('Nama langganan *'),
+                        hintText: tr('Contoh: Netflix'),
                       ),
                       textInputAction: TextInputAction.next,
                       validator: (v) => (v == null || v.trim().isEmpty)
@@ -124,9 +125,9 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                       key: const Key('form_nominal'),
                       controller: _nominal,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'Nominal per siklus (Rp) *',
-                        hintText: '186000 atau 186rb',
+                      decoration: InputDecoration(
+                        labelText: tr('Nominal per siklus (Rp) *'),
+                        hintText: tr('186000 atau 186rb'),
                       ),
                       validator: (v) {
                         final n = parseRupiah(v);
@@ -220,11 +221,11 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
     final kategori = ref.watch(kategoriTransaksiLanggananProvider);
     return kategori.when(
       loading: () => const SizedBox.shrink(),
-      error: (_, _) => const Text('Daftar kategori tidak bisa dimuat.'),
+      error: (_, _) => Text(tr('Daftar kategori tidak bisa dimuat.')),
       data: (daftar) => DropdownButtonFormField<int?>(style: AppTema.gayaIsiIsian, 
         key: const Key('form_kategori'),
         initialValue: _kategoriId,
-        decoration: const InputDecoration(labelText: 'Kategori (opsional)'),
+        decoration: InputDecoration(labelText: tr('Kategori (opsional)')),
         items: [
           const DropdownMenuItem(value: null, child: Text('Tanpa kategori')),
           ...daftar.map(

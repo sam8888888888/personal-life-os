@@ -12,6 +12,7 @@ import '../../core/laporan/statistik_pembayaran.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/utils/bahasa.dart';
 
 class StatistikPembayaranScreen extends ConsumerStatefulWidget {
   const StatistikPembayaranScreen({super.key, this.acuan});
@@ -229,7 +230,7 @@ class _StatistikPembayaranScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Menurut tagihan',
+            Text(tr('Menurut tagihan'),
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             for (final t in _perTagihan)

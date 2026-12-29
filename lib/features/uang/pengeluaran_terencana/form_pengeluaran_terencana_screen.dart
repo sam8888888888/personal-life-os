@@ -15,6 +15,7 @@ import '../../../data/database/database.dart';
 import '../../../data/repository/pengeluaran_terencana_repository.dart';
 import '../kewajiban/provider_uang_lanjutan.dart';
 import '../../../core/theme/app_tema.dart';
+import '../../../core/utils/bahasa.dart';
 
 /// Nilai penanda untuk "tanpa kategori" pada daftar pilihan kategori.
 const int kategoriKosong = 0;
@@ -136,9 +137,9 @@ class FormPengeluaranTerencanaScreenState
             TextFormField(
               key: const Key('nama_pengeluaran'),
               controller: nama,
-              decoration: const InputDecoration(
-                labelText: 'Nama pengeluaran *',
-                hintText: 'Contoh: Servis motor',
+              decoration: InputDecoration(
+                labelText: tr('Nama pengeluaran *'),
+                hintText: tr('Contoh: Servis motor'),
               ),
               validator: (v) =>
                   (v == null || v.trim().isEmpty) ? 'Nama perlu diisi' : null,
@@ -148,9 +149,9 @@ class FormPengeluaranTerencanaScreenState
               key: const Key('jumlah_pengeluaran'),
               controller: jumlah,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Jumlah yang disiapkan (Rp) *',
-                hintText: '1500000 atau 1,5jt',
+              decoration: InputDecoration(
+                labelText: tr('Jumlah yang disiapkan (Rp) *'),
+                hintText: tr('1500000 atau 1,5jt'),
               ),
               validator: (v) {
                 final n = parseRupiah(v);
@@ -187,7 +188,7 @@ class FormPengeluaranTerencanaScreenState
               key: const Key('aktif_pengeluaran'),
               value: aktif,
               onChanged: (v) => setState(() => aktif = v),
-              title: const Text('Ikut dihitung'),
+              title: Text(tr('Ikut dihitung')),
               subtitle: const Text('Matikan bila rencana ini belum ingin '
                   'dihitung dalam total persiapan.'),
             ),

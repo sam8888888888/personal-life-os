@@ -37,6 +37,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/model/enums.dart';
 import '../../data/repository/laporan_bulanan_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Cara layar memperoleh folder penyimpanan laporan.
 ///
@@ -271,7 +272,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
     final r = ringkasan;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Laporan Bulanan')),
+      appBar: AppBar(title: Text(tr('Laporan Bulanan'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: [
@@ -283,7 +284,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                 title: Text(galat!),
-                subtitle: const Text('Belum ada yang bisa ditampilkan sekarang.'),
+                subtitle: Text(tr('Belum ada yang bisa ditampilkan sekarang.')),
               ),
             ),
           if (r == null && memuat)
@@ -401,11 +402,11 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
         ),
       );
 
-  Widget _kartuKosong() => const Card(
+  Widget _kartuKosong() => Card(
         key: Key('laporan_kosong'),
         child: ListTile(
           leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
-          title: Text('Belum ada catatan transaksi pada bulan ini.'),
+          title: Text(tr('Belum ada catatan transaksi pada bulan ini.')),
           subtitle: Text(
             'Tombol unduh tetap bisa dipakai. Berkas yang dibuat akan berisi '
             'ringkasan dengan angka nol dan keterangan bahwa belum ada catatan.',
@@ -453,7 +454,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Lima pengeluaran terbesar',
+              Text(tr('Lima pengeluaran terbesar'),
                   style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 6),
               for (final t in r.limaPengeluaranTerbesar)
@@ -493,7 +494,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             Text('Rincian per kategori',
                 style: Theme.of(context).textTheme.titleMedium),
             if (r.rincianKategori.isEmpty)
-              const Text('Belum ada catatan kategori pada bulan ini.'),
+              Text(tr('Belum ada catatan kategori pada bulan ini.')),
             // Tiap jenis diberi induk sendiri supaya nama kategori yang sama
             // pada pemasukan dan pengeluaran tidak bertabrakan kuncinya.
             if (pengeluaran.isNotEmpty)
@@ -565,7 +566,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
               key: const Key('bagikan_pdf'),
               onPressed: () => bagikanPdf(),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.shareNetwork),
-              label: const Text('Bagikan PDF'),
+              label: Text(tr('Bagikan PDF')),
             ),
           ),
           const SizedBox(width: 8),
@@ -574,7 +575,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
               key: const Key('bagikan_csv'),
               onPressed: () => bagikanCsv(),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
-              label: const Text('Bagikan CSV'),
+              label: Text(tr('Bagikan CSV')),
             ),
           ),
         ],

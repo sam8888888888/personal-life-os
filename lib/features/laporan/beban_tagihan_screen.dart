@@ -24,6 +24,7 @@ import '../../core/providers/app_providers.dart' hide kunciBulan;
 import '../../core/utils/mata_uang.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Satu batang grafik: label sumbu, nominal terformat, nilai (sen), dan tanda
 /// sedang dilihat. Bentuk murni supaya bisa diuji tanpa merender widget.
@@ -90,7 +91,7 @@ class GrafikBebanTagihan extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('Grafik beban per bulan', style: tema.textTheme.titleSmall),
+          Text(tr('Grafik beban per bulan'), style: tema.textTheme.titleSmall),
           const SizedBox(height: 4),
           Text(
             beban.adaData
@@ -294,7 +295,7 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Beban tagihan')),
+      appBar: AppBar(title: Text(tr('Beban tagihan'))),
       body: isi,
     );
   }
@@ -392,9 +393,9 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
                 for (final bagian in bulan.perKategori)
                   _barisKategori(tema, bagian),
               const SizedBox(height: 10),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
-                child: Text('Bagian persen dihitung dari total beban bulan ini.'),
+                child: Text(tr('Bagian persen dihitung dari total beban bulan ini.')),
               ),
             ],
           ),
@@ -408,7 +409,7 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
-                child: Text('Beban tiap bulan',
+                child: Text(tr('Beban tiap bulan'),
                     style: tema.textTheme.titleSmall),
               ),
               for (final b in beban.bulan) _barisTabel(tema, b, dipilih),

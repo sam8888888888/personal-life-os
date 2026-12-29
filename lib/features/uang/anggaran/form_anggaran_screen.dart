@@ -21,6 +21,7 @@ import '../../../data/model/enums.dart';
 import '../../../data/repository/anggaran_repository.dart';
 import '../../../data/repository/kategori_transaksi_repository.dart';
 import '../../../core/theme/app_tema.dart';
+import '../../../core/utils/bahasa.dart';
 
 class FormAnggaranScreen extends ConsumerStatefulWidget {
   const FormAnggaranScreen({super.key, required this.periode, this.kategoriId});
@@ -121,7 +122,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Anggaran tersimpan.')));
+          .showSnackBar(SnackBar(content: Text(tr('Anggaran tersimpan.'))));
       Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
@@ -136,7 +137,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Hapus anggaran ini?'),
+        title: Text(tr('Hapus anggaran ini?')),
         content: Text(
             'Baris anggaran ${_namaKategori(_kategoriId ?? 0)} pada bulan '
             '${widget.periode} akan dihapus. Transaksi yang sudah tercatat '
@@ -222,9 +223,9 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                       key: const Key('batas_anggaran'),
                       controller: _batas,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'Batas anggaran (Rp) *',
-                        hintText: '1500000 atau 1,5jt',
+                      decoration: InputDecoration(
+                        labelText: tr('Batas anggaran (Rp) *'),
+                        hintText: tr('1500000 atau 1,5jt'),
                       ),
                       validator: (v) {
                         final n = parseRupiah(v);
@@ -252,7 +253,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                         key: const Key('hapus_anggaran'),
                         onPressed: _hapus,
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                        label: const Text('Hapus anggaran ini'),
+                        label: Text(tr('Hapus anggaran ini')),
                       ),
                     ],
                   ],

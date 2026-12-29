@@ -18,6 +18,7 @@ import '../../../core/utils/tanggal_utils.dart';
 import '../../../core/utils/uang_utils.dart';
 import '../../../core/utils/waktu.dart';
 import 'provider_uang_lanjutan.dart';
+import '../../../core/utils/bahasa.dart';
 
 class FormPembayaranKewajibanScreen extends ConsumerStatefulWidget {
   const FormPembayaranKewajibanScreen({
@@ -104,7 +105,7 @@ class FormPembayaranKewajibanScreenState
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Catat pembayaran')),
+      appBar: AppBar(title: Text(tr('Catat pembayaran'))),
       body: Form(
         key: kunciForm,
         child: ListView(
@@ -132,8 +133,8 @@ class FormPembayaranKewajibanScreenState
               key: const Key('jumlah_pembayaran'),
               controller: jumlah,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Jumlah pembayaran (Rp) *',
+              decoration: InputDecoration(
+                labelText: tr('Jumlah pembayaran (Rp) *'),
                 helperText: 'Uang yang benar-benar keluar.',
               ),
               validator: (v) {
@@ -147,8 +148,8 @@ class FormPembayaranKewajibanScreenState
               key: const Key('pokok_pembayaran'),
               controller: pokok,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Bagian pokok (Rp)',
+              decoration: InputDecoration(
+                labelText: tr('Bagian pokok (Rp)'),
                 helperText: 'Kosongkan bila seluruh pembayaran adalah pokok. '
                     'Bagian bunga = jumlah - pokok.',
               ),

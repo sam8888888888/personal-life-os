@@ -13,6 +13,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class DendaTerhindarkanScreen extends ConsumerStatefulWidget {
   const DendaTerhindarkanScreen({super.key, this.acuan});
@@ -101,8 +102,8 @@ class _DendaTerhindarkanScreenState
                 key: const Key('denda_persen'),
                 controller: kendaliPersen,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Denda persen per bulan (%)',
+                decoration: InputDecoration(
+                  labelText: tr('Denda persen per bulan (%)'),
                   hintText: 'contoh: 2',
                 ),
               ),
@@ -111,8 +112,8 @@ class _DendaTerhindarkanScreenState
                 key: const Key('denda_nominal'),
                 controller: kendaliNominal,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Denda nominal tetap (Rp)',
+                decoration: InputDecoration(
+                  labelText: tr('Denda nominal tetap (Rp)'),
                   hintText: 'contoh: 25000',
                 ),
               ),
@@ -172,7 +173,7 @@ class _DendaTerhindarkanScreenState
     }
     final h = _hasil!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Denda terhindarkan')),
+      appBar: AppBar(title: Text(tr('Denda terhindarkan'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
@@ -226,7 +227,7 @@ class _DendaTerhindarkanScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Atur denda per tagihan',
+                  Text(tr('Atur denda per tagihan'),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 4),
                   const Text(
@@ -236,7 +237,7 @@ class _DendaTerhindarkanScreenState
                   ),
                   const SizedBox(height: 8),
                   if (_namaTagihan.isEmpty)
-                    const Text('Belum ada tagihan.')
+                    Text(tr('Belum ada tagihan.'))
                   else
                     for (final n in _namaTagihan)
                       ListTile(

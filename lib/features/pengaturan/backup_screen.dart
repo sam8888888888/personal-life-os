@@ -30,6 +30,7 @@ import '../../core/utils/waktu.dart';
 import '../ibadah/pengaturan_ibadah.dart';
 import 'cadangan_otomatis_layanan.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class BackupScreen extends ConsumerStatefulWidget {
   const BackupScreen({
@@ -295,7 +296,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final hasil = await showDialog<String>(
       context: context,
       builder: (BuildContext c) => AlertDialog(
-        title: const Text('Berkas cadangan terenkripsi'),
+        title: Text(tr('Berkas cadangan terenkripsi')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,8 +308,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               controller: pengendali,
               obscureText: true,
               autofocus: true,
-              decoration: const InputDecoration(
-                labelText: 'Frasa sandi',
+              decoration: InputDecoration(
+                labelText: tr('Frasa sandi'),
                 border: OutlineInputBorder(),
               ),
             ),
@@ -323,7 +324,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           FilledButton(
             key: const Key('pakai_sandi'),
             onPressed: () => Navigator.of(c).pop(pengendali.text.trim()),
-            child: const Text('Buka berkas'),
+            child: Text(tr('Buka berkas')),
           ),
         ],
       ),
@@ -417,7 +418,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Cadangan & Pemulihan')),
+      appBar: AppBar(title: Text(tr('Cadangan & Pemulihan'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -447,7 +448,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final tema = Theme.of(context);
     final HasilEkspor? hasil = _hasilEkspor;
     return [
-      Text('Cadangan data', style: tema.textTheme.titleMedium),
+      Text(tr('Cadangan data'), style: tema.textTheme.titleMedium),
       const SizedBox(height: 6),
       const Text('Cadangan berisi seluruh data aplikasi dalam satu berkas '
           'di folder dokumen: tagihan, riwayat pembayaran, transaksi, '
@@ -459,8 +460,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         controller: _sandi,
         obscureText: true,
         enabled: !_sibuk,
-        decoration: const InputDecoration(
-          labelText: 'Frasa sandi cadangan (opsional)',
+        decoration: InputDecoration(
+          labelText: tr('Frasa sandi cadangan (opsional)'),
           helperText: 'Paling sedikit 8 karakter. Isi bila berkas akan '
               'dibuka di HP lain.',
           border: OutlineInputBorder(),
@@ -512,7 +513,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         key: const Key('ekspor_sekarang'),
         onPressed: _sibuk ? null : _eksporSekarang,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.downloadSimple),
-        label: const Text('Buat cadangan sekarang'),
+        label: Text(tr('Buat cadangan sekarang')),
       ),
       if (hasil != null) ...[
         const SizedBox(height: 12),
@@ -523,7 +524,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Berkas cadangan tersimpan',
+                Text(tr('Berkas cadangan tersimpan'),
                     key: const Key('hasil_ekspor'),
                     style: tema.textTheme.titleSmall),
                 const SizedBox(height: 4),
@@ -563,7 +564,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     );
     final HasilPeriksaKeutuhan? periksa = _autoPeriksa;
     return [
-      Text('Cadangan otomatis', style: tema.textTheme.titleMedium),
+      Text(tr('Cadangan otomatis'), style: tema.textTheme.titleMedium),
       const SizedBox(height: 6),
       const Text(
           'Bila dinyalakan, Android menjadwalkan pemeriksaan melalui WorkManager '
@@ -579,12 +580,12 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         contentPadding: EdgeInsets.zero,
         value: _autoAktif,
         onChanged: _sibuk ? null : (bool? v) => _ubahAutoAktif(v ?? false),
-        title: const Text('Buat cadangan otomatis'),
+        title: Text(tr('Buat cadangan otomatis')),
         subtitle: Text(_autoAktif ? 'Menyala' : 'Mati'),
       ),
       Row(
         children: [
-          const Text('Jeda'),
+          Text(tr('Jeda')),
           const SizedBox(width: 12),
           Expanded(
             child: DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
@@ -636,7 +637,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             key: const Key('jalankan_cadangan_otomatis'),
             onPressed: _sibuk ? null : _jalankanOtomatis,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
-            label: const Text('Jalankan sekarang'),
+            label: Text(tr('Jalankan sekarang')),
           ),
           OutlinedButton.icon(
             key: const Key('periksa_keutuhan_cadangan'),
@@ -655,7 +656,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Hasil pemeriksaan keutuhan',
+                Text(tr('Hasil pemeriksaan keutuhan'),
                     style: tema.textTheme.labelLarge),
                 const SizedBox(height: 4),
                 Text(
@@ -739,7 +740,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Isi berkas ini', style: tema.textTheme.titleSmall),
+            Text(tr('Isi berkas ini'), style: tema.textTheme.titleSmall),
             const SizedBox(height: 4),
             Text('Nama berkas: ${lihat.namaBerkas}'),
             Text('Dibuat: ${lihat.dibuatPada == null ? 'tidak dicatat di berkas' : '${fmtTanggalAman(lihat.dibuatPada!)} pukul ${fmtJam(lihat.dibuatPada!)}'}'),
@@ -775,7 +776,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 OutlinedButton(
                   key: const Key('tutup_pratinjau'),
                   onPressed: _sibuk ? null : _tutupPratinjau,
-                  child: const Text('Belum sekarang'),
+                  child: Text(tr('Belum sekarang')),
                 ),
               ],
             ),
@@ -811,7 +812,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                   )),
             ] else ...[
               const SizedBox(height: 4),
-              const Text('Data di perangkat Anda tidak diubah.'),
+              Text(tr('Data di perangkat Anda tidak diubah.')),
             ],
             if (hasil.kolomDiabaikan.isNotEmpty)
               _catatan('Kolom yang diabaikan (tidak dikenal aplikasi ini): '

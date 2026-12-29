@@ -11,6 +11,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/widget_utama/aksi_widget.dart';
 import '../../core/utils/waktu.dart';
 import '../../core/widget_utama/widget_hari_ini.dart';
+import '../../core/utils/bahasa.dart';
 
 class IkonLayarUtamaScreen extends ConsumerStatefulWidget {
   const IkonLayarUtamaScreen({super.key});
@@ -94,7 +95,7 @@ class _IkonLayarUtamaScreenState
     final lencana = ref.watch(lencanaAktifProvider).value ?? true;
     final widgetNyala = ref.watch(widgetAktifProvider).value ?? true;
     return Scaffold(
-      appBar: AppBar(title: const Text('Ikon & widget')),
+      appBar: AppBar(title: Text(tr('Ikon & widget'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -102,7 +103,7 @@ class _IkonLayarUtamaScreenState
             key: const Key('saklar_lencana'),
             value: lencana,
             onChanged: _simpanLencana,
-            title: const Text('Lencana angka di ikon aplikasi'),
+            title: Text(tr('Lencana angka di ikon aplikasi')),
             subtitle: const Text('Menampilkan jumlah tagihan yang jatuh tempo '
                 'hari ini atau sudah lewat.'),
           ),
@@ -138,7 +139,7 @@ class _IkonLayarUtamaScreenState
                       style: const TextStyle(fontSize: 13)),
                   const Divider(height: 18),
                   if ((_ringkas?.baris.isEmpty ?? true))
-                    const Text('Belum ada tagihan pada 7 hari ke depan.')
+                    Text(tr('Belum ada tagihan pada 7 hari ke depan.'))
                   else
                     for (var i = 0; i < _ringkas!.baris.length; i++)
                       Padding(
@@ -178,7 +179,7 @@ class _IkonLayarUtamaScreenState
                           if (mounted) setState(() => _pesan = hasil.pesan);
                         },
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                        label: const Text('Catat pengeluaran'),
+                        label: Text(tr('Catat pengeluaran')),
                       ),
                     ],
                   ),
@@ -200,10 +201,10 @@ class _IkonLayarUtamaScreenState
               }
             },
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
-            label: const Text('Kirim ulang isi widget'),
+            label: Text(tr('Kirim ulang isi widget')),
           ),
           const Divider(height: 32),
-          const Text('Cara memasang widget di layar utama',
+          Text(tr('Cara memasang widget di layar utama'),
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           const Text('1. Tekan lama area kosong di layar utama HP.\n'

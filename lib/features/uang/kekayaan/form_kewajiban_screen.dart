@@ -15,6 +15,7 @@ import '../../../data/database/database.dart';
 import '../../../data/model/enums.dart';
 import '../../../data/repository/aset_repository.dart';
 import '../../../core/theme/app_tema.dart';
+import '../../../core/utils/bahasa.dart';
 
 class FormKewajibanScreen extends ConsumerStatefulWidget {
   const FormKewajibanScreen({super.key, this.kewajiban, this.jamSekarang});
@@ -89,9 +90,9 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
               TextFormField(
                 key: const Key('nama_kewajiban'),
                 controller: _nama,
-                decoration: const InputDecoration(
-                  labelText: 'Nama kewajiban *',
-                  hintText: 'Contoh: KPR rumah',
+                decoration: InputDecoration(
+                  labelText: tr('Nama kewajiban *'),
+                  hintText: tr('Contoh: KPR rumah'),
                 ),
                 validator: (v) => (v == null || v.trim().isEmpty)
                     ? 'Nama kewajiban perlu diisi'
@@ -100,7 +101,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
               const SizedBox(height: 12),
               DropdownButtonFormField<JenisKewajiban>(style: AppTema.gayaIsiIsian, 
                 initialValue: _jenis,
-                decoration: const InputDecoration(labelText: 'Jenis kewajiban'),
+                decoration: InputDecoration(labelText: tr('Jenis kewajiban')),
                 items: JenisKewajiban.values
                     .map((j) => DropdownMenuItem(value: j, child: Text(j.label)))
                     .toList(),
@@ -112,9 +113,9 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                 key: const Key('sisa_kewajiban'),
                 controller: _sisa,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Sisa pokok saat ini (Rp) *',
-                  hintText: '200000000 atau 200jt',
+                  hintText: tr('200000000 atau 200jt'),
                   helperText: 'Dipakai bila belum ada catatan nilai bulanan.',
                 ),
                 validator: (v) {
@@ -143,8 +144,8 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                 key: const Key('minimum_kewajiban'),
                 controller: _minimum,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Minimum bayar per bulan (Rp)',
+                decoration: InputDecoration(
+                  labelText: tr('Minimum bayar per bulan (Rp)'),
                   helperText: 'Kosong = tidak diubah saat menyimpan perubahan.',
                 ),
                 validator: (v) {
@@ -192,7 +193,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                   key: const Key('hapus_kewajiban_form'),
                   onPressed: _hapus,
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                  label: const Text('Hapus kewajiban ini'),
+                  label: Text(tr('Hapus kewajiban ini')),
                 ),
               ],
             ],
@@ -267,7 +268,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Hapus kewajiban ini?'),
+        title: Text(tr('Hapus kewajiban ini?')),
         content: const Text('Kewajiban dan riwayat nilai bulanannya akan '
             'dihapus. Untuk sekadar menyembunyikannya, pilih "Arsipkan" pada '
             'daftar kewajiban.'),

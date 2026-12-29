@@ -18,6 +18,7 @@ import '../../../data/database/database.dart';
 import '../../../data/model/enums.dart';
 import '../../../data/repository/kategori_transaksi_repository.dart';
 import 'warna_ikon_kategori.dart';
+import '../../../core/utils/bahasa.dart';
 
 /// Semua kategori, termasuk yang disembunyikan — layar ini harus bisa
 /// menampilkan kembali kategori yang sudah diarsipkan.
@@ -108,7 +109,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
           ringkas: 'Kategori "${hasil.nama}" diubah.');
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Kategori diperbarui.')));
+          .showSnackBar(SnackBar(content: Text(tr('Kategori diperbarui.'))));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -185,7 +186,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
         .toList(growable: false);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kelola Kategori')),
+      appBar: AppBar(title: Text(tr('Kelola Kategori'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_kategori'),
         onPressed: _tambah,
@@ -220,7 +221,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
               child: FilterChip(
                 key: const Key('tampilkan_arsip'),
                 label: const Text('Tampilkan arsip'),
-                tooltip: 'Ikut menampilkan kategori yang disembunyikan',
+                tooltip: tr('Ikut menampilkan kategori yang disembunyikan'),
                 selected: _tampilkanArsip,
                 onSelected: (pilih) =>
                     setState(() => _tampilkanArsip = pilih),
@@ -249,8 +250,8 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
                 : !async.hasValue
                     ? const Center(child: CircularProgressIndicator())
                     : daftar.isEmpty
-                        ? const Center(
-                            child: Text('Belum ada kategori untuk jenis ini.'))
+                        ? Center(
+                            child: Text(tr('Belum ada kategori untuk jenis ini.')))
                         : ListView.builder(
                             padding: const EdgeInsets.fromLTRB(0, 8, 0, 96),
                             itemCount: daftar.length,
@@ -377,16 +378,16 @@ class _DialogKategoriState extends State<_DialogKategori> {
                 key: const Key('nama_kategori'),
                 controller: _nama,
                 autofocus: true,
-                decoration: const InputDecoration(
-                  labelText: 'Nama kategori *',
-                  hintText: 'Contoh: Hobi Laut',
+                decoration: InputDecoration(
+                  labelText: tr('Nama kategori *'),
+                  hintText: tr('Contoh: Hobi Laut'),
                 ),
                 validator: (v) => (v == null || v.trim().isEmpty)
                     ? 'Nama kategori wajib diisi'
                     : null,
               ),
               const SizedBox(height: 12),
-              const Text('Ikon',
+              Text(tr('Ikon'),
                   style: TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               SizedBox(

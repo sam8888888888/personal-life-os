@@ -11,6 +11,7 @@ import '../../core/laporan/kenaikan_tagihan.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/utils/bahasa.dart';
 
 class KenaikanTagihanScreen extends ConsumerStatefulWidget {
   const KenaikanTagihanScreen({super.key, this.ambangPersen = 10});
@@ -59,7 +60,7 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Kenaikan tagihan')),
+      appBar: AppBar(title: Text(tr('Kenaikan tagihan'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [

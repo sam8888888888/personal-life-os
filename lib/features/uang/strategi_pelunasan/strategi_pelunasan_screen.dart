@@ -22,6 +22,7 @@ import '../../../core/utils/waktu.dart';
 import '../../../data/repository/pembayaran_kewajiban_repository.dart';
 import '../kewajiban/provider_uang_lanjutan.dart';
 import '../../../core/theme/app_tema.dart';
+import '../../../core/utils/bahasa.dart';
 
 class StrategiPelunasanScreen extends ConsumerStatefulWidget {
   const StrategiPelunasanScreen({super.key, this.jamSekarang});
@@ -140,7 +141,7 @@ class StrategiPelunasanScreenState
                     child: ListTile(
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text(galat!),
-                      subtitle: const Text('Kewajiban belum bisa dibaca.'),
+                      subtitle: Text(tr('Kewajiban belum bisa dibaca.')),
                     ),
                   ),
                 Card(
@@ -167,7 +168,7 @@ class StrategiPelunasanScreenState
                           key: const Key('metode_pelunasan'),
                           initialValue: metode,
                           isExpanded: true,
-                          decoration: const InputDecoration(labelText: 'Metode'),
+                          decoration: InputDecoration(labelText: tr('Metode')),
                           items: [
                             for (final m in MetodePelunasan.values)
                               DropdownMenuItem(
@@ -183,7 +184,7 @@ class StrategiPelunasanScreenState
                           key: const Key('hitung_simulasi'),
                           onPressed: daftar.isEmpty ? null : hitung,
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calculator),
-                          label: const Text('Hitung simulasi'),
+                          label: Text(tr('Hitung simulasi')),
                         ),
                       ],
                     ),

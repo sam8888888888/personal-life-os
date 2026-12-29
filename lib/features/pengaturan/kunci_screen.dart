@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/kunci/kunci_aplikasi.dart';
 import '../../core/kunci/penjaga_kunci.dart';
 import '../../core/providers/app_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 class KunciScreen extends ConsumerStatefulWidget {
   const KunciScreen({super.key});
@@ -183,7 +184,7 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
               label: const Text('Pasang kunci'),
             ),
           ] else ...[
-            const Text('Ganti PIN atau matikan kunci',
+            Text(tr('Ganti PIN atau matikan kunci'),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             const SizedBox(height: 12),
             TextField(
@@ -229,21 +230,21 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
               key: const Key('ganti_kunci'),
               onPressed: _sibuk ? null : _gantiPin,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.password),
-              label: const Text('Ganti PIN'),
+              label: Text(tr('Ganti PIN')),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               key: const Key('matikan_kunci'),
               onPressed: _sibuk ? null : _matikan,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lockOpen),
-              label: const Text('Matikan kunci'),
+              label: Text(tr('Matikan kunci')),
             ),
             const SizedBox(height: 8),
             TextButton.icon(
               key: const Key('kunci_sekarang'),
               onPressed: _sibuk ? null : _kunciSekarang,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
-              label: const Text('Kapan aplikasi terkunci?'),
+              label: Text(tr('Kapan aplikasi terkunci?')),
             ),
           ],
           const Divider(height: 32),
@@ -261,13 +262,13 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
                     : 'Aplikasi hanya bisa dibuka dengan PIN aplikasi.');
               }
             },
-            title: const Text('Boleh dibuka dengan kunci HP'),
+            title: Text(tr('Boleh dibuka dengan kunci HP')),
             subtitle: Text(ref.watch(kunciPerangkatTersediaProvider).value ?? false
                 ? 'HP ini punya kunci perangkat.'
                 : 'HP ini belum punya kunci perangkat — pilihan ini tidak bisa dipakai.'),
           ),
           const SizedBox(height: 8),
-          const Text('Kunci lagi setelah ditinggal',
+          Text(tr('Kunci lagi setelah ditinggal'),
               style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Wrap(

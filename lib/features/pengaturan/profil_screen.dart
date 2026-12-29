@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/profil/profil.dart';
 import '../../core/profil/profil_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 class ProfilScreen extends ConsumerStatefulWidget {
   const ProfilScreen({super.key});
@@ -85,7 +86,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
             style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
           ),
           const Divider(height: 32),
-          const Text('Daftar profil',
+          Text(tr('Daftar profil'),
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           for (final p in daftar.daftar)
@@ -116,7 +117,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
                             onPressed:
                                 _sibuk ? null : () => _hapus(p),
                             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                            tooltip: 'Hapus profil',
+                            tooltip: tr('Hapus profil'),
                           ),
                         ],
                       ),
@@ -129,8 +130,8 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
           TextField(
             key: const Key('nama_profil_baru'),
             controller: _nama,
-            decoration: const InputDecoration(
-              labelText: 'Nama profil (mis. Usaha Toko)',
+            decoration: InputDecoration(
+              labelText: tr('Nama profil (mis. Usaha Toko)'),
               border: OutlineInputBorder(),
             ),
           ),

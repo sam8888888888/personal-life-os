@@ -15,6 +15,7 @@ import '../../../data/database/database.dart';
 import '../../../data/model/enums.dart';
 import '../../../data/repository/aset_repository.dart';
 import '../../../core/theme/app_tema.dart';
+import '../../../core/utils/bahasa.dart';
 
 class FormAsetScreen extends ConsumerStatefulWidget {
   const FormAsetScreen({super.key, this.aset, this.jamSekarang});
@@ -84,9 +85,9 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
               TextFormField(
                 key: const Key('nama_aset'),
                 controller: _nama,
-                decoration: const InputDecoration(
-                  labelText: 'Nama aset *',
-                  hintText: 'Contoh: Tabungan BCA',
+                decoration: InputDecoration(
+                  labelText: tr('Nama aset *'),
+                  hintText: tr('Contoh: Tabungan BCA'),
                 ),
                 textInputAction: TextInputAction.next,
                 validator: (v) => (v == null || v.trim().isEmpty)
@@ -96,7 +97,7 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
               const SizedBox(height: 12),
               DropdownButtonFormField<JenisAset>(style: AppTema.gayaIsiIsian, 
                 initialValue: _jenis,
-                decoration: const InputDecoration(labelText: 'Jenis aset'),
+                decoration: InputDecoration(labelText: tr('Jenis aset')),
                 items: JenisAset.values
                     .map((j) => DropdownMenuItem(value: j, child: Text(j.label)))
                     .toList(),
@@ -107,9 +108,9 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
                 key: const Key('nilai_aset'),
                 controller: _nilai,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Nilai aset (Rp) *',
-                  hintText: '5000000 atau 5jt',
+                decoration: InputDecoration(
+                  labelText: tr('Nilai aset (Rp) *'),
+                  hintText: tr('5000000 atau 5jt'),
                   helperText: 'Dipakai bila belum ada catatan nilai bulanan.',
                 ),
                 validator: (v) {
@@ -123,17 +124,17 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
                 key: const Key('likuid_aset'),
                 contentPadding: EdgeInsets.zero,
                 value: _likuid,
-                title: const Text('Dana likuid'),
-                subtitle: const Text('Bisa dipakai cepat (kas, tabungan).'),
+                title: Text(tr('Dana likuid')),
+                subtitle: Text(tr('Bisa dipakai cepat (kas, tabungan).')),
                 onChanged: (v) => setState(() => _likuid = v),
               ),
               const SizedBox(height: 4),
               TextFormField(
                 key: const Key('institusi_aset'),
                 controller: _institusi,
-                decoration: const InputDecoration(
-                  labelText: 'Institusi (opsional)',
-                  hintText: 'Contoh: BCA, Pegadaian',
+                decoration: InputDecoration(
+                  labelText: tr('Institusi (opsional)'),
+                  hintText: tr('Contoh: BCA, Pegadaian'),
                 ),
               ),
               const SizedBox(height: 12),
@@ -156,7 +157,7 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
                   key: const Key('hapus_aset_form'),
                   onPressed: _hapus,
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                  label: const Text('Hapus aset ini'),
+                  label: Text(tr('Hapus aset ini')),
                 ),
               ],
             ],
@@ -218,7 +219,7 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Hapus aset ini?'),
+        title: Text(tr('Hapus aset ini?')),
         content: const Text('Aset dan seluruh riwayat nilai bulanannya akan '
             'dihapus. Untuk sekadar menyembunyikannya, pilih "Arsipkan" pada '
             'daftar aset.'),

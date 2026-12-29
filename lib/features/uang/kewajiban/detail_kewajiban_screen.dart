@@ -23,6 +23,7 @@ import '../../../data/repository/pembayaran_kewajiban_repository.dart';
 import '../kekayaan/form_kewajiban_screen.dart';
 import 'form_pembayaran_kewajiban_screen.dart';
 import 'provider_uang_lanjutan.dart';
+import '../../../core/utils/bahasa.dart';
 
 class DetailKewajibanScreen extends ConsumerStatefulWidget {
   const DetailKewajibanScreen({
@@ -127,7 +128,7 @@ class DetailKewajibanScreenState
       context: context,
       builder: (c) => AlertDialog(
         key: const Key('dialog_hapus_pembayaran'),
-        title: const Text('Hapus pembayaran ini?'),
+        title: Text(tr('Hapus pembayaran ini?')),
         content: Text(
             'Catatan pembayaran ${fmtRpDariSen(p.jumlahSen)} pada '
             '${fmtTanggalAman(p.tanggal)} akan dihapus, sehingga sisa utang '
@@ -181,7 +182,7 @@ class DetailKewajibanScreenState
     await repo.hapusKewajiban(widget.kewajibanId);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Kewajiban dihapus.')));
+        SnackBar(content: Text(tr('Kewajiban dihapus.'))));
     Navigator.of(context).pop(true);
   }
 
@@ -218,7 +219,7 @@ class DetailKewajibanScreenState
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text(galat ?? 'Belum ada data'),
                       subtitle:
-                          const Text('Kewajiban itu belum bisa dibaca.'),
+                          Text(tr('Kewajiban itu belum bisa dibaca.')),
                     ),
                   )
                 else ...[
@@ -228,7 +229,7 @@ class DetailKewajibanScreenState
                     key: const Key('catat_pembayaran'),
                     onPressed: bukaFormPembayaran,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.money),
-                    label: const Text('Catat pembayaran'),
+                    label: Text(tr('Catat pembayaran')),
                   ),
                   const SizedBox(height: 16),
                   Text('Riwayat pembayaran', style: tema.textTheme.titleSmall),
@@ -251,7 +252,7 @@ class DetailKewajibanScreenState
                     key: const Key('hapus_kewajiban'),
                     onPressed: hapusKewajiban,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                    label: const Text('Hapus kewajiban ini'),
+                    label: Text(tr('Hapus kewajiban ini')),
                   ),
                 ],
               ],
@@ -323,7 +324,7 @@ class DetailKewajibanScreenState
         isThreeLine: true,
         trailing: IconButton(
           key: Key('hapus_pembayaran_${p.id}'),
-          tooltip: 'Hapus pembayaran',
+          tooltip: tr('Hapus pembayaran'),
           onPressed: () => hapusPembayaran(p),
           icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, color: tema.colorScheme.error),
         ),

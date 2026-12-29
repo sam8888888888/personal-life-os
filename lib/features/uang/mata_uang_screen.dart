@@ -17,6 +17,7 @@ import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class MataUangScreen extends ConsumerStatefulWidget {
   const MataUangScreen({super.key, this.db, this.sekarang});
@@ -147,7 +148,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Multi-mata uang', style: tema.textTheme.titleMedium),
+                Text(tr('Multi-mata uang'), style: tema.textTheme.titleMedium),
                 const SizedBox(height: 6),
                 const Text(
                     'Setiap tagihan boleh memakai mata uangnya sendiri. Total '
@@ -204,7 +205,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
           ),
         ],
         const SizedBox(height: 12),
-        Text('Mata uang tiap tagihan', style: tema.textTheme.titleMedium),
+        Text(tr('Mata uang tiap tagihan'), style: tema.textTheme.titleMedium),
         const SizedBox(height: 4),
         Text(
           'Nominal tagihan selalu diartikan dalam mata uang yang dipilih di '
@@ -213,10 +214,10 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
         ),
         const SizedBox(height: 8),
         if (_tagihan.isEmpty)
-          const Card(
+          Card(
             child: Padding(
               padding: EdgeInsets.all(16),
-              child: Text('Belum ada tagihan aktif yang belum lunas.'),
+              child: Text(tr('Belum ada tagihan aktif yang belum lunas.')),
             ),
           ),
         for (final t in _tagihan)
@@ -241,7 +242,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
             ),
           ),
         const SizedBox(height: 16),
-        Text('Kurs (diisi sendiri)', style: tema.textTheme.titleMedium),
+        Text(tr('Kurs (diisi sendiri)'), style: tema.textTheme.titleMedium),
         const SizedBox(height: 4),
         const Text(
           'Aplikasi tidak mengambil kurs dari internet dan tidak mengklaim '
@@ -308,7 +309,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
                         TextButton(
                           key: Key('hapus_kurs_${m.kode}'),
                           onPressed: () => _hapusKurs(m),
-                          child: const Text('Hapus kurs'),
+                          child: Text(tr('Hapus kurs')),
                         ),
                     ],
                   ),

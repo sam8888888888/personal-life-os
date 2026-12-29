@@ -299,7 +299,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
     if (jumlah == 0) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Jumlah setoran belum diisi.')),
+        SnackBar(content: Text(tr('Jumlah setoran belum diisi.'))),
       );
       return;
     }
@@ -349,7 +349,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
             TextField(
               key: const Key('dana_nama'),
               controller: nama,
-              decoration: const InputDecoration(labelText: 'Nama dana'),
+              decoration: InputDecoration(labelText: tr('Nama dana')),
             ),
             const SizedBox(height: 8),
             TextField(

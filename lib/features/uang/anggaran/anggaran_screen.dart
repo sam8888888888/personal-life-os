@@ -28,6 +28,7 @@ import '../../../data/repository/periode.dart';
 import '../../../data/repository/transaksi_repository.dart';
 import 'bilah_anggaran.dart';
 import 'form_anggaran_screen.dart';
+import '../../../core/utils/bahasa.dart';
 
 /// Repositori dipakai layar ini (dibuat dari `databaseProvider` yang sudah ada).
 final anggaranRepoProvider = Provider<AnggaranRepository>(
@@ -238,12 +239,12 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
     final tema = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Anggaran bulanan'),
+        title: Text(tr('Anggaran bulanan')),
         actions: [
           TextButton(
             key: const Key('ke_bulan_ini'),
             onPressed: _keBulanIni,
-            child: const Text('Bulan ini'),
+            child: Text(tr('Bulan ini')),
           ),
         ],
       ),
@@ -263,8 +264,8 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
                 }
                 final data = snap.data!;
                 if (data.baris.isEmpty) {
-                  return const Center(
-                      child: Text('Belum ada kategori pengeluaran.'));
+                  return Center(
+                      child: Text(tr('Belum ada kategori pengeluaran.')));
                 }
                 return ListView.builder(
                   padding: const EdgeInsets.only(top: 4, bottom: 90),
@@ -401,7 +402,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
                     key: const Key('tambah_anggaran'),
                     onPressed: () => _bukaForm(b.kategoriId),
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                    label: const Text('Atur anggaran'),
+                    label: Text(tr('Atur anggaran')),
                   ),
                 ),
             ],
