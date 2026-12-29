@@ -172,7 +172,7 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
       Text(tr('pengaturan.kurs'),
           style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
       const SizedBox(height: 6),
-      Text('Dipakai untuk menampilkan nilai Rupiah dalam Ringgit/USD. Setiap '
+      Text(tr('Dipakai untuk menampilkan nilai Rupiah dalam Ringgit/USD. Setiap ')
           'angka kurs selalu menyebut sumber dan waktu pembaruannya.',
           style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
       const SizedBox(height: 12),

@@ -89,7 +89,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
               title: Text(tr('Bukan diagnosis')),
-              subtitle: Text('Peringatan dihitung dari catatan aplikasi '
+              subtitle: Text(tr('Peringatan dihitung dari catatan aplikasi ')
                   'dibanding kebiasaan sendiri. Bukan hasil pemeriksaan dan '
                   'bukan penilaian.'),
             ),
@@ -114,7 +114,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
                 title: Text(tr('Belum ada yang perlu diperhatikan')),
-                subtitle: Text('Belum ada pola yang melewati ambang. Ini bukan '
+                subtitle: Text(tr('Belum ada pola yang melewati ambang. Ini bukan ')
                     'berarti sehat atau tidak sehat — hanya belum ada polanya.'),
               ),
             ),

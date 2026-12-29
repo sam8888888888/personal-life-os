@@ -303,7 +303,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                               style: tema.textTheme.bodySmall),
                         if (_kurangData.isNotEmpty) ...<Widget>[
                           const SizedBox(height: 8),
-                          const Text('Hasil hitung terakhir:'),
+                          Text(tr('Hasil hitung terakhir:')),
                           for (final String s in _kurangData)
                             Text('• $s', style: tema.textTheme.bodySmall),
                         ],

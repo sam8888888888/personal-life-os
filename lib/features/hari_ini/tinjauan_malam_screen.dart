@@ -277,7 +277,7 @@ class _TinjauanMalamScreenState extends ConsumerState<TinjauanMalamScreen> {
                     value: aktif,
                     onChanged: _ubahSaklar,
                     title: Text(tr('Tampilkan tinjauan malam')),
-                    subtitle: const Text('Muncul di layar Hari Ini setelah '
+                    subtitle: Text(tr('Muncul di layar Hari Ini setelah ')
                         'pukul 17.00. Mematikan tidak menghapus catatan.'),
                   ),
                 ),

@@ -173,18 +173,18 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                       const TeksBelumAdaData()
                     else ...[
                       Text('Jumlah catatan: ${r.jumlahCatatan}'),
-                      Text('Rata-rata suasana hati: '
+                      Text(tr('Rata-rata suasana hati: ')
                           '${r.rataRata!.toStringAsFixed(1)} dari 5'),
                       if (r.energiRataRata != null)
-                        Text('Rata-rata energi: '
+                        Text(tr('Rata-rata energi: ')
                             '${r.energiRataRata!.toStringAsFixed(1)} dari 5'),
                       if (r.stresRataRata != null)
-                        Text('Rata-rata stres: '
+                        Text(tr('Rata-rata stres: ')
                             '${r.stresRataRata!.toStringAsFixed(1)} dari 5'),
                       const SizedBox(height: 4),
                       Text(kalimatArahSuasana(r)),
                       if (r.pemicuTersering.isNotEmpty)
-                        Text('Pemicu yang paling sering ditulis: '
+                        Text(tr('Pemicu yang paling sering ditulis: ')
                             '${r.pemicuTersering.join(', ')}'),
                     ],
                   ],

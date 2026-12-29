@@ -137,10 +137,10 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
         ),
         const SizedBox(height: 8),
         if (_pola.isEmpty)
-          const Card(
+          Card(
             child: Padding(
               padding: EdgeInsets.all(16),
-              child: Text('Belum ada riwayat pembayaran. Pola mulai terbaca '
+              child: Text(tr('Belum ada riwayat pembayaran. Pola mulai terbaca ')
                   'setelah 3 kali pembayaran.'),
             ),
           )

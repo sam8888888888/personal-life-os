@@ -59,11 +59,11 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
-          const Card(
+          Card(
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lightbulb),
               title: Text('Temuan dari catatan Anda'),
-              subtitle: Text('Setiap temuan menyebut tabel & periode datanya. '
+              subtitle: Text(tr('Setiap temuan menyebut tabel & periode datanya. ')
                   'Temuan hanya muncul bila datanya cukup — yang belum cukup '
                   'disebut alasannya di bawah.'),
             ),
@@ -83,7 +83,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlassMinus),
                 title: Text(tr('Belum ada temuan yang menonjol')),
-                subtitle: Text('Catatan Anda belum menunjukkan hal yang perlu '
+                subtitle: Text(tr('Catatan Anda belum menunjukkan hal yang perlu ')
                     'ditonjolkan. Tambah catatan, lalu buka lagi.'),
               ),
             ),

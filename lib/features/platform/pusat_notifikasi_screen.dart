@@ -218,7 +218,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
                     key: Key('pilihan_${p.name}'),
                     leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
                     title: Text(p.label),
-                    subtitle: Text('Pengingat berikutnya '
+                    subtitle: Text(tr('Pengingat berikutnya ')
                         '${fmtTanggalAman(hitungWaktuTunda(p, _sekarang))} '
                         '${fmtJam(hitungWaktuTunda(p, _sekarang))}'),
                     onTap: () => Navigator.of(c).pop(p),
@@ -243,7 +243,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
           if (snap.hasError) {
             return Padding(
               padding: const EdgeInsets.all(16),
-              child: Text('Riwayat tidak bisa dibaca saat ini. '
+              child: Text(tr('Riwayat tidak bisa dibaca saat ini. ')
                   'Penyebab: ${snap.error}'),
             );
           }

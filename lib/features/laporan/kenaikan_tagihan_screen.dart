@@ -87,11 +87,11 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
           ),
           const SizedBox(height: 16),
           if (_temuan.isEmpty)
-            const Card(
+            Card(
               margin: EdgeInsets.zero,
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Catatan: perbandingan butuh minimal 4 kali '
+                child: Text(tr('Catatan: perbandingan butuh minimal 4 kali ')
                     'pembayaran untuk tagihan yang sama.'),
               ),
             )
@@ -122,7 +122,7 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
                       const SizedBox(height: 6),
                       Text('Terakhir ${fmtRpDariSen(t.nominalTerakhirSen)} '
                           '(${fmtTanggalAman(t.tanggalTerakhir)})'),
-                      Text('Rata-rata 3 sebelumnya '
+                      Text(tr('Rata-rata 3 sebelumnya ')
                           '${fmtRpDariSen(t.rataRataSebelumnyaSen)} → naik '
                           '${fmtRpDariSen(t.selisihSen)}'),
                       const SizedBox(height: 4),

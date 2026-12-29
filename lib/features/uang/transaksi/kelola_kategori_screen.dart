@@ -147,7 +147,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text('Hapus kategori "${k.nama}"?'),
-        content: const Text('Kategori hanya bisa dihapus bila belum dipakai '
+        content: Text(tr('Kategori hanya bisa dihapus bila belum dipakai ')
             'transaksi atau anggaran. Bila sudah dipakai, sembunyikan saja.'),
         actions: [
           TextButton(

@@ -248,7 +248,7 @@ class _JurnalPerjalananScreenState
                             if (rekap.tempatTersering != null)
                               Text('Tempat paling sering: ${rekap.tempatTersering}'),
                             if (rekap.rataPenilaian != null)
-                              Text('Rata-rata penilaian: '
+                              Text(tr('Rata-rata penilaian: ')
                                   '${rekap.rataPenilaian!.toStringAsFixed(1)} dari 5'),
                             if (rekap.jumlahFoto > 0)
                               Text('Foto: ${rekap.jumlahFoto}'),

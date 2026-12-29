@@ -146,7 +146,7 @@ class PanelTagihanBerhenti extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Tagihan yang berhenti muncul',
+            Text(tr('Tagihan yang berhenti muncul'),
                 style: tema.textTheme.titleSmall),
             const SizedBox(height: 4),
             Text(
@@ -172,7 +172,7 @@ class PanelTagihanBerhenti extends StatelessWidget {
                         child: TextButton(
                           key: Key('matikan_pengingat_${t.tagihanId}'),
                           onPressed: () => onMatikanPengingat!(t.tagihanId),
-                          child: const Text('Matikan pengingatnya'),
+                          child: Text(tr('Matikan pengingatnya')),
                         ),
                       ),
                   ],

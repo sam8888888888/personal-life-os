@@ -371,7 +371,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                             satuanTeks: _satuanTarget.label,
                           ),
                           const SizedBox(height: 10),
-                          const Text('Total menurut satuan:'),
+                          Text(tr('Total menurut satuan:')),
                           for (final SatuanQuran s in SatuanQuran.values)
                             if ((perSatuan[s] ?? 0) > 0)
                               BarisRingkasan(

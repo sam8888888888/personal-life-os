@@ -267,7 +267,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text('Akun dan SELURUH catatan di server akan dihapus '
+            Text(tr('Akun dan SELURUH catatan di server akan dihapus ')
                 'permanen. Data di HP ini ikut dikosongkan. Tindakan ini '
                 'tidak bisa dibatalkan.'),
             const SizedBox(height: 12),
@@ -320,7 +320,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Keluar dari akun?')),
-        content: const Text('Data di HP ini TIDAK dihapus. Hanya akunnya '
+        content: Text(tr('Data di HP ini TIDAK dihapus. Hanya akunnya ')
             'dilepas dari perangkat ini.'),
         actions: [
           TextButton(onPressed: () => c.pop(false), child: const Text('Batal')),
@@ -365,7 +365,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                           style: TextStyle(
                               fontSize: 16, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
-                      const Text('Masuk pakai akun Anda supaya semua HP '
+                      Text(tr('Masuk pakai akun Anda supaya semua HP ')
                           'memakai data yang sama.'),
                       const SizedBox(height: 12),
                       FilledButton.icon(

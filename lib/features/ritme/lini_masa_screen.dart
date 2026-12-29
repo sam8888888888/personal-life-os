@@ -158,7 +158,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLine),
                 title: Text(tr('Belum ada kejadian pada rentang ini')),
-                subtitle: Text('Catatan dari semua modul akan tersusun di sini '
+                subtitle: Text(tr('Catatan dari semua modul akan tersusun di sini ')
                     'secara otomatis.'),
               ),
             ),

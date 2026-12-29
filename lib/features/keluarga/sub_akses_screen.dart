@@ -232,7 +232,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('Sudah disalin ke papan klip. Kirim berkas ini ke '
+                Text(tr('Sudah disalin ke papan klip. Kirim berkas ini ke ')
                     'perangkat anggota lewat jalur yang Anda percaya.'),
                 const SizedBox(height: 8),
                 SelectableText(isi, style: const TextStyle(fontSize: 12)),

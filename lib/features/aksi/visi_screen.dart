@@ -269,14 +269,14 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: [
           Text(tr('Rantai rencana'), style: tema.textTheme.titleMedium),
-          Text('Visi → Area hidup → Tujuan → Proyek → Tugas. '
+          Text(tr('Visi → Area hidup → Tujuan → Proyek → Tugas. ')
               'Menghapus bagian atas tidak menghapus bagian bawah.'),
           const SizedBox(height: 12),
           if (_visi.isEmpty && _areaTanpaVisi.isEmpty)
-            const Card(
+            Card(
               child: Padding(
                 padding: EdgeInsets.all(12),
-                child: Text('Belum ada visi. Tekan tombol "Visi" untuk mulai — '
+                child: Text(tr('Belum ada visi. Tekan tombol "Visi" untuk mulai — ')
                     'satu kalimat pun cukup.'),
               ),
             ),

@@ -269,7 +269,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Hapus kewajiban ini?')),
-        content: const Text('Kewajiban dan riwayat nilai bulanannya akan '
+        content: Text(tr('Kewajiban dan riwayat nilai bulanannya akan ')
             'dihapus. Untuk sekadar menyembunyikannya, pilih "Arsipkan" pada '
             'daftar kewajiban.'),
         actions: [

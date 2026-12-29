@@ -104,7 +104,7 @@ class _IkonLayarUtamaScreenState
             value: lencana,
             onChanged: _simpanLencana,
             title: Text(tr('Lencana angka di ikon aplikasi')),
-            subtitle: const Text('Menampilkan jumlah tagihan yang jatuh tempo '
+            subtitle: Text(tr('Menampilkan jumlah tagihan yang jatuh tempo ')
                 'hari ini atau sudah lewat.'),
           ),
           SwitchListTile(
@@ -207,7 +207,7 @@ class _IkonLayarUtamaScreenState
           Text(tr('Cara memasang widget di layar utama'),
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          const Text('1. Tekan lama area kosong di layar utama HP.\n'
+          Text(tr('1. Tekan lama area kosong di layar utama HP.\n')
               '2. Pilih "Widget" → cari "SAM Life OS".\n'
               '3. Tarik widget "Tagihan 7 hari" ke layar utama.'),
           const SizedBox(height: 6),

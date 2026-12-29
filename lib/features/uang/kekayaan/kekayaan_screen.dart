@@ -996,7 +996,7 @@ class _DialogAlasanState extends State<_DialogAlasan> {
           Text('Nilai "${widget.nama}" untuk bulan itu disimpan tetap supaya '
               'grafik tren tidak berubah retroaktif.'),
           const SizedBox(height: 8),
-          Text('Bila angkanya salah ketik, tuliskan alasan di bawah. Alasan '
+          Text(tr('Bila angkanya salah ketik, tuliskan alasan di bawah. Alasan ')
               'ikut tersimpan sebagai jejak perubahan.'),
           const SizedBox(height: 12),
           TextField(

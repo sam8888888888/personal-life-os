@@ -93,9 +93,9 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                 const SizedBox(height: 8),
                 jadwal.when(
                   data: (daftar) => daftar.isEmpty
-                      ? const Padding(
+                      ? Padding(
                           padding: EdgeInsets.symmetric(vertical: 12),
-                          child: Text('Belum ada pengingat. Tambahkan tagihan dulu, '
+                          child: Text(tr('Belum ada pengingat. Tambahkan tagihan dulu, ')
                               'lalu buka layar ini lagi.'),
                         )
                       : Column(
@@ -354,7 +354,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                   ),
               ],
               const SizedBox(height: 8),
-              const Text('Jejak terakhir:', style: TextStyle(fontWeight: FontWeight.w600)),
+              Text(tr('Jejak terakhir:'), style: TextStyle(fontWeight: FontWeight.w600)),
               if (_jejak.isEmpty) Text(tr('- belum ada jejak -')),
               for (final j in _jejak)
                 Text('• $j', style: Theme.of(context).textTheme.bodySmall),

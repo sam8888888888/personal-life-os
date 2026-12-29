@@ -162,7 +162,7 @@ class DetailKewajibanScreenState
       builder: (c) => AlertDialog(
         key: const Key('dialog_hapus_kewajiban'),
         title: Text('Hapus kewajiban "${r.kewajiban.nama}"?'),
-        content: const Text('Catatan pembayarannya ikut terhapus. Bila hanya '
+        content: Text(tr('Catatan pembayarannya ikut terhapus. Bila hanya ')
             'ingin menyembunyikannya, pakai "Arsipkan" di layar Kekayaan '
             'bersih.'),
         actions: [
@@ -235,13 +235,13 @@ class DetailKewajibanScreenState
                   Text(tr('Riwayat pembayaran'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   if (pembayaran.isEmpty)
-                    const Card(
+                    Card(
                       key: Key('kosong_riwayat'),
                       child: ListTile(
                         leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                         title: Text('Belum ada data'),
                         subtitle:
-                            Text('Belum ada pembayaran tercatat untuk '
+                            Text(tr('Belum ada pembayaran tercatat untuk ')
                                 'kewajiban ini.'),
                       ),
                     )
@@ -282,13 +282,13 @@ class DetailKewajibanScreenState
               value: r.bagianPokokTerbayar,
             ),
             const SizedBox(height: 8),
-            Text('Bagian pokok terbayar '
+            Text(tr('Bagian pokok terbayar ')
                 '${fmtRpDariSen(r.totalPokokDibayarSen)} dari '
                 '${fmtRpDariSen(r.pokokAcuanSen)}'),
             Text('Bagian bunga terbayar ${fmtRpDariSen(r.totalBungaDibayarSen)}'),
             Text('Jumlah pembayaran tercatat: ${r.jumlahPembayaran}'),
             if (r.terakhirDibayarPada != null)
-              Text('Pembayaran terakhir '
+              Text(tr('Pembayaran terakhir ')
                   '${fmtTanggalAman(r.terakhirDibayarPada!)}'),
             const SizedBox(height: 8),
             Text(

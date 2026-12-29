@@ -83,7 +83,7 @@ class PersonalLifeOsApp extends ConsumerWidget {
     final bahasa = ref.watch(bahasaProvider).value ?? bahasaAktif;
     return MaterialApp.router(
       scaffoldMessengerKey: pesanGlobal,
-      title: 'SAM Life OS',
+      title: tr('SAM Life OS'),
       debugShowCheckedModeBanner: false,
       theme: AppTema.terang(),
       themeMode: ThemeMode.light,

@@ -101,7 +101,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.identificationBadge),
               title: Text(tr('Dipakai untuk kartu darurat')),
-              subtitle: Text('Kartu darurat membuka data ini tanpa internet. '
+              subtitle: Text(tr('Kartu darurat membuka data ini tanpa internet. ')
                   'Rincian sensitif bisa disembunyikan saat perangkat terkunci.'),
             ),
           ),
@@ -141,7 +141,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
             value: _sembunyikan,
             onChanged: (v) => setState(() => _sembunyikan = v),
             title: Text(tr('Sembunyikan rincian saat perangkat terkunci')),
-            subtitle: const Text('Kartu cepat (golongan darah, alergi, kontak) '
+            subtitle: Text(tr('Kartu cepat (golongan darah, alergi, kontak) ')
                 'tetap tampil; kondisi & obat hanya setelah perangkat dibuka.'),
           ),
           _bidang('profil_catatan', _catatan, 'Catatan lain', baris: 3),

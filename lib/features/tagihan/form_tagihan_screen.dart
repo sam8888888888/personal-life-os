@@ -161,7 +161,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-          const Text('Cepat mengisi dari template:',
+          Text(tr('Cepat mengisi dari template:'),
               style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           SizedBox(
@@ -188,7 +188,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           ),
           if (_templatePribadi.isNotEmpty) ...[
             const SizedBox(height: 12),
-            const Text('Template pribadi:', style: TextStyle(fontWeight: FontWeight.w600)),
+            Text(tr('Template pribadi:'), style: TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
             SizedBox(
               height: 42,

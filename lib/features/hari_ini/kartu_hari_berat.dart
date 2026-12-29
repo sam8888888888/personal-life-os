@@ -55,7 +55,7 @@ class KartuHariBerat extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Text('Urutan yang disarankan — yang terlambat dan yang nominalnya '
+            Text(tr('Urutan yang disarankan — yang terlambat dan yang nominalnya ')
                 'besar lebih dulu.'),
             const SizedBox(height: 6),
             for (final b in hasil.urutan)
@@ -107,7 +107,7 @@ class KartuHariBerat extends StatelessWidget {
             else
               Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text('Semua butir hari ini mendesak, jadi tidak '
+                child: Text(tr('Semua butir hari ini mendesak, jadi tidak ')
                     'ditawarkan untuk ditunda.'),
               ),
           ],

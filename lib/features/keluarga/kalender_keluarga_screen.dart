@@ -151,7 +151,7 @@ class _KalenderKeluargaScreenState
           const SizedBox(height: 8),
           // ── keterangan warna per anggota ──────────────────────────────────
           if (_anggota.isNotEmpty) ...[
-            Text('Warna per anggota:',
+            Text(tr('Warna per anggota:'),
                 style: Theme.of(context).textTheme.labelLarge),
             const SizedBox(height: 6),
             Wrap(
@@ -206,7 +206,7 @@ class _KalenderKeluargaScreenState
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarCheck),
                 title: Text(tr('Belum ada agenda bulan ini')),
-                subtitle: Text('Tagihan, tugas, janji, jadwal perawatan, dan '
+                subtitle: Text(tr('Tagihan, tugas, janji, jadwal perawatan, dan ')
                     'ulang tahun anggota akan muncul di sini.'),
               ),
             ),

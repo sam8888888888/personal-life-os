@@ -180,7 +180,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                       Text('Hari ada catatan: ${l.hariAdaCatatan} '
                           'dari ${l.jumlahHari} hari'),
                       const SizedBox(height: 4),
-                      const Text('Angka di bawah ini dihitung dari catatan '
+                      Text(tr('Angka di bawah ini dihitung dari catatan ')
                           'Anda sendiri — bukan hasil pemeriksaan medis.'),
                     ],
                   ),

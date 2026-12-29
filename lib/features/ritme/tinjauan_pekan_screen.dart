@@ -166,7 +166,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
                 child: ListTile(
                   leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
                   title: Text(tr('Belum banyak yang bisa dibandingkan')),
-                  subtitle: Text('Rekap ini membandingkan pekan ini dengan '
+                  subtitle: Text(tr('Rekap ini membandingkan pekan ini dengan ')
                       'pekan lalu dari catatan yang ada. Tambah catatan dulu '
                       'bila ingin angka yang lebih bermakna.'),
                 ),

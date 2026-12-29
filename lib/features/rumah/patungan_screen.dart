@@ -112,7 +112,7 @@ class _PatunganScreenState extends ConsumerState<PatunganScreen> {
                     key: Key('grup_${g.id}'),
                     child: ListTile(
                       title: Text(g.nama),
-                      subtitle: Text('Kode undangan: '
+                      subtitle: Text(tr('Kode undangan: ')
                           '${(g.kodeUndangan ?? '').isEmpty ? '—' : g.kodeUndangan}'),
                       trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                       onTap: () async {
@@ -256,7 +256,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                   ),
                 ]),
                 if (_anggota.isEmpty)
-                  const Text('Belum ada anggota. Tambahkan dulu sebelum '
+                  Text(tr('Belum ada anggota. Tambahkan dulu sebelum ')
                       'mencatat belanja.'),
                 for (final a in _anggota)
                   ListTile(
@@ -363,8 +363,8 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                         if (!context.mounted) return;
                         if (!dibuka) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text('Tidak ada aplikasi yang bisa '
+                            SnackBar(
+                                content: Text(tr('Tidak ada aplikasi yang bisa ')
                                     'membuka tautan WhatsApp — ringkasannya '
                                     'bisa disalin.')),
                           );
@@ -453,9 +453,9 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
               ),
             ),
             const SizedBox(height: 4),
-            const Align(
+            Align(
               alignment: Alignment.centerLeft,
-              child: Text('Bagian dibagi sama rata ke semua anggota '
+              child: Text(tr('Bagian dibagi sama rata ke semua anggota ')
                   '(sisa pembulatan dibebankan berurutan).',
                   style: TextStyle(fontSize: 12)),
             ),

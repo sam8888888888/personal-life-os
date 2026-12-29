@@ -343,7 +343,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
               const SizedBox(height: 8),
               Text(tr('Belum ada transaksi di bulan ini.')),
               const SizedBox(height: 4),
-              Text('Tekan tombol "Transaksi" untuk mencatat pemasukan '
+              Text(tr('Tekan tombol "Transaksi" untuk mencatat pemasukan ')
                   'atau pengeluaran.'),
             ],
           ),

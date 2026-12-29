@@ -30,7 +30,7 @@ Future<Uint8List> bangunPdfKunjungan(
       margin: const pw.EdgeInsets.fromLTRB(36, 36, 36, 40),
       theme: pw.ThemeData.withFont(),
       build: (konteks) => <pw.Widget>[
-        pw.Text('Ringkasan untuk kunjungan dokter',
+        pw.Text(tr('Ringkasan untuk kunjungan dokter'),
             style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 2),
         pw.Text(
@@ -64,7 +64,7 @@ Future<Uint8List> bangunPdfKunjungan(
             style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 4),
         if (r.keluhan.isEmpty)
-          pw.Text('Tidak ada keluhan yang dicatat pada periode ini.',
+          pw.Text(tr('Tidak ada keluhan yang dicatat pada periode ini.'),
               style: const pw.TextStyle(fontSize: 10))
         else
           ...r.keluhan
@@ -75,7 +75,7 @@ Future<Uint8List> bangunPdfKunjungan(
                   )),
         if (catatanPengguna != null && catatanPengguna.trim().isNotEmpty) ...[
           pw.SizedBox(height: 12),
-          pw.Text('Catatan tambahan',
+          pw.Text(tr('Catatan tambahan'),
               style:
                   pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 4),

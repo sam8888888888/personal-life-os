@@ -174,7 +174,7 @@ class LayarKunciBermasalah extends StatelessWidget {
                     key: const Key('kunci_coba_lagi'),
                     onPressed: onCobaLagi,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
-                    label: const Text('Coba lagi'),
+                    label: Text(tr('Coba lagi')),
                   ),
                 ],
               ),
@@ -337,8 +337,8 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                       autofocus: true,
                       enabled: !_sibuk,
                       onSubmitted: (_) => _buka(),
-                      decoration: const InputDecoration(
-                        labelText: 'PIN',
+                      decoration: InputDecoration(
+                        labelText: tr('PIN'),
                         border: OutlineInputBorder(),
                         counterText: '',
                       ),
@@ -348,7 +348,7 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                       key: const Key('buka_kunci'),
                       onPressed: _sibuk ? null : _buka,
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lockOpen),
-                      label: const Text('Buka'),
+                      label: Text(tr('Buka')),
                     ),
                   ] else ...[
                     TextField(
@@ -358,8 +358,8 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                       obscureText: true,
                       maxLength: 12,
                       enabled: !_sibuk,
-                      decoration: const InputDecoration(
-                        labelText: 'PIN baru (paling sedikit 6 angka)',
+                      decoration: InputDecoration(
+                        labelText: tr('PIN baru (paling sedikit 6 angka)'),
                         border: OutlineInputBorder(),
                         counterText: '',
                       ),
@@ -384,7 +384,7 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                       key: const Key('atur_ulang_kunci'),
                       onPressed: _sibuk ? null : _aturUlang,
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.key),
-                      label: const Text('Atur ulang PIN'),
+                      label: Text(tr('Atur ulang PIN')),
                     ),
                     if (_pesanReset != null) ...[
                       const SizedBox(height: 10),
@@ -403,7 +403,7 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                       key: const Key('buka_perangkat'),
                       onPressed: _sibuk ? null : _bukaDenganPerangkat,
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fingerprint),
-                      label: const Text('Buka dengan kunci HP'),
+                      label: Text(tr('Buka dengan kunci HP')),
                     ),
                   ],
                   if (_pesan != null) ...[

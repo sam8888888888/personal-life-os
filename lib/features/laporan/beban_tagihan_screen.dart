@@ -281,10 +281,10 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
 
     final Widget isi;
     if (aTagihan.hasError) {
-      isi = const Center(
+      isi = Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Data tagihan belum bisa dibaca di perangkat ini. '
+          child: Text(tr('Data tagihan belum bisa dibaca di perangkat ini. ')
               'Coba buka lagi sebentar lagi.'),
         ),
       );
@@ -355,7 +355,7 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
                           '${bulan.jumlahSudahDibayar} sudah dibayar'
                       : '${bulan.jumlah} tagihan jatuh tempo bulan ini'),
                 const SizedBox(height: 6),
-                Text('Angka ini menghitung semua tagihan yang jatuh tempo '
+                Text(tr('Angka ini menghitung semua tagihan yang jatuh tempo ')
                     'bulan ini, ${BebanTagihan.catatanTermasukDibayar} — '
                     'beban, bukan sisa utang.'),
               ],

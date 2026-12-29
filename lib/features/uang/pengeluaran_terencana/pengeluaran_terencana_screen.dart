@@ -258,12 +258,12 @@ class PengeluaranTerencanaScreenState
                 Text(tr('Daftar rencana'), style: tema.textTheme.titleSmall),
                 const SizedBox(height: 8),
                 if (daftar.isEmpty)
-                  const Card(
+                  Card(
                     key: Key('kosong_pengeluaran'),
                     child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text('Belum ada data'),
-                      subtitle: Text('Belum ada pengeluaran terencana '
+                      subtitle: Text(tr('Belum ada pengeluaran terencana ')
                           'yang dicatat.'),
                     ),
                   )

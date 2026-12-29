@@ -192,12 +192,12 @@ class StrategiPelunasanScreenState
                 ),
                 const SizedBox(height: 12),
                 if (daftar.isEmpty)
-                  const Card(
+                  Card(
                     key: Key('kosong_kewajiban'),
                     child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text('Belum ada data'),
-                      subtitle: Text('Belum ada kewajiban yang dicatat, jadi '
+                      subtitle: Text(tr('Belum ada kewajiban yang dicatat, jadi ')
                           'belum ada yang bisa disimulasikan.'),
                     ),
                   ),
@@ -207,7 +207,7 @@ class StrategiPelunasanScreenState
                     child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
                       title: Text(tr('Simulasi belum dihitung')),
-                      subtitle: Text('Isi setoran bulanan, lalu tekan '
+                      subtitle: Text(tr('Isi setoran bulanan, lalu tekan ')
                           '"Hitung simulasi".'),
                     ),
                   )
@@ -216,9 +216,9 @@ class StrategiPelunasanScreenState
                 const SizedBox(height: 12),
                 Card(
                   key: const Key('catatan_simulasi'),
-                  child: const Padding(
+                  child: Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Catatan: ini simulasi sederhana dengan angka '
+                    child: Text(tr('Catatan: ini simulasi sederhana dengan angka ')
                         'yang Anda isi sendiri, bukan nasihat keuangan. '
                         'Bunga dianggap tetap sepanjang waktu; biaya, denda, '
                         'pemasukan baru, dan dana darurat belum dihitung. '
