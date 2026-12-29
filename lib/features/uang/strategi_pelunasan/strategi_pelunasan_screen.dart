@@ -129,7 +129,7 @@ class StrategiPelunasanScreenState
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Strategi pelunasan')),
+      appBar: AppBar(title: Text(tr('Strategi pelunasan'))),
       body: memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -150,15 +150,15 @@ class StrategiPelunasanScreenState
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Setoran bulanan untuk utang',
+                        Text(tr('Setoran bulanan untuk utang'),
                             style: tema.textTheme.labelLarge),
                         const SizedBox(height: 8),
                         TextField(
                           key: const Key('setoran_bulanan'),
                           controller: setoran,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Setoran per bulan (Rp)',
+                          decoration: InputDecoration(
+                            labelText: tr('Setoran per bulan (Rp)'),
                             helperText: 'Uang yang disiapkan tiap bulan untuk '
                                 'seluruh kewajiban di daftar ini.',
                           ),
@@ -202,11 +202,11 @@ class StrategiPelunasanScreenState
                     ),
                   ),
                 if (hasil == null)
-                  const Card(
+                  Card(
                     key: Key('belum_dihitung'),
                     child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
-                      title: Text('Simulasi belum dihitung'),
+                      title: Text(tr('Simulasi belum dihitung')),
                       subtitle: Text('Isi setoran bulanan, lalu tekan '
                           '"Hitung simulasi".'),
                     ),
@@ -264,7 +264,7 @@ class StrategiPelunasanScreenState
             Text('Data per ${fmtTanggalAman(sekarang)}',
                 style: tema.textTheme.bodySmall),
             const SizedBox(height: 8),
-            Text('Urutan pelunasan', style: tema.textTheme.labelLarge),
+            Text(tr('Urutan pelunasan'), style: tema.textTheme.labelLarge),
             const SizedBox(height: 4),
             for (var i = 0; i < h.langkah.length; i++)
               Text(

@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/utils/uang_utils.dart';
 import '../../../data/repository/aset_repository.dart';
+import '../../../core/utils/bahasa.dart';
 
 const List<String> _namaBulanSingkat = [
   'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
@@ -72,7 +73,7 @@ class GrafikTrenKekayaan extends StatelessWidget {
     final judul = Row(
       children: [
         Expanded(
-          child: Text('Tren nilai bersih bulanan',
+          child: Text(tr('Tren nilai bersih bulanan'),
               style: tema.textTheme.titleSmall),
         ),
         if (tren.isNotEmpty)

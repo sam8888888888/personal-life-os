@@ -18,6 +18,7 @@ import '../../core/providers/akun_providers.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/theme/editorial.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kunci penanda selesai (disimpan di tabel pengaturan).
 const String kunciSambutanSelesai = 'umum.sambutan_selesai';
@@ -95,7 +96,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                   TextButton(
                     key: const Key('sambutan_lewat'),
                     onPressed: _selesai,
-                    child: const Text('Lewati'),
+                    child: Text(tr('Lewati')),
                   ),
                 ],
               ),
@@ -114,9 +115,9 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                         key: const Key('sambutan_nama'),
                         controller: _nama,
                         textCapitalization: TextCapitalization.words,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           labelText: 'Nama panggilan',
-                          hintText: 'Mis. Budi',
+                          hintText: tr('Mis. Budi'),
                         ),
                       ),
                     ],
@@ -133,7 +134,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                         onPressed: () => context.push('/ibadah/jadwal-sholat'),
                         icon: const PhosphorDuotoneIcon(
                             PhosphorIconsDuotone.mapPin),
-                        label: const Text('Pilih kota sholat'),
+                        label: Text(tr('Pilih kota sholat')),
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -170,7 +171,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                       onPressed: () => _halaman.previousPage(
                           duration: const Duration(milliseconds: 220),
                           curve: Curves.easeOut),
-                      child: const Text('Kembali'),
+                      child: Text(tr('Kembali')),
                     ),
                   const Spacer(),
                   FilledButton(

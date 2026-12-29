@@ -20,6 +20,7 @@ import '../../core/platform/bagikan.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../ritme/ritme_providers.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Batas tunggu pekerjaan berkas (sama pola dengan laporan lain).
 const Duration batasTungguLaporanHidup = Duration(seconds: 20);
@@ -230,7 +231,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
               key: const Key('laporan_simpan'),
               onPressed: simpanArsip,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.archive),
-              label: const Text('Simpan ke arsip'),
+              label: Text(tr('Simpan ke arsip')),
             ),
             const SizedBox(height: 8),
             FilledButton.icon(
@@ -245,7 +246,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
                 ));
               },
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.filePdf),
-              label: const Text('Buat PDF & bagikan'),
+              label: Text(tr('Buat PDF & bagikan')),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
@@ -263,7 +264,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
               key: const Key('laporan_arsip'),
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clockCounterClockwise),
-                title: const Text('Arsip tersimpan'),
+                title: Text(tr('Arsip tersimpan')),
                 subtitle: Text(_arsip.isEmpty
                     ? 'belum ada laporan yang disimpan'
                     : _arsip.join(', ')),
@@ -287,7 +288,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
             Text(judul, style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 4),
             if (isi.isEmpty)
-              const Text('belum ada yang bisa dibandingkan'),
+              Text(tr('belum ada yang bisa dibandingkan')),
             for (final x in isi)
               Text(x, style: TextStyle(color: warna.shade700)),
           ],

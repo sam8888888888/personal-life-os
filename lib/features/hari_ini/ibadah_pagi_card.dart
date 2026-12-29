@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/repository/ibadah_lanjutan_repository.dart';
 import '../ibadah/ibadah_lanjutan_provider.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Satu butir adhkar pagi: nama dan hitungan bawaannya.
 class AdhkarPagi {
@@ -163,7 +164,7 @@ class KartuIbadahPagiState extends ConsumerState<KartuIbadahPagi> {
               children: [
                 const PhosphorDuotoneIcon(PhosphorIconsDuotone.bookOpen, size: 18),
                 const SizedBox(width: 8),
-                Text('Ibadah pagi', style: tema.textTheme.titleSmall),
+                Text(tr('Ibadah pagi'), style: tema.textTheme.titleSmall),
               ],
             ),
             const SizedBox(height: 6),
@@ -171,7 +172,7 @@ class KartuIbadahPagiState extends ConsumerState<KartuIbadahPagi> {
               Text(galat!, key: const ValueKey('ibadah_pagi_galat'),
                   style: tema.textTheme.bodySmall)
             else if (memuat)
-              const Text('Memuat catatan ibadah…')
+              Text(tr('Memuat catatan ibadah…'))
             else ...[
               Text(
                 'Quran hari ini: ${_teksAngka(isi.jumlahQuran)} '
@@ -189,7 +190,7 @@ class KartuIbadahPagiState extends ConsumerState<KartuIbadahPagi> {
                   ),
                 ),
               const SizedBox(height: 10),
-              Text('Adhkar pagi', key: const ValueKey('adhkar_pagi'),
+              Text(tr('Adhkar pagi'), key: const ValueKey('adhkar_pagi'),
                   style: tema.textTheme.labelLarge),
               for (final butir in adhkarPagi)
                 CheckboxListTile(
@@ -208,7 +209,7 @@ class KartuIbadahPagiState extends ConsumerState<KartuIbadahPagi> {
                 child: OutlinedButton(
                   key: const ValueKey('buka_quran'),
                   onPressed: () => context.go('/ibadah/quran'),
-                  child: const Text('Buka catatan Quran'),
+                  child: Text(tr('Buka catatan Quran')),
                 ),
               ),
             ],

@@ -97,7 +97,7 @@ class FormPembayaranKewajibanScreenState
     }
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pembayaran tersimpan.')));
+        SnackBar(content: Text(tr('Pembayaran tersimpan.'))));
     Navigator.of(context).pop(true);
   }
 
@@ -120,7 +120,7 @@ class FormPembayaranKewajibanScreenState
               ),
             ),
             const SizedBox(height: 12),
-            Text('Tanggal pembayaran', style: tema.textTheme.labelLarge),
+            Text(tr('Tanggal pembayaran'), style: tema.textTheme.labelLarge),
             const SizedBox(height: 4),
             OutlinedButton.icon(
               key: const Key('tanggal_pembayaran'),
@@ -181,7 +181,7 @@ class FormPembayaranKewajibanScreenState
               key: const Key('simpan_pembayaran'),
               onPressed: simpan,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-              label: const Text('Simpan pembayaran'),
+              label: Text(tr('Simpan pembayaran')),
             ),
           ],
         ),

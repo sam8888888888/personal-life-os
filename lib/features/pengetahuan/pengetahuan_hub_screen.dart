@@ -14,6 +14,7 @@ import '../../core/laporan/ulangan_berkala.dart';
 import '../../core/utils/waktu.dart';
 import '../kesehatan/kartu_bagian.dart';
 import 'provider_pengetahuan.dart';
+import '../../core/utils/bahasa.dart';
 
 class PengetahuanHubScreen extends ConsumerStatefulWidget {
   const PengetahuanHubScreen({super.key, this.jamSekarang});
@@ -87,7 +88,7 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
     final belajar = _belajar;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pengetahuan')),
+      appBar: AppBar(title: Text(tr('Pengetahuan'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(

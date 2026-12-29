@@ -74,7 +74,7 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
             TextField(
               key: const Key('prj_nama'),
               controller: nama,
-              decoration: const InputDecoration(labelText: 'Nama perjalanan'),
+              decoration: InputDecoration(labelText: tr('Nama perjalanan')),
             ),
             TextField(
               key: const Key('prj_tujuan'),
@@ -84,21 +84,21 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
             TextField(
               key: const Key('prj_mulai'),
               controller: mulai,
-              decoration: const InputDecoration(
-                  labelText: 'Berangkat (YYYY-MM-DD)', hintText: '2026-10-05'),
+              decoration: InputDecoration(
+                  labelText: tr('Berangkat (YYYY-MM-DD)'), hintText: '2026-10-05'),
             ),
             TextField(
               key: const Key('prj_sampai'),
               controller: sampai,
-              decoration: const InputDecoration(
-                  labelText: 'Pulang (YYYY-MM-DD)', hintText: '2026-10-12'),
+              decoration: InputDecoration(
+                  labelText: tr('Pulang (YYYY-MM-DD)'), hintText: '2026-10-12'),
             ),
             TextField(
               key: const Key('prj_anggaran'),
               controller: anggaran,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                  labelText: 'Anggaran (Rp, boleh kosong)'),
+              decoration: InputDecoration(
+                  labelText: tr('Anggaran (Rp, boleh kosong)')),
             ),
           ]),
         ),

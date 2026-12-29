@@ -135,7 +135,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Total sisa utang',
+                        Text(tr('Total sisa utang'),
                             style: tema.textTheme.labelLarge),
                         const SizedBox(height: 4),
                         Text(
@@ -201,7 +201,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
               key: Key('sisa_utang_${k.id}'),
               style: tema.textTheme.titleMedium,
             ),
-            Text('sisa utang', style: tema.textTheme.bodySmall),
+            Text(tr('sisa utang'), style: tema.textTheme.bodySmall),
             const SizedBox(height: 4),
             Text(kalimatJatuhTempo(
               hariJatuhTempo: k.tanggalJatuhTempoHari,

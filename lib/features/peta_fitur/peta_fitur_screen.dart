@@ -11,6 +11,7 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/peta_fitur/data_peta_fitur.dart';
+import '../../core/utils/bahasa.dart';
 
 class PetaFiturScreen extends StatefulWidget {
   const PetaFiturScreen({super.key});
@@ -119,7 +120,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Semua Fitur')),
+      appBar: AppBar(title: Text(tr('Semua Fitur'))),
       body: Column(
         children: [
           Padding(
@@ -156,10 +157,10 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
             child: TextField(
               key: const Key('peta_cari'),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 isDense: true,
                 prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
-                hintText: 'Cari fitur (mis. listrik, langganan, tidur)',
+                hintText: tr('Cari fitur (mis. listrik, langganan, tidur)'),
                 border: OutlineInputBorder(),
               ),
               onChanged: (v) => setState(() => _cari = v),
@@ -189,7 +190,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
           ),
           Expanded(
             child: tampil.isEmpty
-                ? const Center(child: Text('Tidak ada butir yang cocok.'))
+                ? Center(child: Text(tr('Tidak ada butir yang cocok.')))
                 : ListView.builder(
                     padding: const EdgeInsets.fromLTRB(12, 4, 12, 96),
                     itemCount: urut.length,

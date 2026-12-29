@@ -132,7 +132,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
       ..sort((a, b) => b.compareTo(a));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Rekap tahunan')),
+      appBar: AppBar(title: Text(tr('Rekap tahunan'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -243,7 +243,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Text('Sebaran per bulan', style: tema.textTheme.titleMedium),
+          Text(tr('Sebaran per bulan'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           Card(
             child: Padding(

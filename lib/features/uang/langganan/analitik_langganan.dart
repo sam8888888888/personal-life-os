@@ -20,6 +20,7 @@ import '../../../data/repository/langganan_repository.dart';
 // `tanggalBerikutnya` tinggal di layar (dipakai juga oleh uji lama); impor
 // melingkar ini disengaja supaya aturannya hanya hidup di satu tempat.
 import 'langganan_screen.dart' show tanggalBerikutnya;
+import '../../../core/utils/bahasa.dart';
 
 /// Satu baris proyeksi bulanan.
 class ProyeksiBulan {
@@ -150,7 +151,7 @@ class KartuAnalitikLangganan extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Analitik langganan', style: tema.textTheme.titleMedium),
+            Text(tr('Analitik langganan'), style: tema.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
               'Setara ${fmtRpDariSen(ringkasan.totalTahunanSen)} per tahun',
@@ -161,9 +162,9 @@ class KartuAnalitikLangganan extends StatelessWidget {
             Text('Dari ${ringkasan.jumlahAktif} langganan aktif. Bila semuanya '
                 'jalan terus selama 12 bulan.'),
             const SizedBox(height: 8),
-            Text('Lima langganan terbesar', style: tema.textTheme.labelLarge),
+            Text(tr('Lima langganan terbesar'), style: tema.textTheme.labelLarge),
             if (terbesar.isEmpty)
-              const Text('Perkiraan belum tersedia: tidak ada langganan aktif.')
+              Text(tr('Perkiraan belum tersedia: tidak ada langganan aktif.'))
             else
               for (var i = 0; i < terbesar.length; i++)
                 Padding(
@@ -176,7 +177,7 @@ class KartuAnalitikLangganan extends StatelessWidget {
               key: const Key('analitik_proyeksi'),
               tilePadding: EdgeInsets.zero,
               childrenPadding: const EdgeInsets.only(bottom: 8),
-              title: const Text('Proyeksi 12 bulan'),
+              title: Text(tr('Proyeksi 12 bulan')),
               subtitle: Text('Total yang jatuh tempo tiap bulan '
                   '(${ringkasan.proyeksi12Bulan.length} bulan)'),
               children: [

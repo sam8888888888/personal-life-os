@@ -19,6 +19,7 @@ import '../../../core/utils/uang_utils.dart';
 import '../../../data/database/database.dart';
 import '../../../data/model/enums.dart';
 import '../../../data/repository/langganan_repository.dart';
+import '../../../core/utils/bahasa.dart';
 
 /// Jenis temuan FR-70.
 enum JenisTemuanLangganan { duplikat, tarifNaik, jarangDipakai }
@@ -161,7 +162,7 @@ class PanelPerhatianLangganan extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Perhatian langganan', style: tema.textTheme.titleMedium),
+            Text(tr('Perhatian langganan'), style: tema.textTheme.titleMedium),
             Text('${temuan.length} hal yang mungkin perlu dilihat'),
             const SizedBox(height: 6),
             for (final t in temuan)
@@ -177,7 +178,7 @@ class PanelPerhatianLangganan extends StatelessWidget {
                         key: Key('tandai_dipakai_${t.baris.first.id}'),
                         onPressed: () => onTandaiDipakai(t.baris.first),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle, size: 18),
-                        label: const Text('Masih dipakai'),
+                        label: Text(tr('Masih dipakai')),
                       ),
                     if (t.jenis == JenisTemuanLangganan.tarifNaik)
                       TextButton.icon(
@@ -185,7 +186,7 @@ class PanelPerhatianLangganan extends StatelessWidget {
                         onPressed: () => onSesuaikanNominal(
                             t.baris.first, t.nominalAcuanSen ?? 0),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple, size: 18),
-                        label: const Text('Sesuaikan nominal'),
+                        label: Text(tr('Sesuaikan nominal')),
                       ),
                   ],
                 ),

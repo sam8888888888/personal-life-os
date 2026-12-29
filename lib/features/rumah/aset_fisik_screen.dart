@@ -16,6 +16,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import 'rumah_providers.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class RumahAsetScreen extends ConsumerStatefulWidget {
   const RumahAsetScreen({super.key});
@@ -44,7 +45,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Aset & Rumah'),
+        title: Text(tr('Aset & Rumah')),
         actions: [
           IconButton(
             key: const Key('aset_saklar_arsip'),
@@ -92,7 +93,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
                 child: ListTile(
                   key: const Key('aset_total'),
                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wallet),
-                  title: const Text('Total nilai aset fisik'),
+                  title: Text(tr('Total nilai aset fisik')),
                   subtitle: Text('${daftar.length} aset · masuk ke Kekayaan Bersih'),
                   trailing: Text(fmtRpDariSen(total),
                       style: Theme.of(context).textTheme.titleMedium),

@@ -24,6 +24,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/repository/kalender_keuangan_repository.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Warna penanda tiap jenis peristiwa (dipakai titik di sel tanggal dan
 /// keterangan warna di bawah kalender).
@@ -117,10 +118,10 @@ class _KalenderKeuanganScreenState
     final hariTerpilih = _pilih;
     final daftarHari = hariTerpilih == null
         ? const <PeristiwaKeuangan>[]
-        : (perTanggal[hariSaja(hariTerpilih)] ?? const <PeristiwaKeuangan>[]);
+        : (perTanggal[hariSaja(hariTerpilih)] ?? <PeristiwaKeuangan>[]);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kalender Keuangan')),
+      appBar: AppBar(title: Text(tr('Kalender Keuangan'))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: 24),
         child: Column(

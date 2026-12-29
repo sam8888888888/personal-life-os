@@ -23,6 +23,7 @@ import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
 import 'pengingat_kanal.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kunci penyimpanan nomor tujuan per tagihan.
 const String kunciKontakPengingat = 'kontak_pengingat';
@@ -165,7 +166,7 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Pengingat multi-kanal', style: tema.textTheme.titleMedium),
+                Text(tr('Pengingat multi-kanal'), style: tema.textTheme.titleMedium),
                 const SizedBox(height: 6),
                 const Text(
                     'Notifikasi aplikasi tetap kanal utama. Untuk meneruskan '
@@ -247,16 +248,16 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
               key: Key('nomor_tujuan_${t.id}'),
               controller: _kontrol[t.id],
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: 'Nomor tujuan (boleh dikosongkan)',
-                hintText: 'mis. 0812 3456 7890',
+              decoration: InputDecoration(
+                labelText: tr('Nomor tujuan (boleh dikosongkan)'),
+                hintText: tr('mis. 0812 3456 7890'),
                 border: OutlineInputBorder(),
                 isDense: true,
               ),
               onSubmitted: (v) => _kontak.simpan(t.id, v),
             ),
             const SizedBox(height: 10),
-            Text('Pratinjau teks', style: tema.textTheme.labelLarge),
+            Text(tr('Pratinjau teks'), style: tema.textTheme.labelLarge),
             Container(
               width: double.infinity,
               margin: const EdgeInsets.only(top: 4),

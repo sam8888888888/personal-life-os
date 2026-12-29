@@ -866,9 +866,9 @@ class _StateDialogEkspor extends State<DialogEkspor> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment<bool>(value: false, label: Text('Teks')),
-                ButtonSegment<bool>(value: true, label: Text('JSON')),
+              segments: [
+                ButtonSegment<bool>(value: false, label: Text(tr('Teks'))),
+                ButtonSegment<bool>(value: true, label: Text(tr('JSON'))),
               ],
               selected: <bool>{bentukJson},
               onSelectionChanged: (s) => setState(() => bentukJson = s.first),

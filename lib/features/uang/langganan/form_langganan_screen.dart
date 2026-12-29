@@ -139,7 +139,7 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                     DropdownButtonFormField<Frekuensi>(style: AppTema.gayaIsiIsian, 
                       key: const Key('form_siklus'),
                       initialValue: _siklus,
-                      decoration: const InputDecoration(labelText: 'Siklus'),
+                      decoration: InputDecoration(labelText: tr('Siklus')),
                       items: _pilihanSiklus
                           .map((f) => DropdownMenuItem(
                               value: f, child: Text(labelSiklusLangganan(f))))
@@ -153,7 +153,7 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                       onTap: _pilihTanggal,
                       child: InputDecorator(
                         decoration:
-                            const InputDecoration(labelText: 'Tanggal mulai'),
+                            InputDecoration(labelText: tr('Tanggal mulai')),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -169,7 +169,7 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                       contentPadding: EdgeInsets.zero,
                       value: _perpanjang,
                       onChanged: (v) => setState(() => _perpanjang = v),
-                      title: const Text('Perpanjang otomatis'),
+                      title: Text(tr('Perpanjang otomatis')),
                       subtitle: const Text(
                           'Siklus berikutnya dibuat tanpa perlu dicatat ulang.'),
                     ),

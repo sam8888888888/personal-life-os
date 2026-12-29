@@ -139,8 +139,8 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
           key: const Key('kurs_nilai_manual'),
           controller: nilai,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(
-              labelText: 'Berapa Rupiah untuk 1 USD', hintText: '16250'),
+          decoration: InputDecoration(
+              labelText: tr('Berapa Rupiah untuk 1 USD'), hintText: '16250'),
         ),
         actions: [
           TextButton(
@@ -177,7 +177,7 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
           style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
       const SizedBox(height: 12),
       if (k == null)
-        const Text('Belum ada kurs tersimpan di perangkat ini.',
+        Text(tr('Belum ada kurs tersimpan di perangkat ini.'),
             key: Key('kurs_kosong'))
       else
         Column(key: const Key('kurs_teks'), crossAxisAlignment: CrossAxisAlignment.start, children: [

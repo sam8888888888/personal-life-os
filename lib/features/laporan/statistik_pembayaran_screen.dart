@@ -65,7 +65,7 @@ class _StatistikPembayaranScreenState
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Statistik Pembayaran')),
+      appBar: AppBar(title: Text(tr('Statistik Pembayaran'))),
       body: _stat.kosong
           ? const Center(
               child: Padding(
@@ -160,7 +160,7 @@ class _StatistikPembayaranScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Tren 12 bulan terakhir',
+            Text(tr('Tren 12 bulan terakhir'),
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 12),
             SizedBox(

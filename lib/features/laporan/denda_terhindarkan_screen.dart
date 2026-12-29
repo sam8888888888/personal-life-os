@@ -104,7 +104,7 @@ class _DendaTerhindarkanScreenState
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                   labelText: tr('Denda persen per bulan (%)'),
-                  hintText: 'contoh: 2',
+                  hintText: tr('contoh: 2'),
                 ),
               ),
               const SizedBox(height: 8),
@@ -114,7 +114,7 @@ class _DendaTerhindarkanScreenState
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                   labelText: tr('Denda nominal tetap (Rp)'),
-                  hintText: 'contoh: 25000',
+                  hintText: tr('contoh: 25000'),
                 ),
               ),
               if (galat != null) ...[
@@ -184,7 +184,7 @@ class _DendaTerhindarkanScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Uang yang tidak jadi keluar',
+                  Text(tr('Uang yang tidak jadi keluar'),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 8),
                   Text(

@@ -316,7 +316,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text('${tr('umum.hapus')} ${b.nama}?'),
-        content: const Text('Riwayat setoran dana ini ikut terhapus.'),
+        content: Text(tr('Riwayat setoran dana ini ikut terhapus.')),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(c, false),
@@ -356,8 +356,8 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
               key: const Key('dana_target'),
               controller: target,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                  labelText: 'Target (Rp)', hintText: 'contoh: 5.000.000'),
+              decoration: InputDecoration(
+                  labelText: tr('Target (Rp)'), hintText: tr('contoh: 5.000.000')),
             ),
             const SizedBox(height: 8),
             ValueListenableBuilder<DateTime?>(

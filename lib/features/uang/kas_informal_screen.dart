@@ -171,8 +171,8 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                         child: TextField(
                           key: const Key('isi_pihak_kas'),
                           controller: _pihak,
-                          decoration: const InputDecoration(
-                            labelText: 'Pihak (warung/orang)',
+                          decoration: InputDecoration(
+                            labelText: tr('Pihak (warung/orang)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -281,7 +281,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
             ),
           ],
           const SizedBox(height: 12),
-          Text('Semua catatan', style: tema.textTheme.titleMedium),
+          Text(tr('Semua catatan'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (_daftar.isEmpty)
             const Card(

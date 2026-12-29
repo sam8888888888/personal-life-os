@@ -13,6 +13,7 @@ import '../../core/analitik/tinjauan_tahun.dart';
 import '../../core/providers/batch9_providers.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class TinjauanTahunScreen extends ConsumerStatefulWidget {
   const TinjauanTahunScreen({super.key, this.tahunAwal});
@@ -59,7 +60,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
   Widget build(BuildContext context) {
     final tahunIni = waktuSekarang().year;
     return Scaffold(
-      appBar: AppBar(title: const Text('Tinjauan tahun')),
+      appBar: AppBar(title: Text(tr('Tinjauan tahun'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -94,7 +95,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
               key: const Key('tinjauan_belum_cukup'),
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.hourglass),
-                title: const Text('Datanya belum cukup'),
+                title: Text(tr('Datanya belum cukup')),
                 subtitle: Text(_hasil!.pesan),
               ),
             ),

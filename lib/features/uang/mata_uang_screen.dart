@@ -177,7 +177,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Rincian per mata uang',
+                  Text(tr('Rincian per mata uang'),
                       style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   for (final r in ringkas)
@@ -270,8 +270,8 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
                           key: Key('nilai_kurs_${m.kode}'),
                           controller: _kontrol[m.kode],
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Rupiah per 1 unit',
+                          decoration: InputDecoration(
+                            labelText: tr('Rupiah per 1 unit'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -283,8 +283,8 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
                         child: TextField(
                           key: Key('sumber_kurs_${m.kode}'),
                           controller: _sumber[m.kode],
-                          decoration: const InputDecoration(
-                            labelText: 'Sumber (mis. Bank Indonesia)',
+                          decoration: InputDecoration(
+                            labelText: tr('Sumber (mis. Bank Indonesia)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -303,7 +303,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
                       FilledButton.tonal(
                         key: Key('simpan_kurs_${m.kode}'),
                         onPressed: () => _simpanKurs(m),
-                        child: const Text('Simpan kurs'),
+                        child: Text(tr('Simpan kurs')),
                       ),
                       if (_kurs.containsKey(m.kode))
                         TextButton(

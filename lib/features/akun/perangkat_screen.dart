@@ -20,6 +20,7 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/akun_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Ringkasan hasil pencabutan — bentuk ramah untuk layar.
 class HasilCabut {
@@ -162,7 +163,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
       context: context,
       builder: (c) => AlertDialog(
         key: const Key('perangkat_dialog_cabut'),
-        title: const Text('Cabut perangkat ini?'),
+        title: Text(tr('Cabut perangkat ini?')),
         content: Text(
           'Perangkat: $nama\n\n'
           'Setelah dicabut: HP itu tidak bisa masuk lagi, dan kunci data '
@@ -197,7 +198,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
         context: context,
         builder: (c) => AlertDialog(
           key: const Key('perangkat_dialog_gagal'),
-          title: const Text('Pencabutan gagal'),
+          title: Text(tr('Pencabutan gagal')),
           content: Text('$e'),
           actions: [
             TextButton(
@@ -280,16 +281,16 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
                 child: ListTile(
                   key: const Key('perangkat_galat'),
                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.warningCircle),
-                  title: const Text('Gagal membaca daftar perangkat'),
+                  title: Text(tr('Gagal membaca daftar perangkat')),
                   subtitle: Text(_galat!),
                 ),
               )
             else if (_daftar.isEmpty)
-              const Card(
+              Card(
                 child: ListTile(
                   key: Key('perangkat_kosong'),
                   leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.devices),
-                  title: Text('Belum ada perangkat lain'),
+                  title: Text(tr('Belum ada perangkat lain')),
                   subtitle: Text(
                     'Perangkat ini belum tercatat di server. Coba "Periksa '
                     'server akun" / "Sinkron sekarang" di layar Akun.',

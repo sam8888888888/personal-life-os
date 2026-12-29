@@ -20,6 +20,7 @@ import '../../core/theme/app_tema.dart';
 import '../../core/theme/editorial.dart';
 import 'kode_pulih_screen.dart';
 import 'lupa_sandi_screen.dart';
+import '../../core/utils/bahasa.dart';
 
 class MasukScreen extends ConsumerStatefulWidget {
   const MasukScreen({super.key, this.mulaiDaftar = false});
@@ -191,7 +192,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
             Align(
               alignment: Alignment.centerLeft,
               child: IconButton(
-                tooltip: 'Kembali',
+                tooltip: tr('Kembali'),
                 onPressed: () => context.canPop() ? context.pop() : context.go('/lainnya'),
                 icon: const IkonDuo(PhosphorIconsDuotone.arrowLeft, ukuran: 22),
               ),

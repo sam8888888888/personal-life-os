@@ -71,7 +71,7 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Tagihan yang nominalnya naik',
+                  Text(tr('Tagihan yang nominalnya naik'),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 6),
                   Text(

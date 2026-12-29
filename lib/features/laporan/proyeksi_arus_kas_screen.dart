@@ -12,6 +12,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class ProyeksiArusKasScreen extends ConsumerStatefulWidget {
   const ProyeksiArusKasScreen({super.key, this.acuan, this.jumlahBulan = 3});
@@ -61,7 +62,7 @@ class _ProyeksiArusKasScreenState
     final total = totalProyeksiSen(_baris);
     final terberat = bulanTerberat(_baris);
     return Scaffold(
-      appBar: AppBar(title: const Text('Proyeksi Arus Kas')),
+      appBar: AppBar(title: Text(tr('Proyeksi Arus Kas'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
@@ -81,7 +82,7 @@ class _ProyeksiArusKasScreenState
                     style: const TextStyle(
                         fontSize: 26, fontWeight: FontWeight.w800),
                   ),
-                  const Text('perkiraan uang yang akan keluar'),
+                  Text(tr('perkiraan uang yang akan keluar')),
                   if (terberat != null) ...[
                     const Divider(height: 24),
                     Text(

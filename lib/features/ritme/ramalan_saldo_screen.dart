@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/analitik/ramalan_saldo.dart';
 import '../../core/providers/batch9_providers.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/utils/bahasa.dart';
 
 class RamalanSaldoScreen extends ConsumerStatefulWidget {
   const RamalanSaldoScreen({super.key});
@@ -58,7 +59,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
     final r = _ramalan;
     final minus = r?.bulanPertamaMinus;
     return Scaffold(
-      appBar: AppBar(title: const Text('Ramalan saldo')),
+      appBar: AppBar(title: Text(tr('Ramalan saldo'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -138,7 +139,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Tenggat bertabrakan',
+                    Text(tr('Tenggat bertabrakan'),
                         style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 6),
                     for (final t in r.tabrakan)
@@ -163,7 +164,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Asumsi yang dipakai',
+                    Text(tr('Asumsi yang dipakai'),
                         style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 6),
                     for (final a in r.asumsi)
@@ -184,7 +185,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Yang belum bisa diramal',
+                    Text(tr('Yang belum bisa diramal'),
                         style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 6),
                     for (final b in r.belumBisa)

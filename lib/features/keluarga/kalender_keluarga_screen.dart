@@ -14,6 +14,7 @@ import '../../core/keluarga/kalender_keluarga.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../ritme/ritme_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 const List<String> _namaBulan = [
   'Januari',
@@ -114,7 +115,7 @@ class _KalenderKeluargaScreenState
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Kalender keluarga')),
+      appBar: AppBar(title: Text(tr('Kalender keluarga'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -175,7 +176,7 @@ class _KalenderKeluargaScreenState
             children: [
               ChoiceChip(
                 key: const Key('kalender_saring_semua'),
-                label: const Text('Semua anggota'),
+                label: Text(tr('Semua anggota')),
                 selected: _saringAnggota == null,
                 onSelected: (_) {
                   setState(() => _saringAnggota = null);
@@ -201,10 +202,10 @@ class _KalenderKeluargaScreenState
             ),
           const SizedBox(height: 8),
           if (_hari.isEmpty)
-            const Card(
+            Card(
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarCheck),
-                title: Text('Belum ada agenda bulan ini'),
+                title: Text(tr('Belum ada agenda bulan ini')),
                 subtitle: Text('Tagihan, tugas, janji, jadwal perawatan, dan '
                     'ulang tahun anggota akan muncul di sini.'),
               ),

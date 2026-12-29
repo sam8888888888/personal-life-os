@@ -16,6 +16,7 @@ import '../../core/utils/waktu.dart';
 import 'komponen_pengetahuan.dart';
 import 'provider_pengetahuan.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Jenis butir yang bisa ditautkan (FR-123: catatan ↔ tujuan ↔ proyek ↔ tugas
 /// ↔ dokumen, ditambah butir modul pengetahuan sendiri).
@@ -122,7 +123,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
               );
 
           return AlertDialog(
-            title: const Text('Tautkan butir pengetahuan'),
+            title: Text(tr('Tautkan butir pengetahuan')),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -132,7 +133,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
                   pemilih('Ke butir', b, (p) => b = p),
                   bidangTeks(
                     pengendali: label,
-                    label: 'Keterangan tautan (boleh kosong)',
+                    label: tr('Keterangan tautan (boleh kosong)'),
                   ),
                   if (pesan != null)
                     Text(pesan!, style: const TextStyle(color: Colors.red)),
@@ -207,12 +208,12 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
   Widget build(BuildContext context) {
     final perJenis = jumlahTautanPerJenis(_tautan);
     return Scaffold(
-      appBar: AppBar(title: const Text('Penghubung pengetahuan')),
+      appBar: AppBar(title: Text(tr('Penghubung pengetahuan'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_tautan'),
         onPressed: _butir.isEmpty ? null : _tambah,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Tautan baru'),
+        label: Text(tr('Tautan baru')),
       ),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())

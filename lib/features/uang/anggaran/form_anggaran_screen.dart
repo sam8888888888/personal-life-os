@@ -200,16 +200,16 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                         // isExpanded: label terpanjang ("Total bulan (semua
                         // kategori)") tetap muat di layar 420px.
                         isExpanded: true,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                             labelText: 'Kategori *',
-                            hintText: 'Pilih kategori pengeluaran'),
+                            hintText: tr('Pilih kategori pengeluaran')),
                         // Kategori total (0) sengaja berdiri sendiri di paling
                         // atas dan diberi label jelas, bukan disamarkan sebagai
                         // kategori biasa.
                         items: [
-                          const DropdownMenuItem(
+                          DropdownMenuItem(
                             value: AnggaranRepository.kategoriTotal,
-                            child: Text('Total bulan (semua kategori)'),
+                            child: Text(tr('Total bulan (semua kategori)')),
                           ),
                           ..._kategori.map((k) => DropdownMenuItem(
                               value: k.id, child: Text(k.nama))),

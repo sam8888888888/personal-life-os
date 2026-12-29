@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/temuan_pintar.dart';
 import '../../core/providers/batch9_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 class TemuanPintarScreen extends ConsumerStatefulWidget {
   const TemuanPintarScreen({super.key});
@@ -54,7 +55,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
     }
     final hasil = _hasil;
     return Scaffold(
-      appBar: AppBar(title: const Text('Temuan pintar')),
+      appBar: AppBar(title: Text(tr('Temuan pintar'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -77,11 +78,11 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
               ),
             ),
           if (hasil != null && hasil.temuan.isEmpty)
-            const Card(
+            Card(
               key: Key('temuan_kosong'),
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlassMinus),
-                title: Text('Belum ada temuan yang menonjol'),
+                title: Text(tr('Belum ada temuan yang menonjol')),
                 subtitle: Text('Catatan Anda belum menunjukkan hal yang perlu '
                     'ditonjolkan. Tambah catatan, lalu buka lagi.'),
               ),
@@ -120,7 +121,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Yang belum bisa disimpulkan',
+                    Text(tr('Yang belum bisa disimpulkan'),
                         style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 6),
                     for (final alasan in hasil.belumBisa)

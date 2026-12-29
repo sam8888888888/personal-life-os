@@ -69,7 +69,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
   Widget build(BuildContext context) {
     final daftar = ref.watch(profilAktifProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Profil')),
+      appBar: AppBar(title: Text(tr('Profil'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -110,7 +110,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
                           TextButton(
                             key: Key('pindah_${p.id}'),
                             onPressed: _sibuk ? null : () => _pindah(p.id),
-                            child: const Text('Pindah'),
+                            child: Text(tr('Pindah')),
                           ),
                           IconButton(
                             key: Key('hapus_${p.id}'),
@@ -124,7 +124,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
               ),
             ),
           const Divider(height: 32),
-          const Text('Tambah profil',
+          Text(tr('Tambah profil'),
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           TextField(
@@ -153,7 +153,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
             key: const Key('tambah_profil'),
             onPressed: _sibuk ? null : _tambah,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-            label: const Text('Tambah profil'),
+            label: Text(tr('Tambah profil')),
           ),
           const SizedBox(height: 6),
           const Text(

@@ -367,8 +367,8 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                         TextField(
                           key: const Key('an_nama'),
                           controller: _nama,
-                          decoration: const InputDecoration(
-                            labelText: 'Nama analit (mis. Hemoglobin)',
+                          decoration: InputDecoration(
+                            labelText: tr('Nama analit (mis. Hemoglobin)'),
                             border: OutlineInputBorder(),
                           ),
                         ),

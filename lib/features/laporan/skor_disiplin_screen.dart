@@ -56,7 +56,7 @@ class _SkorDisiplinScreenState extends ConsumerState<SkorDisiplinScreen> {
     }
     final h = _hasil!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Skor disiplin tagihan')),
+      appBar: AppBar(title: Text(tr('Skor disiplin tagihan'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [

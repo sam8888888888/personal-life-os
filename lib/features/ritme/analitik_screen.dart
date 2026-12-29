@@ -13,6 +13,7 @@ import '../../core/analitik/analitik_hidup.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../ritme/ritme_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 class AnalitikScreen extends ConsumerStatefulWidget {
   const AnalitikScreen({super.key});
@@ -67,7 +68,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
     }
     final semuaKelompok = kelompokAnalitik(_metrik);
     return Scaffold(
-      appBar: AppBar(title: const Text('Analitik pribadi')),
+      appBar: AppBar(title: Text(tr('Analitik pribadi'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -105,7 +106,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
               key: const Key('analitik_kosong'),
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
-                title: const Text('Belum ada angka pada rentang ini'),
+                title: Text(tr('Belum ada angka pada rentang ini')),
                 subtitle: Text('Catat aktivitas, transaksi, atau tugas dulu — '
                     'analitik mengikuti data yang ada (${labelRentang(_hari)}).'),
               ),

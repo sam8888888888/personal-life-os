@@ -12,6 +12,7 @@ import '../../core/laporan/ekspor_csv.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Menulis dua berkas CSV (tagihan + riwayat pembayaran) ke [folder].
 ///
@@ -73,7 +74,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ekspor CSV')),
+      appBar: AppBar(title: Text(tr('Ekspor CSV'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
@@ -84,7 +85,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Bukti untuk spreadsheet',
+                  Text(tr('Bukti untuk spreadsheet'),
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   const Text('Dua berkas: daftar tagihan dan riwayat pembayaran. '
@@ -100,7 +101,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
                             width: 16, height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2))
                         : const PhosphorDuotoneIcon(PhosphorIconsDuotone.table),
-                    label: const Text('Buat berkas CSV'),
+                    label: Text(tr('Buat berkas CSV')),
                   ),
                 ],
               ),

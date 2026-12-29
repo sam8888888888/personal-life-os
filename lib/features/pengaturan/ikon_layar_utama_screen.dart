@@ -111,12 +111,12 @@ class _IkonLayarUtamaScreenState
             key: const Key('saklar_widget'),
             value: widgetNyala,
             onChanged: _simpanWidget,
-            title: const Text('Widget layar utama'),
+            title: Text(tr('Widget layar utama')),
             subtitle: const Text(
                 'Menampilkan tagihan 7 hari ke depan + totalnya.'),
           ),
           const Divider(height: 32),
-          const Text('Pratinjau isi widget',
+          Text(tr('Pratinjau isi widget'),
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           const Text(
@@ -167,7 +167,7 @@ class _IkonLayarUtamaScreenState
                                 }
                               },
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.check),
-                        label: const Text('Tandai lunas'),
+                        label: Text(tr('Tandai lunas')),
                       ),
                       OutlinedButton.icon(
                         key: const Key('aksi_widget_tambah'),

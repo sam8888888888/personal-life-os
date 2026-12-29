@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kartu "belum ada data" — menjelaskan keadaan apa adanya, bukan menilai.
 Widget kartuKosong(String pesan, {String? petunjuk}) => Card(
@@ -69,7 +70,7 @@ Future<bool> konfirmasiHapus(BuildContext c, String apa) async {
   final hasil = await showDialog<bool>(
     context: c,
     builder: (ctx) => AlertDialog(
-      title: const Text('Hapus?'),
+      title: Text(tr('Hapus?')),
       content: Text('$apa akan dihapus dari perangkat ini.'),
       actions: [
         TextButton(

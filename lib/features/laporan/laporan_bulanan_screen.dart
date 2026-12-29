@@ -420,7 +420,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Tagihan bulan ini',
+              Text(tr('Tagihan bulan ini'),
                   style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 6),
               Text('${r.jumlahTagihan} tagihan, total '
@@ -491,7 +491,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Rincian per kategori',
+            Text(tr('Rincian per kategori'),
                 style: Theme.of(context).textTheme.titleMedium),
             if (r.rincianKategori.isEmpty)
               Text(tr('Belum ada catatan kategori pada bulan ini.')),
@@ -543,7 +543,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
               key: const Key('unduh_pdf'),
               onPressed: () => unduhPdf(),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.filePdf),
-              label: const Text('Unduh PDF'),
+              label: Text(tr('Unduh PDF')),
             ),
           ),
           const SizedBox(width: 8),
@@ -552,7 +552,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
               key: const Key('unduh_csv'),
               onPressed: () => unduhCsv(),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.table),
-              label: const Text('Unduh CSV'),
+              label: Text(tr('Unduh CSV')),
             ),
           ),
         ],

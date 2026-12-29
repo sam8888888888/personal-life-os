@@ -18,6 +18,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// "H-7, H-3, H-1, H" — 0 ditulis "H" (hari jatuh tempo).
 String teksLeadRingkas(List<int> lead) {
@@ -119,14 +120,14 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
             key: const Key('saklar_pengingat_pintar'),
             value: _saklar,
             onChanged: _ubahSaklar,
-            title: const Text('Pengingat menyesuaikan pola'),
+            title: Text(tr('Pengingat menyesuaikan pola')),
             subtitle: const Text(
                 'Bila menyala, satu pengingat tambahan dipasang pada hari yang '
                 'biasanya dipakai membayar.'),
           ),
         ),
         const SizedBox(height: 12),
-        Text('Pola bayar yang terbaca', style: tema.textTheme.titleMedium),
+        Text(tr('Pola bayar yang terbaca'), style: tema.textTheme.titleMedium),
         const SizedBox(height: 4),
         Text(
           'Dibaca dari riwayat pembayaran di perangkat ini. Aplikasi tidak '
@@ -147,7 +148,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
           for (final p in _pola) _kartuPola(p, tema),
         if (_usul.isNotEmpty) ...[
           const SizedBox(height: 16),
-          Text('Usul penyesuaian pengingat', style: tema.textTheme.titleMedium),
+          Text(tr('Usul penyesuaian pengingat'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           for (final u in _usul) _kartuUsul(u, tema),
         ],
@@ -210,7 +211,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
               child: FilledButton(
                 key: Key('terapkan_usul_${u.tagihanId}'),
                 onPressed: () => _terapkan(u),
-                child: const Text('Terapkan'),
+                child: Text(tr('Terapkan')),
               ),
             ),
           ],
