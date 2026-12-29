@@ -23,6 +23,7 @@ import '../../data/repository/obat_repository.dart';
 import 'grafik_batang_harian.dart';
 import 'label_hari.dart';
 import 'provider_kesehatan.dart';
+import '../../core/utils/bahasa.dart';
 
 class KesehatanHubScreen extends ConsumerStatefulWidget {
   const KesehatanHubScreen({super.key, this.jamSekarang});
@@ -96,7 +97,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
     final obat = _obat;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kesehatan')),
+      appBar: AppBar(title: Text(tr('Kesehatan'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -115,14 +116,14 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                     ),
                   ),
                 KartuUtama(
-                  label: 'Hari ini',
+                  label: tr('Hari ini'),
                   judul: _kalimatRingkas(),
                   anak: _anakRingkas(),
                 ),
                 const SizedBox(height: 18),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(2, 0, 2, 8),
-                  child: Text('Angka terakhir',
+                  child: Text(tr('Angka terakhir'),
                       style: tema.textTheme.labelSmall),
                 ),
                 _kartu(
@@ -189,7 +190,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       : obat.kalimatTercatat,
                 ),
                 const SizedBox(height: 16),
-                Text('Buka pencatat', style: tema.textTheme.titleSmall),
+                Text(tr('Buka pencatat'), style: tema.textTheme.titleSmall),
                 const SizedBox(height: 8),
                 Card(
                   margin: EdgeInsets.zero,
@@ -386,7 +387,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
         key: const Key('segarkan_kesehatan'),
         onPressed: _muat,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
-        label: const Text('Segarkan'),
+        label: Text(tr('Segarkan')),
       ),
     );
   }

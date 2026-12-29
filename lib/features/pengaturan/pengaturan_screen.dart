@@ -17,6 +17,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import 'mata_uang_pengaturan.dart';
 import 'fr152_pengaturan.dart';
+import '../../core/utils/bahasa.dart';
 
 class PengaturanScreen extends ConsumerStatefulWidget {
   const PengaturanScreen({super.key});
@@ -42,14 +43,14 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
     final nama = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Nama panggilan'),
+        title: Text(tr('Nama panggilan')),
         content: TextField(
           key: const Key('isian_nama_panggilan'),
           controller: pengawas,
           autofocus: true,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(
-            labelText: 'Nama',
+          decoration: InputDecoration(
+            labelText: tr('Nama'),
             helperText: 'Mis. Budi. Kosongkan untuk memakai nama akun.',
           ),
         ),
@@ -61,7 +62,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           FilledButton(
             key: const Key('simpan_nama_panggilan'),
             onPressed: () => Navigator.of(c).pop(pengawas.text),
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
       ),
@@ -115,15 +116,15 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             TextField(
               controller: _pemasukan,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                  labelText: 'Pemasukan (Rp)',
-                  hintText: 'Contoh: 8000000 atau 8jt'),
+              decoration: InputDecoration(
+                  labelText: tr('Pemasukan (Rp)'),
+                  hintText: tr('Contoh: 8000000 atau 8jt')),
             ),
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: _simpanPemasukan,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
-              label: const Text('Simpan pemasukan'),
+              label: Text(tr('Simpan pemasukan')),
             ),
           ],
         ),
@@ -136,7 +137,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
               key: const Key('pilih_mata_uang'),
               isExpanded: true,
               initialValue: mataUangSekarang,
-              decoration: const InputDecoration(labelText: 'Mata uang'),
+              decoration: InputDecoration(labelText: tr('Mata uang')),
               items: MataUang.values
                   .map((m) => DropdownMenuItem(value: m, child: Text(m.label)))
                   .toList(),
@@ -156,13 +157,13 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             OutlinedButton.icon(
               onPressed: _isiContoh,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.playlist),
-              label: const Text('Isi contoh data (7 template)'),
+              label: Text(tr('Isi contoh data (7 template)')),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _hapusSemua,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-              label: const Text('Hapus semua data tagihan'),
+              label: Text(tr('Hapus semua data tagihan')),
             ),
           ],
         ),
@@ -175,7 +176,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
               key: const Key('buka_cadangan'),
               onPressed: () => context.push('/cadangan'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.cloudArrowUp),
-              label: const Text('Cadangan & pemulihan'),
+              label: Text(tr('Cadangan & pemulihan')),
             ),
           ],
         ),
@@ -187,13 +188,13 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             FilledButton.icon(
               onPressed: () => context.push('/pengingat'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging),
-              label: const Text('Pengingat & izin'),
+              label: Text(tr('Pengingat & izin')),
             ),
             const SizedBox(height: 12),
             ref.watch(pengingatBerikutnyaProvider).when(
                   data: (d) =>
                       Text('Pengingat terjadwal berikutnya: ${d.length}'),
-                  loading: () => const Text('Menghitung pengingat…'),
+                  loading: () => Text(tr('Menghitung pengingat…')),
                   error: (e, _) => Text('Gagal menghitung pengingat: $e'),
                 ),
           ],
@@ -206,13 +207,13 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             FilledButton.icon(
               onPressed: () => context.push('/ibadah/jadwal-sholat'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock),
-              label: const Text('Jadwal sholat'),
+              label: Text(tr('Jadwal sholat')),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => context.push('/ibadah/kalender-hijriah'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
-              label: const Text('Kalender Hijriah'),
+              label: Text(tr('Kalender Hijriah')),
             ),
           ],
         ),
@@ -239,19 +240,19 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             FilledButton.icon(
               onPressed: () => context.push('/pengaturan/kunci'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
-              label: const Text('Kunci aplikasi'),
+              label: Text(tr('Kunci aplikasi')),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => context.push('/pengaturan/profil'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.users),
-              label: const Text('Profil (pribadi / keluarga / usaha)'),
+              label: Text(tr('Profil (pribadi / keluarga / usaha)')),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => context.push('/pengaturan/ikon-widget'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.appWindow),
-              label: const Text('Ikon & widget layar utama'),
+              label: Text(tr('Ikon & widget layar utama')),
             ),
           ],
         ),
@@ -268,9 +269,9 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             const SizedBox(height: 10),
             const Text(
                 'SAM Life OS · versi $versiAplikasi (build $nomorBuild) · $jalurPengembangan'),
-            const Text('Zona waktu & format: Indonesia (id-ID), Rupiah'),
+            Text(tr('Zona waktu & format: Indonesia (id-ID), Rupiah')),
             const SizedBox(height: 6),
-            const Text('Pengingat berjalan di perangkat (tanpa internet).',
+            Text(tr('Pengingat berjalan di perangkat (tanpa internet).'),
                 style: TextStyle(fontStyle: FontStyle.italic)),
           ],
         ),
@@ -282,7 +283,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
     final n = parseRupiah(_pemasukan.text);
     if (n == null || n <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Masukkan angka yang valid, contoh 8000000')));
+          SnackBar(content: Text(tr('Masukkan angka yang valid, contoh 8000000'))));
       return;
     }
     await ref
@@ -290,7 +291,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         .simpanPemasukan(waktuSekarang(), rupiahKeSen(n));
     if (mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Pemasukan tersimpan.')));
+          .showSnackBar(SnackBar(content: Text(tr('Pemasukan tersimpan.'))));
     }
   }
 
@@ -306,12 +307,12 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Hapus semua data?'),
+        title: Text(tr('Hapus semua data?')),
         content: const Text('Seluruh tagihan, riwayat pembayaran, dan pemasukan '
             'akan dihapus dari perangkat ini. Tindakan ini tidak bisa dibatalkan.'),
         actions: [
           TextButton(onPressed: () => c.pop(false), child: const Text('Batal')),
-          FilledButton(onPressed: () => c.pop(true), child: const Text('Hapus semua')),
+          FilledButton(onPressed: () => c.pop(true), child: Text(tr('Hapus semua'))),
         ],
       ),
     );
@@ -322,7 +323,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         .hapusSemuaData(layanan: ref.read(layananNotifikasiProvider));
     if (mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Semua data dihapus.')));
+          .showSnackBar(SnackBar(content: Text(tr('Semua data dihapus.'))));
     }
   }
 }

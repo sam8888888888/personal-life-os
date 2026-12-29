@@ -11,6 +11,7 @@ import '../../core/hari_ini/hari_berat.dart';
 import '../../core/hari_ini/model_hari_ini.dart';
 import '../../core/utils/uang_utils.dart';
 import 'warna_tingkat.dart';
+import '../../core/utils/bahasa.dart';
 
 class KartuHariBerat extends StatelessWidget {
   const KartuHariBerat({
@@ -90,7 +91,7 @@ class KartuHariBerat extends StatelessWidget {
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 8),
                           ),
-                          child: const Text('Tunda'),
+                          child: Text(tr('Tunda')),
                         ),
                     ],
                   ),
