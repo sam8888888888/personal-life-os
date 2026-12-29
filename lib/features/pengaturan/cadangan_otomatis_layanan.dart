@@ -6,6 +6,8 @@
 /// pernah dihapus.
 library;
 
+import '../../core/utils/bahasa.dart';
+
 import 'dart:convert';
 import 'dart:io';
 

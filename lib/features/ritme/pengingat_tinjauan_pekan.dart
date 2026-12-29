@@ -10,6 +10,8 @@
 /// obat (+3000000), maupun janji (+4000000).
 library;
 
+import '../../core/utils/bahasa.dart';
+
 import 'package:drift/drift.dart' show Value;
 
 import '../../core/notifikasi/model_pengingat.dart';

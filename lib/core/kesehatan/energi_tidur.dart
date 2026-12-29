@@ -9,6 +9,8 @@
 /// dikembalikan apa adanya.
 library;
 
+import '../utils/bahasa.dart';
+
 /// Satu hari catatan (dari tabel `tidur` + kolom energi/fokus/jam produktif).
 class CatatanEnergiHari {
   const CatatanEnergiHari({

@@ -11,6 +11,8 @@
 /// Kunci disimpan di brankas Keystore (`lifeos/rahasia`), tidak pernah ikut sinkron.
 library;
 
+import '../utils/bahasa.dart';
+
 import 'dart:convert';
 
 import '../akun/klien_akun.dart';

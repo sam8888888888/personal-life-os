@@ -6,6 +6,8 @@
 /// "data per waktu" — bukan gagal senyap dan bukan dikarang.
 library;
 
+import '../../core/utils/bahasa.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';

@@ -762,11 +762,11 @@ class KerangkaNavigasi extends StatelessWidget {
   final Widget child;
 
   // Desain baru (§5): ikon Phosphor duotone, warnanya tetap per tab.
-  static _tab = [
+  static final _tab = [
     (path: '/today', label: tr('Hari Ini'), ikon: PhosphorIconsDuotone.sunHorizon, warna: Color(0xFFC2510C)),
     (path: '/uang', label: tr('Uang'), ikon: PhosphorIconsDuotone.wallet, warna: Color(0xFF047857)),
-    (path: '/kerja', label: 'Kerja', ikon: PhosphorIconsDuotone.briefcase, warna: Color(0xFF1D4ED8)),
-    (path: '/ibadah', label: 'Ibadah', ikon: PhosphorIconsDuotone.mosque, warna: Color(0xFF6D28D9)),
+    (path: '/kerja', label: tr('Kerja'), ikon: PhosphorIconsDuotone.briefcase, warna: Color(0xFF1D4ED8)),
+    (path: '/ibadah', label: tr('Ibadah'), ikon: PhosphorIconsDuotone.mosque, warna: Color(0xFF6D28D9)),
     (path: '/lainnya', label: 'Lainnya', ikon: PhosphorIconsDuotone.squaresFour, warna: Color(0xFFBE185D)),
   ];
 
