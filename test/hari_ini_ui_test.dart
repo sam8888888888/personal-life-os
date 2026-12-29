@@ -867,8 +867,6 @@ void main() {
     });
   });
 
-}
-
   group('Panduan awal (FR-153)', () {
     testWidgets('rute /sambutan tampil lalu bisa dilewati dan tidak muncul lagi',
         (t) async {
@@ -886,3 +884,5 @@ void main() {
       await tutup(t);
     });
   });
+
+}
