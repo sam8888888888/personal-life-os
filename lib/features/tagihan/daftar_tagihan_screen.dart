@@ -118,7 +118,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                   Expanded(
                     child: TextField(
                       key: const Key('cari_tagihan'),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         isDense: true,
                         prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass, size: 20),
                         hintText: tr('Cari nama tagihan atau catatan'),
@@ -131,9 +131,9 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                   DropdownButton<DateTime?>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_bulan_tagihan'),
                     value: _bulan,
-                    hint: const Text(tr('Semua bulan')),
+                    hint: Text(tr('Semua bulan')),
                     items: <DropdownMenuItem<DateTime?>>[
-                      const DropdownMenuItem<DateTime?>(
+                      DropdownMenuItem<DateTime?>(
                           value: null, child: Text(tr('Semua bulan'))),
                       for (final b in pilihanBulan(acuan: _kini))
                         DropdownMenuItem<DateTime?>(
@@ -157,7 +157,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                   // FR-07: status "Terlambat" memakai saringan tersendiri.
                 FilterChip(
                   key: const Key('chip_terlambat'),
-                  label: const Text(tr('Terlambat')),
+                  label: Text(tr('Terlambat')),
                   selected: _terlambatSaja,
                   onSelected: (v) => setState(() => _terlambatSaja = v),
                 ),
@@ -193,7 +193,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                               size: 48,
                               color: Theme.of(context).colorScheme.outline),
                           const SizedBox(height: 8),
-                          const Text(tr('Tidak ada tagihan di filter ini.')),
+                          Text(tr('Tidak ada tagihan di filter ini.')),
                         ],
                       ),
                     )
@@ -381,7 +381,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
     );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text(tr('Status lunas dibatalkan.'))));
+          SnackBar(content: Text(tr('Status lunas dibatalkan.'))));
     }
   }
 }

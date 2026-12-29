@@ -139,16 +139,16 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text(tr('Hapus transaksi ini?')),
+        title: Text(tr('Hapus transaksi ini?')),
         content: Text('$namaKategori · ${fmtRpDariSen(t.jumlahSen)}\n'
             'Transaksi yang dihapus tidak bisa dikembalikan.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.of(c).pop(false),
-              child: const Text(tr('Batal'))),
+              child: Text(tr('Batal'))),
           FilledButton(
               onPressed: () => Navigator.of(c).pop(true),
-              child: const Text(tr('Hapus'))),
+              child: Text(tr('Hapus'))),
         ],
       ),
     );
@@ -156,7 +156,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
     await ref.read(arusKasRepoProvider).hapus(t.id);
     if (!mounted) return false;
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text(tr('Transaksi dihapus.'))));
+        .showSnackBar(SnackBar(content: Text(tr('Transaksi dihapus.'))));
     return false;
   }
 
@@ -174,13 +174,13 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(tr('Arus Kas')),
+        title: Text(tr('Arus Kas')),
         actions: [
           TextButton.icon(
             key: const Key('pilih_kategori'),
             onPressed: _bukaKelolaKategori,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.squaresFour),
-            label: const Text(tr('Kategori')),
+            label: Text(tr('Kategori')),
           ),
         ],
       ),
@@ -188,7 +188,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
         key: const Key('tambah_transaksi'),
         onPressed: () => _bukaForm(),
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text(tr('Transaksi')),
+        label: Text(tr('Transaksi')),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
@@ -341,7 +341,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
               PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt,
                   size: 40, color: tema.colorScheme.outline),
               const SizedBox(height: 8),
-              const Text(tr('Belum ada transaksi di bulan ini.')),
+              Text(tr('Belum ada transaksi di bulan ini.')),
               const SizedBox(height: 4),
               Text('Tekan tombol "Transaksi" untuk mencatat pemasukan '
                   'atau pengeluaran.'),

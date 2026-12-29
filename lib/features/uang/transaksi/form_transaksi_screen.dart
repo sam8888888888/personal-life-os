@@ -185,7 +185,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : _tidakDitemukan
-              ? const Center(child: Text(tr('Transaksi tidak ditemukan.')))
+              ? Center(child: Text(tr('Transaksi tidak ditemukan.')))
               : _form(pilihan),
     );
   }
@@ -198,7 +198,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SegmentedButton<JenisArus>(
-                segments: const [
+                segments: [
                   ButtonSegment<JenisArus>(
                     value: JenisArus.pengeluaran,
                     label: Text(tr('Pengeluaran')),
@@ -224,7 +224,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                 key: const Key('nominal_transaksi'),
                 controller: _nominal,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: tr('Nominal (Rp) *'),
                   hintText: tr('150000 atau 150rb'),
                 ),
@@ -252,7 +252,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                     value: pilihan.any((k) => k.id == _kategoriId)
                         ? _kategoriId
                         : null,
-                    hint: const Text(tr('Pilih kategori')),
+                    hint: Text(tr('Pilih kategori')),
                     items: [
                       for (final k in pilihan)
                         DropdownMenuItem<int?>(
@@ -279,7 +279,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                 key: const Key('pilih_tanggal'),
                 onTap: _pilihTanggal,
                 child: InputDecorator(
-                  decoration: const InputDecoration(labelText: tr('Tanggal *')),
+                  decoration: InputDecoration(labelText: tr('Tanggal *')),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -294,7 +294,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                 key: const Key('catatan_transaksi'),
                 controller: _catatan,
                 maxLines: 2,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: tr('Catatan (opsional)'),
                   hintText: tr('Contoh: makan siang bersama keluarga'),
                 ),

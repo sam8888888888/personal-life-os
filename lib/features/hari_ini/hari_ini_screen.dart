@@ -134,7 +134,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
           .showSnackBar(SnackBar(content: Text(e.pesan)));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(tr('Penundaan belum bisa disimpan sekarang.'))));
     }
   }
@@ -285,7 +285,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
         key: const Key('tombol_catat'),
         onPressed: () => _lembarCatat(context),
         icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text(tr('Catat')),
+        label: Text(tr('Catat')),
       ),
       body: ListView(
         padding: EdgeInsets.zero,
@@ -352,7 +352,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                     final rute = p.rute;
                     if (rute == null) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text(tr('Modul ini menyusul.'))),
+                        SnackBar(content: Text(tr('Modul ini menyusul.'))),
                       );
                       return;
                     }
@@ -381,7 +381,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                     ),
                 ],
                 if (!_sudahBacaSholat && widget.ambilJumlahSholatTercatat != null)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: Text(tr('Membaca catatan sholat…')),
                   ),

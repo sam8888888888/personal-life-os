@@ -96,7 +96,7 @@ class RingkasanScreen extends ConsumerWidget {
                     ),
                     TextButton(
                       onPressed: () => context.go('/tagihan'),
-                      child: const Text(tr('Lihat semua')),
+                      child: Text(tr('Lihat semua')),
                     ),
                   ],
                 ),
@@ -196,7 +196,7 @@ class RingkasanScreen extends ConsumerWidget {
           children: [
             PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt, size: 48, color: Theme.of(context).colorScheme.outline),
             const SizedBox(height: 8),
-            const Text(tr('Belum ada tagihan tercatat.')),
+            Text(tr('Belum ada tagihan tercatat.')),
             const SizedBox(height: 4),
             Text(
               'Tambah tagihan pertama Anda dalam 30 detik (UC-1).',
@@ -207,7 +207,7 @@ class RingkasanScreen extends ConsumerWidget {
             FilledButton.icon(
               onPressed: () => context.push('/tambah'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-              label: const Text(tr('Tambah tagihan')),
+              label: Text(tr('Tambah tagihan')),
             ),
             if (belumAdaApaPun) ...[
               const SizedBox(height: 8),
@@ -220,7 +220,7 @@ class RingkasanScreen extends ConsumerWidget {
                   }
                 },
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.playlist),
-                label: const Text(tr('Isi dari template (contoh)')),
+                label: Text(tr('Isi dari template (contoh)')),
               ),
             ],
           ],
@@ -236,7 +236,7 @@ class RingkasanScreen extends ConsumerWidget {
         .tandaiLunas(id, periodeYangDibayar: periode);
     if (context.mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text(tr('Ditandai sudah dibayar'))));
+          .showSnackBar(SnackBar(content: Text(tr('Ditandai sudah dibayar'))));
     }
   }
 }

@@ -141,8 +141,8 @@ class LainnyaKategoriScreen extends ConsumerWidget {
     final KategoriLainnya? k = kategoriLainnyaDari(nama);
     if (k == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(tr('Lainnya'))),
-        body: const Center(child: Text(tr('Kategori tidak ditemukan'))),
+        appBar: AppBar(title: Text(tr('Lainnya'))),
+        body: Center(child: Text(tr('Kategori tidak ditemukan'))),
       );
     }
 
