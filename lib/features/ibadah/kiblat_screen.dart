@@ -175,8 +175,8 @@ class _KiblatScreenState extends ConsumerState<KiblatScreen> {
                   key: const Key('kiblat_kota'),
                   isExpanded: true,
                   initialValue: _kota,
-                  decoration: const InputDecoration(
-                      labelText: 'Kota (dipakai untuk hitungan arah)'),
+                  decoration: InputDecoration(
+                      labelText: tr('Kota (dipakai untuk hitungan arah)')),
                   items: daftarKotaIndonesia
                       .map((k) => DropdownMenuItem(
                           value: k, child: Text('${k.nama} · ${k.provinsi}')))

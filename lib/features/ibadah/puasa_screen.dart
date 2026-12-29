@@ -144,7 +144,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
     final HitungQadha qadha = hitungQadha(_semua);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Puasa')),
+      appBar: AppBar(title: Text(tr('Puasa'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -164,7 +164,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                         const SizedBox(width: 8),
                         Text('Tanggal: ${teksTanggal(_tanggal)}'),
                         const Spacer(),
-                        Text('Ubah',
+                        Text(tr('Ubah'),
                             style: tema.textTheme.bodySmall
                                 ?.copyWith(color: tema.colorScheme.primary)),
                       ],
@@ -176,7 +176,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                   isExpanded: true,
                   key: const Key('jenis_puasa'),
                   initialValue: _jenis,
-                  decoration: const InputDecoration(labelText: 'Jenis puasa'),
+                  decoration: InputDecoration(labelText: tr('Jenis puasa')),
                   items: <DropdownMenuItem<JenisPuasa>>[
                     for (final JenisPuasa j in JenisPuasa.values)
                       DropdownMenuItem<JenisPuasa>(
@@ -190,9 +190,9 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                   key: const Key('status_puasa'),
                   segments: const <ButtonSegment<StatusPuasa>>[
                     ButtonSegment<StatusPuasa>(
-                        value: StatusPuasa.puasa, label: Text('Puasa')),
+                        value: StatusPuasa.puasa, label: Text(tr('Puasa'))),
                     ButtonSegment<StatusPuasa>(
-                        value: StatusPuasa.tidak, label: Text('Tidak puasa')),
+                        value: StatusPuasa.tidak, label: Text(tr('Tidak puasa'))),
                   ],
                   selected: <StatusPuasa>{_status},
                   onSelectionChanged: (Set<StatusPuasa> pilih) =>
@@ -203,16 +203,16 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                   key: const Key('catatan_puasa'),
                   controller: _catatan,
                   maxLines: 2,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'Catatan (opsional)',
-                    hintText: 'Misalnya: sahur di rumah',
+                    hintText: tr('Misalnya: sahur di rumah'),
                   ),
                 ),
                 const SizedBox(height: 8),
                 FilledButton(
                   key: const Key('simpan_puasa'),
                   onPressed: _simpan,
-                  child: const Text('Simpan catatan'),
+                  child: Text(tr('Simpan catatan')),
                 ),
                 const CatatanJujur(
                     teks: 'Menyimpan tanggal & jenis yang sama akan memperbarui '
@@ -236,7 +236,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                           label: tr('Catatan berstatus tidak puasa'),
                           nilai: '${ringkas.tidak} hari'),
                       BarisRingkasan(
-                          label: 'Jumlah catatan bulan ini',
+                          label: tr('Jumlah catatan bulan ini'),
                           nilai: '${ringkas.total} hari'),
                     ],
                   ),
@@ -244,7 +244,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
           KartuBagian(
             judul: 'Catatan bulan ini',
             isi: _memuat
-                ? const Text('Membaca catatan...')
+                ? Text(tr('Membaca catatan...'))
                 : _galat
                     ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : _bulanIni.isEmpty
@@ -273,36 +273,36 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                       label: tr('Catatan Ramadan tanpa puasa'),
                       nilai: '${qadha.ramadhanTanpaPuasa} hari'),
                   BarisRingkasan(
-                      label: 'Qadha yang sudah tercatat',
+                      label: tr('Qadha yang sudah tercatat'),
                       nilai: '${qadha.qadhaTercatat} hari'),
                   BarisRingkasan(
-                      label: 'Selisih menurut catatan Anda',
+                      label: tr('Selisih menurut catatan Anda'),
                       nilai: '${qadha.selisih} hari',
                       tebal: true),
                   if (_targetQadha > 0)
                     BarisRingkasan(
-                        label: 'Sisa menurut target Anda',
+                        label: tr('Sisa menurut target Anda'),
                         nilai: '${_targetQadha - qadha.qadhaTercatat} hari'),
                 ],
                 if (_targetQadha > 0)
                   BarisRingkasan(
-                      label: 'Target qadha yang Anda isi',
+                      label: tr('Target qadha yang Anda isi'),
                       nilai: '$_targetQadha hari'),
                 const SizedBox(height: 8),
                 TextField(
                   key: const Key('target_qadha'),
                   controller: _target,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Target qadha (opsional, diisi sendiri)',
-                    hintText: 'Misalnya 5',
+                  decoration: InputDecoration(
+                    labelText: tr('Target qadha (opsional, diisi sendiri)'),
+                    hintText: tr('Misalnya 5'),
                   ),
                 ),
                 const SizedBox(height: 8),
                 OutlinedButton(
                   key: const Key('simpan_target_qadha'),
                   onPressed: _simpanTarget,
-                  child: const Text('Simpan target'),
+                  child: Text(tr('Simpan target')),
                 ),
                 const CatatanJujur(
                     teks: 'Aplikasi tidak menetapkan kewajiban dan tidak '

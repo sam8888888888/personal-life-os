@@ -206,7 +206,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                     key: const Key('gejala_simpan'),
                     onPressed: _simpan,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                    label: const Text('Simpan gejala'),
+                    label: Text(tr('Simpan gejala')),
                   ),
                   if (_pesan != null) ...<Widget>[
                     const SizedBox(height: 8),
@@ -224,7 +224,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Paling sering', style: tema.textTheme.titleMedium),
+                  Text(tr('Paling sering'), style: tema.textTheme.titleMedium),
                   const SizedBox(height: 4),
                   if (_frekuensi.isEmpty)
                     Padding(

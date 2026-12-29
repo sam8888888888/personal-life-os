@@ -195,7 +195,7 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
     final r = ringkasSekarang.isEmpty ? null : ringkasSekarang.first;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Jurnal kesehatan')),
+      appBar: AppBar(title: Text(tr('Jurnal kesehatan'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -257,9 +257,9 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
                   TextField(
                     key: const Key('isi_satuan'),
                     controller: _satuanTeks,
-                    decoration: const InputDecoration(
-                      labelText: 'Satuan',
-                      hintText: 'mis. mmHg, mg/dL',
+                    decoration: InputDecoration(
+                      labelText: tr('Satuan'),
+                      hintText: tr('mis. mmHg, mg/dL'),
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),
@@ -269,8 +269,8 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
                     TextField(
                       key: const Key('isi_jenis_lab'),
                       controller: _jenisLab,
-                      decoration: const InputDecoration(
-                        labelText: 'Jenis pemeriksaan (mis. HbA1c)',
+                      decoration: InputDecoration(
+                        labelText: tr('Jenis pemeriksaan (mis. HbA1c)'),
                         isDense: true,
                         border: OutlineInputBorder(),
                       ),
@@ -291,7 +291,7 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
                     key: const Key('simpan_catatan_kesehatan'),
                     onPressed: _simpan,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                    label: const Text('Simpan catatan'),
+                    label: Text(tr('Simpan catatan')),
                   ),
                   if (_pesan != null) ...[
                     const SizedBox(height: 8),

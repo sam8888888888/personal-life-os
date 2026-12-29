@@ -122,8 +122,8 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
                   key: const Key('kelola_obat'),
                   child: ListTile(
                     leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flask),
-                    title: const Text('Kelola obat & jam minum'),
-                    subtitle: const Text('Tambah obat, dosis, dan jam minum'),
+                    title: Text(tr('Kelola obat & jam minum')),
+                    subtitle: Text(tr('Tambah obat, dosis, dan jam minum')),
                     trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                     onTap: () => context.push('/kesehatan/obat'),
                   ),
@@ -180,7 +180,7 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Jam minum berikutnya', style: t.textTheme.titleMedium),
+            Text(tr('Jam minum berikutnya'), style: t.textTheme.titleMedium),
             const SizedBox(height: 6),
             Text(ringkas.kalimatBerikutnya),
             if (ringkas.slot.isNotEmpty) ...[
@@ -214,7 +214,7 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Jam minum hari ini', style: t.textTheme.titleMedium),
+            Text(tr('Jam minum hari ini'), style: t.textTheme.titleMedium),
             const SizedBox(height: 6),
             if (jadwal.isEmpty)
               Text(

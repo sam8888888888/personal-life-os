@@ -208,7 +208,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
     final ringkasan = _ringkasan;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Obat & vitamin')),
+      appBar: AppBar(title: Text(tr('Obat & vitamin'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -246,8 +246,8 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                     TextField(
                       key: const Key('input_nama_obat'),
                       controller: _nama,
-                      decoration: const InputDecoration(
-                        labelText: 'Nama obat atau vitamin',
+                      decoration: InputDecoration(
+                        labelText: tr('Nama obat atau vitamin'),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -267,8 +267,8 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                             key: const Key('input_jumlah_per_minum'),
                             controller: _jumlahPerMinum,
                             keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                              labelText: 'Jumlah per minum',
+                            decoration: InputDecoration(
+                              labelText: tr('Jumlah per minum'),
                             ),
                           ),
                         ),
@@ -277,8 +277,8 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                           child: TextField(
                             key: const Key('input_satuan_obat'),
                             controller: _satuan,
-                            decoration: const InputDecoration(
-                              labelText: 'Satuan',
+                            decoration: InputDecoration(
+                              labelText: tr('Satuan'),
                             ),
                           ),
                         ),
@@ -305,7 +305,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                             key: const Key('input_jam_minum'),
                             controller: _jamBaru,
                             decoration: InputDecoration(
-                              labelText: 'Jam minum (HH:mm)',
+                              labelText: tr('Jam minum (HH:mm)'),
                               hintText: tr('Contoh: 08:00'),
                             ),
                           ),
@@ -314,7 +314,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                         OutlinedButton(
                           key: const Key('tambah_jam_minum'),
                           onPressed: _tambahJam,
-                          child: const Text('Tambah jam'),
+                          child: Text(tr('Tambah jam')),
                         ),
                       ],
                     ),
@@ -345,7 +345,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                     FilledButton(
                       key: const Key('simpan_obat'),
                       onPressed: _simpanObat,
-                      child: const Text('Simpan obat'),
+                      child: Text(tr('Simpan obat')),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -422,7 +422,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
               FilledButton.tonal(
                 key: Key('minum_${j.obatId}_${j.jam}'),
                 onPressed: () => _catat(j, StatusMinum.diminum),
-                child: const Text('Sudah diminum'),
+                child: Text(tr('Sudah diminum')),
               ),
               OutlinedButton(
                 key: Key('tunda_${j.obatId}_${j.jam}'),
@@ -459,8 +459,8 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
               key: const Key('input_sisa_obat'),
               controller: kendali,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Sisa sekarang',
+              decoration: InputDecoration(
+                labelText: tr('Sisa sekarang'),
                 isDense: true,
                 border: OutlineInputBorder(),
               ),

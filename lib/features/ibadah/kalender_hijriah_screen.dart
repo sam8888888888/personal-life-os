@@ -149,7 +149,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
                 const SizedBox(height: 8),
                 ListTile(
                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders),
-                  title: const Text('Koreksi hari'),
+                  title: Text(tr('Koreksi hari')),
                   subtitle: Text(_koreksi == 0
                       ? 'Tanpa koreksi'
                       : '${_koreksi > 0 ? '+' : ''}$_koreksi hari'),
@@ -157,14 +157,14 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       IconButton(
-                        tooltip: 'Mundurkan satu hari',
+                        tooltip: tr('Mundurkan satu hari'),
                         onPressed: _koreksi <= -_batasKoreksi
                             ? null
                             : () => setState(() => _koreksi -= 1),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minusCircle),
                       ),
                       IconButton(
-                        tooltip: 'Majukan satu hari',
+                        tooltip: tr('Majukan satu hari'),
                         onPressed: _koreksi >= _batasKoreksi
                             ? null
                             : () => setState(() => _koreksi += 1),

@@ -172,7 +172,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Ramadan')),
+      appBar: AppBar(title: Text(tr('Ramadan'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -180,7 +180,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
             judul: 'Hitungan hari',
             ikon: PhosphorIconsDuotone.moonStars,
             isi: _memuat
-                ? const Text('Menghitung...')
+                ? Text(tr('Menghitung...'))
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -192,7 +192,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                           style: tema.textTheme.titleMedium,
                         ),
                         BarisRingkasan(
-                            label: 'Sisa hari puasa (perhitungan)',
+                            label: tr('Sisa hari puasa (perhitungan)'),
                             nilai: '${rencana.sisaHariPuasa} hari'),
                       ] else if (rencana.hariMenujuRamadan != null)
                         Text(
@@ -206,19 +206,19 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                             key: Key('status_syawal'))
                       else if (rencana.hariMenujuSyawal != null)
                         BarisRingkasan(
-                            label: 'Menuju 1 Syawal',
+                            label: tr('Menuju 1 Syawal'),
                             nilai: '${rencana.hariMenujuSyawal} hari'),
                       if (rencana.tanggalAwalRamadan != null)
                         BarisRingkasan(
-                            label: 'Perkiraan 1 Ramadan (Masehi)',
+                            label: tr('Perkiraan 1 Ramadan (Masehi)'),
                             nilai: teksTanggal(rencana.tanggalAwalRamadan!)),
                       if (rencana.tanggalIdulFitri != null)
                         BarisRingkasan(
-                            label: 'Perkiraan 1 Syawal (Masehi)',
+                            label: tr('Perkiraan 1 Syawal (Masehi)'),
                             nilai: teksTanggal(rencana.tanggalIdulFitri!)),
                       if (rencana.hijriahHariIni != null)
                         BarisRingkasan(
-                            label: 'Tanggal Hijriah hari ini',
+                            label: tr('Tanggal Hijriah hari ini'),
                             nilai: rencana.hijriahHariIni!.label),
                       const Divider(height: 20),
                       Row(
@@ -244,7 +244,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                       ),
                       Row(
                         children: <Widget>[
-                          const Expanded(child: Text('Koreksi hari Hijriah')),
+                          Expanded(child: Text(tr('Koreksi hari Hijriah'))),
                           IconButton(
                             key: const Key('koreksi_mundur'),
                             onPressed: _koreksi <= -koreksiHijriahMaksimal
@@ -273,17 +273,17 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 BarisRingkasan(
-                    label: 'Imsak (perhitungan)',
+                    label: tr('Imsak (perhitungan)'),
                     nilai: teksJam(waktu.imsak),
                     tebal: true),
-                BarisRingkasan(label: 'Subuh', nilai: teksJam(waktu.subuh)),
+                BarisRingkasan(label: tr('Subuh'), nilai: teksJam(waktu.subuh)),
                 BarisRingkasan(
-                    label: 'Maghrib (waktu iftar)', nilai: teksJam(waktu.maghrib)),
+                    label: tr('Maghrib (waktu iftar)'), nilai: teksJam(waktu.maghrib)),
                 const SizedBox(height: 8),
                 Row(
                   children: <Widget>[
-                    const Expanded(
-                        child: Text('Imsak dihitung N menit sebelum Subuh')),
+                    Expanded(
+                        child: Text(tr('Imsak dihitung N menit sebelum Subuh'))),
                     IconButton(
                       key: const Key('imsak_kurang'),
                       onPressed: () => _ubahImsak(-1),
@@ -298,7 +298,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                   ],
                 ),
                 BarisRingkasan(
-                    label: 'Rumus yang dipakai',
+                    label: tr('Rumus yang dipakai'),
                     nilai: '${teksJam(waktu.subuh)} − $_imsakMenit menit '
                         '= ${teksJam(waktu.imsak)}'),
                 const CatatanJujur(
@@ -323,7 +323,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                 SwitchListTile(
                   key: const Key('saklar_sahur'),
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Pengingat sahur'),
+                  title: Text(tr('Pengingat sahur')),
                   subtitle: Text(tr('Bawaan mati — nyalakan bila Anda mau.')),
                   value: _pengingatSahur,
                   onChanged: (bool v) => _ubahSaklar(sahur: true, aktif: v),
@@ -331,7 +331,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                 SwitchListTile(
                   key: const Key('saklar_iftar'),
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Pengingat iftar (maghrib)'),
+                  title: Text(tr('Pengingat iftar (maghrib)')),
                   subtitle: Text(tr('Bawaan mati — nyalakan bila Anda mau.')),
                   value: _pengingatIftar,
                   onChanged: (bool v) => _ubahSaklar(sahur: false, aktif: v),

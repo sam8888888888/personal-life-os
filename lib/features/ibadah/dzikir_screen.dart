@@ -212,9 +212,9 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                 TextField(
                   key: const Key('nama_dzikir'),
                   controller: _nama,
-                  decoration: const InputDecoration(
-                    labelText: 'Nama dzikir',
-                    hintText: 'Misalnya Subhanallah',
+                  decoration: InputDecoration(
+                    labelText: tr('Nama dzikir'),
+                    hintText: tr('Misalnya Subhanallah'),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -235,7 +235,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                     OutlinedButton(
                       key: const Key('simpan_nama_dzikir'),
                       onPressed: _simpanNama,
-                      child: const Text('Pakai nama ini'),
+                      child: Text(tr('Pakai nama ini')),
                     ),
                   ],
                 ),
@@ -273,14 +273,14 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                       key: const Key('ulang_dzikir'),
                       onPressed: _ulang,
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
-                      label: const Text('Ulang'),
+                      label: Text(tr('Ulang')),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
                 Row(
                   children: <Widget>[
-                    const Expanded(child: Text('Target sesi ini')),
+                    Expanded(child: Text(tr('Target sesi ini'))),
                     IconButton(
                       key: const Key('target_kurang'),
                       onPressed: () => _simpanTarget(_target - 1),
@@ -303,7 +303,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
           KartuBagian(
             judul: 'Riwayat hari ini',
             isi: _memuat
-                ? const Text('Membaca catatan...')
+                ? Text(tr('Membaca catatan...'))
                 : _galat
                     ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : _hariIni.isEmpty

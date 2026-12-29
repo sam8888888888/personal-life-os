@@ -79,7 +79,7 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
   Widget build(BuildContext context) {
     final bool adaCatatan = (_rekap?.totalTercatat ?? 0) > 0;
     return Scaffold(
-      appBar: AppBar(title: const Text('Riwayat sholat')),
+      appBar: AppBar(title: Text(tr('Riwayat sholat'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -147,7 +147,7 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
                     ),
                   ),
                 const SizedBox(height: 16),
-                Text('Tiap hari', style: Theme.of(context).textTheme.titleSmall),
+                Text(tr('Tiap hari'), style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,

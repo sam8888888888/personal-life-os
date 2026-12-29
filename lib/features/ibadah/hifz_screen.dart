@@ -144,7 +144,7 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Tambah hafalan', style: tema.textTheme.titleSmall),
+                  Text(tr('Tambah hafalan'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -166,8 +166,8 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
                         child: TextField(
                           key: const Key('isi_nama_hafalan'),
                           controller: _nama,
-                          decoration: const InputDecoration(
-                            labelText: 'Nama (mis. Al-Baqarah)',
+                          decoration: InputDecoration(
+                            labelText: tr('Nama (mis. Al-Baqarah)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -179,8 +179,8 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
                           key: const Key('isi_nomor_hafalan'),
                           controller: _nomor,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Nomor',
+                          decoration: InputDecoration(
+                            labelText: tr('Nomor'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -237,7 +237,7 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
                     key: const Key('simpan_hafalan'),
                     onPressed: _simpan,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                    label: const Text('Simpan hafalan'),
+                    label: Text(tr('Simpan hafalan')),
                   ),
                   if (_pesan != null) ...[
                     const SizedBox(height: 8),
@@ -327,13 +327,13 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
         children: [
           IconButton(
             key: Key('diulang_hafalan_${h.id}'),
-            tooltip: 'Tandai sudah diulang',
+            tooltip: tr('Tandai sudah diulang'),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             onPressed: () => _tandaiDiulang(h),
           ),
           PopupMenuButton<String>(
             key: Key('status_hafalan_${h.id}'),
-            tooltip: 'Ubah status',
+            tooltip: tr('Ubah status'),
             onSelected: (v) => _ubahStatus(h, v),
             itemBuilder: (_) => [
               for (final s in statusHafalan)

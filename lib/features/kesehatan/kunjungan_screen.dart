@@ -111,14 +111,14 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
     }
     final r = _ringkas;
     return Scaffold(
-      appBar: AppBar(title: const Text('Mode kunjungan dokter')),
+      appBar: AppBar(title: Text(tr('Mode kunjungan dokter'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
-          const Card(
+          Card(
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
-              title: Text('Satu halaman, angka sama dengan aplikasi'),
+              title: Text(tr('Satu halaman, angka sama dengan aplikasi')),
               subtitle: Text('Ringkasan 30 hari terakhir — berat, tekanan darah, '
                   'tidur, aktivitas, suasana hati, dan keluhan yang pernah '
                   'dicatat. Bukan diagnosis.'),
@@ -152,7 +152,7 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
               Card(
                 key: const Key('kunjungan_keluhan'),
                 child: ListTile(
-                  title: const Text('Keluhan yang pernah dicatat'),
+                  title: Text(tr('Keluhan yang pernah dicatat')),
                   subtitle: Text(r.keluhan.take(5).join('\n')),
                 ),
               ),

@@ -110,7 +110,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
                 ),
               ),
               const SizedBox(height: 10),
-              const Text('Jam paling produktif (mis. 08:30)'),
+              Text(tr('Jam paling produktif (mis. 08:30)')),
               TextField(
                 key: const Key('jam_produktif_isian'),
                 controller: controller,
@@ -195,7 +195,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Pola energi',
+                    Text(tr('Pola energi'),
                         style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 6),
                     Text(pola.pesan),

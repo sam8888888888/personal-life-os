@@ -81,7 +81,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
         key: const Key('medis_tambah'),
         onPressed: _form,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil),
-        label: const Text('Tambah catatan'),
+        label: Text(tr('Tambah catatan')),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
@@ -186,7 +186,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                       TextButton(
                         key: Key('medis_ubah_${c.id}'),
                         onPressed: () => _form(c),
-                        child: const Text('Ubah'),
+                        child: Text(tr('Ubah')),
                       ),
                     ],
                   ),
@@ -334,7 +334,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                 DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                   key: const Key('form_medis_jenis'),
                   initialValue: jenis,
-                  decoration: const InputDecoration(labelText: 'Jenis'),
+                  decoration: InputDecoration(labelText: tr('Jenis')),
                   items: [
                     for (final j in JenisCatatanMedis.semua)
                       DropdownMenuItem(value: j.kode, child: Text(j.label)),
@@ -357,13 +357,13 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                   key: const Key('form_medis_ringkasan'),
                   controller: ringkas,
                   decoration:
-                      const InputDecoration(labelText: 'Ringkasan (opsional)'),
+                      InputDecoration(labelText: tr('Ringkasan (opsional)')),
                 ),
                 TextField(
                   key: const Key('form_medis_tenaga'),
                   controller: tenaga,
-                  decoration: const InputDecoration(
-                      labelText: 'Tenaga kesehatan (opsional)'),
+                  decoration: InputDecoration(
+                      labelText: tr('Tenaga kesehatan (opsional)')),
                 ),
                 TextField(
                   key: const Key('form_medis_fasilitas'),
@@ -388,7 +388,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                         );
                         if (pilih != null) setDialog(() => tanggal = pilih);
                       },
-                      child: const Text('Ubah tanggal'),
+                      child: Text(tr('Ubah tanggal')),
                     ),
                   ],
                 ),

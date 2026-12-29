@@ -196,7 +196,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Jadwal Sholat'),
+        title: Text(tr('Jadwal Sholat')),
         actions: <Widget>[
           IconButton(
             tooltip: tr('Hitung ulang'),
@@ -275,7 +275,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
               children: <Widget>[
                 ListTile(
                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.buildings),
-                  title: const Text('Kota'),
+                  title: Text(tr('Kota')),
                   subtitle: Text(_kota.labelLengkap),
                   trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                   onTap: _pilihKota,
@@ -283,7 +283,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                 const Divider(height: 1),
                 ListTile(
                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calculator),
-                  title: const Text('Metode perhitungan'),
+                  title: Text(tr('Metode perhitungan')),
                   subtitle: Text(_metode.label),
                 ),
                 Padding(
@@ -293,8 +293,8 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                     // isExpanded wajib: label metode terpanjang membuat
                     // deretan meluber di layar HP (ditemukan uji UI).
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Pilih metode',
+                    decoration: InputDecoration(
+                      labelText: tr('Pilih metode'),
                       border: OutlineInputBorder(),
                     ),
                     items: <DropdownMenuItem<MetodeHitungSholat>>[
@@ -332,7 +332,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                 const Divider(height: 1),
                 ListTile(
                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders),
-                  title: const Text('Koreksi kehati-hatian'),
+                  title: Text(tr('Koreksi kehati-hatian')),
                   subtitle: Text(_ihtiyati == 0
                       ? 'Tanpa koreksi'
                       : '${_ihtiyati > 0 ? '+' : ''}$_ihtiyati menit untuk semua waktu'),
@@ -340,14 +340,14 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       IconButton(
-                        tooltip: 'Kurangi satu menit',
+                        tooltip: tr('Kurangi satu menit'),
                         onPressed: _ihtiyati <= -_batasIhtiyati
                             ? null
                             : () => _ubahIhtiyati(-1),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minusCircle),
                       ),
                       IconButton(
-                        tooltip: 'Tambah satu menit',
+                        tooltip: tr('Tambah satu menit'),
                         onPressed: _ihtiyati >= _batasIhtiyati
                             ? null
                             : () => _ubahIhtiyati(1),
@@ -360,7 +360,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Text('Waktu hari ini', style: tema.textTheme.titleMedium),
+          Text(tr('Waktu hari ini'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           for (final WaktuSholat w in WaktuSholat.values)
             _BarisWaktu(
@@ -475,9 +475,9 @@ class _StateSheetKota extends State<_SheetPilihKota> {
           height: MediaQuery.of(context).size.height * 0.7,
           child: Column(
             children: <Widget>[
-              const Padding(
+              Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Pilih kota',
+                child: Text(tr('Pilih kota'),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
               ),
               Padding(

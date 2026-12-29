@@ -242,7 +242,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                             controller: _jumlah,
                             keyboardType: TextInputType.number,
                             decoration: InputDecoration(
-                              labelText: 'Jumlah lain (ml)',
+                              labelText: tr('Jumlah lain (ml)'),
                               hintText: tr('Contoh: 200'),
                             ),
                           ),
@@ -251,7 +251,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                         OutlinedButton(
                           key: const Key('tambah_air_khusus'),
                           onPressed: _tambahDariIsian,
-                          child: const Text('Tambah'),
+                          child: Text(tr('Tambah')),
                         ),
                       ],
                     ),
@@ -268,8 +268,8 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                             key: const Key('input_ukuran_gelas'),
                             controller: _ukuranGelas,
                             keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                              labelText: 'Ukuran gelas (ml)',
+                            decoration: InputDecoration(
+                              labelText: tr('Ukuran gelas (ml)'),
                             ),
                           ),
                         ),
@@ -279,8 +279,8 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                             key: const Key('input_target_air'),
                             controller: _target,
                             keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                              labelText: 'Target harian (ml)',
+                            decoration: InputDecoration(
+                              labelText: tr('Target harian (ml)'),
                             ),
                           ),
                         ),
@@ -290,7 +290,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                     FilledButton(
                       key: const Key('simpan_pengaturan_air'),
                       onPressed: _simpanPengaturan,
-                      child: const Text('Simpan pengaturan'),
+                      child: Text(tr('Simpan pengaturan')),
                     ),
                   ],
                 ),

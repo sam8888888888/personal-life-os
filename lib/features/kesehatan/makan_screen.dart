@@ -92,12 +92,12 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
               const SizedBox(height: 8),
               bidangTeks(
                 pengendali: porsi,
-                label: 'Porsi (boleh dikosongkan)',
+                label: tr('Porsi (boleh dikosongkan)'),
                 petunjuk: 'Mis. 1 piring, 1 gelas',
               ),
               pemilihChip(
                 kunci: 'mutu',
-                label: 'Menurut Anda sendiri (boleh dikosongkan)',
+                label: tr('Menurut Anda sendiri (boleh dikosongkan)'),
                 pilihan: const <String>['baik', 'cukup', 'kurang'],
                 terpilih: mutu ?? '',
                 onPilih: (p) => setel(() => mutu = p),

@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/platform/berkas_medis.dart';
 import '../../data/database/database.dart';
 import 'kesehatan_medis_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 class KartuDaruratScreen extends ConsumerStatefulWidget {
   const KartuDaruratScreen({super.key, this.paksaTerkunci});
@@ -84,7 +85,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
     }
     final p = _profil;
     return Scaffold(
-      appBar: AppBar(title: const Text('Kartu darurat')),
+      appBar: AppBar(title: Text(tr('Kartu darurat'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -93,7 +94,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
               key: const Key('kartu_kosong'),
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
-                title: const Text('Profil kesehatan belum diisi'),
+                title: Text(tr('Profil kesehatan belum diisi')),
                 subtitle: const Text('Isi golongan darah, alergi, dan kontak '
                     'darurat dulu supaya kartu ini berguna.'),
                 onTap: () => Navigator.of(context)
@@ -108,7 +109,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Kartu cepat',
+                    Text(tr('Kartu cepat'),
                         style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 6),
                     _baris('Golongan darah', p.golonganDarah),
@@ -128,7 +129,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Rincian',
+                      Text(tr('Rincian'),
                           style: Theme.of(context).textTheme.titleMedium),
                       const SizedBox(height: 6),
                       _baris('Kondisi', p.kondisi),
@@ -141,9 +142,9 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
             else
               Card(
                 key: const Key('kartu_rincian_terkunci'),
-                child: const ListTile(
+                child: ListTile(
                   leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
-                  title: Text('Rincian disembunyikan'),
+                  title: Text(tr('Rincian disembunyikan')),
                   subtitle: Text('Perangkat sedang terkunci. Buka kunci '
                       'perangkat untuk melihat kondisi & obat penting.'),
                 ),
@@ -160,7 +161,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
                         'catatan atau dikirim ke penolong.')));
               },
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
-              label: const Text('Salin teks kartu'),
+              label: Text(tr('Salin teks kartu')),
             ),
             const SizedBox(height: 8),
             Text(

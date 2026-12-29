@@ -97,12 +97,12 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
           .timeout(_batas);
       await _muat();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Refleksi tersimpan di perangkat Anda')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Refleksi tersimpan di perangkat Anda'))));
     } on Object {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Refleksi belum bisa disimpan saat ini')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Refleksi belum bisa disimpan saat ini'))));
     }
   }
 
@@ -130,7 +130,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
     };
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Muhasabah')),
+      appBar: AppBar(title: Text(tr('Muhasabah'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -150,7 +150,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
                         const SizedBox(width: 8),
                         Text('Tanggal: ${teksTanggal(_tanggal)}'),
                         const Spacer(),
-                        Text('Ubah',
+                        Text(tr('Ubah'),
                             style: tema.textTheme.bodySmall
                                 ?.copyWith(color: tema.colorScheme.primary)),
                       ],
@@ -188,16 +188,16 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
                   key: const Key('catatan_muhasabah'),
                   controller: _catatan,
                   maxLines: 4,
-                  decoration: const InputDecoration(
-                    labelText: 'Tulisan bebas (opsional)',
-                    hintText: 'Tulis apa yang Anda syukuri atau ingin diperbaiki',
+                  decoration: InputDecoration(
+                    labelText: tr('Tulisan bebas (opsional)'),
+                    hintText: tr('Tulis apa yang Anda syukuri atau ingin diperbaiki'),
                   ),
                 ),
                 const SizedBox(height: 8),
                 FilledButton(
                   key: const Key('simpan_muhasabah'),
                   onPressed: _simpan,
-                  child: const Text('Simpan refleksi'),
+                  child: Text(tr('Simpan refleksi')),
                 ),
               ],
             ),
@@ -205,7 +205,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
           KartuBagian(
             judul: '7 hari terakhir',
             isi: _memuat
-                ? const Text('Membaca catatan...')
+                ? Text(tr('Membaca catatan...'))
                 : _galat
                     ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : Column(

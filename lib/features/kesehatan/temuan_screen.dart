@@ -16,6 +16,7 @@ import '../pengetahuan/komponen_pengetahuan.dart';
 import '../pengetahuan/provider_pengetahuan.dart';
 import 'kartu_bagian.dart';
 import 'provider_kesehatan.dart';
+import '../../core/utils/bahasa.dart';
 
 class TemuanKesehatanScreen extends ConsumerStatefulWidget {
   const TemuanKesehatanScreen({super.key, this.jamSekarang});
@@ -101,7 +102,7 @@ class _TemuanKesehatanScreenState extends ConsumerState<TemuanKesehatanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Temuan dari catatan Anda')),
+      appBar: AppBar(title: Text(tr('Temuan dari catatan Anda'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(

@@ -150,7 +150,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Janji dokter & kontrol')),
+      appBar: AppBar(title: Text(tr('Janji dokter & kontrol'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -165,8 +165,8 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                   TextField(
                     key: const Key('isi_judul_janji'),
                     controller: _judul,
-                    decoration: const InputDecoration(
-                      labelText: 'Judul (mis. Kontrol tekanan darah)',
+                    decoration: InputDecoration(
+                      labelText: tr('Judul (mis. Kontrol tekanan darah)'),
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),
@@ -209,8 +209,8 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                   TextField(
                     key: const Key('isi_tempat_janji'),
                     controller: _tempat,
-                    decoration: const InputDecoration(
-                      labelText: 'Tempat (mis. Klinik Sehat)',
+                    decoration: InputDecoration(
+                      labelText: tr('Tempat (mis. Klinik Sehat)'),
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),
@@ -232,9 +232,9 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                         child: TextField(
                           key: const Key('lead_janji'),
                           controller: _lead,
-                          decoration: const InputDecoration(
-                            labelText: 'Pengingat (hari sebelum)',
-                            hintText: 'mis. 7,1',
+                          decoration: InputDecoration(
+                            labelText: tr('Pengingat (hari sebelum)'),
+                            hintText: tr('mis. 7,1'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -245,8 +245,8 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                         child: TextField(
                           key: const Key('jam_pengingat_janji'),
                           controller: _jamPengingat,
-                          decoration: const InputDecoration(
-                            labelText: 'Jam pengingat',
+                          decoration: InputDecoration(
+                            labelText: tr('Jam pengingat'),
                             hintText: '08:00',
                             isDense: true,
                             border: OutlineInputBorder(),
@@ -261,7 +261,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                     contentPadding: EdgeInsets.zero,
                     value: _duaJam,
                     onChanged: (v) => setState(() => _duaJam = v),
-                    title: const Text('Tambahkan pengingat 2 jam sebelum'),
+                    title: Text(tr('Tambahkan pengingat 2 jam sebelum')),
                   ),
                   if (pengingatContoh.isNotEmpty)
                     Text(
@@ -275,7 +275,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                     key: const Key('simpan_janji'),
                     onPressed: _simpan,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                    label: const Text('Simpan janji'),
+                    label: Text(tr('Simpan janji')),
                   ),
                   if (_pesan != null) ...[
                     const SizedBox(height: 8),

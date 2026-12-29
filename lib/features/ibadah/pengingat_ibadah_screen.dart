@@ -138,8 +138,8 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
           .showSnackBar(SnackBar(content: Text(pesan)));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Setelan ini belum bisa disimpan. Coba lagi nanti.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Setelan ini belum bisa disimpan. Coba lagi nanti.'))));
     }
   }
 
@@ -165,7 +165,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Pengingat Ibadah')),
+      appBar: AppBar(title: Text(tr('Pengingat Ibadah'))),
       body: _muat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -207,7 +207,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
           SwitchListTile(
             key: const Key('saklar_briefing'),
             value: _briefing,
-            title: const Text('Kirim ringkasan pagi'),
+            title: Text(tr('Kirim ringkasan pagi')),
             subtitle: Text(_briefing ? 'Aktif' : 'Nonaktif'),
             onChanged: (bool v) {
               setState(() => _briefing = v);
@@ -218,8 +218,8 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
           if (_briefing) ...<Widget>[
             ListTile(
               key: const Key('pilih_jam_briefing'),
-              title: const Text('Jam ringkasan'),
-              subtitle: const Text('Waktu notifikasi setiap hari'),
+              title: Text(tr('Jam ringkasan')),
+              subtitle: Text(tr('Waktu notifikasi setiap hari')),
               trailing: DropdownButton<String>(style: AppTema.gayaIsiIsian, 
                 key: const Key('daftar_jam'),
                 value: jamBriefingPilihan.contains(_jam) ? _jam : null,
@@ -254,9 +254,9 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
-            child: Text('Pengingat waktu sholat',
+            child: Text(tr('Pengingat waktu sholat'),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           ),
           const Padding(
@@ -267,7 +267,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
           SwitchListTile(
             key: const Key('saklar_sholat'),
             value: _sholat,
-            title: const Text('Nyalakan pengingat waktu sholat'),
+            title: Text(tr('Nyalakan pengingat waktu sholat')),
             subtitle: Text(_sholat ? 'Aktif' : 'Nonaktif'),
             onChanged: (bool v) {
               setState(() => _sholat = v);

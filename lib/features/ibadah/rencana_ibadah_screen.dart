@@ -81,7 +81,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
       context: context,
       builder: (konteks) => StatefulBuilder(
         builder: (konteks, setDialog) => AlertDialog(
-          title: const Text('Rencana baru'),
+          title: Text(tr('Rencana baru')),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -102,27 +102,27 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                 TextField(
                   key: const Key('ibadah_nama'),
                   controller: nama,
-                  decoration: const InputDecoration(labelText: 'Nama rencana'),
+                  decoration: InputDecoration(labelText: tr('Nama rencana')),
                 ),
                 TextField(
                   key: const Key('ibadah_target'),
                   controller: target,
                   keyboardType: TextInputType.number,
                   decoration:
-                      const InputDecoration(labelText: 'Target dana (Rp)'),
+                      InputDecoration(labelText: tr('Target dana (Rp)')),
                 ),
                 TextField(
                   key: const Key('ibadah_terkumpul'),
                   controller: terkumpul,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                      labelText: 'Sudah terkumpul (Rp)'),
+                  decoration: InputDecoration(
+                      labelText: tr('Sudah terkumpul (Rp)')),
                 ),
                 TextField(
                   key: const Key('ibadah_tanggal'),
                   controller: tanggal,
-                  decoration: const InputDecoration(
-                      labelText: 'Target berangkat (YYYY-MM-DD)'),
+                  decoration: InputDecoration(
+                      labelText: tr('Target berangkat (YYYY-MM-DD)')),
                 ),
                 const SizedBox(height: 8),
                 const Text('Aplikasi tidak menyarankan produk keuangan apa pun — '
@@ -188,7 +188,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
           key: const Key('ibadah_setoran'),
           controller: jumlah,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'Setoran (Rp)'),
+          decoration: InputDecoration(labelText: tr('Setoran (Rp)')),
         ),
         actions: [
           TextButton(
@@ -198,7 +198,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
           FilledButton(
             key: const Key('ibadah_setoran_simpan'),
             onPressed: () => Navigator.of(konteks).pop(true),
-            child: const Text('Tambah'),
+            child: Text(tr('Tambah')),
           ),
         ],
       ),
@@ -226,7 +226,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
         content: TextField(
           key: const Key('ibadah_butir_nama'),
           controller: nama,
-          decoration: const InputDecoration(labelText: 'Nama dokumen/berkas'),
+          decoration: InputDecoration(labelText: tr('Nama dokumen/berkas')),
         ),
         actions: [
           TextButton(
@@ -236,7 +236,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
           FilledButton(
             key: const Key('ibadah_butir_simpan'),
             onPressed: () => Navigator.of(konteks).pop(true),
-            child: const Text('Tambah'),
+            child: Text(tr('Tambah')),
           ),
         ],
       ),
@@ -291,20 +291,20 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
     }
     final kini = waktuSekarang();
     return Scaffold(
-      appBar: AppBar(title: const Text('Rencana Haji & Umrah')),
+      appBar: AppBar(title: Text(tr('Rencana Haji & Umrah'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('ibadah_tambah'),
         onPressed: _tambah,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Rencana'),
+        label: Text(tr('Rencana')),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 88),
         children: [
-          const Card(
+          Card(
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.mosque),
-              title: Text('Target dana & persiapan'),
+              title: Text(tr('Target dana & persiapan')),
               subtitle: Text('Aplikasi hanya menghitung: persen tercapai, sisa, '
                   'dan perkiraan sisihan per bulan. Tidak ada saran produk '
                   'keuangan, dan tidak ada nomor dokumen yang disimpan.'),
@@ -321,7 +321,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
                 title: Text(tr('Belum ada rencana')),
-                subtitle: Text('Tekan tombol "Rencana" di bawah untuk mulai.'),
+                subtitle: Text(tr('Tekan tombol "Rencana" di bawah untuk mulai.')),
               ),
             ),
           for (final r in _daftar) _kartu(r, kini),
@@ -424,7 +424,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                 key: Key('ibadah_dana_$kunci'),
                 onPressed: () => _tambahDana(r),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.creditCard),
-                label: const Text('Tambah dana'),
+                label: Text(tr('Tambah dana')),
               ),
             ),
           ],

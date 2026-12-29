@@ -135,7 +135,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
     final AsyncValue<List<AnggotaKeluargaData>> anggota =
         ref.watch(daftarAnggotaProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Imunisasi')),
+      appBar: AppBar(title: Text(tr('Imunisasi'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -161,8 +161,8 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                         : DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                             key: const Key('imun_anggota'),
                             initialValue: _anggotaId,
-                            decoration: const InputDecoration(
-                              labelText: 'Untuk siapa',
+                            decoration: InputDecoration(
+                              labelText: tr('Untuk siapa'),
                               border: OutlineInputBorder(),
                             ),
                             items: <DropdownMenuItem<int>>[
@@ -182,8 +182,8 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                   TextField(
                     key: const Key('imun_vaksin'),
                     controller: _vaksin,
-                    decoration: const InputDecoration(
-                      labelText: 'Nama vaksin',
+                    decoration: InputDecoration(
+                      labelText: tr('Nama vaksin'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -242,7 +242,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                     key: const Key('imun_simpan'),
                     onPressed: _simpan,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                    label: const Text('Simpan imunisasi'),
+                    label: Text(tr('Simpan imunisasi')),
                   ),
                   if (_pesan != null) ...<Widget>[
                     const SizedBox(height: 8),
@@ -265,11 +265,11 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
             ),
           ),
           if (_anggotaId == null)
-            const Card(
+            Card(
               margin: EdgeInsets.only(top: 12),
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Pilih anggota untuk melihat riwayatnya.',
+                child: Text(tr('Pilih anggota untuk melihat riwayatnya.'),
                     key: Key('imun_belum_pilih')),
               ),
             ),
@@ -418,7 +418,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
         : TumbuhKembangRepository.imt(
             beratKg: terakhir.beratKg, tinggiCm: terakhir.tinggiCm);
     return Scaffold(
-      appBar: AppBar(title: const Text('Tumbuh Kembang')),
+      appBar: AppBar(title: Text(tr('Tumbuh Kembang'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -490,8 +490,8 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                           controller: _tinggi,
                           keyboardType: const TextInputType.numberWithOptions(
                               decimal: true),
-                          decoration: const InputDecoration(
-                            labelText: 'Tinggi (cm)',
+                          decoration: InputDecoration(
+                            labelText: tr('Tinggi (cm)'),
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -503,8 +503,8 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                           controller: _lingkar,
                           keyboardType: const TextInputType.numberWithOptions(
                               decimal: true),
-                          decoration: const InputDecoration(
-                            labelText: 'Lingkar kepala (cm)',
+                          decoration: InputDecoration(
+                            labelText: tr('Lingkar kepala (cm)'),
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -516,7 +516,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                     key: const Key('tk_simpan'),
                     onPressed: _simpan,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                    label: const Text('Simpan pengukuran'),
+                    label: Text(tr('Simpan pengukuran')),
                   ),
                   if (_pesan != null) ...<Widget>[
                     const SizedBox(height: 8),
@@ -535,7 +535,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text('Pengukuran terakhir',
+                    Text(tr('Pengukuran terakhir'),
                         style: tema.textTheme.titleMedium),
                     const SizedBox(height: 4),
                     Text(

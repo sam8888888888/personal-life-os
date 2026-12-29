@@ -199,7 +199,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
     final ringkasan = _ringkasan;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Tidur')),
+      appBar: AppBar(title: Text(tr('Tidur'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -235,7 +235,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                             setState(() => _tanggal = awalHari(pilih));
                             await _muatCatatanMalam();
                           },
-                          child: const Text('Pilih tanggal'),
+                          child: Text(tr('Pilih tanggal')),
                         ),
                       ],
                     ),
@@ -253,7 +253,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                       key: const Key('input_jam_tidur'),
                       controller: _jamTidur,
                       decoration: InputDecoration(
-                        labelText: 'Jam tidur (HH:mm)',
+                        labelText: tr('Jam tidur (HH:mm)'),
                         hintText: tr('Contoh: 22:30'),
                       ),
                     ),
@@ -262,7 +262,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                       key: const Key('input_jam_bangun'),
                       controller: _jamBangun,
                       decoration: InputDecoration(
-                        labelText: 'Jam bangun (HH:mm, hari bangun)',
+                        labelText: tr('Jam bangun (HH:mm, hari bangun)'),
                         hintText: tr('Contoh: 06:15'),
                       ),
                     ),
@@ -282,9 +282,9 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                       key: const Key('input_durasi_koreksi'),
                       controller: _durasiKoreksi,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'Koreksi durasi (menit, boleh kosong)',
-                        hintText: 'Kosongkan bila memakai hasil hitung',
+                      decoration: InputDecoration(
+                        labelText: tr('Koreksi durasi (menit, boleh kosong)'),
+                        hintText: tr('Kosongkan bila memakai hasil hitung'),
                       ),
                     ),
                     if (koreksi != null)
@@ -298,7 +298,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                         ),
                       ),
                     const SizedBox(height: 12),
-                    Text('Kualitas tidur (1–5, boleh dikosongkan)',
+                    Text(tr('Kualitas tidur (1–5, boleh dikosongkan)'),
                         style: tema.textTheme.bodyMedium),
                     const SizedBox(height: 4),
                     Wrap(
@@ -319,8 +319,8 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                       key: const Key('input_tidur_siang'),
                       controller: _tidurSiang,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'Tidur siang (menit, boleh kosong)',
+                      decoration: InputDecoration(
+                        labelText: tr('Tidur siang (menit, boleh kosong)'),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -334,7 +334,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                     FilledButton(
                       key: const Key('simpan_tidur'),
                       onPressed: _simpan,
-                      child: const Text('Simpan catatan tidur'),
+                      child: Text(tr('Simpan catatan tidur')),
                     ),
                   ],
                 ),

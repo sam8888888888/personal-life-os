@@ -186,7 +186,7 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
     final CatatanSholat? catatan = _catatan;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pelacakan Sholat')),
+      appBar: AppBar(title: Text(tr('Pelacakan Sholat'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: <Widget>[
@@ -195,10 +195,10 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
           _kartuRingkasan(tema, catatan),
           const SizedBox(height: 8),
           if (catatan == null)
-            const Card(
+            Card(
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Sedang membaca catatan hari ini...'),
+                child: Text(tr('Sedang membaca catatan hari ini...')),
               ),
             )
           else ...<Widget>[
@@ -210,13 +210,13 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
                   key: const Key('tandai_semua'),
                   onPressed: () => unawaited(_tandaiSemua()),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checks),
-                  label: const Text('Tandai semua tercatat'),
+                  label: Text(tr('Tandai semua tercatat')),
                 ),
                 OutlinedButton.icon(
                   key: const Key('kosongkan_hari'),
                   onPressed: () => unawaited(_kosongkanHari()),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.xCircle),
-                  label: const Text('Kosongkan catatan hari ini'),
+                  label: Text(tr('Kosongkan catatan hari ini')),
                 ),
               ],
             ),
@@ -226,10 +226,10 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
               onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
                   builder: (_) => const RekapSholatScreen())),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
-              label: const Text('Lihat riwayat 7 hari'),
+              label: Text(tr('Lihat riwayat 7 hari')),
             ),
             const SizedBox(height: 12),
-            Text('Lima waktu wajib hari ini',
+            Text(tr('Lima waktu wajib hari ini'),
                 style: tema.textTheme.titleMedium),
             const SizedBox(height: 8),
             for (final WaktuSholat w in WaktuSholat.wajibSaja)
@@ -304,7 +304,7 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
             ),
             if (catatan?.lengkap ?? false) ...<Widget>[
               const SizedBox(height: 4),
-              const Text('Lima waktu sudah tercatat hari ini.'),
+              Text(tr('Lima waktu sudah tercatat hari ini.')),
             ],
           ],
         ),
@@ -326,7 +326,7 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
                 'penilaian.',
               ),
               const SizedBox(height: 8),
-              const Text('Perhitungan waktu, bukan jadwal resmi.'),
+              Text(tr('Perhitungan waktu, bukan jadwal resmi.')),
               const SizedBox(height: 8),
               const Text(
                 'Semua dihitung di perangkat, jadi layar ini tetap bisa dibuka '

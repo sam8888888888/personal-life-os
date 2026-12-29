@@ -162,7 +162,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Indeks Massa Tubuh (IMT)', style: tema.textTheme.titleSmall),
+                  Text(tr('Indeks Massa Tubuh (IMT)'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 6),
                   Text(
                     nilaiImt == null
@@ -189,7 +189,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Tinggi badan & target', style: tema.textTheme.titleSmall),
+                  Text(tr('Tinggi badan & target'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   Row(
                     children: [
@@ -198,8 +198,8 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
                           key: const Key('isi_tinggi'),
                           controller: _tinggi,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Tinggi (cm)',
+                          decoration: InputDecoration(
+                            labelText: tr('Tinggi (cm)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -211,8 +211,8 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
                           key: const Key('isi_target_berat'),
                           controller: _target,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Target berat (kg)',
+                          decoration: InputDecoration(
+                            labelText: tr('Target berat (kg)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -258,7 +258,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
             Text(_pesan!, key: const Key('pesan_ukuran')),
           ],
           const SizedBox(height: 12),
-          Text('Riwayat terakhir', style: tema.textTheme.titleMedium),
+          Text(tr('Riwayat terakhir'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (_riwayat.isEmpty)
             Card(

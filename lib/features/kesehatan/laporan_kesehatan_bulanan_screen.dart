@@ -18,6 +18,7 @@ import '../pengetahuan/provider_pengetahuan.dart';
 import 'kartu_bagian.dart';
 import 'provider_kesehatan.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class LaporanKesehatanBulananScreen extends ConsumerStatefulWidget {
   const LaporanKesehatanBulananScreen({super.key, this.jamSekarang});
@@ -138,7 +139,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
   Widget build(BuildContext context) {
     final l = _laporan;
     return Scaffold(
-      appBar: AppBar(title: const Text('Laporan bulanan')),
+      appBar: AppBar(title: Text(tr('Laporan bulanan'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -209,14 +210,14 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                           ClipboardData(text: _teksLengkap(l)));
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Teks laporan disalin'),
+                        SnackBar(
+                          content: Text(tr('Teks laporan disalin')),
                           duration: Duration(seconds: 2),
                         ),
                       );
                     },
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
-                    label: const Text('Salin teks laporan'),
+                    label: Text(tr('Salin teks laporan')),
                   ),
                 ],
               ],

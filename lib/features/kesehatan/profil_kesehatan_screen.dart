@@ -93,7 +93,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Profil kesehatan')),
+      appBar: AppBar(title: Text(tr('Profil kesehatan'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -120,13 +120,13 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
           _bidang('profil_kondisi', _kondisi, 'Kondisi yang perlu diketahui'),
           _bidang('profil_obat', _obat, 'Obat penting / rutin'),
           const SizedBox(height: 8),
-          Text('Kontak darurat',
+          Text(tr('Kontak darurat'),
               style: Theme.of(context).textTheme.titleMedium),
           _bidang('profil_kontak_nama', _kontakNama, 'Nama kontak'),
           DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
             key: const Key('profil_kontak_hubungan'),
             initialValue: _hubungan,
-            decoration: const InputDecoration(labelText: 'Hubungan kontak'),
+            decoration: InputDecoration(labelText: tr('Hubungan kontak')),
             items: [
               for (final h in _hubunganKontak)
                 DropdownMenuItem(value: h, child: Text(h)),
@@ -140,7 +140,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
             key: const Key('profil_sembunyikan'),
             value: _sembunyikan,
             onChanged: (v) => setState(() => _sembunyikan = v),
-            title: const Text('Sembunyikan rincian saat perangkat terkunci'),
+            title: Text(tr('Sembunyikan rincian saat perangkat terkunci')),
             subtitle: const Text('Kartu cepat (golongan darah, alergi, kontak) '
                 'tetap tampil; kondisi & obat hanya setelah perangkat dibuka.'),
           ),
@@ -150,7 +150,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
             key: const Key('profil_simpan'),
             onPressed: _simpan,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-            label: const Text('Simpan profil'),
+            label: Text(tr('Simpan profil')),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(

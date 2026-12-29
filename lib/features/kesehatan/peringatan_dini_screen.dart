@@ -72,7 +72,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
     }
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Peringatan dini'),
+        title: Text(tr('Peringatan dini')),
         actions: [
           IconButton(
             key: const Key('peringatan_ambang'),

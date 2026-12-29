@@ -221,7 +221,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
     final ringkas = ringkasSedekah(_catatan, _sekarang);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Zakat & sedekah')),
+      appBar: AppBar(title: Text(tr('Zakat & sedekah'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -255,8 +255,8 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                           key: const Key('isi_jumlah_zakat'),
                           controller: _jumlahSedekah,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Jumlah (Rp)',
+                          decoration: InputDecoration(
+                            labelText: tr('Jumlah (Rp)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -267,8 +267,8 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                         child: TextField(
                           key: const Key('isi_penerima_zakat'),
                           controller: _penerima,
-                          decoration: const InputDecoration(
-                            labelText: 'Penerima/lembaga',
+                          decoration: InputDecoration(
+                            labelText: tr('Penerima/lembaga'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -291,7 +291,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                     key: const Key('simpan_zakat'),
                     onPressed: _simpanSedekah,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                    label: const Text('Simpan catatan'),
+                    label: Text(tr('Simpan catatan')),
                   ),
                   if (_pesan != null) ...[
                     const SizedBox(height: 8),
@@ -338,7 +338,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                         child: FilledButton.tonal(
                           key: const Key('simpan_harga_emas'),
                           onPressed: _simpanHargaEmas,
-                          child: const Text('Simpan acuan'),
+                          child: Text(tr('Simpan acuan')),
                         ),
                       ),
                     ],
@@ -391,8 +391,8 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                           key: const Key('isi_utang_jatuh_tempo'),
                           controller: _harta['utang'],
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Utang jatuh tempo (Rp)',
+                          decoration: InputDecoration(
+                            labelText: tr('Utang jatuh tempo (Rp)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -434,7 +434,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                   for (final a in hasil.asumsi)
                     Text('• $a', style: tema.textTheme.bodySmall),
                   const Divider(height: 24),
-                  Text('Zakat fitrah', style: tema.textTheme.titleSmall),
+                  Text(tr('Zakat fitrah'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   Row(
                     children: [
@@ -443,8 +443,8 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                           key: const Key('isi_jiwa_fitrah'),
                           controller: _jiwa,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Jumlah jiwa',
+                          decoration: InputDecoration(
+                            labelText: tr('Jumlah jiwa'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),

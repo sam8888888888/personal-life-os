@@ -106,8 +106,8 @@ class _StateQuran extends ConsumerState<QuranScreen> {
   Future<void> _simpan() async {
     final double? jumlah = angkaDesimal(_jumlah.text);
     if (jumlah == null || jumlah <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Isi jumlah lebih dari 0 supaya catatan bermakna')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Isi jumlah lebih dari 0 supaya catatan bermakna'))));
       return;
     }
     try {
@@ -179,7 +179,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
     final Map<JenisQuran, double> perJenis = totalQuranPerJenis(_baris, _satuanTarget);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Quran')),
+      appBar: AppBar(title: Text(tr('Quran'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -199,7 +199,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                         const SizedBox(width: 8),
                         Text('Tanggal: ${teksTanggal(_tanggal)}'),
                         const Spacer(),
-                        Text('Ubah',
+                        Text(tr('Ubah'),
                             style: tema.textTheme.bodySmall
                                 ?.copyWith(color: tema.colorScheme.primary)),
                       ],
@@ -210,7 +210,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   isExpanded: true,
                   key: const Key('jenis_quran'),
                   initialValue: _jenis,
-                  decoration: const InputDecoration(labelText: 'Jenis'),
+                  decoration: InputDecoration(labelText: tr('Jenis')),
                   items: <DropdownMenuItem<JenisQuran>>[
                     for (final JenisQuran j in JenisQuran.values)
                       DropdownMenuItem<JenisQuran>(value: j, child: Text(j.label)),
@@ -224,9 +224,9 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   controller: _jumlah,
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(
-                    labelText: 'Jumlah',
-                    hintText: 'Misalnya 3',
+                  decoration: InputDecoration(
+                    labelText: tr('Jumlah'),
+                    hintText: tr('Misalnya 3'),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -234,7 +234,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   isExpanded: true,
                   key: const Key('satuan_quran'),
                   initialValue: _satuan,
-                  decoration: const InputDecoration(labelText: 'Satuan'),
+                  decoration: InputDecoration(labelText: tr('Satuan')),
                   items: <DropdownMenuItem<SatuanQuran>>[
                     for (final SatuanQuran s in SatuanQuran.values)
                       DropdownMenuItem<SatuanQuran>(
@@ -249,7 +249,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   controller: _bagian,
                   decoration: InputDecoration(
                     labelText: tr('Bagian (opsional)'),
-                    hintText: 'Misalnya Al-Baqarah 1-5',
+                    hintText: tr('Misalnya Al-Baqarah 1-5'),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -264,7 +264,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                 FilledButton(
                   key: const Key('simpan_quran'),
                   onPressed: _simpan,
-                  child: const Text('Simpan catatan'),
+                  child: Text(tr('Simpan catatan')),
                 ),
               ],
             ),
@@ -279,7 +279,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   key: const Key('satuan_target_quran'),
                   initialValue: _satuanTarget,
                   decoration:
-                      const InputDecoration(labelText: 'Satuan target'),
+                      InputDecoration(labelText: tr('Satuan target')),
                   items: <DropdownMenuItem<SatuanQuran>>[
                     for (final SatuanQuran s in SatuanQuran.values)
                       DropdownMenuItem<SatuanQuran>(
@@ -298,7 +298,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
                   decoration: InputDecoration(
-                      labelText: 'Target harian',
+                      labelText: tr('Target harian'),
                       hintText: teksAngkaDesimal(_targetHarian)),
                 ),
                 const SizedBox(height: 12),
@@ -308,18 +308,18 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
                   decoration: InputDecoration(
-                      labelText: 'Target mingguan',
+                      labelText: tr('Target mingguan'),
                       hintText: teksAngkaDesimal(_targetMingguan)),
                 ),
                 const SizedBox(height: 8),
                 OutlinedButton(
                   key: const Key('simpan_target_quran'),
                   onPressed: _simpanTarget,
-                  child: const Text('Simpan target'),
+                  child: Text(tr('Simpan target')),
                 ),
                 const Divider(height: 20),
                 if (_targetHarian <= 0)
-                  const Text('Target harian belum diisi')
+                  Text(tr('Target harian belum diisi'))
                 else
                   BarisRingkasan(
                       label: 'Tercatat hari ini (${_satuanTarget.label})',
@@ -339,7 +339,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
           KartuBagian(
             judul: '7 hari terakhir (${_satuanTarget.label})',
             isi: _memuat
-                ? const Text('Membaca catatan...')
+                ? Text(tr('Membaca catatan...'))
                 : _galat
                     ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : _baris.isEmpty
@@ -357,7 +357,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
           KartuBagian(
             judul: '30 hari terakhir',
             isi: _memuat
-                ? const Text('Membaca catatan...')
+                ? Text(tr('Membaca catatan...'))
                 : _baris.isEmpty
                     ? const BarisKosong()
                     : Column(

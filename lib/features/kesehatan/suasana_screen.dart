@@ -75,7 +75,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
               children: [
                 pemilihChip(
                   kunci: 'suasana',
-                  label: 'Suasana hati hari ini',
+                  label: tr('Suasana hati hari ini'),
                   pilihan: const <String>['1', '2', '3', '4', '5'],
                   terpilih: '$skor',
                   onPilih: (p) => setel(() => skor = int.parse(p)),
@@ -91,14 +91,14 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                 ),
                 pemilihChip(
                   kunci: 'stres',
-                  label: 'Stres (boleh dikosongkan)',
+                  label: tr('Stres (boleh dikosongkan)'),
                   pilihan: const <String>['1', '2', '3', '4', '5'],
                   terpilih: stres == null ? '' : '$stres',
                   onPilih: (p) => setel(() => stres = int.parse(p)),
                 ),
                 bidangTeks(
                   pengendali: pemicu,
-                  label: 'Pemicu (boleh dikosongkan)',
+                  label: tr('Pemicu (boleh dikosongkan)'),
                   petunjuk: 'Mis. rapat, kurang tidur, keluarga',
                 ),
                 bidangTeks(pengendali: catatan, label: tr('Catatan singkat'), baris: 3),
@@ -153,7 +153,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
     final terbaru = [..._catatan]..sort((a, b) => b.waktu.compareTo(a.waktu));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Suasana hati & stres')),
+      appBar: AppBar(title: Text(tr('Suasana hati & stres'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_suasana'),
         onPressed: _catat,

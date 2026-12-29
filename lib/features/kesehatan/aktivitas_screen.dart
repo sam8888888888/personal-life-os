@@ -178,7 +178,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                       key: const Key('input_jenis_aktivitas'),
                       controller: _jenis,
                       decoration: InputDecoration(
-                        labelText: 'Jenis aktivitas',
+                        labelText: tr('Jenis aktivitas'),
                         hintText: tr('Contoh: jalan'),
                       ),
                     ),
@@ -214,12 +214,12 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                         decimal: true,
                       ),
                       decoration: InputDecoration(
-                        labelText: 'Jarak (km, boleh kosong)',
+                        labelText: tr('Jarak (km, boleh kosong)'),
                         hintText: tr('Contoh: 5,2'),
                       ),
                     ),
                     const SizedBox(height: 12),
-                    Text('Intensitas', style: tema.textTheme.bodyMedium),
+                    Text(tr('Intensitas'), style: tema.textTheme.bodyMedium),
                     const SizedBox(height: 4),
                     Wrap(
                       spacing: 6,
@@ -255,7 +255,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                               setState(() => _tanggal = awalHari(pilih));
                             }
                           },
-                          child: const Text('Pilih tanggal'),
+                          child: Text(tr('Pilih tanggal')),
                         ),
                       ],
                     ),
@@ -270,7 +270,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                     FilledButton(
                       key: const Key('simpan_aktivitas'),
                       onPressed: _simpan,
-                      child: const Text('Simpan catatan'),
+                      child: Text(tr('Simpan catatan')),
                     ),
                   ],
                 ),
