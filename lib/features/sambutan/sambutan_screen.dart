@@ -108,7 +108,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                 children: <Widget>[
                   _Halaman(
                     ikon: PhosphorIconsDuotone.identificationBadge,
-                    judul: 'Mau dipanggil siapa?',
+                    judul: tr('Mau dipanggil siapa?'),
                     keterangan: 'Nama ini dipakai untuk sapaan di layar Hari Ini.',
                     anak: <Widget>[
                       TextField(
@@ -124,7 +124,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                   ),
                   _Halaman(
                     ikon: PhosphorIconsDuotone.moonStars,
-                    judul: 'Lokasi sholat',
+                    judul: tr('Lokasi sholat'),
                     keterangan: 'Waktu sholat dihitung dari kota yang Anda '
                         'pilih — hasil perhitungan, bukan jadwal resmi '
                         'Kementerian Agama.',
@@ -145,7 +145,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                   ),
                   _Halaman(
                     ikon: PhosphorIconsDuotone.receipt,
-                    judul: 'Satu tagihan pertama',
+                    judul: tr('Satu tagihan pertama'),
                     keterangan: 'Catat satu tagihan supaya pengingat dan '
                         'ringkasan uang langsung berisi. Boleh dilewati.',
                     anak: <Widget>[

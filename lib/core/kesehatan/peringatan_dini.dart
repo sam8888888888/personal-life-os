@@ -15,6 +15,7 @@
 library;
 
 import 'titik_data.dart';
+import '../utils/bahasa.dart';
 
 /// Ambang peringatan yang bisa diatur pengguna.
 class AmbangPeringatan {
@@ -155,7 +156,7 @@ List<PeringatanDini> susunPeringatanDini({
     if (rata7 < batas) {
       hasil.add(PeringatanDini(
         jenis: JenisPeringatanDini.tidurTurun,
-        judul: 'Tidur 7 hari terakhir di bawah kebiasaan',
+        judul: tr('Tidur 7 hari terakhir di bawah kebiasaan'),
         dasar: 'Rata-rata ${_jamMenit(rata7)} per malam, sedangkan '
             '30 hari terakhir ${_jamMenit(rata30)} '
             '(${tigaPuluhHari.length} catatan).',
@@ -175,7 +176,7 @@ List<PeringatanDini> susunPeringatanDini({
         totalKini < totalSebelum * ambang.persenAktivitasTurun / 100) {
       hasil.add(PeringatanDini(
         jenis: JenisPeringatanDini.aktivitasTurun,
-        judul: 'Aktivitas 14 hari terakhir menurun',
+        judul: tr('Aktivitas 14 hari terakhir menurun'),
         dasar: 'Total ${totalKini.round()} menit '
             '(${akt14.length} catatan) vs ${totalSebelum.round()} menit '
             'pada 14 hari sebelumnya.',

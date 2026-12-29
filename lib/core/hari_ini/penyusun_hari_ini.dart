@@ -7,6 +7,7 @@ library;
 import '../utils/uang_utils.dart';
 import 'model_hari_ini.dart';
 import 'tagihan_ringkas.dart';
+import '../utils/bahasa.dart';
 
 /// Batas yang dipakai Modul 0 (jangan disebar sebagai angka liar di layar).
 const int maksBarisAgenda = 6;
@@ -232,20 +233,20 @@ NilaiPilar angkaPilar(Pilar pilar, DataHariIni data) {
     case Pilar.health:
       // Dibaca dari modul Kesehatan (air, aktivitas, obat hari ini).
       return data.pilarKesehatan ??
-          const NilaiPilar(
+          NilaiPilar(
             pilar: Pilar.health,
             angka: 'Belum ada data',
-            keterangan: 'Belum ada catatan hari ini',
+            keterangan: tr('Belum ada catatan hari ini'),
             belumAdaData: true,
             rute: '/kesehatan',
           );
     case Pilar.family:
       // Dibaca dari modul Keluarga (anggota & tugas terbuka).
       return data.pilarKeluarga ??
-          const NilaiPilar(
+          NilaiPilar(
             pilar: Pilar.family,
             angka: 'Belum ada data',
-            keterangan: 'Belum ada anggota keluarga tercatat',
+            keterangan: tr('Belum ada anggota keluarga tercatat'),
             belumAdaData: true,
             rute: '/keluarga',
           );
@@ -261,10 +262,10 @@ NilaiPilar angkaPilar(Pilar pilar, DataHariIni data) {
 NilaiPilar _pilarUang(DataHariIni data) {
   final u = hitungUang(data.tagihan, data.sekarang);
   if (u.jumlahAktif == 0) {
-    return const NilaiPilar(
+    return NilaiPilar(
       pilar: Pilar.money,
       angka: 'Belum ada tagihan',
-      keterangan: 'Belum ada data tagihan aktif',
+      keterangan: tr('Belum ada data tagihan aktif'),
       belumAdaData: true,
       rute: '/uang',
     );
@@ -291,10 +292,10 @@ NilaiPilar _pilarUang(DataHariIni data) {
 NilaiPilar _pilarProduktivitas(DataHariIni data) {
   final agenda = agendaHariIni(data.tagihan, data.sekarang);
   if (agenda.isEmpty) {
-    return const NilaiPilar(
+    return NilaiPilar(
       pilar: Pilar.productivity,
       angka: 'Belum ada data',
-      keterangan: 'Belum ada butir hari ini',
+      keterangan: tr('Belum ada butir hari ini'),
       belumAdaData: true,
       rute: '/kerja',
     );
@@ -303,7 +304,7 @@ NilaiPilar _pilarProduktivitas(DataHariIni data) {
   return NilaiPilar(
     pilar: Pilar.productivity,
     angka: 'Agenda hari ini: ${agenda.length} butir · $selesai selesai',
-    keterangan: 'termasuk tagihan & janji',
+    keterangan: tr('termasuk tagihan & janji'),
     tingkat: selesai == agenda.length ? TingkatPrioritas.hijau : TingkatPrioritas.kuning,
     rute: '/kerja',
   );
@@ -313,10 +314,10 @@ NilaiPilar _pilarIbadah(DataHariIni data) {
   final n = data.jumlahSholatTercatat;
   // Ibadah TIDAK PERNAH merah (III-11): yang belum tercatat bukan pelanggaran.
   if (n == null || n == 0) {
-    return const NilaiPilar(
+    return NilaiPilar(
       pilar: Pilar.ibadah,
       angka: 'Belum ada catatan hari ini',
-      keterangan: 'Catatan hanya untuk Anda sendiri',
+      keterangan: tr('Catatan hanya untuk Anda sendiri'),
       belumAdaData: true,
       rute: '/ibadah',
     );
@@ -342,7 +343,7 @@ List<ButirPerhatian> susunPerhatian(DataHariIni data) {
       butir.add(ButirPerhatian(
         id: 'lewat-${t.id}',
         jenis: JenisPerhatian.tagihanTerlambat,
-        judul: 'Tagihan terlambat',
+        judul: tr('Tagihan terlambat'),
         alasan: teksAlasanTagihan(t, data.sekarang),
         labelTombol: 'Bayar',
         rute: '/ubah/${t.id}',
@@ -356,7 +357,7 @@ List<ButirPerhatian> susunPerhatian(DataHariIni data) {
     butir.add(ButirPerhatian(
       id: 'izin-notifikasi',
       jenis: JenisPerhatian.hambatanSistem,
-      judul: 'Izin notifikasi mati',
+      judul: tr('Izin notifikasi mati'),
       // Alasan wajib membawa data nyata (§5.1), bukan kalimat umum.
       alasan: menunggu > 0
           ? 'Izin belum menyala · pengingat untuk $menunggu item menunggu tidak akan berbunyi'
@@ -374,7 +375,7 @@ List<ButirPerhatian> susunPerhatian(DataHariIni data) {
     butir.add(ButirPerhatian(
       id: 'dekat-${t.id}',
       jenis: JenisPerhatian.tenggatDekat,
-      judul: 'Tenggat dekat',
+      judul: tr('Tenggat dekat'),
       alasan: teksAlasanTagihan(t, data.sekarang),
       labelTombol: 'Bayar',
       rute: '/ubah/${t.id}',
@@ -389,7 +390,7 @@ List<ButirPerhatian> susunPerhatian(DataHariIni data) {
     butir.add(ButirPerhatian(
       id: 'dokumen-${t.id}',
       jenis: JenisPerhatian.dokumenKedaluwarsa,
-      judul: 'Dokumen hampir kedaluwarsa',
+      judul: tr('Dokumen hampir kedaluwarsa'),
       alasan: teksAlasanTagihan(t, data.sekarang),
       labelTombol: 'Buka dokumen',
       rute: '/ubah/${t.id}',
@@ -402,7 +403,7 @@ List<ButirPerhatian> susunPerhatian(DataHariIni data) {
     butir.add(ButirPerhatian(
       id: 'garansi-${g.asetId}',
       jenis: JenisPerhatian.garansiAset,
-      judul: 'Garansi hampir berakhir',
+      judul: tr('Garansi hampir berakhir'),
       // Alasan wajib membawa data nyata (§5.1).
       alasan: '${g.nama} · garansi sampai ${fmtTanggalAman2(g.sampai)}'
           '${sisa < 0 ? ' (sudah lewat ${-sisa} hari)' : ' · $sisa hari lagi'}',
@@ -417,7 +418,7 @@ List<ButirPerhatian> susunPerhatian(DataHariIni data) {
     butir.add(ButirPerhatian(
       id: 'perawatan-${w.perawatanId}',
       jenis: JenisPerhatian.perawatanAset,
-      judul: 'Perawatan mendekat',
+      judul: tr('Perawatan mendekat'),
       alasan: '${w.nama} · jadwal ${fmtTanggalAman2(w.berikutnya)}'
           '${sisa < 0 ? ' (lewat ${-sisa} hari)' : ' · $sisa hari lagi'}',
       labelTombol: w.asetId == null ? 'Buka Aksi' : 'Buka aset',

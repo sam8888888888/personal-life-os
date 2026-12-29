@@ -240,7 +240,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Tambah obat / vitamin',
+                  judul: tr('Tambah obat / vitamin'),
                   ikon: PhosphorIconsDuotone.plusCircle,
                   anak: [
                     TextField(
@@ -357,7 +357,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Daftar obat',
+                  judul: tr('Daftar obat'),
                   ikon: PhosphorIconsDuotone.pill,
                   anak: [
                     if (_semuaObat.isEmpty)
@@ -367,7 +367,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Riwayat 7 hari',
+                  judul: tr('Riwayat 7 hari'),
                   ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_riwayat.isEmpty)

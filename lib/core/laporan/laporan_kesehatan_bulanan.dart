@@ -1,3 +1,4 @@
+import '../utils/bahasa.dart';
 /// FR-116 — laporan kesehatan bulanan (murni, tanpa I/O).
 ///
 /// Isi: apa yang BENAR-BENAR tercatat pada bulan itu, apa adanya. Tidak ada
@@ -171,7 +172,7 @@ LaporanKesehatanBulanan susunLaporanBulanan(BahanLaporanBulanan bahan) {
     _bagianDeret('Aktivitas', bahan.menitAktivitas, satuan: ' menit', desimal: 0),
     _bagianDeret('Suasana hati', bahan.suasana, desimal: 1),
     BagianLaporan(
-      judul: 'Catatan lain',
+      judul: tr('Catatan lain'),
       jumlahData: bahan.jumlahCatatanMakan +
           bahan.jumlahCatatanKesehatan +
           bahan.jumlahJanji,
@@ -182,7 +183,7 @@ LaporanKesehatanBulanan susunLaporanBulanan(BahanLaporanBulanan bahan) {
       ],
     ),
     BagianLaporan(
-      judul: 'Minum obat',
+      judul: tr('Minum obat'),
       jumlahData: bahan.jumlahHariMinumObat,
       baris: bahan.jumlahHariMinumObat == 0
           ? const <String>['Belum ada catatan minum obat bulan ini.']
@@ -269,21 +270,21 @@ List<BagianLaporan> kelompokPerubahan(BahanLaporanBulanan bahan) {
 
   return <BagianLaporan>[
     BagianLaporan(
-      judul: 'Yang membaik',
+      judul: tr('Yang membaik'),
       jumlahData: membaik.length,
       baris: membaik.isEmpty
           ? const <String>['Belum ada catatan yang bergerak menuju target Anda.']
           : membaik,
     ),
     BagianLaporan(
-      judul: 'Yang berubah',
+      judul: tr('Yang berubah'),
       jumlahData: berubah.length,
       baris: berubah.isEmpty
           ? const <String>['Belum ada perubahan yang bisa dibandingkan.']
           : berubah,
     ),
     BagianLaporan(
-      judul: 'Yang perlu diperhatikan',
+      judul: tr('Yang perlu diperhatikan'),
       jumlahData: perhatian.length,
       baris: perhatian.isEmpty
           ? const <String>['Tidak ada yang menonjol dari catatan bulan ini.']

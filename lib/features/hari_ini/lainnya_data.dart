@@ -8,6 +8,7 @@ library;
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Satu baris menu di dalam kategori.
 class ButirLainnya {
@@ -383,7 +384,7 @@ const List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/pengetahuan',
       ),
       ButirLainnya(
-        judul: 'Catatan & Ide',
+        judul: tr('Catatan & Ide'),
         keterangan: 'Saling tertaut',
         ikon: PhosphorIconsDuotone.notebook,
         warna: WarnaMenu.oranye,

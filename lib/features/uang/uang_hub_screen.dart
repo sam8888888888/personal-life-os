@@ -19,6 +19,7 @@ import '../../core/theme/editorial.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../hari_ini/pemetaan_tagihan.dart';
+import '../../core/utils/bahasa.dart';
 
 class UangHubScreen extends ConsumerStatefulWidget {
   const UangHubScreen({super.key, this.jamSekarang});
@@ -45,7 +46,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
         padding: EdgeInsets.zero,
         children: <Widget>[
           KepalaLayar(
-            labelAtas: 'BELUM DIBAYAR',
+            labelAtas: tr('BELUM DIBAYAR'),
             judul: fmtRpDariSen(u.belumDibayarSen),
             ukuranJudul: 39,
             keterangan: '$aktif tagihan aktif',
@@ -72,15 +73,15 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                   child: Column(
                     children: <Widget>[
                       BarisMenu(
-                        judul: 'Dasbor uang',
-                        keterangan: 'Uang tersisa bulan ini & tagihan terdekat',
+                        judul: tr('Dasbor uang'),
+                        keterangan: tr('Uang tersisa bulan ini & tagihan terdekat'),
                         ikon: PhosphorIconsDuotone.chartBar,
                         warna: WarnaMenu.biru,
                         latarKartu: false,
                         onTap: () => context.push('/ringkasan'),
                       ),
                       BarisMenu(
-                        judul: 'Daftar tagihan',
+                        judul: tr('Daftar tagihan'),
                         keterangan: '$aktif tagihan aktif · belum dibayar '
                             '${fmtRpDariSen(u.belumDibayarSen)}',
                         ikon: PhosphorIconsDuotone.receipt,
@@ -89,8 +90,8 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                         onTap: () => context.push('/tagihan'),
                       ),
                       BarisMenu(
-                        judul: 'Kalender uang',
-                        keterangan: 'Tagihan per tanggal',
+                        judul: tr('Kalender uang'),
+                        keterangan: tr('Tagihan per tanggal'),
                         ikon: PhosphorIconsDuotone.calendarCheck,
                         warna: WarnaMenu.ungu,
                         latarKartu: false,
@@ -101,7 +102,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                const JudulBagian('Kelola uang'),
+                JudulBagian(tr('Kelola uang')),
                 _KisiPintas(
                   kotak: <Widget>[
                     KotakPintas(
@@ -117,14 +118,14 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       onTap: () => context.push('/uang/langganan'),
                     ),
                     KotakPintas(
-                      judul: 'Kekayaan bersih',
+                      judul: tr('Kekayaan bersih'),
                       ikon: PhosphorIconsDuotone.coins,
                       warna: WarnaMenu.hijau,
                       onTap: () => context.push('/uang/kekayaan'),
                     ),
                     KotakPintas(
                       kunci: const Key('buka_kewajiban'),
-                      judul: 'Kewajiban & cicilan',
+                      judul: tr('Kewajiban & cicilan'),
                       ikon: PhosphorIconsDuotone.handCoins,
                       warna: WarnaMenu.merah,
                       onTap: () => context.push('/uang/kewajiban'),
@@ -138,7 +139,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                     ),
                     KotakPintas(
                       kunci: const Key('buka_kalender_keuangan'),
-                      judul: 'Kalender keuangan',
+                      judul: tr('Kalender keuangan'),
                       ikon: PhosphorIconsDuotone.calendarDots,
                       warna: WarnaMenu.ungu,
                       onTap: () => context.push('/kalender-keuangan'),
@@ -158,7 +159,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       BarisMenu(
                         kunci: const Key('buka_aman_sampai_gajian'),
                         judul: 'Uang aman sampai gajian',
-                        keterangan: 'Tagihan sampai tanggal gajian + sisa saldo',
+                        keterangan: tr('Tagihan sampai tanggal gajian + sisa saldo'),
                         ikon: PhosphorIconsDuotone.shieldCheck,
                         warna: WarnaMenu.teal,
                         latarKartu: false,
@@ -166,7 +167,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_proyeksi_arus_kas'),
-                        judul: 'Proyeksi 3 bulan',
+                        judul: tr('Proyeksi 3 bulan'),
                         keterangan:
                             'Perkiraan tagihan & langganan 3 bulan ke depan',
                         ikon: PhosphorIconsDuotone.chartLineUp,
@@ -177,7 +178,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       BarisMenu(
                         kunci: const Key('buka_denda_terhindarkan'),
                         judul: 'Denda terhindarkan',
-                        keterangan: 'Perkiraan denda yang tidak jadi keluar',
+                        keterangan: tr('Perkiraan denda yang tidak jadi keluar'),
                         ikon: PhosphorIconsDuotone.sealCheck,
                         warna: WarnaMenu.hijau,
                         latarKartu: false,
@@ -198,7 +199,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       BarisMenu(
                         kunci: const Key('buka_skor_disiplin'),
                         judul: 'Skor disiplin tagihan',
-                        keterangan: 'Skor lokal 0–100 & capaian',
+                        keterangan: tr('Skor lokal 0–100 & capaian'),
                         ikon: PhosphorIconsDuotone.medal,
                         warna: WarnaMenu.emas,
                         latarKartu: false,
@@ -206,8 +207,8 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_statistik_pembayaran'),
-                        judul: 'Statistik pembayaran',
-                        keterangan: 'Total, rata-rata & tren 12 bulan',
+                        judul: tr('Statistik pembayaran'),
+                        keterangan: tr('Total, rata-rata & tren 12 bulan'),
                         ikon: PhosphorIconsDuotone.chartBar,
                         warna: WarnaMenu.biru,
                         latarKartu: false,
@@ -216,7 +217,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_pola_bayar'),
-                        judul: 'Pola bayar & pengingat pintar',
+                        judul: tr('Pola bayar & pengingat pintar'),
                         keterangan:
                             'Kebiasaan membayar yang terbaca + usul pengingat',
                         ikon: PhosphorIconsDuotone.lightbulb,
@@ -237,7 +238,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_mata_uang'),
-                        judul: 'Multi-mata uang & kurs',
+                        judul: tr('Multi-mata uang & kurs'),
                         keterangan:
                             'Mata uang per tagihan + konversi ke Rupiah',
                         ikon: PhosphorIconsDuotone.currencyCircleDollar,
@@ -248,7 +249,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       BarisMenu(
                         kunci: const Key('buka_rekap_tahunan'),
                         judul: 'Rekap tahunan',
-                        keterangan: 'Statistik setahun + kartu berbagi gambar',
+                        keterangan: tr('Statistik setahun + kartu berbagi gambar'),
                         ikon: PhosphorIconsDuotone.calendar,
                         warna: WarnaMenu.nila,
                         latarKartu: false,
@@ -276,8 +277,8 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_ekspor_kalender'),
-                        judul: 'Ekspor kalender (.ics)',
-                        keterangan: 'Tagihan mendatang ke Google Kalender',
+                        judul: tr('Ekspor kalender (.ics)'),
+                        keterangan: tr('Tagihan mendatang ke Google Kalender'),
                         ikon: PhosphorIconsDuotone.export,
                         warna: WarnaMenu.grafit,
                         latarKartu: false,
@@ -296,7 +297,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       BarisMenu(
                         kunci: const Key('buka_pengeluaran_terencana'),
                         judul: 'Pengeluaran terencana',
-                        keterangan: 'Belanja besar yang sudah direncanakan',
+                        keterangan: tr('Belanja besar yang sudah direncanakan'),
                         ikon: PhosphorIconsDuotone.piggyBank,
                         warna: WarnaMenu.pink,
                         latarKartu: false,
@@ -306,7 +307,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       BarisMenu(
                         kunci: const Key('buka_strategi_pelunasan'),
                         judul: 'Strategi pelunasan',
-                        keterangan: 'Urutan & simulasi bayar utang',
+                        keterangan: tr('Urutan & simulasi bayar utang'),
                         ikon: PhosphorIconsDuotone.path,
                         warna: WarnaMenu.merah,
                         latarKartu: false,
@@ -314,8 +315,8 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_beban_tagihan'),
-                        judul: 'Beban tagihan per bulan',
-                        keterangan: 'Grafik 6 bulan, total & per kategori',
+                        judul: tr('Beban tagihan per bulan'),
+                        keterangan: tr('Grafik 6 bulan, total & per kategori'),
                         ikon: PhosphorIconsDuotone.chartBar,
                         warna: WarnaMenu.oranye,
                         latarKartu: false,

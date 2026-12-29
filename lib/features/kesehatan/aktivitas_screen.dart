@@ -171,7 +171,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
               children: [
                 KartuBagian(
-                  judul: 'Catat aktivitas',
+                  judul: tr('Catat aktivitas'),
                   ikon: PhosphorIconsDuotone.listChecks,
                   anak: [
                     TextField(
@@ -275,7 +275,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Total menit',
+                  judul: tr('Total menit'),
                   ikon: PhosphorIconsDuotone.chartLine,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaCatatan)
@@ -303,7 +303,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Riwayat 7 hari',
+                  judul: tr('Riwayat 7 hari'),
                   ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_daftar.isEmpty)

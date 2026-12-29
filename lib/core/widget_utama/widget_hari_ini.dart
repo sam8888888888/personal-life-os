@@ -17,6 +17,7 @@ import '../providers/app_providers.dart';
 import '../utils/tanggal_utils.dart';
 import '../utils/uang_utils.dart';
 import '../utils/waktu.dart';
+import '../utils/bahasa.dart';
 
 /// Saklar widget (bawaan: nyala).
 const String kunciWidgetAktif = 'widget_aktif';
@@ -120,8 +121,8 @@ Future<RingkasWidgetLayar> kirimWidgetRingkas({
 }) async {
   final ringkas = nyala
       ? susunRingkasWidget(await baca(), sekarang ?? waktuSekarang())
-      : const RingkasWidgetLayar(
-          judul: 'Widget dimatikan',
+      : RingkasWidgetLayar(
+          judul: tr('Widget dimatikan'),
           total: '',
           catatan: 'Nyalakan di Pengaturan → Ikon & widget.',
           baris: [],

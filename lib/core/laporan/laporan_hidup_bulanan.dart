@@ -11,6 +11,7 @@ library;
 
 import '../analitik/bahan_analitik.dart';
 import '../timeline/lini_masa.dart' show labelBulan;
+import '../utils/bahasa.dart';
 
 /// Satu baris laporan: label, nilai, dan asalnya.
 class BarisLaporan {
@@ -352,13 +353,13 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
     dari: ini.dari,
     sampai: ini.sampai,
     bagian: [
-      BagianLaporan(judul: 'Keuangan', baris: keuangan),
+      BagianLaporan(judul: tr('Keuangan'), baris: keuangan),
       BagianLaporan(judul: 'Tagihan', baris: tagihan),
-      BagianLaporan(judul: 'Tujuan & tugas', baris: tujuanTugas),
+      BagianLaporan(judul: tr('Tujuan & tugas'), baris: tujuanTugas),
       BagianLaporan(judul: 'Langganan', baris: langganan),
-      BagianLaporan(judul: 'Kekayaan bersih', baris: kekayaan),
+      BagianLaporan(judul: tr('Kekayaan bersih'), baris: kekayaan),
       BagianLaporan(judul: 'Kesehatan', baris: kesehatan),
-      BagianLaporan(judul: 'Rumah & aset', baris: rumah),
+      BagianLaporan(judul: tr('Rumah & aset'), baris: rumah),
     ],
     membaik: membaik,
     berubah: berubah,

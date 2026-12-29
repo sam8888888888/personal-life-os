@@ -203,7 +203,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
             ),
           ),
           KartuBagian(
-            judul: '7 hari terakhir',
+            judul: tr('7 hari terakhir'),
             isi: _memuat
                 ? Text(tr('Membaca catatan...'))
                 : _galat

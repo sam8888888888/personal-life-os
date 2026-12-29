@@ -12,6 +12,7 @@ import '../../data/database/database.dart';
 import '../utils/tanggal_utils.dart';
 import '../utils/uang_utils.dart';
 import 'model_pengingat.dart';
+import '../utils/bahasa.dart';
 
 /// Rentang ID khusus (jauh di atas rentang ID tagihan, lihat [idNotifikasi]).
 const int batasIdKhusus = 1999000000;
@@ -271,7 +272,7 @@ class PerencanaPengingat {
         tagihanId: 0,
         waktu: waktu,
         kanal: KanalNotifikasi.briefing,
-        judul: 'Ringkasan pagi siap',
+        judul: tr('Ringkasan pagi siap'),
         isi: _isiRingkasanPagi(
           jumlahHariIni: jumlahHariIni,
           totalHariIni: totalHariIni,

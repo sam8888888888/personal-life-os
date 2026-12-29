@@ -570,7 +570,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
 
   Future<void> _berhentikan(LanggananData l) async {
     final yakin = await _konfirmasi(
-      judul: 'Tandai berhenti?',
+      judul: tr('Tandai berhenti?'),
       isi: '"${l.nama}" tidak lagi dihitung di total bulanan dan pengingatnya '
           'dimatikan. Baris langganan dan riwayat pembayaran tetap tersimpan.',
       labelYa: 'Berhenti',
@@ -645,7 +645,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
 
   Future<void> _hapusDenganKonfirmasi(LanggananData l) async {
     final yakin = await _konfirmasi(
-      judul: 'Hapus baris langganan?',
+      judul: tr('Hapus baris langganan?'),
       isi: '"${l.nama}" akan hilang dari daftar ini. Riwayat pembayaran '
           'tagihannya tetap tersimpan. Untuk sekadar menghentikan pengingat, '
           'pilih "Berhenti" atau "Pause".',

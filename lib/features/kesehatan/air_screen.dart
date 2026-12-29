@@ -258,7 +258,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Pengaturan air',
+                  judul: tr('Pengaturan air'),
                   ikon: PhosphorIconsDuotone.sliders,
                   anak: [
                     Row(
@@ -295,7 +295,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Riwayat 7 hari',
+                  judul: tr('Riwayat 7 hari'),
                   ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_hariIni.isEmpty &&

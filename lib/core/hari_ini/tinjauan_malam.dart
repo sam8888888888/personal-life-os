@@ -6,6 +6,7 @@
 library;
 
 import 'package:intl/intl.dart';
+import '../utils/bahasa.dart';
 
 /// Judul + nominal ringkas untuk daftar tinjauan.
 class JudulNominal {
@@ -95,14 +96,14 @@ IsiTinjauanMalam susunTinjauanMalam({
   for (final t in tagihanLunasHariIni) {
     selesai.add(BarisTinjauan(
       judul: t.judul,
-      keterangan: 'Tagihan ditandai lunas hari ini.',
+      keterangan: tr('Tagihan ditandai lunas hari ini.'),
       selesai: true,
     ));
   }
   for (final t in tugasSelesaiHariIni) {
     selesai.add(BarisTinjauan(
       judul: t.judul,
-      keterangan: 'Tugas ditandai selesai hari ini.',
+      keterangan: tr('Tugas ditandai selesai hari ini.'),
       selesai: true,
     ));
   }
@@ -117,7 +118,7 @@ IsiTinjauanMalam susunTinjauanMalam({
   }
   if (jumlahAirHariIni > 0) {
     selesai.add(BarisTinjauan(
-      judul: 'Catatan air',
+      judul: tr('Catatan air'),
       keterangan: '$jumlahAirHariIni catatan air hari ini.',
       selesai: true,
     ));
@@ -126,19 +127,19 @@ IsiTinjauanMalam susunTinjauanMalam({
   for (final t in tagihanBelumSelesai) {
     belum.add(BarisTinjauan(
       judul: t.judul,
-      keterangan: 'Tagihan belum ditandai lunas.',
+      keterangan: tr('Tagihan belum ditandai lunas.'),
     ));
   }
   for (final t in tugasBelumSelesai) {
     belum.add(BarisTinjauan(
       judul: t.judul,
-      keterangan: 'Tugas belum ditandai selesai.',
+      keterangan: tr('Tugas belum ditandai selesai.'),
     ));
   }
   final belumDitandai = kebiasaan.where((k) => !k.ditandai).toList();
   if (belumDitandai.isNotEmpty) {
     belum.add(BarisTinjauan(
-      judul: 'Kebiasaan belum ditandai',
+      judul: tr('Kebiasaan belum ditandai'),
       keterangan: belumDitandai.map((k) => k.nama).join(', '),
     ));
   }

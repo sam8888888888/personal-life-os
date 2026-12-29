@@ -14,6 +14,7 @@ import '../../core/utils/waktu.dart';
 import '../../data/repository/kesehatan_repository.dart';
 import '../kesehatan/provider_kesehatan.dart';
 import '../keluarga/keluarga_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kesehatan: berapa dari 3 catatan hari ini (air, aktivitas, obat) yang ada.
 final pilarKesehatanProvider = FutureProvider<NilaiPilar?>((ref) async {
@@ -62,10 +63,10 @@ final pilarKeluargaProvider = FutureProvider<NilaiPilar?>((ref) async {
     final beban = await repo.ringkasBeban();
     final anggota = beban.length;
     if (anggota == 0) {
-      return const NilaiPilar(
+      return NilaiPilar(
         pilar: Pilar.family,
         angka: 'Belum ada data',
-        keterangan: 'Belum ada anggota keluarga tercatat',
+        keterangan: tr('Belum ada anggota keluarga tercatat'),
         belumAdaData: true,
         rute: '/keluarga',
       );

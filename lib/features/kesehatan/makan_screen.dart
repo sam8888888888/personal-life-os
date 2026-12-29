@@ -165,7 +165,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
               padding: const EdgeInsets.all(12),
               children: [
                 KartuBagian(
-                  judul: 'Catat cepat',
+                  judul: tr('Catat cepat'),
                   ikon: PhosphorIconsDuotone.forkKnife,
                   anak: [
                     Wrap(
@@ -201,7 +201,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Catatan per hari (7 hari)',
+                  judul: tr('Catatan per hari (7 hari)'),
                   ikon: PhosphorIconsDuotone.chartBar,
                   anak: [
                     if (_catatan.isEmpty)

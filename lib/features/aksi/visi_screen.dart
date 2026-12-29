@@ -118,7 +118,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
 
   Future<void> _tambahVisi() async {
     final hasil = await _tanya(
-      judul: 'Visi baru',
+      judul: tr('Visi baru'),
       label: tr('Visi (mis. "Hidup tenang, bebas utang")'),
       kunciIsi: const Key('nama_visi'),
       kunciSimpan: const Key('simpan_visi'),
@@ -134,7 +134,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
 
   Future<void> _tambahArea({int? visiId}) async {
     final hasil = await _tanya(
-      judul: 'Area hidup baru',
+      judul: tr('Area hidup baru'),
       label: tr('Area (mis. "Kesehatan", "Keuangan")'),
       kunciIsi: const Key('nama_area'),
       kunciSimpan: const Key('simpan_area'),

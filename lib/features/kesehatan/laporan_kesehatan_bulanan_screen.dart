@@ -147,7 +147,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
               children: [
                 if (_pilihan.isNotEmpty)
                   KartuBagian(
-                    judul: 'Pilih bulan',
+                    judul: tr('Pilih bulan'),
                     ikon: PhosphorIconsDuotone.calendarBlank,
                     anak: [
                       DropdownButtonFormField<DateTime>(style: AppTema.gayaIsiIsian, 

@@ -17,6 +17,7 @@ import 'layanan_notifikasi.dart';
 import 'model_pengingat.dart';
 import 'penangan_aksi_pengingat.dart';
 import 'perencana_pengingat.dart';
+import '../utils/bahasa.dart';
 
 class LayananNotifikasiLokal implements LayananNotifikasi {
   LayananNotifikasiLokal([FlutterLocalNotificationsPlugin? plugin])
@@ -250,7 +251,7 @@ class LayananNotifikasiLokal implements LayananNotifikasi {
       tagihanId: 0,
       waktu: DateTime.now().add(tunda),
       kanal: KanalNotifikasi.tagihan,
-      judul: 'Notifikasi uji berhasil',
+      judul: tr('Notifikasi uji berhasil'),
       isi: 'Kalau Anda melihat ini, pengingat SAM Life OS aktif di HP ini. '
           'Coba tombol "✓ Sudah bayar" untuk melatih aksinya.',
     );

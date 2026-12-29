@@ -92,7 +92,7 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
       await berkas.writeAsBytes(isi, flush: true).timeout(batasTungguKunjungan);
       final terkirim = await bagikanBerkas(
         jalur: berkas.path,
-        judul: 'Ringkasan kunjungan dokter',
+        judul: tr('Ringkasan kunjungan dokter'),
       );
       if (!terkirim) {
         return (berkas.path,

@@ -109,7 +109,7 @@ class _TemuanKesehatanScreenState extends ConsumerState<TemuanKesehatanScreen> {
               padding: const EdgeInsets.all(12),
               children: [
                 KartuBagian(
-                  judul: 'Cara membaca halaman ini',
+                  judul: tr('Cara membaca halaman ini'),
                   ikon: PhosphorIconsDuotone.info,
                   anak: [
                     Text('Temuan dihitung dari $_titikData angka yang Anda catat '

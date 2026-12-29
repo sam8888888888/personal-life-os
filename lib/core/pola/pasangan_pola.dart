@@ -18,6 +18,7 @@ import 'package:drift/drift.dart';
 
 import '../../data/database/database.dart';
 import 'mesin_pola.dart';
+import '../utils/bahasa.dart';
 
 /// Satu pasangan yang siap diuji.
 class PasanganAktif {
@@ -52,7 +53,7 @@ class PasanganBelumBisa {
 const List<PasanganAktif> pasanganAktif = <PasanganAktif>[
   PasanganAktif(
     kode: 'tidur~suasana_hati',
-    judul: 'Tidur dan suasana hati',
+    judul: tr('Tidur dan suasana hati'),
     sisiX: 'durasi tidur',
     sisiY: 'skor suasana hati',
     sqlX: "SELECT strftime('%Y-%m-%d', tanggal, 'unixepoch') AS hari, "
@@ -62,7 +63,7 @@ const List<PasanganAktif> pasanganAktif = <PasanganAktif>[
   ),
   PasanganAktif(
     kode: 'aktivitas~energi',
-    judul: 'Aktivitas dan energi',
+    judul: tr('Aktivitas dan energi'),
     sisiX: 'durasi aktivitas',
     sisiY: 'skor energi',
     sqlX: "SELECT strftime('%Y-%m-%d', tanggal, 'unixepoch') AS hari, "
@@ -72,7 +73,7 @@ const List<PasanganAktif> pasanganAktif = <PasanganAktif>[
   ),
   PasanganAktif(
     kode: 'air~gejala',
-    judul: 'Minum air dan keluhan yang dicatat',
+    judul: tr('Minum air dan keluhan yang dicatat'),
     sisiX: 'jumlah air (ml)',
     sisiY: 'banyaknya keluhan',
     sqlX: "SELECT strftime('%Y-%m-%d', waktu, 'unixepoch') AS hari, "
@@ -82,7 +83,7 @@ const List<PasanganAktif> pasanganAktif = <PasanganAktif>[
   ),
   PasanganAktif(
     kode: 'gejala~tidur',
-    judul: 'Keluhan dan durasi tidur',
+    judul: tr('Keluhan dan durasi tidur'),
     sisiX: 'banyaknya keluhan',
     sisiY: 'durasi tidur',
     sqlX: "SELECT strftime('%Y-%m-%d', mulai, 'unixepoch') AS hari, "

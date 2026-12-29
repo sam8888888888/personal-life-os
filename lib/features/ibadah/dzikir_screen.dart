@@ -192,7 +192,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
           KartuBagian(
-            judul: 'Sesi dzikir',
+            judul: tr('Sesi dzikir'),
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -246,7 +246,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
             ),
           ),
           KartuBagian(
-            judul: 'Penghitung',
+            judul: tr('Penghitung'),
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
@@ -301,7 +301,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
             ),
           ),
           KartuBagian(
-            judul: 'Riwayat hari ini',
+            judul: tr('Riwayat hari ini'),
             isi: _memuat
                 ? Text(tr('Membaca catatan...'))
                 : _galat
@@ -332,7 +332,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                           ),
           ),
           KartuBagian(
-            judul: '7 hari terakhir',
+            judul: tr('7 hari terakhir'),
             isi: _rentang.isEmpty
                 ? const BarisKosong()
                 : Column(

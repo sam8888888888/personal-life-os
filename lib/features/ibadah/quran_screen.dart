@@ -184,7 +184,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
           KartuBagian(
-            judul: 'Catat aktivitas Quran',
+            judul: tr('Catat aktivitas Quran'),
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -270,7 +270,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
             ),
           ),
           KartuBagian(
-            judul: 'Target Anda',
+            judul: tr('Target Anda'),
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -355,7 +355,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                           ),
           ),
           KartuBagian(
-            judul: '30 hari terakhir',
+            judul: tr('30 hari terakhir'),
             isi: _memuat
                 ? Text(tr('Membaca catatan...'))
                 : _baris.isEmpty
@@ -389,7 +389,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                       ),
           ),
           KartuBagian(
-            judul: 'Catatan 30 hari terakhir',
+            judul: tr('Catatan 30 hari terakhir'),
             isi: _baris.isEmpty
                 ? const BarisKosong()
                 : Column(

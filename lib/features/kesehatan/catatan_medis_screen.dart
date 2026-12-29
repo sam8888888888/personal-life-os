@@ -301,7 +301,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
       }
       final terkirim = await bagikanBerkas(
         jalur: tujuan,
-        judul: 'Buka lampiran medis',
+        judul: tr('Buka lampiran medis'),
         jenis: 'application/octet-stream',
       );
       if (!mounted) return;

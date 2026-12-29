@@ -178,13 +178,13 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              const JudulBagian('Mau catat apa?'),
+              JudulBagian(tr('Mau catat apa?')),
               butir(
                 kunci: 'catat_tagihan',
                 ikon: PhosphorIconsDuotone.receipt,
                 warna: WarnaMenu.hijau,
                 judul: 'Tagihan',
-                keterangan: 'Jatuh tempo, nominal, pengingat',
+                keterangan: tr('Jatuh tempo, nominal, pengingat'),
                 buka: () => context.push('/tambah'),
               ),
               butir(
@@ -192,7 +192,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 ikon: PhosphorIconsDuotone.wallet,
                 warna: WarnaMenu.oranye,
                 judul: 'Pengeluaran',
-                keterangan: 'Catat uang keluar / masuk',
+                keterangan: tr('Catat uang keluar / masuk'),
                 buka: () async => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                       builder: (_) => const FormTransaksiScreen()),
@@ -203,7 +203,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 ikon: PhosphorIconsDuotone.listChecks,
                 warna: WarnaMenu.biru,
                 judul: 'Tugas',
-                keterangan: 'Tugas harian & tenggatnya',
+                keterangan: tr('Tugas harian & tenggatnya'),
                 buka: () => context.push('/aksi/tugas'),
               ),
               butir(
@@ -211,7 +211,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 ikon: PhosphorIconsDuotone.note,
                 warna: WarnaMenu.ungu,
                 judul: 'Catatan',
-                keterangan: 'Catatan harian bebas',
+                keterangan: tr('Catatan harian bebas'),
                 buka: () => context.push('/catatan-harian'),
               ),
               const SizedBox(height: 8),
@@ -291,7 +291,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
         padding: EdgeInsets.zero,
         children: <Widget>[
           KepalaLayar(
-            labelAtas: 'SAM LIFE OS',
+            labelAtas: tr('SAM LIFE OS'),
             judul: sapaanWaktu(_sekarang, _namaSapaan),
             ukuranJudul: 31,
             keterangan: '${fmtTanggalAman(_sekarang)}\n'
@@ -345,7 +345,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                   const SizedBox(height: 12),
                 ],
                 const SizedBox(height: 2),
-                JudulBagian('Pilar hari ini'),
+                JudulBagian(tr('Pilar hari ini')),
                 _GridPilar(
                   pilar: ringkas.pilar,
                   onTap: (p) {
@@ -366,7 +366,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 else
                   for (final b in ringkas.perhatian) _BarisPerhatian(butir: b),
                 const SizedBox(height: 18),
-                JudulBagian('Agenda hari ini'),
+                JudulBagian(tr('Agenda hari ini')),
                 if (!ringkas.adaAgenda)
                   const _Kosong('Belum ada agenda hari ini')
                 else ...<Widget>[

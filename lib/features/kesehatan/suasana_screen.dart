@@ -191,7 +191,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                 ),
                 if (r.jumlahCatatan > 0)
                   KartuBagian(
-                    judul: 'Rata-rata per hari (14 hari)',
+                    judul: tr('Rata-rata per hari (14 hari)'),
                     ikon: PhosphorIconsDuotone.chartBar,
                     anak: [
                       SizedBox(

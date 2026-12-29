@@ -109,7 +109,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 40),
       children: <Widget>[
         _Bagian(
-          judul: 'Uang masuk bulan ini',
+          judul: tr('Uang masuk bulan ini'),
           keterangan: 'Dipakai untuk menghitung "uang tersisa" setelah semua '
               'tagihan (${fmtBulanId(bulan)}).',
           anak: <Widget>[
@@ -150,7 +150,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         const _Bagian(judul: null, anak: <Widget>[PilihanBahasa()]),
         const _Bagian(judul: null, anak: <Widget>[BagianKurs()]),
         _Bagian(
-          judul: 'Data',
+          judul: tr('Data'),
           keterangan: 'Semua data tersimpan di perangkat ini (offline). '
               'Belum ada data yang dikirim ke internet.',
           anak: <Widget>[
@@ -168,7 +168,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           ],
         ),
         _Bagian(
-          judul: 'Cadangan',
+          judul: tr('Cadangan'),
           keterangan: 'Simpan seluruh data ke satu berkas JSON, atau pulihkan '
               'dari berkas cadangan. Berguna saat ganti HP.',
           anak: <Widget>[
@@ -181,7 +181,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           ],
         ),
         _Bagian(
-          judul: 'Pengingat',
+          judul: tr('Pengingat'),
           keterangan: 'Atur izin notifikasi, uji pengingat, dan lihat panduan '
               'khusus merek HP Anda.',
           anak: <Widget>[
@@ -200,7 +200,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           ],
         ),
         _Bagian(
-          judul: 'Ibadah',
+          judul: tr('Ibadah'),
           keterangan: 'Waktu sholat dihitung di perangkat (offline). '
               'Hasil perhitungan, bukan jadwal resmi Kementerian Agama.',
           anak: <Widget>[
@@ -218,7 +218,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           ],
         ),
         _Bagian(
-          judul: 'Sapaan',
+          judul: tr('Sapaan'),
           keterangan: 'Nama yang dipakai menyapa di layar Hari Ini, '
               'misalnya "Selamat pagi, Budi".',
           anak: <Widget>[
@@ -232,7 +232,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           ],
         ),
         _Bagian(
-          judul: 'Kunci, profil & ikon',
+          judul: tr('Kunci, profil & ikon'),
           keterangan: 'Kunci aplikasi dengan PIN, pisahkan data per profil '
               '(pribadi/keluarga/usaha), dan atur lencana ikon serta widget '
               'layar utama.',
@@ -257,7 +257,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           ],
         ),
         _Bagian(
-          judul: 'Tentang',
+          judul: tr('Tentang'),
           anak: <Widget>[
             Center(
               child: Image.asset(

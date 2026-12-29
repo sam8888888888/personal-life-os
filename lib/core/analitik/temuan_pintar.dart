@@ -10,6 +10,7 @@ library;
 
 import '../utils/tanggal_utils.dart';
 import '../utils/uang_utils.dart';
+import '../utils/bahasa.dart';
 
 /// Total pengeluaran satu bulan. [periode] berformat `YYYY-MM`.
 class PengeluaranBulan {
@@ -214,7 +215,7 @@ HasilTemuan susunTemuan(
     final minus = bahan.saldoHarian.where((t) => t.saldoSen < 0).length;
     temuan.add(Temuan(
       kode: 'titik_saldo_terendah',
-      judul: 'Titik saldo terendah',
+      judul: tr('Titik saldo terendah'),
       rincian:
           '${fmtRpDariSen(terendah.saldoSen)} pada ${fmtTanggalAman(terendah.tanggal)}'
           '${minus > 0 ? ' · $minus hari saldo minus' : ''}.',
@@ -239,7 +240,7 @@ HasilTemuan susunTemuan(
     if (rasio >= 0.5) {
       temuan.add(Temuan(
         kode: 'sebaran_jatuh_tempo',
-        judul: 'Tagihan menumpuk di akhir bulan',
+        judul: tr('Tagihan menumpuk di akhir bulan'),
         rincian:
             '${(rasio * 100).toStringAsFixed(0)}% tagihan aktif ($diAkhirBulan dari '
             '${bahan.tagihanAktif.length}) jatuh tempo pada 7 hari terakhir bulan. '

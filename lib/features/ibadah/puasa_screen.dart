@@ -149,7 +149,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
           KartuBagian(
-            judul: 'Catat puasa',
+            judul: tr('Catat puasa'),
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -223,8 +223,8 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
           KartuBagian(
             judul: 'Ringkasan $namaBulan ${sekarang.year}',
             isi: ringkas.kosong
-                ? const BarisKosong(
-                    keterangan: 'Catat puasa lewat kartu di atas.')
+                ? BarisKosong(
+                    keterangan: tr('Catat puasa lewat kartu di atas.'))
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -242,7 +242,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                   ),
           ),
           KartuBagian(
-            judul: 'Catatan bulan ini',
+            judul: tr('Catatan bulan ini'),
             isi: _memuat
                 ? Text(tr('Membaca catatan...'))
                 : _galat
@@ -260,7 +260,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                           ),
           ),
           KartuBagian(
-            judul: 'Qadha Ramadan (menurut catatan Anda)',
+            judul: tr('Qadha Ramadan (menurut catatan Anda)'),
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

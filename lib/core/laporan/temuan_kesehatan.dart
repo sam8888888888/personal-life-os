@@ -1,3 +1,4 @@
+import '../utils/bahasa.dart';
 /// FR-113 & FR-114 — mesin temuan kesehatan (insight) & peringatan dini.
 ///
 /// Murni: seluruh temuan dihitung dari angka yang sudah dicatat pengguna.
@@ -170,7 +171,7 @@ List<TemuanKesehatan> cariTemuan(
   final t7 = rataRentang(bahan.tidurJam, sampai: awalHari, hari: 7);
   if (t7 != null && t7 < 6) {
     temuan.add(TemuanKesehatan(
-      judul: 'Rata-rata tidur 7 hari di bawah 6 jam',
+      judul: tr('Rata-rata tidur 7 hari di bawah 6 jam'),
       angka: 'rata-rata ${t7.toStringAsFixed(1)} jam per hari',
       penjelasan: 'Catatan tidur Anda sendiri. Bila berlanjut dan terasa '
           'mengganggu, catatan ini bisa dibawa saat berkonsultasi.',
@@ -253,8 +254,8 @@ List<TemuanKesehatan> cariTemuan(
       ));
     }
   } else {
-    temuan.add(const TemuanKesehatan(
-      judul: 'Belum ada catatan kesehatan',
+    temuan.add(TemuanKesehatan(
+      judul: tr('Belum ada catatan kesehatan'),
       angka: '0 catatan',
       penjelasan: 'Setelah ada catatan (berat, tidur, air, aktivitas, suasana '
           'hati), halaman ini akan menampilkan angka & perubahannya.',

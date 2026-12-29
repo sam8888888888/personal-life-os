@@ -417,7 +417,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
       }
       final dibuka = await bagikanBerkas(
         jalur: tujuan,
-        judul: 'Buka lampiran dokumen',
+        judul: tr('Buka lampiran dokumen'),
         jenis: 'application/octet-stream',
       );
       if (mounted) {

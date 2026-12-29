@@ -206,7 +206,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
               children: [
                 KartuBagian(
-                  judul: 'Catat tidur',
+                  judul: tr('Catat tidur'),
                   ikon: PhosphorIconsDuotone.moon,
                   anak: [
                     Text(
@@ -339,7 +339,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Rata-rata durasi',
+                  judul: tr('Rata-rata durasi'),
                   ikon: PhosphorIconsDuotone.chartLineUp,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaCatatan)
@@ -368,7 +368,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Riwayat 7 hari',
+                  judul: tr('Riwayat 7 hari'),
                   ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_riwayat.isEmpty)

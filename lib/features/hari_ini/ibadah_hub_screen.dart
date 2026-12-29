@@ -21,6 +21,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/theme/editorial.dart';
 import '../ibadah/pengaturan_ibadah.dart';
+import '../../core/utils/bahasa.dart';
 
 class IbadahHubScreen extends ConsumerStatefulWidget {
   const IbadahHubScreen({super.key, this.jamSekarang});
@@ -85,7 +86,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
         padding: EdgeInsets.zero,
         children: <Widget>[
           KepalaLayar(
-            judul: 'Ibadah',
+            judul: tr('Ibadah'),
             keterangan: _jamBerikutnya == null
                 ? null
                 : 'Sholat berikutnya',
@@ -132,7 +133,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                     ),
                     KotakPintas(
                       kunci: const Key('buka_kiblat'),
-                      judul: 'Arah kiblat & masjid terdekat',
+                      judul: tr('Arah kiblat & masjid terdekat'),
                       ikon: PhosphorIconsDuotone.compass,
                       warna: WarnaMenu.ungu,
                       onTap: () => context.push('/ibadah/kiblat'),
@@ -165,15 +166,15 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                         onTap: () => context.push('/ibadah/jadwal-sholat'),
                       ),
                       BarisMenu(
-                        judul: 'Pelacakan 5 waktu',
-                        keterangan: 'Catatan pribadi, tanpa penilaian',
+                        judul: tr('Pelacakan 5 waktu'),
+                        keterangan: tr('Catatan pribadi, tanpa penilaian'),
                         ikon: PhosphorIconsDuotone.checkCircle,
                         warna: WarnaMenu.hijau,
                         latarKartu: false,
                         onTap: () => context.push('/ibadah/pelacakan'),
                       ),
                       BarisMenu(
-                        judul: 'Riwayat & konsistensi',
+                        judul: tr('Riwayat & konsistensi'),
                         keterangan:
                             'Rekap 7/30 hari, memakai kata "tercatat"',
                         ikon: PhosphorIconsDuotone.chartBar,
@@ -183,7 +184,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_pengingat_ibadah'),
-                        judul: 'Ringkasan pagi & pengingat sholat',
+                        judul: tr('Ringkasan pagi & pengingat sholat'),
                         keterangan:
                             'Satu ringkasan sehari · pengingat 5 waktu',
                         ikon: PhosphorIconsDuotone.bellRinging,
@@ -224,7 +225,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       BarisMenu(
                         kunci: const Key('buka_rencana_ibadah'),
                         judul: 'Rencana Haji & Umrah',
-                        keterangan: 'Target dana + daftar persiapan dokumen',
+                        keterangan: tr('Target dana + daftar persiapan dokumen'),
                         ikon: PhosphorIconsDuotone.airplaneTilt,
                         warna: WarnaMenu.emas,
                         latarKartu: false,
@@ -232,7 +233,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_dzikir'),
-                        judul: 'Dzikir & doa',
+                        judul: tr('Dzikir & doa'),
                         keterangan:
                             'Penghitung per sesi · target diatur sendiri',
                         ikon: PhosphorIconsDuotone.sparkle,
@@ -242,7 +243,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_muhasabah'),
-                        judul: 'Muhasabah malam',
+                        judul: tr('Muhasabah malam'),
                         keterangan:
                             'Enam daftar refleksi + tulisan bebas · tanpa penilaian',
                         ikon: PhosphorIconsDuotone.moonStars,

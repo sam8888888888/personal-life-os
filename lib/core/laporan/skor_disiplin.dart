@@ -1,3 +1,4 @@
+import '../utils/bahasa.dart';
 /// FR-36 — Skor Disiplin Tagihan lokal (pure, tanpa I/O).
 ///
 /// Skor 0–100 yang dihitung dari kebiasaan membayar tagihan di HP ini:
@@ -92,23 +93,23 @@ HasilSkorDisiplin hitungSkorDisiplin(
         keterangan: '$streak pelunasan berturut-turut tepat waktu'));
   }
   if (streak >= 5) {
-    capaian.add(const Capaian(
-        judul: 'Lima tanpa jeda',
-        keterangan: 'Lima pelunasan berturut-turut tepat waktu'));
+    capaian.add(Capaian(
+        judul: tr('Lima tanpa jeda'),
+        keterangan: tr('Lima pelunasan berturut-turut tepat waktu')));
   }
   if (streak >= 10) {
-    capaian.add(const Capaian(
-        judul: 'Sepuluh tanpa jeda',
+    capaian.add(Capaian(
+        judul: tr('Sepuluh tanpa jeda'),
         keterangan: 'Sepuluh pelunasan berturut-turut tepat waktu'));
   }
   if (semuaTepatBulanIni) {
-    capaian.add(const Capaian(
-        judul: 'Bulan ini tuntas tepat waktu',
+    capaian.add(Capaian(
+        judul: tr('Bulan ini tuntas tepat waktu'),
         keterangan: 'Semua pelunasan bulan ini tercatat tepat waktu'));
   }
   if (jumlah >= 10 && persenTepat >= 90) {
     capaian.add(Capaian(
-        judul: 'Konsisten',
+        judul: tr('Konsisten'),
         keterangan: 'Ketepatan waktu $persenTepat% dari $jumlah pelunasan'));
   }
 

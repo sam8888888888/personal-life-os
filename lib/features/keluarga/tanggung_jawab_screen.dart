@@ -180,7 +180,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
             tagihanId: 0,
             waktu: waktu,
             kanal: KanalNotifikasi.ringkasan,
-            judul: 'Pengingat rumah tangga',
+            judul: tr('Pengingat rumah tangga'),
             isi: teksPengingatHalus(item, sekarang: sekarang),
           ));
       await ref.read(repoTanggungJawabProvider).catatDiingatkan(baris.id, sekarang);

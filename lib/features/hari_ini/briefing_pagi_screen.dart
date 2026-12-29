@@ -126,13 +126,13 @@ class _BriefingPagiScreenState extends ConsumerState<BriefingPagiScreen> {
           ),
           const SizedBox(height: 16),
           _Blok(
-            judul: 'Agenda hari ini',
+            judul: tr('Agenda hari ini'),
             kosong: 'Belum ada agenda hari ini',
             butir: isi.agenda,
           ),
           const SizedBox(height: 12),
           _Blok(
-            judul: 'Tagihan 7 hari ke depan',
+            judul: tr('Tagihan 7 hari ke depan'),
             kosong: 'Belum ada tagihan 7 hari ke depan',
             butir: isi.tagihanTujuhHari,
             catatan: isi.tagihanTujuhHari.isEmpty

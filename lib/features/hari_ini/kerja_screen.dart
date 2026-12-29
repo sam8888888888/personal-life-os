@@ -24,6 +24,7 @@ import '../../data/repository/aksi_repository.dart';
 import '../aksi/aksi_providers.dart';
 import 'pemetaan_tagihan.dart';
 import 'warna_tingkat.dart';
+import '../../core/utils/bahasa.dart';
 
 class KerjaScreen extends ConsumerStatefulWidget {
   const KerjaScreen({super.key, this.jamSekarang});
@@ -74,7 +75,7 @@ class _KerjaScreenState extends ConsumerState<KerjaScreen> {
         padding: EdgeInsets.zero,
         children: <Widget>[
           KepalaLayar(
-            judul: 'Kerja',
+            judul: tr('Kerja'),
             ukuranJudul: 32,
             keterangan: ringkas,
             warna: WarnaMenu.biru,
@@ -85,7 +86,7 @@ class _KerjaScreenState extends ConsumerState<KerjaScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                const JudulBagian('Agenda 7 hari ke depan'),
+                JudulBagian(tr('Agenda 7 hari ke depan')),
                 Text(
                   'Sumber agenda saat ini: tagihan & dokumen Anda.',
                   style: AppTema.isi(ukuran: 11.5, warna: AppTema.tintaRedup),
@@ -149,7 +150,7 @@ class _KerjaScreenState extends ConsumerState<KerjaScreen> {
                       ),
                     ),
                 const SizedBox(height: 8),
-                const JudulBagian('Tugas & Goal'),
+                JudulBagian(tr('Tugas & Goal')),
                 FutureBuilder<List<BarisTugas>>(
                   future: _tugas,
                   builder: (context, snap) {
@@ -212,8 +213,8 @@ class _KerjaScreenState extends ConsumerState<KerjaScreen> {
                 const SizedBox(height: 16),
                 BarisMenu(
                   kunci: const Key('buka_aksi_kerja'),
-                  judul: 'Buka Aksi & Tujuan',
-                  keterangan: 'Tugas, tujuan, kebiasaan & perawatan',
+                  judul: tr('Buka Aksi & Tujuan'),
+                  keterangan: tr('Tugas, tujuan, kebiasaan & perawatan'),
                   ikon: PhosphorIconsDuotone.target,
                   warna: WarnaMenu.nila,
                   onTap: () => context.push('/aksi'),
