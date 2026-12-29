@@ -434,7 +434,13 @@ void main() {
         }
         // Kunci gaya kalimat: teks Indonesia boleh SAMA dengan kuncinya, tetapi
         // minimal satu bahasa lain wajib berbeda (bukti benar-benar diterjemahkan).
-        expect(hasil['id'], kunci, reason: '$kunci: teks Indonesia harus = kunci');
+        if (kunci.contains('.')) {
+          // Kunci bertitik (mis. tab.hariIni) — teks Indonesia wajib berbeda.
+          expect(hasil['id'], isNot(kunci), reason: '$kunci tidak diterjemahkan (id)');
+        } else {
+          // Kunci gaya kalimat — teks Indonesia = kalimatnya sendiri.
+          expect(hasil['id'], kunci, reason: '$kunci: teks Indonesia harus = kunci');
+        }
         expect(hasil['en'] != hasil['id'] || hasil['ms'] != hasil['id'], isTrue,
             reason: '$kunci tidak diterjemahkan ke Melayu/Inggris');
         expect(hasil['en'], isNot(hasil['id']), reason: '$kunci: Inggris masih Indonesia');
