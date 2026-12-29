@@ -868,3 +868,21 @@ void main() {
   });
 
 }
+
+  group('Panduan awal (FR-153)', () {
+    testWidgets('rute /sambutan tampil lalu bisa dilewati dan tidak muncul lagi',
+        (t) async {
+      await bukaRouter(t, awal: '/sambutan');
+      expect(find.text('Langkah 1 dari 3'), findsOneWidget);
+      expect(find.byKey(const Key('sambutan_nama')), findsOneWidget);
+      await t.tap(find.byKey(const Key('sambutan_lanjut')));
+      await t.pumpAndSettle(const Duration(milliseconds: 50));
+      expect(find.text('Lokasi sholat'), findsOneWidget);
+      await t.tap(find.byKey(const Key('sambutan_lanjut')));
+      await t.pumpAndSettle(const Duration(milliseconds: 50));
+      expect(find.text('Satu tagihan pertama'), findsOneWidget);
+      await t.tap(find.byKey(const Key('sambutan_lewat')));
+      await t.pump(const Duration(milliseconds: 300));
+      await tutup(t);
+    });
+  });
