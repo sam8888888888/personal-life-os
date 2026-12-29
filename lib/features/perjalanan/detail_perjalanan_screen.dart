@@ -80,7 +80,7 @@ class _DetailPerjalananScreenState
       context: context,
       builder: (c) => StatefulBuilder(
         builder: (c, setD) => AlertDialog(
-          title: const Text('Tambah isi perjalanan'),
+          title: Text(tr('Tambah isi perjalanan')),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               DropdownButtonFormField<JenisItemPerjalanan>(style: AppTema.gayaIsiIsian, 
@@ -96,19 +96,19 @@ class _DetailPerjalananScreenState
               TextField(
                 key: const Key('itm_judul'),
                 controller: judul,
-                decoration: const InputDecoration(
-                    labelText: 'Judul', hintText: 'Contoh: Pesawat GA-402'),
+                decoration: InputDecoration(
+                    labelText: 'Judul', hintText: tr('Contoh: Pesawat GA-402')),
               ),
               TextField(
                 key: const Key('itm_tempat'),
                 controller: tempat,
-                decoration: const InputDecoration(labelText: 'Tempat (boleh kosong)'),
+                decoration: InputDecoration(labelText: tr('Tempat (boleh kosong)')),
               ),
               TextField(
                 key: const Key('itm_waktu'),
                 controller: waktu,
-                decoration: const InputDecoration(
-                    labelText: 'Waktu (boleh kosong)',
+                decoration: InputDecoration(
+                    labelText: tr('Waktu (boleh kosong)'),
                     hintText: '2026-10-05 07:30'),
               ),
               TextField(
@@ -116,13 +116,13 @@ class _DetailPerjalananScreenState
                 controller: biaya,
                 keyboardType: TextInputType.number,
                 decoration:
-                    const InputDecoration(labelText: 'Biaya (Rp, boleh kosong)'),
+                    InputDecoration(labelText: tr('Biaya (Rp, boleh kosong)')),
               ),
               TextField(
                 key: const Key('itm_dokumen'),
                 controller: dokumen,
-                decoration: const InputDecoration(
-                    labelText: 'Tautkan dokumen (kode/uid, boleh kosong)'),
+                decoration: InputDecoration(
+                    labelText: tr('Tautkan dokumen (kode/uid, boleh kosong)')),
               ),
             ]),
           ),
@@ -183,14 +183,14 @@ class _DetailPerjalananScreenState
           if (p != null)
             IconButton(
               key: const Key('detail_prj_hapus'),
-              tooltip: 'Hapus perjalanan',
+              tooltip: tr('Hapus perjalanan'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
               onPressed: () async {
                 final nav = Navigator.of(context);
                 final yakin = await showDialog<bool>(
                   context: context,
                   builder: (c) => AlertDialog(
-                    title: const Text('Hapus perjalanan ini?'),
+                    title: Text(tr('Hapus perjalanan ini?')),
                     content: const Text('Agenda, tiket, hotel, daftar bawaan '
                         'dan jurnalnya ikut terhapus. Pengeluaran yang sudah '
                         'tercatat di laporan keuangan TIDAK dihapus.'),
@@ -215,7 +215,7 @@ class _DetailPerjalananScreenState
         key: const Key('detail_prj_tambah_item'),
         onPressed: _tambahItem,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Isi perjalanan'),
+        label: Text(tr('Isi perjalanan')),
       ),
       body: !_siap
           ? const Center(child: CircularProgressIndicator())
@@ -358,7 +358,7 @@ class _DetailPerjalananScreenState
             trailing: IconButton(
               key: Key('item_hapus_${i.id}'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.x),
-              tooltip: 'Hapus item',
+              tooltip: tr('Hapus item'),
               onPressed: () async {
                 await ref.read(repoPerjalananProvider).hapusItem(i.id);
                 await _muat();

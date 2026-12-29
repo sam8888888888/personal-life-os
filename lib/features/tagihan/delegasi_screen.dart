@@ -109,7 +109,7 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
                         '"${tr('delegasi.kirim')}" untuk meneruskan pengingat '
                         'tagihan lewat WhatsApp/SMS ke anggota keluarga.'),
                   ),
-                for (final d in ringkas?.daftar ?? const <DelegasiTercatat>[])
+                for (final d in ringkas?.daftar ?? <DelegasiTercatat>[])
                   Card(
                     key: Key('delegasi_${d.judul}_${d.waktu.millisecondsSinceEpoch}'),
                     child: ListTile(
@@ -122,7 +122,7 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
                         await Clipboard.setData(ClipboardData(text: d.teks));
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Teks pengingat disalin.')),
+                          SnackBar(content: Text(tr('Teks pengingat disalin.'))),
                         );
                       },
                     ),
@@ -156,10 +156,10 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
               builder: (_, v, _) => DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                 key: const Key('delegasi_sumber'),
                 initialValue: v?.id,
-                decoration: const InputDecoration(
-                    labelText: 'Ambil dari tagihan (opsional)'),
+                decoration: InputDecoration(
+                    labelText: tr('Ambil dari tagihan (opsional)')),
                 items: [
-                  const DropdownMenuItem(value: -1, child: Text('— tulis sendiri —')),
+                  DropdownMenuItem(value: -1, child: Text(tr('— tulis sendiri —'))),
                   ..._tagihan.map((t) => DropdownMenuItem(
                         value: t.id,
                         child: Text('${t.nama} '
@@ -181,22 +181,22 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
             TextField(
               key: const Key('delegasi_judul'),
               controller: judul,
-              decoration: const InputDecoration(labelText: 'Judul pengingat'),
+              decoration: InputDecoration(labelText: tr('Judul pengingat')),
             ),
             const SizedBox(height: 8),
             TextField(
               key: const Key('delegasi_ke'),
               controller: ke,
-              decoration: const InputDecoration(labelText: 'Nama tujuan (mis. Kakak)'),
+              decoration: InputDecoration(labelText: tr('Nama tujuan (mis. Kakak)')),
             ),
             const SizedBox(height: 8),
             TextField(
               key: const Key('delegasi_nomor'),
               controller: nomor,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                  labelText: 'Nomor HP (opsional)',
-                  hintText: 'contoh: 0812…'),
+              decoration: InputDecoration(
+                  labelText: tr('Nomor HP (opsional)'),
+                  hintText: tr('contoh: 0812…')),
             ),
             const SizedBox(height: 8),
             ValueListenableBuilder<KanalDelegasi>(
@@ -204,7 +204,7 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
               builder: (_, v, _) => DropdownButtonFormField<KanalDelegasi>(style: AppTema.gayaIsiIsian, 
                 key: const Key('delegasi_kanal'),
                 initialValue: v,
-                decoration: const InputDecoration(labelText: 'Kanal'),
+                decoration: InputDecoration(labelText: tr('Kanal')),
                 items: KanalDelegasi.values
                     .map((k) => DropdownMenuItem(value: k, child: Text(k.label)))
                     .toList(),
@@ -245,8 +245,8 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
     if (judul.text.trim().isEmpty || ke.text.trim().isEmpty) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Judul dan nama tujuan perlu diisi dulu.')),
+        SnackBar(
+            content: Text(tr('Judul dan nama tujuan perlu diisi dulu.'))),
       );
       return;
     }

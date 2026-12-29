@@ -17,6 +17,7 @@ import '../../core/utils/waktu.dart';
 import 'kartu_lampiran.dart';
 import 'komponen_pengetahuan.dart';
 import 'provider_pengetahuan.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kategori catatan yang tersedia.
 const List<String> kategoriCatatan = <String>[
@@ -104,7 +105,7 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 bidangTeks(pengendali: judul, label: 'Judul'),
-                bidangTeks(pengendali: isi, label: 'Isi catatan', baris: 5),
+                bidangTeks(pengendali: isi, label: tr('Isi catatan'), baris: 5),
                 pemilihChip(
                   label: 'Kategori',
                   pilihan: kategoriCatatan,
@@ -113,7 +114,7 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
                 ),
                 bidangTeks(
                   pengendali: tag,
-                  label: 'Tag (boleh dikosongkan)',
+                  label: tr('Tag (boleh dikosongkan)'),
                   petunjuk: 'Pisahkan dengan koma, mis. ide, kerja',
                 ),
               ],
@@ -200,12 +201,12 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
     final lihat = _terlihat;
     final ringkas = ringkasCatatan(_catatan);
     return Scaffold(
-      appBar: AppBar(title: const Text('Catatan & ide')),
+      appBar: AppBar(title: Text(tr('Catatan & ide'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_catatan'),
         onPressed: () => _simpan(),
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Catatan baru'),
+        label: Text(tr('Catatan baru')),
       ),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
@@ -224,8 +225,8 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
                     key: const Key('cari_catatan'),
                     controller: _cari,
                     onChanged: (v) => setState(() => _kunci = v),
-                    decoration: const InputDecoration(
-                      labelText: 'Cari catatan',
+                    decoration: InputDecoration(
+                      labelText: tr('Cari catatan'),
                       prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                       border: OutlineInputBorder(),
                     ),
@@ -305,10 +306,10 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
                               value: 'arsip',
                               child: Text(c.arsip ? 'Keluarkan dari arsip' : 'Arsipkan')),
                           const PopupMenuItem(value: 'ubah', child: Text('Ubah')),
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             key: Key('menu_lampiran'),
                             value: 'lampiran',
-                            child: Text('Lampiran (foto/suara)'),
+                            child: Text(tr('Lampiran (foto/suara)')),
                           ),
                           const PopupMenuItem(value: 'hapus', child: Text('Hapus')),
                         ],

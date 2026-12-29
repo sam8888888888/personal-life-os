@@ -16,6 +16,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import 'komponen_pengetahuan.dart';
 import 'provider_pengetahuan.dart';
+import '../../core/utils/bahasa.dart';
 
 class UlanganScreen extends ConsumerStatefulWidget {
   const UlanganScreen({super.key, this.jamSekarang});
@@ -66,15 +67,15 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
     final setuju = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Kartu ulangan baru'),
+        title: Text(tr('Kartu ulangan baru')),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              bidangTeks(pengendali: pertanyaan, label: 'Pertanyaan', baris: 2),
-              bidangTeks(pengendali: jawaban, label: 'Jawaban', baris: 3),
-              bidangTeks(pengendali: topik, label: 'Topik (boleh dikosongkan)'),
+              bidangTeks(pengendali: pertanyaan, label: tr('Pertanyaan'), baris: 2),
+              bidangTeks(pengendali: jawaban, label: tr('Jawaban'), baris: 3),
+              bidangTeks(pengendali: topik, label: tr('Topik (boleh dikosongkan)')),
             ],
           ),
         ),
@@ -193,7 +194,7 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
               FilledButton(
                 key: const Key('buka_jawaban'),
                 onPressed: () => setState(() => _bukaJawaban = true),
-                child: const Text('Tampilkan jawaban'),
+                child: Text(tr('Tampilkan jawaban')),
               )
             else ...[
               kartuRingkas('Jawaban', [Text(kartu.jawaban)]),
@@ -204,7 +205,7 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
                     child: FilledButton(
                       key: const Key('jawab_belum_tepat'),
                       onPressed: () => _jawab(tepat: false),
-                      child: const Text('Belum tepat'),
+                      child: Text(tr('Belum tepat')),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -212,7 +213,7 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
                     child: FilledButton(
                       key: const Key('jawab_tepat'),
                       onPressed: () => _jawab(tepat: true),
-                      child: const Text('Tepat'),
+                      child: Text(tr('Tepat')),
                     ),
                   ),
                 ],
@@ -224,12 +225,12 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kartu ulangan')),
+      appBar: AppBar(title: Text(tr('Kartu ulangan'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_kartu'),
         onPressed: _tambahKartu,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Kartu baru'),
+        label: Text(tr('Kartu baru')),
       ),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())

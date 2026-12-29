@@ -24,6 +24,7 @@ import '../../../data/repository/kebiasaan_repository.dart';
 import '../../../data/repository/kesehatan_repository.dart'
     show BatangHarian;
 import '../../../features/kesehatan/grafik_batang_harian.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Repositori kebiasaan untuk layar ini.
 ///
@@ -144,7 +145,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Kebiasaan')),
+      appBar: AppBar(title: Text(tr('Kebiasaan'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_kebiasaan_baru'),
         onPressed: _bukaDialogBaru,
@@ -175,7 +176,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
               OutlinedButton(
                 key: const Key('muat_ulang_kebiasaan'),
                 onPressed: _muat,
-                child: const Text('Muat ulang'),
+                child: Text(tr('Muat ulang')),
               ),
             ],
           ),
@@ -242,7 +243,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Konsistensi 7 hari', style: tema.textTheme.titleMedium),
+            Text(tr('Konsistensi 7 hari'), style: tema.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(kalimatKonsistensi(
                 data.deret7.values.where((d) => d.any((v) => v > 0)).length, 7)),
@@ -312,12 +313,12 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
                 OutlinedButton(
                   key: Key('catat_penuh_${k.id}'),
                   onPressed: () => _catat(k, 1.0),
-                  child: const Text('Penuh'),
+                  child: Text(tr('Penuh')),
                 ),
                 OutlinedButton(
                   key: Key('catat_setengah_${k.id}'),
                   onPressed: () => _catat(k, 0.5),
-                  child: const Text('Setengah'),
+                  child: Text(tr('Setengah')),
                 ),
               ],
             ),
@@ -384,7 +385,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
     final hasil = await showDialog<({String nama, int target})>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Kebiasaan baru'),
+        title: Text(tr('Kebiasaan baru')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -393,9 +394,9 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
               controller: _ctrlNama,
               autofocus: true,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(
-                labelText: 'Nama kebiasaan',
-                hintText: 'Contoh: Minum air 8 gelas',
+              decoration: InputDecoration(
+                labelText: tr('Nama kebiasaan'),
+                hintText: tr('Contoh: Minum air 8 gelas'),
               ),
             ),
             const SizedBox(height: 12),
@@ -403,8 +404,8 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
               key: const Key('input_target_kebiasaan'),
               controller: _ctrlTarget,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Target per minggu (1-7)',
+              decoration: InputDecoration(
+                labelText: tr('Target per minggu (1-7)'),
               ),
             ),
           ],
@@ -421,7 +422,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
               final nama = _ctrlNama.text.trim();
               if (nama.isEmpty) {
                 ScaffoldMessenger.of(ctx).showSnackBar(
-                  const SnackBar(content: Text('Nama kebiasaan belum diisi.')),
+                  SnackBar(content: Text(tr('Nama kebiasaan belum diisi.'))),
                 );
                 return;
               }

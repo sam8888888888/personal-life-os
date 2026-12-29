@@ -86,14 +86,14 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
     final hasil = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Kewajiban rumah tangga'),
+        title: Text(tr('Kewajiban rumah tangga')),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(
               key: const Key('rumah_nama'),
               controller: nama,
-              decoration: const InputDecoration(
-                  labelText: 'Nama', hintText: 'Contoh: SPP sekolah'),
+              decoration: InputDecoration(
+                  labelText: 'Nama', hintText: tr('Contoh: SPP sekolah')),
             ),
             TextField(
               key: const Key('rumah_jumlah'),
@@ -104,20 +104,20 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
             TextField(
               key: const Key('rumah_jatuh_tempo'),
               controller: jatuhTempo,
-              decoration: const InputDecoration(
-                  labelText: 'Jatuh tempo (YYYY-MM-DD)', hintText: '2026-10-10'),
+              decoration: InputDecoration(
+                  labelText: tr('Jatuh tempo (YYYY-MM-DD)'), hintText: '2026-10-10'),
             ),
             TextField(
               key: const Key('rumah_pemilik'),
               controller: pemilik,
-              decoration: const InputDecoration(
-                  labelText: 'Untuk siapa (boleh kosong)'),
+              decoration: InputDecoration(
+                  labelText: tr('Untuk siapa (boleh kosong)')),
             ),
             TextField(
               key: const Key('rumah_penanggung'),
               controller: penanggung,
-              decoration: const InputDecoration(
-                  labelText: 'Yang membayar (boleh kosong)'),
+              decoration: InputDecoration(
+                  labelText: tr('Yang membayar (boleh kosong)')),
             ),
           ]),
         ),
@@ -202,7 +202,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
           controller: catatan,
           decoration: InputDecoration(
               labelText: tr('rumah.catatanPelunasan'),
-              hintText: 'Contoh: dibayar tunai oleh Ibu'),
+              hintText: tr('Contoh: dibayar tunai oleh Ibu')),
         ),
         actions: [
           TextButton(
@@ -297,9 +297,9 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
                 ),
                 for (final b in _baris) _kartuItem(b),
                 if (r != null && r.riwayatPelunasan().isNotEmpty) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 12, bottom: 4),
-                    child: Text('RIWAYAT PELUNASAN',
+                    child: Text(tr('RIWAYAT PELUNASAN'),
                         style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
                   ),
                   for (final h in r.riwayatPelunasan())
@@ -376,7 +376,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
                   await _muat();
                 },
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowCounterClockwise, size: 18),
-                label: const Text('Batalkan lunas'),
+                label: Text(tr('Batalkan lunas')),
               ),
             const Spacer(),
             IconButton(

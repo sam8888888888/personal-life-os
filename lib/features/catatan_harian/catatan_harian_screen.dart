@@ -20,6 +20,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/catatan_harian_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class CatatanHarianScreen extends ConsumerStatefulWidget {
   const CatatanHarianScreen({super.key});
@@ -144,19 +145,19 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
         : ref.read(repoCatatanHarianProvider).sorotanDari(_halaman!);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Catatan Harian'),
+        title: Text(tr('Catatan Harian')),
         actions: <Widget>[
           IconButton(
             key: const Key('ch_prev'),
             onPressed: () => _geserHari(-1),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
-            tooltip: 'Hari sebelumnya',
+            tooltip: tr('Hari sebelumnya'),
           ),
           IconButton(
             key: const Key('ch_next'),
             onPressed: () => _geserHari(1),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
-            tooltip: 'Hari berikutnya',
+            tooltip: tr('Hari berikutnya'),
           ),
         ],
       ),
@@ -189,9 +190,9 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                           controller: _tulis,
                           maxLines: 6,
                           minLines: 3,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             labelText: 'Catatan hari ini',
-                            hintText: 'Apa yang terjadi, apa yang dipikirkan.',
+                            hintText: tr('Apa yang terjadi, apa yang dipikirkan.'),
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -218,7 +219,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Ringkasan otomatis',
+                        Text(tr('Ringkasan otomatis'),
                             style: tema.textTheme.titleMedium),
                         const SizedBox(height: 4),
                         Text(
@@ -246,7 +247,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Sorotan', style: tema.textTheme.titleMedium),
+                        Text(tr('Sorotan'), style: tema.textTheme.titleMedium),
                         const SizedBox(height: 4),
                         if (_halaman != null &&
                             ref
@@ -284,8 +285,8 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                         TextField(
                           key: const Key('ch_sorotan_baru'),
                           controller: _sorotanBaru,
-                          decoration: const InputDecoration(
-                            labelText: 'Tandai kalimat penting',
+                          decoration: InputDecoration(
+                            labelText: tr('Tandai kalimat penting'),
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -293,7 +294,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                         OutlinedButton(
                           key: const Key('ch_sorotan_tambah'),
                           onPressed: _tambahSorotan,
-                          child: const Text('Tambah sorotan'),
+                          child: Text(tr('Tambah sorotan')),
                         ),
                       ],
                     ),
@@ -307,7 +308,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Dirujuk oleh',
+                        Text(tr('Dirujuk oleh'),
                             style: tema.textTheme.titleMedium),
                         const SizedBox(height: 4),
                         if (_rujukan.isEmpty)
@@ -337,11 +338,11 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Hari yang sudah ditulis',
+                        Text(tr('Hari yang sudah ditulis'),
                             style: tema.textTheme.titleMedium),
                         const SizedBox(height: 4),
                         if (_terakhir.isEmpty)
-                          const Text('Belum ada catatan yang ditulis.',
+                          Text(tr('Belum ada catatan yang ditulis.'),
                               key: Key('ch_terakhir_kosong')),
                         for (final CatatanHarianData c in _terakhir)
                           ListTile(

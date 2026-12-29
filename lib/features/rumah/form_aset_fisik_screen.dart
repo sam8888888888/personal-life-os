@@ -11,6 +11,7 @@ import '../../core/utils/uang_utils.dart';
 import 'rumah_providers.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class FormAsetFisikScreen extends ConsumerStatefulWidget {
   const FormAsetFisikScreen({super.key, this.id});
@@ -143,9 +144,9 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
           TextField(
             key: const Key('form_aset_nama'),
             controller: _nama,
-            decoration: const InputDecoration(
-              labelText: 'Nama aset',
-              hintText: 'mis. Honda Vario, Kulkas, Laptop',
+            decoration: InputDecoration(
+              labelText: tr('Nama aset'),
+              hintText: tr('mis. Honda Vario, Kulkas, Laptop'),
             ),
           ),
           const SizedBox(height: 12),
@@ -164,8 +165,8 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
             key: const Key('form_aset_harga'),
             controller: _harga,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: 'Harga beli (Rp)',
+            decoration: InputDecoration(
+              labelText: tr('Harga beli (Rp)'),
               helperText: 'Dipakai sebagai nilai aset di Kekayaan Bersih bila '
                   'belum ada nilai bulanan',
             ),
@@ -174,21 +175,21 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
           TextField(
             key: const Key('form_aset_nomor_seri'),
             controller: _nomorSeri,
-            decoration: const InputDecoration(
-              labelText: 'Nomor seri / rangka / polisi (opsional)',
+            decoration: InputDecoration(
+              labelText: tr('Nomor seri / rangka / polisi (opsional)'),
             ),
           ),
           const SizedBox(height: 12),
           _tombolTanggal(
             kunci: 'form_aset_tanggal_beli',
-            label: 'Tanggal beli',
+            label: tr('Tanggal beli'),
             nilai: _tanggalBeli,
             onTap: () => _pilihTanggal(garansi: false),
           ),
           const SizedBox(height: 12),
           _tombolTanggal(
             kunci: 'form_aset_garansi',
-            label: 'Garansi berakhir',
+            label: tr('Garansi berakhir'),
             nilai: _garansiSampai,
             onTap: () => _pilihTanggal(garansi: true),
           ),
@@ -197,16 +198,16 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
             key: const Key('form_aset_masa_pakai'),
             controller: _masaPakai,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: 'Perkiraan masa pakai (bulan)',
-              hintText: 'mis. 60',
+            decoration: InputDecoration(
+              labelText: tr('Perkiraan masa pakai (bulan)'),
+              hintText: tr('mis. 60'),
             ),
           ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('form_aset_lokasi'),
             controller: _lokasi,
-            decoration: const InputDecoration(labelText: 'Lokasi (opsional)'),
+            decoration: InputDecoration(labelText: tr('Lokasi (opsional)')),
           ),
           const SizedBox(height: 12),
           TextField(

@@ -16,6 +16,7 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/sinkron/enkripsi_perangkat.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kunci penanda untuk uji widget.
 const Key kKeyKodePulih = Key('kode_pulih_teks');
@@ -43,7 +44,7 @@ class _KodePulihTampilScreenState extends State<KodePulihTampilScreen> {
   Widget build(BuildContext context) {
     final kelompok = widget.kode.split('-');
     return Scaffold(
-      appBar: AppBar(title: const Text('Kode pulih Anda')),
+      appBar: AppBar(title: Text(tr('Kode pulih Anda'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
@@ -106,11 +107,11 @@ class _KodePulihTampilScreenState extends State<KodePulihTampilScreen> {
                       await Clipboard.setData(ClipboardData(text: widget.kode));
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Kode pulih disalin.')),
+                        SnackBar(content: Text(tr('Kode pulih disalin.'))),
                       );
                     },
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
-                    label: const Text('Salin kode'),
+                    label: Text(tr('Salin kode')),
                   ),
                 ],
               ),
@@ -120,13 +121,13 @@ class _KodePulihTampilScreenState extends State<KodePulihTampilScreen> {
             key: kKeyKodePulihCatat,
             value: _sudahDicatat,
             onChanged: (v) => setState(() => _sudahDicatat = v ?? false),
-            title: const Text('Saya sudah mencatat kode ini di tempat aman'),
+            title: Text(tr('Saya sudah mencatat kode ini di tempat aman')),
           ),
           const SizedBox(height: 8),
           FilledButton(
             key: kKeyKodePulihLanjut,
             onPressed: _sudahDicatat ? () => Navigator.of(context).pop(true) : null,
-            child: const Text('Lanjut'),
+            child: Text(tr('Lanjut')),
           ),
         ],
       ),
@@ -169,7 +170,7 @@ class _KodePulihMasukScreenState extends State<KodePulihMasukScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Masukkan kode pulih')),
+      appBar: AppBar(title: Text(tr('Masukkan kode pulih'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
@@ -194,9 +195,9 @@ class _KodePulihMasukScreenState extends State<KodePulihMasukScreen> {
                     controller: _isian,
                     autocorrect: false,
                     maxLines: 2,
-                    decoration: const InputDecoration(
-                      labelText: 'Kode pulih',
-                      hintText: 'ABCD-EFGH-...',
+                    decoration: InputDecoration(
+                      labelText: tr('Kode pulih'),
+                      hintText: tr('ABCD-EFGH-...'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -213,7 +214,7 @@ class _KodePulihMasukScreenState extends State<KodePulihMasukScreen> {
                     key: kKeyKodePulihKirim,
                     onPressed: _kirim,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.key),
-                    label: const Text('Buka data'),
+                    label: Text(tr('Buka data')),
                   ),
                 ],
               ),

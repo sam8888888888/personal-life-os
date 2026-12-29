@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/keluarga/sub_akses.dart';
 import '../../core/providers/batch12_providers.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/bahasa.dart';
 
 class SubAksesScreen extends ConsumerStatefulWidget {
   const SubAksesScreen({super.key});
@@ -69,7 +70,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Sub-Akses Keluarga')),
+      appBar: AppBar(title: Text(tr('Sub-Akses Keluarga'))),
       body: !_siap
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -81,7 +82,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Berbagi data keluarga — pilih sendiri',
+                        Text(tr('Berbagi data keluarga — pilih sendiri'),
                             style: Theme.of(context).textTheme.titleMedium),
                         const SizedBox(height: 6),
                         const Text(catatanSubAkses,
@@ -137,12 +138,12 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
               OutlinedButton.icon(
                 onPressed: () => _paketBerbagi(context, a),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
-                label: const Text('Buat paket berbagi'),
+                label: Text(tr('Buat paket berbagi')),
               ),
               TextButton.icon(
                 onPressed: () => _cabutAkses(context, a),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.prohibit),
-                label: const Text('Cabut semua akses'),
+                label: Text(tr('Cabut semua akses')),
               ),
             ],
           ),
@@ -171,7 +172,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
             dense: true,
             contentPadding: EdgeInsets.zero,
             value: bolehTambah,
-            title: const Text('Boleh menambah catatan', style: TextStyle(fontSize: 12)),
+            title: Text(tr('Boleh menambah catatan'), style: TextStyle(fontSize: 12)),
             onChanged: bolehLihat
                 ? (v) => _simpan(a, m, bolehLihat: true, bolehTambah: v ?? false)
                 : null,
@@ -207,7 +208,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
               child: const Text('Batal')),
           FilledButton(
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Cabut')),
+              child: Text(tr('Cabut'))),
         ],
       ),
     );
@@ -258,7 +259,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Ringkasan akses',
+            Text(tr('Ringkasan akses'),
                 style: TextStyle(fontWeight: FontWeight.bold)),
             Text(ringkas.dasar, style: const TextStyle(fontSize: 12)),
             const SizedBox(height: 6),
@@ -267,7 +268,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
                   style: const TextStyle(fontSize: 12)),
             if (ringkas.belumBisa.isNotEmpty) ...[
               const SizedBox(height: 6),
-              const Text('Belum beres', style: TextStyle(fontWeight: FontWeight.bold)),
+              Text(tr('Belum beres'), style: TextStyle(fontWeight: FontWeight.bold)),
               for (final b in ringkas.belumBisa)
                 Text('• $b', style: const TextStyle(fontSize: 12)),
             ],

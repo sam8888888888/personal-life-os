@@ -13,6 +13,7 @@ import '../../core/notifikasi/model_pengingat.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import 'layanan_panduan.dart';
+import '../../core/utils/bahasa.dart';
 
 class PengingatScreen extends ConsumerStatefulWidget {
   const PengingatScreen({super.key});
@@ -81,7 +82,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Jadwal pengingat berikutnya',
+                Text(tr('Jadwal pengingat berikutnya'),
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 const SizedBox(height: 4),
                 Text(
@@ -141,8 +142,8 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                 PhosphorDuotoneIcon(siap ? PhosphorIconsDuotone.bellRinging : PhosphorIconsDuotone.bellSlash,
                     color: siap ? Theme.of(context).colorScheme.primary : Colors.orange),
                 const SizedBox(width: 8),
-                const Expanded(
-                  child: Text('Status izin pengingat',
+                Expanded(
+                  child: Text(tr('Status izin pengingat'),
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 ),
               ],
@@ -185,7 +186,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
         child: ListTile(
           key: const Key('buka_pusat_notifikasi'),
           leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellSimple),
-          title: const Text('Pusat notifikasi'),
+          title: Text(tr('Pusat notifikasi')),
           subtitle: const Text(
               'Riwayat pengingat: tandai dibaca, tandai selesai, atau tunda.'),
           trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
@@ -204,7 +205,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               await _muatStatus();
             },
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bell),
-            label: const Text('Minta izin notifikasi'),
+            label: Text(tr('Minta izin notifikasi')),
           ),
           OutlinedButton.icon(
             onPressed: () async {
@@ -215,7 +216,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               await _muatStatus();
             },
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
-            label: const Text('Izin alarm tepat'),
+            label: Text(tr('Izin alarm tepat')),
           ),
           OutlinedButton.icon(
             onPressed: () async {
@@ -224,7 +225,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               await _pesan('Notifikasi uji dijadwalkan 10 detik lagi. Kunci HP untuk mengujinya.');
             },
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flask),
-            label: const Text('Uji notifikasi (10 detik)'),
+            label: Text(tr('Uji notifikasi (10 detik)')),
           ),
           OutlinedButton.icon(
             onPressed: () async {
@@ -235,7 +236,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               await _muatStatus();
             },
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
-            label: const Text('Segarkan jadwal'),
+            label: Text(tr('Segarkan jadwal')),
           ),
         ],
       );
@@ -288,7 +289,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Agar pengingat tidak dimatikan sistem',
+                  Text(tr('Agar pengingat tidak dimatikan sistem'),
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                   const SizedBox(height: 4),
                   Text(
@@ -327,7 +328,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Diagnostik',
+              Text(tr('Diagnostik'),
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               const SizedBox(height: 6),
               Text('Pengingat tertunda di sistem: ${_tertunda.length}'),
@@ -354,7 +355,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               ],
               const SizedBox(height: 8),
               const Text('Jejak terakhir:', style: TextStyle(fontWeight: FontWeight.w600)),
-              if (_jejak.isEmpty) const Text('- belum ada jejak -'),
+              if (_jejak.isEmpty) Text(tr('- belum ada jejak -')),
               for (final j in _jejak)
                 Text('• $j', style: Theme.of(context).textTheme.bodySmall),
             ],

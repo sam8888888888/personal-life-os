@@ -87,7 +87,7 @@ class _JurnalPerjalananScreenState
       context: context,
       builder: (c) => StatefulBuilder(
         builder: (c, setD) => AlertDialog(
-          title: const Text('Catatan jurnal'),
+          title: Text(tr('Catatan jurnal')),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               TextField(
@@ -98,20 +98,20 @@ class _JurnalPerjalananScreenState
               TextField(
                 key: const Key('jrn_tempat'),
                 controller: tempat,
-                decoration: const InputDecoration(labelText: 'Tempat'),
+                decoration: InputDecoration(labelText: tr('Tempat')),
               ),
               TextField(
                 key: const Key('jrn_cerita'),
                 controller: cerita,
                 maxLines: 3,
-                decoration: const InputDecoration(labelText: 'Kenangan'),
+                decoration: InputDecoration(labelText: tr('Kenangan')),
               ),
               TextField(
                 key: const Key('jrn_pengeluaran'),
                 controller: pengeluaran,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                    labelText: 'Pengeluaran (Rp, boleh kosong)',
+                decoration: InputDecoration(
+                    labelText: tr('Pengeluaran (Rp, boleh kosong)'),
                     helperText:
                         'Otomatis masuk laporan keuangan, tidak perlu input ulang.'),
               ),
@@ -143,10 +143,10 @@ class _JurnalPerjalananScreenState
                         if (j != null) setD(() => jalurFoto = j);
                       },
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.camera),
-                      label: const Text('Foto'),
+                      label: Text(tr('Foto')),
                     ),
                     if (jalurFoto.isNotEmpty)
-                      const Text('1 foto siap disimpan',
+                      Text(tr('1 foto siap disimpan'),
                           style: TextStyle(fontSize: 12)),
                   ]),
                 ),
@@ -239,7 +239,7 @@ class _JurnalPerjalananScreenState
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Rekap jurnal',
+                            Text(tr('Rekap jurnal'),
                                 style: const TextStyle(fontWeight: FontWeight.w700)),
                             const SizedBox(height: 4),
                             Text(rekap.dasar),
@@ -306,7 +306,7 @@ class _JurnalPerjalananScreenState
                                   final yakin = await showDialog<bool>(
                                     context: context,
                                     builder: (c2) => AlertDialog(
-                                      title: const Text('Hapus catatan ini?'),
+                                      title: Text(tr('Hapus catatan ini?')),
                                       content: Text(c.pengeluaranSen > 0
                                           ? 'Catatan dan pengeluaran '
                                               '${fmtRingkasRp(c.pengeluaranSen)} '

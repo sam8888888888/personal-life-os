@@ -14,6 +14,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/waktu.dart';
 import 'komponen_pengetahuan.dart';
 import 'provider_pengetahuan.dart';
+import '../../core/utils/bahasa.dart';
 
 const List<String> jenisBacaan = <String>[
   'buku',
@@ -87,7 +88,7 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 bidangTeks(pengendali: judul, label: 'Judul'),
-                bidangTeks(pengendali: penulis, label: 'Penulis (boleh kosong)'),
+                bidangTeks(pengendali: penulis, label: tr('Penulis (boleh kosong)')),
                 pemilihChip(
                   kunci: 'jenis_bacaan',
                   label: 'Jenis',
@@ -97,24 +98,24 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
                 ),
                 bidangTeks(
                   pengendali: total,
-                  label: 'Jumlah halaman (boleh dikosongkan)',
+                  label: tr('Jumlah halaman (boleh dikosongkan)'),
                   jenisPapanKetik: TextInputType.number,
                 ),
                 bidangTeks(
                   pengendali: halaman,
-                  label: 'Sudah dibaca sampai halaman',
+                  label: tr('Sudah dibaca sampai halaman'),
                   jenisPapanKetik: TextInputType.number,
                 ),
                 pemilihChip(
                   kunci: 'status_bacaan',
-                  label: 'Status',
+                  label: tr('Status'),
                   pilihan: statusBacaan,
                   terpilih: status,
                   onPilih: (p) => setel(() => status = p),
                 ),
                 bidangTeks(
                   pengendali: nilai,
-                  label: 'Penilaian sendiri 0–5 (boleh kosong)',
+                  label: tr('Penilaian sendiri 0–5 (boleh kosong)'),
                   jenisPapanKetik: TextInputType.number,
                 ),
               ],
@@ -176,12 +177,12 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
     final ringkas = ringkasBacaan(_bacaan, acuan: _sekarang);
     final lihat = _terlihat;
     return Scaffold(
-      appBar: AppBar(title: const Text('Buku & bacaan')),
+      appBar: AppBar(title: Text(tr('Buku & bacaan'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_bacaan'),
         onPressed: () => _form(),
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Bacaan baru'),
+        label: Text(tr('Bacaan baru')),
       ),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
@@ -258,7 +259,7 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
                               OutlinedButton(
                                 key: Key('tambah10_bacaan_${b.id}'),
                                 onPressed: () => _tambahHalaman(b, 10),
-                                child: const Text('+10 halaman'),
+                                child: Text(tr('+10 halaman')),
                               ),
                               OutlinedButton(
                                 key: Key('ubah_bacaan_${b.id}'),

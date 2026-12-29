@@ -22,6 +22,7 @@ import '../../core/providers/v19_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class KotakMasukScreen extends ConsumerStatefulWidget {
   const KotakMasukScreen({super.key});
@@ -118,7 +119,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
               entitasB: 'catatan_harian',
               uidB: halaman.uid!,
               judulB: fmtTanggalAman(hari),
-              label: 'dipindah ke',
+              label: tr('dipindah ke'),
             );
       }
       await ref.read(repoKotakMasukProvider).tandaiDiproses(
@@ -205,7 +206,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Catat Cepat')),
+      appBar: AppBar(title: Text(tr('Catat Cepat'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -221,9 +222,9 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
                     controller: _isi,
                     maxLines: 3,
                     minLines: 2,
-                    decoration: const InputDecoration(
-                      labelText: 'Apa pun yang ingin diingat',
-                      hintText: 'Tulis, tempel, atau salin dari mana saja.',
+                    decoration: InputDecoration(
+                      labelText: tr('Apa pun yang ingin diingat'),
+                      hintText: tr('Tulis, tempel, atau salin dari mana saja.'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -234,7 +235,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
                         key: const Key('km_simpan'),
                         onPressed: _simpan,
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
-                        label: const Text('Simpan ke kotak masuk'),
+                        label: Text(tr('Simpan ke kotak masuk')),
                       ),
                     ],
                   ),
@@ -265,7 +266,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
                   TextButton(
                     key: const Key('km_arsip_lama'),
                     onPressed: _arsipkanLama,
-                    child: const Text('Arsipkan > 30 hari'),
+                    child: Text(tr('Arsipkan > 30 hari')),
                   ),
                 ],
               ),
@@ -304,7 +305,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
                         OutlinedButton(
                           key: Key('km_pindah_${b.id}'),
                           onPressed: () => _pindahkan(b),
-                          child: const Text('Ke catatan hari ini'),
+                          child: Text(tr('Ke catatan hari ini')),
                         ),
                         TextButton(
                           key: Key('km_arsip_${b.id}'),
@@ -314,7 +315,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
                         TextButton(
                           key: Key('km_buang_${b.id}'),
                           onPressed: () => _buang(b),
-                          child: const Text('Buang'),
+                          child: Text(tr('Buang')),
                         ),
                       ],
                     ),

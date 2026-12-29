@@ -15,6 +15,7 @@ import '../../core/platform/kanal_media.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/lampiran_repository.dart';
 import 'provider_pengetahuan.dart';
+import '../../core/utils/bahasa.dart';
 
 class KartuLampiran extends ConsumerStatefulWidget {
   const KartuLampiran({
@@ -231,13 +232,13 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
                 key: const Key('lampiran_ambil_foto'),
                 onPressed: !didukung || _sibuk ? null : () => _tambah('foto', _kanal.ambilFoto),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.camera),
-                label: const Text('Foto'),
+                label: Text(tr('Foto')),
               ),
               OutlinedButton.icon(
                 key: const Key('lampiran_pilih_foto'),
                 onPressed: !didukung || _sibuk ? null : () => _tambah('foto', _kanal.pilihFoto),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.images),
-                label: const Text('Album'),
+                label: Text(tr('Album')),
               ),
               OutlinedButton.icon(
                 key: const Key('lampiran_rekam'),
@@ -258,7 +259,7 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
               child: LinearProgressIndicator(),
             )
           else if (_baris.isEmpty)
-            const Text('Belum ada lampiran.', style: TextStyle(fontSize: 12))
+            Text(tr('Belum ada lampiran.'), style: TextStyle(fontSize: 12))
           else
             for (final baris in _baris)
               Card(
@@ -275,9 +276,9 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
                             File(baris.berkas),
                             height: 140,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) => const Padding(
+                            errorBuilder: (_, _, _) => Padding(
                               padding: EdgeInsets.symmetric(vertical: 12),
-                              child: Text('Berkas foto tidak ada di HP ini.'),
+                              child: Text(tr('Berkas foto tidak ada di HP ini.')),
                             ),
                           ),
                         ),

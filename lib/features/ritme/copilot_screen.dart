@@ -127,7 +127,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
                               key: const Key('copilot_atur'),
                               onPressed: _atur,
                               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.gear),
-                              label: const Text('Atur layanan & kunci'),
+                              label: Text(tr('Atur layanan & kunci')),
                             ),
                             TextButton.icon(
                               key: const Key('copilot_hapus_kunci'),
@@ -136,7 +136,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
                                 await _muat();
                               },
                               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.key),
-                              label: const Text('Hapus kunci'),
+                              label: Text(tr('Hapus kunci')),
                             ),
                           ]),
                         ],
@@ -173,9 +173,9 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
                     key: const Key('copilot_pertanyaan'),
                     controller: _tanya,
                     maxLines: 3,
-                    decoration: const InputDecoration(
-                      labelText: 'Pertanyaan',
-                      hintText: 'contoh: apa yang harus saya prioritaskan besok?',
+                    decoration: InputDecoration(
+                      labelText: tr('Pertanyaan'),
+                      hintText: tr('contoh: apa yang harus saya prioritaskan besok?'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -227,7 +227,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
     final pertanyaan = _tanya.text.trim();
     if (pertanyaan.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pertanyaan masih kosong.')),
+        SnackBar(content: Text(tr('Pertanyaan masih kosong.'))),
       );
       return;
     }
@@ -264,19 +264,19 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
     final lanjut = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Layanan AI'),
+        title: Text(tr('Layanan AI')),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(
               key: const Key('copilot_endpoint'),
               controller: endpoint,
-              decoration: const InputDecoration(labelText: 'Alamat layanan'),
+              decoration: InputDecoration(labelText: tr('Alamat layanan')),
             ),
             const SizedBox(height: 8),
             TextField(
               key: const Key('copilot_model'),
               controller: model,
-              decoration: const InputDecoration(labelText: 'Nama model'),
+              decoration: InputDecoration(labelText: tr('Nama model')),
             ),
             const SizedBox(height: 8),
             TextField(
@@ -284,7 +284,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
               controller: kunci,
               obscureText: true,
               decoration: InputDecoration(
-                labelText: 'Kunci API (milik Anda sendiri)',
+                labelText: tr('Kunci API (milik Anda sendiri)'),
                 hintText: 'tersimpan: ${k.kunciTersamar}',
               ),
             ),

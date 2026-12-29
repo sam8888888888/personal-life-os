@@ -140,7 +140,7 @@ class _PatunganScreenState extends ConsumerState<PatunganScreen> {
           TextField(
             key: const Key('grup_nama'),
             controller: nama,
-            decoration: const InputDecoration(labelText: 'Nama grup'),
+            decoration: InputDecoration(labelText: tr('Nama grup')),
           ),
           const SizedBox(height: 8),
           TextField(
@@ -286,7 +286,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                   ),
                 ]),
                 if (_belanja.isEmpty)
-                  const Text('Belum ada belanja/nota di grup ini.'),
+                  Text(tr('Belum ada belanja/nota di grup ini.')),
                 for (final b in _belanja)
                   ListTile(
                     key: Key('belanja_${b.id}'),
@@ -316,7 +316,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                     ),
                   const SizedBox(height: 8),
                   if (hasil.transfer.isEmpty)
-                    const Text('Semua sudah pas, tidak ada yang perlu transfer.')
+                    Text(tr('Semua sudah pas, tidak ada yang perlu transfer.'))
                   else
                     for (var i = 0; i < hasil.transfer.length; i++)
                       ListTile(
@@ -347,12 +347,12 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                             ClipboardData(text: teksRingkasPatungan(hasil)));
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                              content: Text('Ringkasan patungan disalin.')),
+                          SnackBar(
+                              content: Text(tr('Ringkasan patungan disalin.'))),
                         );
                       },
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
-                      label: const Text('Salin ringkasan'),
+                      label: Text(tr('Salin ringkasan')),
                     ),
                     OutlinedButton.icon(
                       key: const Key('grup_whatsapp'),
@@ -392,7 +392,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
         content: TextField(
           key: const Key('anggota_nama'),
           controller: nama,
-          decoration: const InputDecoration(labelText: 'Nama anggota'),
+          decoration: InputDecoration(labelText: tr('Nama anggota')),
         ),
         actions: [
           TextButton(
@@ -422,20 +422,20 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
     final lanjut = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Tambah belanja'),
+        title: Text(tr('Tambah belanja')),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(
               key: const Key('belanja_judul'),
               controller: judul,
-              decoration: const InputDecoration(labelText: 'Judul (mis. Makan malam)'),
+              decoration: InputDecoration(labelText: tr('Judul (mis. Makan malam)')),
             ),
             const SizedBox(height: 8),
             TextField(
               key: const Key('belanja_total'),
               controller: total,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Total (Rp)'),
+              decoration: InputDecoration(labelText: tr('Total (Rp)')),
             ),
             const SizedBox(height: 8),
             ValueListenableBuilder<String>(
@@ -443,7 +443,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
               builder: (_, v, _) => DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                 key: const Key('belanja_pembayar'),
                 initialValue: v,
-                decoration: const InputDecoration(labelText: 'Dibayar oleh'),
+                decoration: InputDecoration(labelText: tr('Dibayar oleh')),
                 items: _anggota
                     .map((a) => DropdownMenuItem(value: a.nama, child: Text(a.nama)))
                     .toList(),
@@ -477,7 +477,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
     if (nilai <= 0) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Total belanja belum diisi.')),
+        SnackBar(content: Text(tr('Total belanja belum diisi.'))),
       );
       return;
     }

@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/laporan/ringkas_pekan.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../ritme/ritme_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 class TinjauanPekanScreen extends ConsumerStatefulWidget {
   const TinjauanPekanScreen({super.key, this.jamSekarang});
@@ -122,7 +123,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
     }
     final r = _ringkas;
     return Scaffold(
-      appBar: AppBar(title: const Text('Tinjauan pekan')),
+      appBar: AppBar(title: Text(tr('Tinjauan pekan'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -161,10 +162,10 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
             ),
           if (r != null) ...[
             if (!r.adaPerbandingan)
-              const Card(
+              Card(
                 child: ListTile(
                   leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
-                  title: Text('Belum banyak yang bisa dibandingkan'),
+                  title: Text(tr('Belum banyak yang bisa dibandingkan')),
                   subtitle: Text('Rekap ini membandingkan pekan ini dengan '
                       'pekan lalu dari catatan yang ada. Tambah catatan dulu '
                       'bila ingin angka yang lebih bermakna.'),
@@ -182,7 +183,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
                           style: Theme.of(context).textTheme.titleSmall),
                       const SizedBox(height: 4),
                       if (!p.adaIsi)
-                        const Text('tidak ada perubahan berarti'),
+                        Text(tr('tidak ada perubahan berarti')),
                       for (final x in p.membaik)
                         Text('↑ $x',
                             style: const TextStyle(color: Colors.green)),
@@ -198,7 +199,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
                 key: const Key('tinjauan_pekan_fokus_disarankan'),
                 child: ListTile(
                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
-                  title: const Text('Yang menunggu pekan depan'),
+                  title: Text(tr('Yang menunggu pekan depan')),
                   subtitle: Text(r.fokusDisarankan.join('\n')),
                 ),
               ),
@@ -206,12 +207,12 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
               key: const Key('tinjauan_pekan_ringkas_notifikasi'),
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging),
-                title: const Text('Ringkas untuk notifikasi'),
+                title: Text(tr('Ringkas untuk notifikasi')),
                 subtitle: Text(_teksRingkas()),
                 trailing: IconButton(
                   key: const Key('tinjauan_pekan_salin'),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
-                  tooltip: 'Salin teks ringkas',
+                  tooltip: tr('Salin teks ringkas'),
                   onPressed: salinRingkas,
                 ),
               ),
@@ -222,8 +223,8 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
             key: const Key('tinjauan_pekan_membaik'),
             controller: _membaik,
             maxLines: 2,
-            decoration: const InputDecoration(
-              labelText: 'Apa yang membaik pekan ini?',
+            decoration: InputDecoration(
+              labelText: tr('Apa yang membaik pekan ini?'),
               border: OutlineInputBorder(),
             ),
           ),
@@ -232,8 +233,8 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
             key: const Key('tinjauan_pekan_perlu'),
             controller: _perlu,
             maxLines: 2,
-            decoration: const InputDecoration(
-              labelText: 'Apa yang perlu perhatian?',
+            decoration: InputDecoration(
+              labelText: tr('Apa yang perlu perhatian?'),
               border: OutlineInputBorder(),
             ),
           ),
@@ -242,8 +243,8 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
             key: const Key('tinjauan_pekan_fokus'),
             controller: _fokus,
             maxLines: 2,
-            decoration: const InputDecoration(
-              labelText: 'Fokus pekan depan',
+            decoration: InputDecoration(
+              labelText: tr('Fokus pekan depan'),
               border: OutlineInputBorder(),
             ),
           ),
@@ -252,7 +253,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
             key: const Key('tinjauan_pekan_simpan'),
             onPressed: () => simpan(),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.check),
-            label: const Text('Simpan tinjauan pekan'),
+            label: Text(tr('Simpan tinjauan pekan')),
           ),
           if (_pesan.isNotEmpty)
             Padding(

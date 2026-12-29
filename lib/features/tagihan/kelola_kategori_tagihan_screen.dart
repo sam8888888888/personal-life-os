@@ -21,6 +21,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/database/database.dart';
 import 'ikon_warna_kategori.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Hasil penghapusan satu kategori.
 class HasilHapusKategori {
@@ -324,10 +325,10 @@ class _KelolaKategoriTagihanScreenState
     final async = ref.watch(daftarKategoriTagihanProvider);
     final hitung =
         ref.watch(hitungTagihanKategoriProvider).value ?? const <int, int>{};
-    final daftar = async.value ?? const <KategoriData>[];
+    final daftar = async.value ?? <KategoriData>[];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kategori tagihan')),
+      appBar: AppBar(title: Text(tr('Kategori tagihan'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_kategori_tagihan'),
         onPressed: _tambah,
@@ -407,21 +408,21 @@ class _KelolaKategoriTagihanScreenState
         children: [
           IconButton(
             key: ValueKey('naik_${k.id}'),
-            tooltip: 'Naikkan urutan',
+            tooltip: tr('Naikkan urutan'),
             visualDensity: VisualDensity.compact,
             onPressed: pertama ? null : () => _geser(k, naik: true),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowUp, size: 18),
           ),
           IconButton(
             key: ValueKey('turun_${k.id}'),
-            tooltip: 'Turunkan urutan',
+            tooltip: tr('Turunkan urutan'),
             visualDensity: VisualDensity.compact,
             onPressed: terakhir ? null : () => _geser(k, naik: false),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowDown, size: 18),
           ),
           IconButton(
             key: ValueKey('hapus_${k.id}'),
-            tooltip: 'Hapus kategori',
+            tooltip: tr('Hapus kategori'),
             visualDensity: VisualDensity.compact,
             onPressed: () => _hapus(k),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, size: 20),
@@ -509,7 +510,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                     child: PhosphorDuotoneIcon(ikonTagihan(_ikon), color: warnaPratinjau, size: 20),
                   ),
                   const SizedBox(width: 10),
-                  Text('Contoh tampilan', style: tema.textTheme.bodySmall),
+                  Text(tr('Contoh tampilan'), style: tema.textTheme.bodySmall),
                 ],
               ),
               const SizedBox(height: 12),
@@ -518,9 +519,9 @@ class _DialogKategoriState extends State<_DialogKategori> {
                 controller: _nama,
                 autofocus: true,
                 maxLength: RepoKategoriTagihan.namaMaks,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Nama kategori *',
-                  hintText: 'Contoh: Listrik rumah',
+                  hintText: tr('Contoh: Listrik rumah'),
                 ),
                 validator: (v) {
                   final t = v?.trim() ?? '';
@@ -554,7 +555,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text('Warna', style: TextStyle(fontWeight: FontWeight.w600)),
+              Text(tr('Warna'), style: TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 8,

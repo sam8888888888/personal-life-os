@@ -20,6 +20,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class SuaraScreen extends ConsumerStatefulWidget {
   const SuaraScreen({super.key});
@@ -44,7 +45,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ucapkan atau tulis')),
+      appBar: AppBar(title: Text(tr('Ucapkan atau tulis'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -58,9 +59,9 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                     controller: _tulisan,
                     maxLines: 2,
                     onChanged: (v) => _urai(v),
-                    decoration: const InputDecoration(
-                      labelText: 'Kalimat',
-                      hintText: 'mis. beli galon 20 ribu',
+                    decoration: InputDecoration(
+                      labelText: tr('Kalimat'),
+                      hintText: tr('mis. beli galon 20 ribu'),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -76,14 +77,14 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                                 child:
                                     CircularProgressIndicator(strokeWidth: 2))
                             : const PhosphorDuotoneIcon(PhosphorIconsDuotone.microphone),
-                        label: const Text('Dengar'),
+                        label: Text(tr('Dengar')),
                       ),
                       TextButton(
                         onPressed: () {
                           _tulisan.clear();
                           setState(() => _draf = null);
                         },
-                        child: const Text('Bersihkan'),
+                        child: Text(tr('Bersihkan')),
                       ),
                     ],
                   ),
@@ -139,7 +140,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                   style: const TextStyle(fontSize: 11, fontStyle: FontStyle.italic)),
             if (d.alasan.isNotEmpty) ...[
               const SizedBox(height: 6),
-              const Text('Yang masih perlu dilengkapi',
+              Text(tr('Yang masih perlu dilengkapi'),
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
               for (final a in d.alasan)
                 Text('• $a', style: const TextStyle(fontSize: 12)),
@@ -168,7 +169,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                       context.push('/laporan/dana-persiapan');
                     },
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
-                    label: const Text('Buka dana persiapan'),
+                    label: Text(tr('Buka dana persiapan')),
                   ),
                 if (d.jenis == JenisDraf.perawatan)
                   OutlinedButton.icon(
@@ -177,7 +178,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                       context.push('/aksi/perawatan');
                     },
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wrench),
-                    label: const Text('Buka perawatan'),
+                    label: Text(tr('Buka perawatan')),
                   ),
                 TextButton.icon(
                   onPressed: (d.jenis == JenisDraf.tagihan ||
@@ -187,7 +188,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                           : '/uang')
                       : null,
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.listBullets),
-                  label: const Text('Lihat daftarnya'),
+                  label: Text(tr('Lihat daftarnya')),
                 ),
               ],
             ),
