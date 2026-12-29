@@ -241,7 +241,7 @@ GoRouter buatRouter({String awal = '/'}) => GoRouter(
     GoRoute(
       path: '/pengingat',
       builder: (c, s) => const HalamanJudul(
-          judul: 'Pengingat & Izin', isi: PengingatScreen()),
+          judul: tr('Pengingat & Izin'), isi: PengingatScreen()),
     ),
     GoRoute(
       path: '/cadangan',
