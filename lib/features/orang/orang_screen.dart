@@ -22,6 +22,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/orang_repository.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 const String kunciSaklarUltah = 'ingatkan_ultah_orang';
 
@@ -143,7 +144,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Orang & Kontak')),
+      appBar: AppBar(title: Text(tr('Orang & Kontak'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -154,7 +155,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Tambah orang', style: tema.textTheme.titleMedium),
+                  Text(tr('Tambah orang'), style: tema.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   TextField(
                     key: const Key('orang_nama'),
@@ -168,8 +169,8 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                   DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                     key: const Key('orang_hubungan'),
                     initialValue: _hubungan,
-                    decoration: const InputDecoration(
-                      labelText: 'Hubungan',
+                    decoration: InputDecoration(
+                      labelText: tr('Hubungan'),
                       border: OutlineInputBorder(),
                     ),
                     items: <DropdownMenuItem<String>>[
@@ -183,8 +184,8 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                   TextField(
                     key: const Key('orang_peran'),
                     controller: _peran,
-                    decoration: const InputDecoration(
-                      labelText: 'Peran (mis. dokter gigi anak)',
+                    decoration: InputDecoration(
+                      labelText: tr('Peran (mis. dokter gigi anak)'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -193,8 +194,8 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                     key: const Key('orang_telepon'),
                     controller: _telepon,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(
-                      labelText: 'Telepon (boleh dikosongkan)',
+                    decoration: InputDecoration(
+                      labelText: tr('Telepon (boleh dikosongkan)'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -236,7 +237,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                   key: const Key('orang_saklar_ultah'),
                   value: _saklarUltah,
                   onChanged: _ubahSaklarUltah,
-                  title: const Text('Ingatkan ulang tahun orang'),
+                  title: Text(tr('Ingatkan ulang tahun orang')),
                   subtitle: const Text(
                       'Bawaan MATI. Menyalakan ini membuat aplikasi mengingatkan '
                       'ulang tahun orang yang datanya Anda isi sendiri.'),
@@ -276,10 +277,10 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Ringkasan', style: tema.textTheme.titleMedium),
+                  Text(tr('Ringkasan'), style: tema.textTheme.titleMedium),
                   const SizedBox(height: 4),
                   if (_jumlah.isEmpty)
-                    const Text('Belum ada orang yang dicatat.',
+                    Text(tr('Belum ada orang yang dicatat.'),
                         key: Key('orang_ringkas_kosong'))
                   else
                     Text(_jumlah.entries
@@ -292,7 +293,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                     controller: _cari,
                     onSubmitted: (_) => _muat(),
                     decoration: InputDecoration(
-                      labelText: 'Cari nama',
+                      labelText: tr('Cari nama'),
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
                         key: const Key('orang_cari_tombol'),
@@ -404,11 +405,11 @@ class _OrangDetailScreenState extends ConsumerState<OrangDetailScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
               children: <Widget>[
                 if (o == null)
-                  const Card(
+                  Card(
                     margin: EdgeInsets.zero,
                     child: Padding(
                       padding: EdgeInsets.all(16),
-                      child: Text('Catatan orang ini tidak ditemukan.',
+                      child: Text(tr('Catatan orang ini tidak ditemukan.'),
                           key: Key('orang_detail_hilang')),
                     ),
                   )
@@ -455,7 +456,7 @@ class _OrangDetailScreenState extends ConsumerState<OrangDetailScreen> {
                             key: const Key('orang_tandai_dihubungi'),
                             onPressed: _tandaiDihubungi,
                             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.phone),
-                            label: const Text('Tandai baru dihubungi hari ini'),
+                            label: Text(tr('Tandai baru dihubungi hari ini')),
                           ),
                         ],
                       ),

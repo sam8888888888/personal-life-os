@@ -24,6 +24,7 @@ import '../../data/repository/dokumen_repository.dart';
 import 'dokumen_providers.dart';
 import 'teks_dokumen.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Label kanal pengingat yang dipakai form.
 const Map<KanalPengingat, String> labelKanalPengingatDokumen =
@@ -109,9 +110,9 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             key: const Key('form_dokumen_nama'),
             controller: kendaliNama,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Nama dokumen',
-              hintText: 'Contoh: KTP',
+            decoration: InputDecoration(
+              labelText: tr('Nama dokumen'),
+              hintText: tr('Contoh: KTP'),
             ),
           ),
           const SizedBox(height: 12),
@@ -132,8 +133,8 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
           TextField(
             key: const Key('form_dokumen_nomor'),
             controller: kendaliNomor,
-            decoration: const InputDecoration(
-              labelText: 'Nomor dokumen (opsional)',
+            decoration: InputDecoration(
+              labelText: tr('Nomor dokumen (opsional)'),
             ),
           ),
           const SizedBox(height: 12),
@@ -141,31 +142,31 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             key: const Key('form_dokumen_pemilik'),
             controller: kendaliPemilik,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(
-              labelText: 'Pemilik (opsional)',
-              hintText: 'Contoh: nama anggota keluarga',
+            decoration: InputDecoration(
+              labelText: tr('Pemilik (opsional)'),
+              hintText: tr('Contoh: nama anggota keluarga'),
             ),
           ),
           const SizedBox(height: 12),
           _barisTanggal(
             kunci: 'form_dokumen_terbit',
             kunciTombol: 'pilih_terbit',
-            label: 'Tanggal terbit (opsional)',
+            label: tr('Tanggal terbit (opsional)'),
             kendali: kendaliTerbit,
           ),
           const SizedBox(height: 12),
           _barisTanggal(
             kunci: 'form_dokumen_berlaku',
             kunciTombol: 'pilih_berlaku',
-            label: 'Berlaku sampai (opsional)',
+            label: tr('Berlaku sampai (opsional)'),
             kendali: kendaliBerlaku,
           ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('form_dokumen_lead'),
             controller: kendaliLead,
-            decoration: const InputDecoration(
-              labelText: 'Ingatkan berapa hari sebelum berakhir',
+            decoration: InputDecoration(
+              labelText: tr('Ingatkan berapa hari sebelum berakhir'),
               helperText: 'Pisahkan dengan koma, contoh: $leadDokumenBawaan',
             ),
           ),
@@ -174,7 +175,7 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             key: const Key('form_dokumen_kanal'),
             initialValue: kanal,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Kanal pengingat'),
+            decoration: InputDecoration(labelText: tr('Kanal pengingat')),
             items: [
               for (final e in labelKanalPengingatDokumen.entries)
                 DropdownMenuItem<KanalPengingat>(
@@ -189,17 +190,17 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             key: const Key('form_dokumen_aktif'),
             value: aktif,
             contentPadding: EdgeInsets.zero,
-            title: const Text('Pengingat masa berlaku'),
-            subtitle: const Text('Matikan bila dokumen ini tidak perlu diingatkan.'),
+            title: Text(tr('Pengingat masa berlaku')),
+            subtitle: Text(tr('Matikan bila dokumen ini tidak perlu diingatkan.')),
             onChanged: (v) => setState(() => aktif = v),
           ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('form_dokumen_berkas'),
             controller: kendaliBerkas,
-            decoration: const InputDecoration(
-              labelText: 'Nama berkas (opsional)',
-              hintText: 'Contoh: ktp-2026.pdf',
+            decoration: InputDecoration(
+              labelText: tr('Nama berkas (opsional)'),
+              hintText: tr('Contoh: ktp-2026.pdf'),
             ),
           ),
           const SizedBox(height: 8),
@@ -217,9 +218,9 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             controller: kendaliCatatan,
             maxLines: 3,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'Catatan (opsional)',
-              hintText: 'Contoh: disimpan di lemari berkas',
+              hintText: tr('Contoh: disimpan di lemari berkas'),
             ),
           ),
           if (pesanGalat.isNotEmpty)

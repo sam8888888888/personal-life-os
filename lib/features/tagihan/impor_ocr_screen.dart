@@ -22,6 +22,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../data/repository/transaksi_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Pilihan cara menyimpan hasil impor.
 enum CaraSimpanOcr {
@@ -70,7 +71,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Impor dari foto')),
+      appBar: AppBar(title: Text(tr('Impor dari foto'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -80,20 +81,20 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Baca tagihan, struk, atau nota dari foto',
+                  Text(tr('Baca tagihan, struk, atau nota dari foto'),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 6),
                   const Text(catatanKanalOcr, style: TextStyle(fontSize: 12)),
                   const SizedBox(height: 8),
                   SegmentedButton<JenisOcr>(
-                    segments: const [
+                    segments: [
                       ButtonSegment(
                           value: JenisOcr.tagihan,
-                          label: Text('Tagihan'),
+                          label: Text(tr('Tagihan')),
                           icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt)),
                       ButtonSegment(
                           value: JenisOcr.struk,
-                          label: Text('Struk/nota'),
+                          label: Text(tr('Struk/nota')),
                           icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.shoppingBag)),
                     ],
                     selected: {_mode},
@@ -106,18 +107,18 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                       FilledButton.icon(
                         onPressed: _sibuk ? null : () => _pilih(true),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.camera),
-                        label: const Text('Ambil foto'),
+                        label: Text(tr('Ambil foto')),
                       ),
                       OutlinedButton.icon(
                         onPressed: _sibuk ? null : () => _pilih(false),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.images),
-                        label: const Text('Pilih dari galeri'),
+                        label: Text(tr('Pilih dari galeri')),
                       ),
                       if (_jalurGambar != null)
                         TextButton.icon(
                           onPressed: _sibuk ? null : _baca,
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
-                          label: const Text('Baca ulang'),
+                          label: Text(tr('Baca ulang')),
                         ),
                     ],
                   ),
@@ -172,7 +173,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                     fontSize: 11, fontStyle: FontStyle.italic)),
             if (d.barisTerpakai.isNotEmpty) ...[
               const SizedBox(height: 6),
-              const Text('Dasar angka (dari foto)',
+              Text(tr('Dasar angka (dari foto)'),
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
               for (final b in d.barisTerpakai)
                 Text('• $b', style: const TextStyle(fontSize: 12)),
@@ -190,8 +191,8 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
             TextField(
               controller: _nominal,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                  labelText: 'Nominal (mis. 250000)'),
+              decoration: InputDecoration(
+                  labelText: tr('Nominal (mis. 250000)')),
             ),
             const SizedBox(height: 8),
             if (_mode == JenisOcr.tagihan)
@@ -218,7 +219,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
             ],
             if (d.alasan.isNotEmpty) ...[
               const SizedBox(height: 6),
-              const Text('Yang perlu dilengkapi',
+              Text(tr('Yang perlu dilengkapi'),
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
               for (final a in d.alasan)
                 Text('• $a', style: const TextStyle(fontSize: 12)),
@@ -233,7 +234,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                         ? null
                         : () => _simpan(CaraSimpanOcr.tagihan),
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                    label: const Text('Simpan tagihan'),
+                    label: Text(tr('Simpan tagihan')),
                   )
                 else
                   FilledButton.icon(
@@ -241,12 +242,12 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                         ? null
                         : () => _simpan(CaraSimpanOcr.pengeluaran),
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                    label: const Text('Simpan pengeluaran'),
+                    label: Text(tr('Simpan pengeluaran')),
                   ),
                 TextButton.icon(
                   onPressed: () => _ubahTeks(d),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.textT),
-                  label: const Text('Lihat teks hasil baca'),
+                  label: Text(tr('Lihat teks hasil baca')),
                 ),
               ],
             ),
@@ -360,14 +361,14 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
     await showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Teks hasil baca'),
+        title: Text(tr('Teks hasil baca')),
         content: SingleChildScrollView(
           child: SelectableText(d.teksMentah,
               style: const TextStyle(fontSize: 12)),
         ),
         actions: [
           FilledButton(
-              onPressed: () => Navigator.pop(c), child: const Text('Tutup')),
+              onPressed: () => Navigator.pop(c), child: Text(tr('Tutup'))),
         ],
       ),
     );

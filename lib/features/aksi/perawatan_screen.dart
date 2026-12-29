@@ -24,6 +24,7 @@ import '../../core/utils/waktu.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/perawatan_repository.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Repositori perawatan untuk layar ini.
 ///
@@ -99,12 +100,12 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Perawatan berkala')),
+      appBar: AppBar(title: Text(tr('Perawatan berkala'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_perawatan_baru'),
         onPressed: _dialogPerawatanBaru,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Perawatan'),
+        label: Text(tr('Perawatan')),
       ),
       body: _isi(),
     );
@@ -115,10 +116,10 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
       if (_memuat) {
         return const Center(child: CircularProgressIndicator());
       }
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Data perawatan belum bisa dibaca saat ini.',
+          child: Text(tr('Data perawatan belum bisa dibaca saat ini.'),
               textAlign: TextAlign.center),
         ),
       );
@@ -156,14 +157,14 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
               child: Text('Daftar ini mungkin belum yang terbaru.'),
             ),
           if (_sorotan.isNotEmpty) ...[
-            Text('Jatuh tempo dalam 30 hari',
+            Text(tr('Jatuh tempo dalam 30 hari'),
                 style: tema.textTheme.titleMedium),
             const SizedBox(height: 8),
             ..._sorotan.map(_kartuBaris),
             const Divider(height: 24),
           ],
           if (sisanya.isNotEmpty)
-            Text('Semua perawatan', style: tema.textTheme.titleMedium),
+            Text(tr('Semua perawatan'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           ...sisanya.map(_kartuBaris),
         ],
@@ -196,7 +197,7 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
             Text(kalimatJadwalPerawatan(p, _sekarang),
                 style: tema.textTheme.bodySmall),
             if (!p.aktif)
-              Text('Tidak diingatkan (nonaktif)',
+              Text(tr('Tidak diingatkan (nonaktif)'),
                   style: tema.textTheme.bodySmall),
             Align(
               alignment: Alignment.centerLeft,
@@ -204,7 +205,7 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
                 key: Key('sudah_dilakukan_${p.id}'),
                 onPressed: () => _tandaiDilakukan(p),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle, size: 18),
-                label: const Text('Sudah dilakukan hari ini'),
+                label: Text(tr('Sudah dilakukan hari ini')),
                 style: TextButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -330,7 +331,7 @@ class _StateDialogPerawatanBaru extends State<_DialogPerawatanBaru> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Perawatan baru'),
+      title: Text(tr('Perawatan baru')),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -341,9 +342,9 @@ class _StateDialogPerawatanBaru extends State<_DialogPerawatanBaru> {
               controller: _kendaliNama,
               autofocus: true,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(
-                labelText: 'Nama perawatan',
-                hintText: 'Contoh: Servis AC',
+              decoration: InputDecoration(
+                labelText: tr('Nama perawatan'),
+                hintText: tr('Contoh: Servis AC'),
               ),
             ),
             const SizedBox(height: 12),
@@ -365,9 +366,9 @@ class _StateDialogPerawatanBaru extends State<_DialogPerawatanBaru> {
               key: const Key('perawatan_interval'),
               controller: _kendaliInterval,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Interval (hari)',
-                hintText: 'Contoh: 180',
+              decoration: InputDecoration(
+                labelText: tr('Interval (hari)'),
+                hintText: tr('Contoh: 180'),
               ),
             ),
             if (_pesanGalat.isNotEmpty)

@@ -23,6 +23,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/keluarga_repository.dart';
 import 'keluarga_providers.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class AnggotaScreen extends ConsumerStatefulWidget {
   const AnggotaScreen({super.key});
@@ -82,7 +83,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
         key: const Key('anggota_tambah'),
         onPressed: () => _formAnggota(),
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.userPlus),
-        label: const Text('Tambah anggota'),
+        label: Text(tr('Tambah anggota')),
       ),
       body: terpilih == null ? _daftarAnggota() : _rincianAnggota(terpilih),
     );
@@ -100,10 +101,10 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
       children: [
         if (!_sertakanPribadi)
-          const Card(
+          Card(
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
-              title: Text('Sebagian data disembunyikan'),
+              title: Text(tr('Sebagian data disembunyikan')),
               subtitle: Text('Anggota bertanda pribadi hanya tampil setelah '
                   'perangkat dibuka (kunci layar dilepas).'),
             ),
@@ -137,16 +138,16 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
           return const Center(child: CircularProgressIndicator());
         }
         final tagihan = (snap.data?[0] as List<TagihanData>?) ?? const [];
-        final tugas = (snap.data?[1] as List<Tuga>?) ?? const [];
+        final tugas = (snap.data?[1] as List<Tuga>?) ?? [];
         return ListView(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
           children: [
             Text('Tagihan (${tagihan.length})',
                 style: Theme.of(context).textTheme.titleMedium),
             if (tagihan.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
-                child: Text('Belum ada tagihan untuk anggota ini.'),
+                child: Text(tr('Belum ada tagihan untuk anggota ini.')),
               ),
             for (final t in tagihan)
               Card(
@@ -159,7 +160,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                   trailing: TextButton(
                     key: Key('anggota_aturop_${t.id}'),
                     onPressed: () => _aturPenanggungJawab(tagihanId: t.id),
-                    child: const Text('Atur'),
+                    child: Text(tr('Atur')),
                   ),
                 ),
               ),
@@ -167,9 +168,9 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
             Text('Tugas (${tugas.length})',
                 style: Theme.of(context).textTheme.titleMedium),
             if (tugas.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
-                child: Text('Belum ada tugas untuk anggota ini.'),
+                child: Text(tr('Belum ada tugas untuk anggota ini.')),
               ),
             for (final g in tugas)
               Card(
@@ -180,7 +181,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                   trailing: TextButton(
                     key: Key('anggota_aturtugas_${g.id}'),
                     onPressed: () => _aturPenanggungJawab(tugasId: g.id),
-                    child: const Text('Atur'),
+                    child: Text(tr('Atur')),
                   ),
                 ),
               ),
@@ -189,7 +190,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
               key: const Key('anggota_ubah'),
               onPressed: () => _formAnggota(d.anggota),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
-              label: const Text('Ubah anggota'),
+              label: Text(tr('Ubah anggota')),
             ),
           ],
         );
@@ -232,7 +233,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                 DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                   key: const Key('form_anggota_hubungan'),
                   initialValue: hubungan,
-                  decoration: const InputDecoration(labelText: 'Hubungan'),
+                  decoration: InputDecoration(labelText: tr('Hubungan')),
                   items: [
                     for (final h in KeluargaRepository.hubungan)
                       DropdownMenuItem(value: h, child: Text(h)),
@@ -243,8 +244,8 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                   key: const Key('form_anggota_pribadi'),
                   value: pribadi,
                   onChanged: (v) => setDialog(() => pribadi = v ?? false),
-                  title: const Text('Data terbatas (pribadi)'),
-                  subtitle: const Text('Hanya tampil setelah perangkat dibuka'),
+                  title: Text(tr('Data terbatas (pribadi)')),
+                  subtitle: Text(tr('Hanya tampil setelah perangkat dibuka')),
                 ),
                 TextField(
                   key: const Key('form_anggota_catatan'),
@@ -289,7 +290,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
     final pilihan = await showDialog<AnggotaKeluargaData>(
       context: context,
       builder: (c) => SimpleDialog(
-        title: const Text('Pilih penanggung jawab'),
+        title: Text(tr('Pilih penanggung jawab')),
         children: [
           for (final d in _daftar)
             SimpleDialogOption(

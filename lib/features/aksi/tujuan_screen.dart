@@ -25,6 +25,7 @@ import 'aksi_providers.dart';
 import 'navigasi_aksi.dart';
 import 'proyek_screen.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class TujuanScreen extends ConsumerStatefulWidget {
   const TujuanScreen({super.key});
@@ -85,9 +86,9 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(12),
-              child: Text('Ubah status tujuan'),
+              child: Text(tr('Ubah status tujuan')),
             ),
             for (final s in AksiRepository.statusTujuan)
               ListTile(
@@ -108,7 +109,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Status belum tersimpan. Coba lagi.')),
+        SnackBar(content: Text(tr('Status belum tersimpan. Coba lagi.'))),
       );
       return;
     }
@@ -133,7 +134,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
           FilledButton(
             key: const Key('konfirmasi_hapus_tujuan'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Hapus tujuan'),
+            child: Text(tr('Hapus tujuan')),
           ),
         ],
       ),
@@ -144,7 +145,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tujuan belum terhapus. Coba lagi.')),
+        SnackBar(content: Text(tr('Tujuan belum terhapus. Coba lagi.'))),
       );
       return;
     }
@@ -155,11 +156,11 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tujuan'),
+        title: Text(tr('Tujuan')),
         actions: <Widget>[
           IconButton(
             key: const Key('tombol_tujuan_baru'),
-            tooltip: 'Tambah tujuan',
+            tooltip: tr('Tambah tujuan'),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
             onPressed: _dialogTujuan,
           ),
@@ -251,7 +252,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
               TextButton.icon(
                 key: Key('buka_proyek_${t.id}'),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.folderOpen),
-                label: const Text('Buka proyek'),
+                label: Text(tr('Buka proyek')),
                 onPressed: () => bukaLayarAksi(
                   context,
                   ProyekScreen(tujuanId: t.id, namaTujuan: t.nama),
@@ -339,7 +340,7 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Tujuan baru'),
+      title: Text(tr('Tujuan baru')),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -349,13 +350,13 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
               key: const Key('form_nama_tujuan'),
               controller: _kendaliNama,
               autofocus: true,
-              decoration: const InputDecoration(labelText: 'Nama tujuan'),
+              decoration: InputDecoration(labelText: tr('Nama tujuan')),
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: const Key('form_area_tujuan'),
               initialValue: _area,
-              decoration: const InputDecoration(labelText: 'Area hidup'),
+              decoration: InputDecoration(labelText: tr('Area hidup')),
               items: <DropdownMenuItem<String>>[
                 for (final a in AksiRepository.areaHidup)
                   DropdownMenuItem<String>(
@@ -373,7 +374,7 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
                     key: const Key('form_target_angka'),
                     controller: _kendaliAngka,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Target angka'),
+                    decoration: InputDecoration(labelText: tr('Target angka')),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -390,8 +391,8 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
             TextField(
               key: const Key('form_target_teks'),
               controller: _kendaliTeks,
-              decoration: const InputDecoration(
-                labelText: 'Target teks (bila tanpa angka)',
+              decoration: InputDecoration(
+                labelText: tr('Target teks (bila tanpa angka)'),
               ),
             ),
             const SizedBox(height: 12),

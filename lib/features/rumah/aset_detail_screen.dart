@@ -13,6 +13,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import 'rumah_providers.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class AsetDetailScreen extends ConsumerStatefulWidget {
   const AsetDetailScreen({super.key, required this.id});
@@ -92,7 +93,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
         actions: [
           IconButton(
             key: const Key('aset_ubah'),
-            tooltip: 'Ubah aset',
+            tooltip: tr('Ubah aset'),
             onPressed: () async {
               await context.push<bool>('/rumah/aset/form?id=${a.id}');
               await _muat();
@@ -101,7 +102,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
           ),
           IconButton(
             key: const Key('aset_arsipkan'),
-            tooltip: 'Sembunyikan aset',
+            tooltip: tr('Sembunyikan aset'),
             onPressed: _arsipkan,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.archive),
           ),
@@ -132,7 +133,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
             key: const Key('aset_garansi_kartu'),
             child: ListTile(
               leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sealCheck),
-              title: const Text('Garansi'),
+              title: Text(tr('Garansi')),
               subtitle: Text(garansi.keterangan),
             ),
           ),
@@ -140,7 +141,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
             key: const Key('aset_umur_kartu'),
             child: ListTile(
               leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.timer),
-              title: const Text('Perkiraan umur pakai (estimasi)'),
+              title: Text(tr('Perkiraan umur pakai (estimasi)')),
               subtitle: Text(umur == null
                   ? 'Isi tanggal beli & masa pakai (bulan) supaya bisa diperkirakan.'
                   : '${umur.dasar}\n'
@@ -154,13 +155,13 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
               key: const Key('jadwal_tambah'),
               onPressed: _tambahJadwal,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
-              label: const Text('Tambah jadwal'),
+              label: Text(tr('Tambah jadwal')),
             ),
           ]),
           if (_jadwal.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: Text('Belum ada jadwal perawatan untuk aset ini.'),
+              child: Text(tr('Belum ada jadwal perawatan untuk aset ini.')),
             ),
           for (final p in _jadwal) _barisJadwal(p, sekarang),
           _judul('Riwayat perbaikan & biaya', aksi: [
@@ -168,7 +169,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
               key: const Key('riwayat_tambah'),
               onPressed: _tambahRiwayat,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plusCircle),
-              label: const Text('Catat perbaikan'),
+              label: Text(tr('Catat perbaikan')),
             ),
           ]),
           if (_biaya != null)
@@ -182,9 +183,9 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
               ),
             ),
           if (_riwayat.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: Text('Belum ada catatan perbaikan.'),
+              child: Text(tr('Belum ada catatan perbaikan.')),
             ),
           for (final r in _riwayat) _barisRiwayat(r),
         ],
@@ -235,7 +236,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
           children: [
             IconButton(
               key: Key('jadwal_selesai_${p.id}'),
-              tooltip: 'Tandai selesai',
+              tooltip: tr('Tandai selesai'),
               onPressed: () async {
                 await ref.read(repoRumahProvider).tandaiJadwalSelesai(p.id);
                 await _muat();
@@ -244,7 +245,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
             ),
             IconButton(
               key: Key('jadwal_hapus_${p.id}'),
-              tooltip: 'Hapus jadwal',
+              tooltip: tr('Hapus jadwal'),
               onPressed: () async {
                 await ref.read(repoRumahProvider).hapusJadwal(p.id);
                 await _muat();
@@ -289,24 +290,24 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
     final lanjut = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Jadwal perawatan'),
+        title: Text(tr('Jadwal perawatan')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               key: const Key('jadwal_nama'),
               controller: nama,
-              decoration: const InputDecoration(
-                labelText: 'Nama perawatan',
-                hintText: 'mis. Ganti oli, servis AC',
+              decoration: InputDecoration(
+                labelText: tr('Nama perawatan'),
+                hintText: tr('mis. Ganti oli, servis AC'),
               ),
             ),
             TextField(
               key: const Key('jadwal_interval'),
               controller: interval,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Setiap berapa hari',
+              decoration: InputDecoration(
+                labelText: tr('Setiap berapa hari'),
                 helperText: 'mis. 180 (6 bulan), 365 (1 tahun)',
               ),
             ),
@@ -345,23 +346,23 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
     final lanjut = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Catat perbaikan'),
+        title: Text(tr('Catat perbaikan')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               key: const Key('riwayat_uraian'),
               controller: uraian,
-              decoration: const InputDecoration(
-                labelText: 'Pekerjaan',
-                hintText: 'mis. Ganti oli + filter udara',
+              decoration: InputDecoration(
+                labelText: tr('Pekerjaan'),
+                hintText: tr('mis. Ganti oli + filter udara'),
               ),
             ),
             TextField(
               key: const Key('riwayat_biaya'),
               controller: biaya,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Biaya (Rp)'),
+              decoration: InputDecoration(labelText: tr('Biaya (Rp)')),
             ),
           ],
         ),

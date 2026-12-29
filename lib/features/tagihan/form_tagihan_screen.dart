@@ -19,6 +19,7 @@ import '../../data/repository/template_tagihan.dart';
 import 'ikon_warna_kategori.dart';
 import 'kelola_kategori_tagihan_screen.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class FormTagihanScreen extends ConsumerStatefulWidget {
   const FormTagihanScreen({super.key, this.id});
@@ -113,8 +114,8 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
   Future<void> _simpanTemplatePribadi() async {
     final nama = _nama.text.trim();
     if (nama.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Isi nama tagihan dulu, baru disimpan sebagai template.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Isi nama tagihan dulu, baru disimpan sebagai template.'))));
       return;
     }
     final sen = _jumlah.text.trim().isEmpty
@@ -225,14 +226,14 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
               key: const Key('simpan_template_pribadi'),
               onPressed: _simpanTemplatePribadi,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bookmarkSimple, size: 18),
-              label: const Text('Simpan isian sebagai template'),
+              label: Text(tr('Simpan isian sebagai template')),
             ),
           ),
           const SizedBox(height: 16),
           TextFormField(
             controller: _nama,
-            decoration: const InputDecoration(
-                labelText: 'Nama tagihan *', hintText: 'Contoh: Listrik PLN'),
+            decoration: InputDecoration(
+                labelText: tr('Nama tagihan *'), hintText: tr('Contoh: Listrik PLN')),
             textInputAction: TextInputAction.next,
             validator: (v) =>
                 (v == null || v.trim().isEmpty) ? 'Nama tagihan wajib diisi' : null,
@@ -241,8 +242,8 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           TextFormField(
             controller: _jumlah,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-                labelText: 'Jumlah (Rp) *', hintText: '150000 atau 150rb'),
+            decoration: InputDecoration(
+                labelText: tr('Jumlah (Rp) *'), hintText: '150000 atau 150rb'),
             validator: (v) {
               final n = parseRupiah(v);
               if (n == null || n <= 0) return 'Jumlah tidak valid';
@@ -291,14 +292,14 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
               key: const Key('buka_kelola_kategori'),
               onPressed: _bukaKelolaKategori,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders, size: 18),
-              label: const Text('Kelola kategori'),
+              label: Text(tr('Kelola kategori')),
             ),
           ),
           const SizedBox(height: 4),
           InkWell(
             onTap: _pilihTanggal,
             child: InputDecorator(
-              decoration: const InputDecoration(labelText: 'Jatuh tempo *'),
+              decoration: InputDecoration(labelText: tr('Jatuh tempo *')),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -311,14 +312,14 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           const SizedBox(height: 12),
           DropdownButtonFormField<Frekuensi>(style: AppTema.gayaIsiIsian, 
             initialValue: _frekuensi,
-            decoration: const InputDecoration(labelText: 'Pengulangan'),
+            decoration: InputDecoration(labelText: tr('Pengulangan')),
             items: Frekuensi.values
                 .map((f) => DropdownMenuItem(value: f, child: Text(_labelFrekuensi(f))))
                 .toList(),
             onChanged: (v) => setState(() => _frekuensi = v ?? Frekuensi.bulanan),
           ),
           const SizedBox(height: 16),
-          const Text('Pengingat (hari sebelum jatuh tempo)',
+          Text(tr('Pengingat (hari sebelum jatuh tempo)'),
               style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
           Wrap(
@@ -355,7 +356,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           const SizedBox(height: 12),
           DropdownButtonFormField<PrioritasTagihan>(style: AppTema.gayaIsiIsian, 
             initialValue: _prioritas,
-            decoration: const InputDecoration(labelText: 'Prioritas'),
+            decoration: InputDecoration(labelText: tr('Prioritas')),
             items: PrioritasTagihan.values
                 .map((p) => DropdownMenuItem(
                     value: p,
@@ -373,8 +374,8 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           const SizedBox(height: 12),
           TextFormField(
             controller: _tautan,
-            decoration: const InputDecoration(
-                labelText: 'Tautan pembayaran (opsional)',
+            decoration: InputDecoration(
+                labelText: tr('Tautan pembayaran (opsional)'),
                 hintText: 'https://...'),
           ),
           const SizedBox(height: 20),
@@ -388,7 +389,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
             OutlinedButton.icon(
               onPressed: _hapus,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-              label: const Text('Hapus tagihan ini'),
+              label: Text(tr('Hapus tagihan ini')),
             ),
           ],
           ],
@@ -555,7 +556,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Hapus tagihan?'),
+        title: Text(tr('Hapus tagihan?')),
         content: const Text(
             'Tagihan dan seluruh riwayat pembayarannya akan dihapus permanen. '
             'Untuk sekadar menghentikan pengingat, gunakan "Nonaktifkan" pada daftar.'),

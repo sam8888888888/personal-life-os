@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/visi_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Repositori rantai rencana (dibuat lokal, tidak menyentuh berkas bersama).
 final repoVisiProvider = Provider<VisiRepository>(
@@ -86,7 +87,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
             const SizedBox(height: 8),
             TextField(
               controller: ctrlKet,
-              decoration: const InputDecoration(labelText: 'Keterangan (opsional)'),
+              decoration: InputDecoration(labelText: tr('Keterangan (opsional)')),
             ),
           ],
         ),
@@ -118,7 +119,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
   Future<void> _tambahVisi() async {
     final hasil = await _tanya(
       judul: 'Visi baru',
-      label: 'Visi (mis. "Hidup tenang, bebas utang")',
+      label: tr('Visi (mis. "Hidup tenang, bebas utang")'),
       kunciIsi: const Key('nama_visi'),
       kunciSimpan: const Key('simpan_visi'),
     );
@@ -134,7 +135,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
   Future<void> _tambahArea({int? visiId}) async {
     final hasil = await _tanya(
       judul: 'Area hidup baru',
-      label: 'Area (mis. "Kesehatan", "Keuangan")',
+      label: tr('Area (mis. "Kesehatan", "Keuangan")'),
       kunciIsi: const Key('nama_area'),
       kunciSimpan: const Key('simpan_area'),
     );
@@ -149,7 +150,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
   }
 
   Future<void> _hapusVisi(VisiData v) async {
-    final jumlahArea = (_areaPerVisi[v.id] ?? const []).length;
+    final jumlahArea = (_areaPerVisi[v.id] ?? []).length;
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
@@ -165,7 +166,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
           FilledButton(
             key: const Key('konfirmasi_hapus_visi'),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Hapus visi'),
+            child: Text(tr('Hapus visi')),
           ),
         ],
       ),
@@ -193,7 +194,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
           FilledButton(
             key: const Key('konfirmasi_hapus_area'),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Hapus area'),
+            child: Text(tr('Hapus area')),
           ),
         ],
       ),
@@ -227,7 +228,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
                 style: Theme.of(c).textTheme.titleMedium),
             const SizedBox(height: 8),
             if (baris.isEmpty)
-              const Text('Belum ada tujuan di area ini.')
+              Text(tr('Belum ada tujuan di area ini.'))
             else
               for (final b in baris)
                 Padding(
@@ -257,17 +258,17 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Visi & Area')),
+      appBar: AppBar(title: Text(tr('Visi & Area'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_visi'),
         onPressed: _tambahVisi,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
-        label: const Text('Visi'),
+        label: Text(tr('Visi')),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: [
-          Text('Rantai rencana', style: tema.textTheme.titleMedium),
+          Text(tr('Rantai rencana'), style: tema.textTheme.titleMedium),
           Text('Visi → Area hidup → Tujuan → Proyek → Tugas. '
               'Menghapus bagian atas tidak menghapus bagian bawah.'),
           const SizedBox(height: 12),
@@ -282,7 +283,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
           for (final v in _visi) _kartuVisi(v),
           if (_areaTanpaVisi.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text('Area tanpa visi', style: tema.textTheme.titleSmall),
+            Text(tr('Area tanpa visi'), style: tema.textTheme.titleSmall),
             Card(
               margin: const EdgeInsets.only(top: 8),
               child: Column(
@@ -294,7 +295,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
                       key: const Key('tambah_area_tanpa_visi'),
                       onPressed: () => _tambahArea(),
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus, size: 18),
-                      label: const Text('Area baru'),
+                      label: Text(tr('Area baru')),
                     ),
                   ),
                 ],
@@ -325,14 +326,14 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
             ].join(' · ')),
             trailing: IconButton(
               key: Key('hapus_visi_${v.id}'),
-              tooltip: 'Hapus visi (area tetap ada)',
+              tooltip: tr('Hapus visi (area tetap ada)'),
               onPressed: () => _hapusVisi(v),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             ),
           ),
           Padding(
             padding: const EdgeInsets.only(left: 16),
-            child: Text('Area hidup', style: Theme.of(context).textTheme.labelLarge),
+            child: Text(tr('Area hidup'), style: Theme.of(context).textTheme.labelLarge),
           ),
           for (final a in area) _barisArea(a),
           Align(
@@ -341,7 +342,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
               key: Key('tambah_area_${v.id}'),
               onPressed: () => _tambahArea(visiId: v.id),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus, size: 18),
-              label: const Text('Area baru'),
+              label: Text(tr('Area baru')),
             ),
           ),
         ],
@@ -358,7 +359,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
         onTap: () => _bukaRantaiArea(a),
         trailing: IconButton(
           key: Key('hapus_area_${a.id}'),
-          tooltip: 'Hapus area (tujuan tetap ada)',
+          tooltip: tr('Hapus area (tujuan tetap ada)'),
           onPressed: () => _hapusArea(a),
           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, size: 20),
         ),

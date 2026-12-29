@@ -16,6 +16,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import 'komponen_pengetahuan.dart';
 import 'provider_pengetahuan.dart';
+import '../../core/utils/bahasa.dart';
 
 class KeputusanScreen extends ConsumerStatefulWidget {
   const KeputusanScreen({super.key, this.jamSekarang});
@@ -80,23 +81,23 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                bidangTeks(pengendali: judul, label: 'Keputusan'),
+                bidangTeks(pengendali: judul, label: tr('Keputusan')),
                 bidangTeks(
                   pengendali: konteks,
-                  label: 'Konteks (boleh dikosongkan)',
+                  label: tr('Konteks (boleh dikosongkan)'),
                   baris: 2,
                 ),
                 bidangTeks(
                   pengendali: pilihan,
-                  label: 'Pilihan yang dipertimbangkan',
+                  label: tr('Pilihan yang dipertimbangkan'),
                   baris: 3,
                   petunjuk: 'Satu pilihan per baris',
                 ),
-                bidangTeks(pengendali: dipilih, label: 'Yang dipilih'),
-                bidangTeks(pengendali: alasan, label: 'Alasan', baris: 2),
-                bidangTeks(pengendali: harapan, label: 'Harapan / hasil yang diinginkan', baris: 2),
-                bidangTeks(pengendali: risiko, label: 'Risiko yang disadari', baris: 2),
-                bidangTeks(pengendali: biaya, label: 'Biaya / ongkos', baris: 1),
+                bidangTeks(pengendali: dipilih, label: tr('Yang dipilih')),
+                bidangTeks(pengendali: alasan, label: tr('Alasan'), baris: 2),
+                bidangTeks(pengendali: harapan, label: tr('Harapan / hasil yang diinginkan'), baris: 2),
+                bidangTeks(pengendali: risiko, label: tr('Risiko yang disadari'), baris: 2),
+                bidangTeks(pengendali: biaya, label: tr('Biaya / ongkos'), baris: 1),
                 Text('Keyakinan saat memutuskan: ${keyakinan.round()} %'),
                 Slider(
                   key: const Key('keyakinan_keputusan'),
@@ -107,7 +108,7 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                   onChanged: (v) => setel(() => keyakinan = v),
                 ),
                 pemilihChip(
-                  label: 'Tinjau hasil setelah',
+                  label: tr('Tinjau hasil setelah'),
                   pilihan: const <String>['90', '180', '365', 'tanpa'],
                   terpilih: tinjauHari == null ? 'tanpa' : '$tinjauHari',
                   onPilih: (p) => setel(() => tinjauHari = p == 'tanpa' ? null : int.parse(p)),
@@ -165,10 +166,10 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
     final setuju = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Hasil setelah dijalani'),
+        title: Text(tr('Hasil setelah dijalani')),
         content: bidangTeks(
           pengendali: hasil,
-          label: 'Apa yang terjadi',
+          label: tr('Apa yang terjadi'),
           baris: 4,
           petunjuk: 'Ditulis apa adanya, boleh belum sesuai harapan',
         ),
@@ -180,7 +181,7 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
           FilledButton(
             key: const Key('simpan_hasil_keputusan'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Simpan hasil'),
+            child: Text(tr('Simpan hasil')),
           ),
         ],
       ),
@@ -209,12 +210,12 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
   Widget build(BuildContext context) {
     final ringkas = ringkasKeputusan(_keputusan, acuan: _sekarang);
     return Scaffold(
-      appBar: AppBar(title: const Text('Jurnal keputusan')),
+      appBar: AppBar(title: Text(tr('Jurnal keputusan'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_keputusan'),
         onPressed: () => _form(),
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Keputusan baru'),
+        label: Text(tr('Keputusan baru')),
       ),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
@@ -234,9 +235,9 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                 ]),
                 const SizedBox(height: 8),
                 if (ringkas.perlu.isNotEmpty) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 6),
-                    child: Text('Siap ditinjau',
+                    child: Text(tr('Siap ditinjau'),
                         style: TextStyle(fontWeight: FontWeight.w700)),
                   ),
                   for (final k in ringkas.perlu)
@@ -260,7 +261,7 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                             FilledButton(
                               key: Key('tulis_hasil_${k.id}'),
                               onPressed: () => _tulisHasil(k),
-                              child: const Text('Tulis hasil'),
+                              child: Text(tr('Tulis hasil')),
                             ),
                           ],
                         ),
@@ -268,9 +269,9 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                     ),
                   const SizedBox(height: 8),
                 ],
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 6),
-                  child: Text('Semua keputusan',
+                  child: Text(tr('Semua keputusan'),
                       style: TextStyle(fontWeight: FontWeight.w700)),
                 ),
                 if (_keputusan.isEmpty)
@@ -313,7 +314,7 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                         },
                         itemBuilder: (_) => const [
                           PopupMenuItem(value: 'ubah', child: Text('Ubah')),
-                          PopupMenuItem(value: 'hasil', child: Text('Tulis hasil')),
+                          PopupMenuItem(value: 'hasil', child: Text(tr('Tulis hasil'))),
                           PopupMenuItem(value: 'hapus', child: Text('Hapus')),
                         ],
                       ),

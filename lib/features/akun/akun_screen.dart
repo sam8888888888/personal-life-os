@@ -20,6 +20,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/sinkron/sinkron_semua.dart';
 import 'perangkat_screen.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class AkunScreen extends ConsumerStatefulWidget {
   const AkunScreen({super.key});
@@ -92,7 +93,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
       await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Berkas lama tidak terenkripsi'),
+          title: Text(tr('Berkas lama tidak terenkripsi')),
           content: const Text(
             'Isi berkas ini bisa dibaca siapa pun yang mendapatkannya. '
             'Lanjutkan impor hanya jika berkas memang milik Anda.',
@@ -104,7 +105,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Tetap impor'),
+              child: Text(tr('Tetap impor')),
             ),
           ],
         ),
@@ -261,7 +262,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Hapus akun?'),
+        title: Text(tr('Hapus akun?')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -274,7 +275,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
               key: const Key('hapus_akun_sandi'),
               controller: sandi,
               obscureText: true,
-              decoration: const InputDecoration(labelText: 'Sandi akun Anda'),
+              decoration: InputDecoration(labelText: tr('Sandi akun Anda')),
             ),
           ],
         ),
@@ -284,7 +285,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
             key: const Key('hapus_akun_yakin'),
             style: FilledButton.styleFrom(backgroundColor: const Color(0xFF9F1239)),
             onPressed: () => c.pop(true),
-            child: const Text('Hapus permanen'),
+            child: Text(tr('Hapus permanen')),
           ),
         ],
       ),
@@ -310,7 +311,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
     ref.invalidate(sesiAkunProvider);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Akun dihapus. Data di HP ini dikosongkan.')),
+      SnackBar(content: Text(tr('Akun dihapus. Data di HP ini dikosongkan.'))),
     );
   }
 
@@ -318,13 +319,13 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Keluar dari akun?'),
+        title: Text(tr('Keluar dari akun?')),
         content: const Text('Data di HP ini TIDAK dihapus. Hanya akunnya '
             'dilepas dari perangkat ini.'),
         actions: [
           TextButton(onPressed: () => c.pop(false), child: const Text('Batal')),
           FilledButton(
-              onPressed: () => c.pop(true), child: const Text('Keluar')),
+              onPressed: () => c.pop(true), child: Text(tr('Keluar'))),
         ],
       ),
     );
@@ -338,14 +339,14 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
     ref.invalidate(sesiAkunProvider);
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Sudah keluar dari akun.')));
+        .showSnackBar(SnackBar(content: Text(tr('Sudah keluar dari akun.'))));
   }
 
   @override
   Widget build(BuildContext context) {
     final sesi = ref.watch(sesiAkunProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Akun & Sinkron')),
+      appBar: AppBar(title: Text(tr('Akun & Sinkron'))),
       body: sesi.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Gagal membaca akun: $e')),
@@ -360,7 +361,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Belum masuk',
+                      Text(tr('Belum masuk'),
                           style: TextStyle(
                               fontSize: 16, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
@@ -371,14 +372,14 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                         key: const Key('buka_masuk'),
                         onPressed: () => context.push('/akun/masuk'),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.signIn),
-                        label: const Text('Masuk'),
+                        label: Text(tr('Masuk')),
                       ),
                       const SizedBox(height: 8),
                       OutlinedButton.icon(
                         key: const Key('buka_daftar'),
                         onPressed: () => context.push('/akun/masuk?daftar=1'),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.userPlus),
-                        label: const Text('Daftar akun baru'),
+                        label: Text(tr('Daftar akun baru')),
                       ),
                     ],
                   ),
@@ -398,7 +399,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                     ListTile(
                       key: const Key('periksa_server'),
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.cloud),
-                      title: const Text('Periksa server akun'),
+                      title: Text(tr('Periksa server akun')),
                       subtitle: Text(_catatanServer ??
                           'Menyambung ke server untuk memastikan akun dikenali.'),
                       trailing: _memeriksa
@@ -413,7 +414,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                     ListTile(
                       key: const Key('sinkron_sekarang'),
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
-                      title: const Text('Sinkron sekarang'),
+                      title: Text(tr('Sinkron sekarang')),
                       subtitle: Text(_hasilSinkron ??
                           'Samakan tagihan di semua HP yang memakai akun ini.'),
                       trailing: _menyinkron
@@ -428,7 +429,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                     ListTile(
                       key: const Key('perangkat_screen'),
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.devices),
-                      title: const Text('Perangkat & pencabutan'),
+                      title: Text(tr('Perangkat & pencabutan')),
                       subtitle: const Text(
                           'Kalau ada HP hilang, cabut dari sini — kunci data '
                           'diputar supaya HP itu tidak bisa membuka data lagi.'),
@@ -442,7 +443,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                     ListTile(
                       key: const Key('keluar_akun'),
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.signOut),
-                      title: const Text('Keluar dari akun'),
+                      title: Text(tr('Keluar dari akun')),
                       onTap: () => _keluar(s),
                     ),
                     const Divider(height: 1),
@@ -451,9 +452,9 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.trash,
                           color: Color(0xFF9F1239)),
                       iconColor: const Color(0xFF9F1239),
-                      title: const Text('Hapus akun',
+                      title: Text(tr('Hapus akun'),
                           style: TextStyle(color: Color(0xFF9F1239))),
-                      subtitle: const Text('Hapus akun & seluruh data di server'),
+                      subtitle: Text(tr('Hapus akun & seluruh data di server')),
                       onTap: () => _hapusAkun(s),
                     ),
                   ],
@@ -471,13 +472,13 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                       children: [
                         const PhosphorDuotoneIcon(PhosphorIconsDuotone.info, size: 20),
                         const SizedBox(width: 8),
-                        Text('Keadaan sinkron',
+                        Text(tr('Keadaan sinkron'),
                             style: TextStyle(
                                 fontSize: 15, fontWeight: FontWeight.w700)),
                       ],
                     ),
                     const SizedBox(height: 6),
-                    Text('Sinkron lewat berkas (tanpa server)',
+                    Text(tr('Sinkron lewat berkas (tanpa server)'),
                         style: TextStyle(
                             fontSize: 15, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 6),
@@ -496,13 +497,13 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                           key: const Key('ekspor_berkas_sinkron'),
                           onPressed: _menyinkron ? null : _eksporBerkas,
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
-                          label: const Text('Ekspor berkas'),
+                          label: Text(tr('Ekspor berkas')),
                         ),
                         OutlinedButton.icon(
                           key: const Key('impor_berkas_sinkron'),
                           onPressed: _menyinkron ? null : _imporBerkas,
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileArrowUp),
-                          label: const Text('Impor berkas'),
+                          label: Text(tr('Impor berkas')),
                         ),
                       ],
                     ),
