@@ -124,6 +124,44 @@ class KlienAkun {
     return _sesi(data);
   }
 
+  /// Lupa sandi — langkah 1: minta petunjuk. Server menjawab netral (tidak
+  /// membocorkan apakah email terdaftar).
+  Future<String> lupaSandi({required String email}) async {
+    final data = await _pengirim('POST', '/lupa-sandi',
+        isi: {'email': email.trim()});
+    return (data['pesan'] as String?) ?? '';
+  }
+
+  /// Pulihkan sandi dengan kode pulih. Sandi lama tidak diperlukan.
+  /// Semua sesi lama di server diputus; jawaban berisi token baru.
+  Future<AkunSesi> pulihSandi({
+    required String email,
+    required String kodePulih,
+    required String sandiBaru,
+  }) async {
+    final data = await _pengirim('POST', '/pulih-sandi', isi: {
+      'email': email.trim(),
+      'kode_pulih': kodePulih.trim(),
+      'sandi_baru': sandiBaru,
+      'perangkat': namaPerangkat,
+    });
+    return _sesi(data);
+  }
+
+  /// Daftarkan verifier kode pulih di server (supaya lupa sandi bisa dipakai).
+  /// Server hanya menyimpan hash-nya — kode asli tidak disimpan.
+  Future<void> aturKodePulih({
+    required String token,
+    required String sandi,
+    required String kodePulih,
+  }) =>
+      _pengirim('PUT', '/kode-pulih',
+          isi: {'sandi': sandi, 'kode_pulih': kodePulih.trim()}, token: token);
+
+  /// Hapus akun + seluruh datanya (syarat Google Play). Perlu sandi ulang.
+  Future<void> hapusAkun({required String token, required String sandi}) =>
+      _pengirim('DELETE', '/akun', isi: {'sandi': sandi}, token: token);
+
   Future<void> keluar(String token) =>
       _pengirim('POST', '/keluar', isi: const {}, token: token);
 

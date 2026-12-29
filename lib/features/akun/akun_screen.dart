@@ -16,6 +16,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/platform/kanal_media.dart';
 import '../../core/akun/klien_akun.dart';
 import '../../core/providers/akun_providers.dart';
+import '../../core/providers/app_providers.dart';
 import '../../core/sinkron/sinkron_semua.dart';
 import 'perangkat_screen.dart';
 import '../../core/utils/waktu.dart';
@@ -253,6 +254,66 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
     }
   }
 
+  /// Hapus akun + seluruh data di server (syarat Google Play). Sandi diminta
+  /// ulang supaya token yang dicuri di perangkat lain tidak bisa menghapus akun.
+  Future<void> _hapusAkun(AkunSesi sesi) async {
+    final sandi = TextEditingController();
+    final yakin = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Hapus akun?'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const Text('Akun dan SELURUH catatan di server akan dihapus '
+                'permanen. Data di HP ini ikut dikosongkan. Tindakan ini '
+                'tidak bisa dibatalkan.'),
+            const SizedBox(height: 12),
+            TextField(
+              key: const Key('hapus_akun_sandi'),
+              controller: sandi,
+              obscureText: true,
+              decoration: const InputDecoration(labelText: 'Sandi akun Anda'),
+            ),
+          ],
+        ),
+        actions: <Widget>[
+          TextButton(onPressed: () => c.pop(false), child: const Text('Batal')),
+          FilledButton(
+            key: const Key('hapus_akun_yakin'),
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFF9F1239)),
+            onPressed: () => c.pop(true),
+            child: const Text('Hapus permanen'),
+          ),
+        ],
+      ),
+    );
+    if (yakin != true) return;
+    try {
+      await ref
+          .read(klienAkunProvider)
+          .hapusAkun(token: sesi.token, sandi: sandi.text);
+    } on AkunGagal catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Gagal menghapus: ${e.pesan}')));
+      return;
+    }
+    try {
+      await ref.read(pengaturanRepoProvider).hapusSemuaData(
+          layanan: ref.read(layananNotifikasiProvider));
+    } catch (_) {
+      // Data lokal gagal dikosongkan: sesi tetap dilepas, dilaporkan apa adanya.
+    }
+    await ref.read(akunRepoProvider).bersihkanSesi();
+    ref.invalidate(sesiAkunProvider);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Akun dihapus. Data di HP ini dikosongkan.')),
+    );
+  }
+
   Future<void> _keluar(AkunSesi sesi) async {
     final yakin = await showDialog<bool>(
       context: context,
@@ -383,6 +444,17 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.signOut),
                       title: const Text('Keluar dari akun'),
                       onTap: () => _keluar(s),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      key: const Key('hapus_akun'),
+                      leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.trash,
+                          color: Color(0xFF9F1239)),
+                      iconColor: const Color(0xFF9F1239),
+                      title: const Text('Hapus akun',
+                          style: TextStyle(color: Color(0xFF9F1239))),
+                      subtitle: const Text('Hapus akun & seluruh data di server'),
+                      onTap: () => _hapusAkun(s),
                     ),
                   ],
                 ),

@@ -19,6 +19,7 @@ import '../../core/sinkron/kunci_gelombang3.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/theme/editorial.dart';
 import 'kode_pulih_screen.dart';
+import 'lupa_sandi_screen.dart';
 
 class MasukScreen extends ConsumerStatefulWidget {
   const MasukScreen({super.key, this.mulaiDaftar = false});
@@ -99,9 +100,27 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
           );
           if (kode != null) {
             hasil = await kunciG3.pulihkanDenganKode(token: sesi.token, kode: kode);
+            // Verifier kode pulih didaftarkan supaya "Lupa sandi" bisa dipakai.
+            try {
+              await klien.aturKodePulih(
+                  token: sesi.token, sandi: _sandi.text, kodePulih: kode);
+            } catch (_) {
+              // Opsional: tanpa verifier, lupa sandi belum bisa dipakai akun ini.
+            }
           } else {
             catatan += ' Catatan: kode pulih belum dimasukkan — data lama belum '
                 'bisa dibuka di HP ini.';
+          }
+        }
+        if (hasil.kodePulihBaru != null) {
+          // Daftarkan verifier kode pulih (server hanya menyimpan hash-nya).
+          try {
+            await klien.aturKodePulih(
+                token: sesi.token,
+                sandi: _sandi.text,
+                kodePulih: hasil.kodePulihBaru!);
+          } catch (_) {
+            // Tidak menggagalkan masuk bila server belum mendukung.
           }
         }
         if (hasil.kodePulihBaru != null && mounted) {
@@ -336,6 +355,28 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
                 ),
               ),
             ),
+            if (!_daftar) ...<Widget>[
+              const SizedBox(height: 2),
+              TextButton(
+                key: const Key('akun_lupa_sandi'),
+                onPressed: _sibuk
+                    ? null
+                    : () => Navigator.of(context).push<bool>(
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                LupaSandiScreen(emailAwal: _email.text),
+                          ),
+                        ),
+                child: Text(
+                  'Lupa sandi?',
+                  style: AppTema.isi(
+                    ukuran: 13,
+                    tebal: FontWeight.w600,
+                    warna: Colors.white,
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 6),
             Text(
               'Server: $alamat',
