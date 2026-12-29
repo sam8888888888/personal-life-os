@@ -32,6 +32,7 @@ import 'pemetaan_tagihan.dart';
 import 'tinjauan_malam_screen.dart';
 import 'warna_tingkat.dart';
 import 'pilar_data_hari_ini.dart';
+import '../uang/transaksi/form_transaksi_screen.dart';
 
 class HariIniScreen extends ConsumerStatefulWidget {
   const HariIniScreen({
@@ -147,6 +148,79 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
         builder: (_) => TinjauanMalamScreen(hari: _sekarang)));
   }
 
+  /// Lembar "+ Catat": empat pintu ke fitur catat yang sudah ada.
+  Future<void> _lembarCatat(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) {
+        Widget butir({
+          required String kunci,
+          required PhosphorDuotoneIconData ikon,
+          required PasanganWarna warna,
+          required String judul,
+          required String keterangan,
+          required Future<void> Function() buka,
+        }) =>
+            ListTile(
+              key: Key(kunci),
+              leading: KotakIkon(ikon: ikon, warna: warna, ukuran: 40, ukuranIkon: 22),
+              title: Text(judul),
+              subtitle: Text(keterangan),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () async {
+                Navigator.of(ctx).pop();
+                await buka();
+              },
+            );
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              const JudulBagian('Mau catat apa?'),
+              butir(
+                kunci: 'catat_tagihan',
+                ikon: PhosphorIconsDuotone.receipt,
+                warna: WarnaMenu.hijau,
+                judul: 'Tagihan',
+                keterangan: 'Jatuh tempo, nominal, pengingat',
+                buka: () => context.push('/tambah'),
+              ),
+              butir(
+                kunci: 'catat_pengeluaran',
+                ikon: PhosphorIconsDuotone.wallet,
+                warna: WarnaMenu.oranye,
+                judul: 'Pengeluaran',
+                keterangan: 'Catat uang keluar / masuk',
+                buka: () async => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                      builder: (_) => const FormTransaksiScreen()),
+                ),
+              ),
+              butir(
+                kunci: 'catat_tugas',
+                ikon: PhosphorIconsDuotone.listChecks,
+                warna: WarnaMenu.biru,
+                judul: 'Tugas',
+                keterangan: 'Tugas harian & tenggatnya',
+                buka: () => context.push('/aksi/tugas'),
+              ),
+              butir(
+                kunci: 'catat_catatan',
+                ikon: PhosphorIconsDuotone.note,
+                warna: WarnaMenu.ungu,
+                judul: 'Catatan',
+                keterangan: 'Catatan harian bebas',
+                buka: () => context.push('/catatan-harian'),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final tagihanAsync = ref.watch(semuaTagihanProvider);
@@ -205,6 +279,13 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
         : 'Belum ada acara terjadwal';
 
     return Scaffold(
+      // FR-63a: satu tombol "+ Catat" untuk tagihan, pengeluaran, tugas, catatan.
+      floatingActionButton: FloatingActionButton.extended(
+        key: const Key('tombol_catat'),
+        onPressed: () => _lembarCatat(context),
+        icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
+        label: const Text('Catat'),
+      ),
       body: ListView(
         padding: EdgeInsets.zero,
         children: <Widget>[
