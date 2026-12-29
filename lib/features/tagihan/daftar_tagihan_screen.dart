@@ -17,7 +17,7 @@ import '../../data/database/database.dart';
 import '../../widgets/kartu_tagihan.dart';
 import 'ikon_warna_kategori.dart';
 import '../../core/theme/app_tema.dart';
-import '../core/utils/bahasa.dart';
+import '../../core/utils/bahasa.dart';
 import '../../core/utils/waktu.dart';
 
 enum FilterTagihan { semua, belumDibayar, sudahDibayar, nonaktif }

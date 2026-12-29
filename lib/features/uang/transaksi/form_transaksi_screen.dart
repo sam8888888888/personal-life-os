@@ -26,7 +26,7 @@ import '../../../data/repository/kategori_transaksi_repository.dart';
 import '../../../data/repository/transaksi_repository.dart';
 import 'warna_ikon_kategori.dart';
 import '../../../core/theme/app_tema.dart';
-import '../../core/utils/bahasa.dart';
+import '../../../core/utils/bahasa.dart';
 
 /// Kategori aktif (belum disembunyikan) untuk pilihan di form.
 final kategoriFormProvider =

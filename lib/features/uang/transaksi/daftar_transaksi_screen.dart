@@ -13,7 +13,7 @@ import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:flutter/material.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../core/utils/bahasa.dart';
+import '../../../core/utils/bahasa.dart';
 
 import '../../../core/providers/app_providers.dart';
 import '../../../core/utils/tanggal_utils.dart';
