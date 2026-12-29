@@ -9,7 +9,7 @@ import '../core/utils/tanggal_utils.dart';
 import '../core/utils/uang_utils.dart';
 import '../data/database/database.dart';
 import '../core/theme/app_tema.dart';
-import '../../core/utils/bahasa.dart';
+import 'core/utils/bahasa.dart';
 
 class KartuTagihan extends StatelessWidget {
   const KartuTagihan({

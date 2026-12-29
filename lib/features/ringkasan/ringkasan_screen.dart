@@ -14,7 +14,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../core/theme/editorial.dart';
 import '../../widgets/kartu_tagihan.dart';
 import '../../core/theme/app_tema.dart';
-import '../../core/utils/bahasa.dart';
+import '../core/utils/bahasa.dart';
 
 class RingkasanScreen extends ConsumerWidget {
   const RingkasanScreen({super.key});

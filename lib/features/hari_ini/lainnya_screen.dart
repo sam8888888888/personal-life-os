@@ -15,7 +15,7 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import '../../core/peta_fitur/data_peta_fitur.dart';
 import '../../core/providers/akun_providers.dart';
 import '../../core/theme/app_tema.dart';
-import '../../core/utils/bahasa.dart';
+import '../core/utils/bahasa.dart';
 import '../../core/theme/editorial.dart';
 import '../../core/versi.dart';
 import 'lainnya_data.dart';
