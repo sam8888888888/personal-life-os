@@ -163,7 +163,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
                 key: const Key('lupa_tanya'),
                 onPressed: _sibuk ? null : _tanyaTahap1,
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.question,
-                    ukuran: 18),
+                    size: 18),
                 label: const Text('Cek langkahnya dulu'),
               ),
             ),
@@ -203,7 +203,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
                       _lihatSandi
                           ? PhosphorIconsDuotone.eyeSlash
                           : PhosphorIconsDuotone.eye,
-                      ukuran: 20),
+                      size: 20),
                 ),
               ),
               validator: (v) => (v == null || v.length < 8)
@@ -231,7 +231,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
                         height: 16,
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const PhosphorDuotoneIcon(PhosphorIconsDuotone.lockKey,
-                        ukuran: 18),
+                        size: 18),
                 label: const Text('Simpan sandi baru'),
               ),
             ),
