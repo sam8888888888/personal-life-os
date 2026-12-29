@@ -312,10 +312,10 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                           if (p == 'hasil') _tulisHasil(k);
                           if (p == 'hapus') _hapus(k);
                         },
-                        itemBuilder: (_) => const [
-                          PopupMenuItem(value: 'ubah', child: Text('Ubah')),
+                        itemBuilder: (_) => [
+                          const PopupMenuItem(value: 'ubah', child: Text('Ubah')),
                           PopupMenuItem(value: 'hasil', child: Text(tr('Tulis hasil'))),
-                          PopupMenuItem(value: 'hapus', child: Text('Hapus')),
+                          const PopupMenuItem(value: 'hapus', child: Text('Hapus')),
                         ],
                       ),
                     ),
