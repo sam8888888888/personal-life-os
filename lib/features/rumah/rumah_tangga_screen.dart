@@ -189,12 +189,12 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          children: const [
-            PhosphorDuotoneIcon(PhosphorIconsDuotone.house, size: 40),
-            SizedBox(height: 8),
+          children: [
+            const PhosphorDuotoneIcon(PhosphorIconsDuotone.house, size: 40),
+            const SizedBox(height: 8),
             Text(tr('Belum ada rumah tangga.'),
-                style: TextStyle(fontWeight: FontWeight.bold)),
-            SizedBox(height: 4),
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
             Text(tr('Buat satu dulu, lalu isi anggota dan tagihan bersamanya.')),
           ],
         ),

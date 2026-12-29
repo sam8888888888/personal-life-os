@@ -793,8 +793,8 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
           ? const [
               PopupMenuItem(value: 'hapus', child: Text('Hapus')),
             ]
-          : const [
-              PopupMenuItem(value: 'ubah', child: Text('Ubah')),
+          : [
+              const PopupMenuItem(value: 'ubah', child: Text('Ubah')),
               PopupMenuItem(value: 'arsip', child: Text(tr('Arsipkan'))),
               PopupMenuItem(value: 'hapus', child: Text('Hapus')),
             ],

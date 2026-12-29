@@ -12,7 +12,6 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../core/theme/app_tema.dart';
-import '../../core/utils/bahasa.dart';
 
 class KalenderScreen extends ConsumerStatefulWidget {
   const KalenderScreen({super.key});
