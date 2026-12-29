@@ -101,8 +101,9 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
             'sekali lagi untuk menyiapkannya.';
       }
       if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
       Navigator.of(context).pop(true);
-      ScaffoldMessenger.of(this.context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(content: Text('Sandi baru tersimpan.$catatan')),
       );
     } on AkunGagal catch (e) {
