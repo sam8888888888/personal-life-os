@@ -50,7 +50,7 @@ class PasanganBelumBisa {
 }
 
 /// Empat pasangan yang bisa diuji sekarang.
-const List<PasanganAktif> pasanganAktif = <PasanganAktif>[
+final List<PasanganAktif> pasanganAktif = <PasanganAktif>[
   PasanganAktif(
     kode: 'tidur~suasana_hati',
     judul: tr('Tidur dan suasana hati'),

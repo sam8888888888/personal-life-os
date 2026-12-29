@@ -1,4 +1,3 @@
-import '../utils/bahasa.dart';
 /// FR-113 & FR-114 — mesin temuan kesehatan (insight) & peringatan dini.
 ///
 /// Murni: seluruh temuan dihitung dari angka yang sudah dicatat pengguna.
@@ -9,6 +8,8 @@ import '../utils/bahasa.dart';
 /// * tiap temuan menyertakan kalimat penegas "bukan diagnosis" pada layar;
 /// * tidak memakai kata terlarang (gagal/boros/disiplin/kamu/menakut).
 library;
+
+import '../utils/bahasa.dart';
 
 /// Tingkat temuan: `perhatikan` (angka berubah cukup banyak) atau `catat`
 /// (sekadar keterangan/ajakan mencatat).

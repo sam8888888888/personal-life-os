@@ -1,4 +1,3 @@
-import '../utils/bahasa.dart';
 /// FR-36 — Skor Disiplin Tagihan lokal (pure, tanpa I/O).
 ///
 /// Skor 0–100 yang dihitung dari kebiasaan membayar tagihan di HP ini:
@@ -12,6 +11,8 @@ import '../utils/bahasa.dart';
 /// Bahasa: tanpa kata menghakimi. Yang lewat jatuh tempo disebut "lewat jatuh
 /// tempo", bukan "gagal" atau "buruk" (sejalan FR-81/FR-85).
 library;
+
+import '../utils/bahasa.dart';
 
 /// Satu capaian yang sudah diraih.
 class Capaian {

@@ -49,7 +49,7 @@ class KategoriLainnya {
   final List<ButirLainnya> butir;
 }
 
-const List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
+final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
   KategoriLainnya(
     nama: 'catat',
     judul: 'Catat & Cari',

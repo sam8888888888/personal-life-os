@@ -1,10 +1,11 @@
-import '../utils/bahasa.dart';
 /// FR-116 — laporan kesehatan bulanan (murni, tanpa I/O).
 ///
 /// Isi: apa yang BENAR-BENAR tercatat pada bulan itu, apa adanya. Tidak ada
 /// penilaian, tidak ada target yang dipaksakan, tidak ada kata terlarang
 /// (PRD §7.4 & III-11).
 library;
+
+import '../utils/bahasa.dart';
 
 /// Nama bulan (tanpa pakai paket locale — aman di pekerja latar & uji).
 const List<String> _namaBulan = <String>[
