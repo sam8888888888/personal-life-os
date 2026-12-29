@@ -29,6 +29,7 @@ import '../../../data/repository/langganan_repository.dart';
 import 'analitik_langganan.dart';
 import 'deteksi_langganan.dart';
 import 'form_langganan_screen.dart';
+import '../../../core/utils/bahasa.dart';
 
 /// Repositori langganan untuk layar ini.
 ///
@@ -165,17 +166,17 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
       sekarang: _sekarang,
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('Langganan')),
+      appBar: AppBar(title: Text(tr('Langganan'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_langganan'),
         onPressed: () => _bukaForm(),
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Langganan'),
+        label: Text(tr('Langganan')),
       ),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => const Center(
-            child: Text('Tidak bisa memuat daftar langganan saat ini.')),
+        error: (_, _) => Center(
+            child: Text(tr('Tidak bisa memuat daftar langganan saat ini.'))),
         data: (semua) => _isi(
             semua, namaTagihan, nominalTagihan, pembayaranTerakhir, berhenti),
       ),
@@ -224,19 +225,19 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
               visualDensity: VisualDensity.compact,
               padding: const EdgeInsets.symmetric(horizontal: 10),
             ),
-            segments: const [
+            segments: [
               ButtonSegment(
                   value: FilterLangganan.semua,
-                  label: Text('Semua', key: Key('filter_semua'))),
+                  label: Text(tr('Semua'), key: Key('filter_semua'))),
               ButtonSegment(
                   value: FilterLangganan.aktif,
-                  label: Text('Aktif', key: Key('filter_aktif'))),
+                  label: Text(tr('Aktif'), key: Key('filter_aktif'))),
               ButtonSegment(
                   value: FilterLangganan.pause,
-                  label: Text('Pause', key: Key('filter_pause'))),
+                  label: Text(tr('Pause'), key: Key('filter_pause'))),
               ButtonSegment(
                   value: FilterLangganan.berhenti,
-                  label: Text('Berhenti', key: Key('filter_berhenti'))),
+                  label: Text(tr('Berhenti'), key: Key('filter_berhenti'))),
             ],
             selected: {_filter},
             onSelectionChanged: (s) => setState(() => _filter = s.first),
@@ -291,7 +292,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Total langganan per bulan', style: tema.textTheme.titleMedium),
+            Text(tr('Total langganan per bulan'), style: tema.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
               fmtRpDariSen(totalSen),
@@ -369,7 +370,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
                     style: tema.textTheme.bodySmall),
               ),
             if (!l.perpanjangOtomatis)
-              Text('Perpanjangan otomatis: mati',
+              Text(tr('Perpanjangan otomatis: mati'),
                   style: tema.textTheme.bodySmall),
             const SizedBox(height: 2),
             Wrap(
@@ -467,7 +468,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
     final setuju = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Sesuaikan nominal langganan?'),
+        title: Text(tr('Sesuaikan nominal langganan?')),
         content: Text('"${l.nama}" diubah dari ${fmtRpDariSen(l.nominalSen)} '
             'menjadi ${fmtRpDariSen(acuanSen)} (angka bukti terakhir). '
             'Riwayat pembayaran tidak diubah.'),
@@ -480,7 +481,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
           FilledButton(
             key: const Key('sesuaikan_simpan'),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Sesuaikan'),
+            child: Text(tr('Sesuaikan')),
           ),
         ],
       ),
@@ -553,9 +554,9 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
           if (pilih == null) return;
           if (c.mounted) Navigator.of(c).pop(PilihanPause(pilih));
         },
-        child: const Padding(
+        child: Padding(
           padding: EdgeInsets.symmetric(vertical: 6),
-          child: Text('Pilih tanggal sendiri'),
+          child: Text(tr('Pilih tanggal sendiri')),
         ),
       );
 
@@ -610,7 +611,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
     final idDipilih = await showDialog<int>(
       context: context,
       builder: (c) => SimpleDialog(
-        title: const Text('Tautkan ke tagihan mana?'),
+        title: Text(tr('Tautkan ke tagihan mana?')),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),

@@ -22,6 +22,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/hasil_lab_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 // ───────────────────────────────────────────────────────────── daftar panel
 class LabScreen extends ConsumerStatefulWidget {
@@ -112,7 +113,7 @@ class _LabScreenState extends ConsumerState<LabScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Hasil Laboratorium')),
+      appBar: AppBar(title: Text(tr('Hasil Laboratorium'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -123,13 +124,13 @@ class _LabScreenState extends ConsumerState<LabScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Tambah panel', style: tema.textTheme.titleMedium),
+                  Text(tr('Tambah panel'), style: tema.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   TextField(
                     key: const Key('lab_panel'),
                     controller: _panel,
-                    decoration: const InputDecoration(
-                      labelText: 'Nama panel (mis. Darah Lengkap)',
+                    decoration: InputDecoration(
+                      labelText: tr('Nama panel (mis. Darah Lengkap)'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -137,8 +138,8 @@ class _LabScreenState extends ConsumerState<LabScreen> {
                   TextField(
                     key: const Key('lab_lab'),
                     controller: _laboratorium,
-                    decoration: const InputDecoration(
-                      labelText: 'Laboratorium (boleh dikosongkan)',
+                    decoration: InputDecoration(
+                      labelText: tr('Laboratorium (boleh dikosongkan)'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -168,7 +169,7 @@ class _LabScreenState extends ConsumerState<LabScreen> {
                         key: const Key('lab_simpan'),
                         onPressed: _simpan,
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                        label: const Text('Simpan panel'),
+                        label: Text(tr('Simpan panel')),
                       ),
                     ],
                   ),
@@ -361,7 +362,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Tambah analit', style: tema.textTheme.titleMedium),
+                        Text(tr('Tambah analit'), style: tema.textTheme.titleMedium),
                         const SizedBox(height: 8),
                         TextField(
                           key: const Key('an_nama'),
@@ -380,8 +381,8 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                                 controller: _nilai,
                                 keyboardType: const TextInputType.numberWithOptions(
                                     decimal: true),
-                                decoration: const InputDecoration(
-                                  labelText: 'Angka hasil',
+                                decoration: InputDecoration(
+                                  labelText: tr('Angka hasil'),
                                   border: OutlineInputBorder(),
                                 ),
                               ),
@@ -391,8 +392,8 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                               child: TextField(
                                 key: const Key('an_satuan'),
                                 controller: _satuan,
-                                decoration: const InputDecoration(
-                                  labelText: 'Satuan (g/dL)',
+                                decoration: InputDecoration(
+                                  labelText: tr('Satuan (g/dL)'),
                                   border: OutlineInputBorder(),
                                 ),
                               ),
@@ -403,8 +404,8 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                         TextField(
                           key: const Key('an_teks'),
                           controller: _nilaiTeks,
-                          decoration: const InputDecoration(
-                            labelText: 'Kalau bukan angka (mis. negatif)',
+                          decoration: InputDecoration(
+                            labelText: tr('Kalau bukan angka (mis. negatif)'),
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -418,8 +419,8 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                                 keyboardType:
                                     const TextInputType.numberWithOptions(
                                         decimal: true),
-                                decoration: const InputDecoration(
-                                  labelText: 'Rujukan bawah (dari lab)',
+                                decoration: InputDecoration(
+                                  labelText: tr('Rujukan bawah (dari lab)'),
                                   border: OutlineInputBorder(),
                                 ),
                               ),
@@ -432,8 +433,8 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                                 keyboardType:
                                     const TextInputType.numberWithOptions(
                                         decimal: true),
-                                decoration: const InputDecoration(
-                                  labelText: 'Rujukan atas (dari lab)',
+                                decoration: InputDecoration(
+                                  labelText: tr('Rujukan atas (dari lab)'),
                                   border: OutlineInputBorder(),
                                 ),
                               ),
@@ -451,7 +452,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                           key: const Key('an_simpan'),
                           onPressed: _simpanAnalit,
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                          label: const Text('Simpan analit'),
+                          label: Text(tr('Simpan analit')),
                         ),
                         if (_pesan != null) ...<Widget>[
                           const SizedBox(height: 8),
@@ -513,7 +514,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                             key: Key('an_tren_${a.id}'),
                             onPressed: () => context.push(
                                 '/kesehatan/lab/${widget.id}/tren/${Uri.encodeComponent(a.nama)}'),
-                            child: const Text('Lihat tren analit ini'),
+                            child: Text(tr('Lihat tren analit ini')),
                           ),
                         ],
                       ),
@@ -583,7 +584,7 @@ class _TrenAnalitScreenState extends ConsumerState<TrenAnalitScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Perjalanan nilai', style: tema.textTheme.titleMedium),
+                        Text(tr('Perjalanan nilai'), style: tema.textTheme.titleMedium),
                         const SizedBox(height: 6),
                         Text(
                           _tren.isEmpty

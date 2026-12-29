@@ -39,6 +39,7 @@ import '../../data/repository/lampiran_repository.dart';
 import 'dokumen_form_screen.dart';
 import 'dokumen_providers.dart';
 import 'teks_dokumen.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Batas waktu baca penyimpanan sebelum layar menyerah (aturan repo).
 const Duration batasBacaDokumen = Duration(seconds: 5);
@@ -101,11 +102,11 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Dokumen penting'),
+        title: Text(tr('Dokumen penting')),
         actions: [
           IconButton(
             key: const Key('ekspor_dokumen'),
-            tooltip: 'Salin daftar',
+            tooltip: tr('Salin daftar'),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
             onPressed:
                 (semua ?? const <DokumenData>[]).isEmpty ? null : dialogEkspor,
@@ -116,7 +117,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
         key: const Key('tombol_dokumen_baru'),
         onPressed: () => bukaForm(null),
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Dokumen'),
+        label: Text(tr('Dokumen')),
       ),
       body: isi(),
     );
@@ -158,26 +159,26 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
             key: const Key('tampilkan_arsip'),
             value: tampilkanArsip,
             contentPadding: EdgeInsets.zero,
-            title: const Text('Tampilkan arsip'),
-            subtitle: const Text('Dokumen arsip tidak dibuatkan pengingat.'),
+            title: Text(tr('Tampilkan arsip')),
+            subtitle: Text(tr('Dokumen arsip tidak dibuatkan pengingat.')),
             onChanged: (v) async {
               setState(() => tampilkanArsip = v);
               await muat();
             },
           ),
           if (adaMasalah)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: 8),
-              child: Text('Daftar ini mungkin belum yang terbaru.'),
+              child: Text(tr('Daftar ini mungkin belum yang terbaru.')),
             ),
           if (sorotan.isNotEmpty) ...[
-            Text('Masa berlaku dekat ini', style: tema.textTheme.titleMedium),
+            Text(tr('Masa berlaku dekat ini'), style: tema.textTheme.titleMedium),
             const SizedBox(height: 8),
             ...sorotan.map(kartuBaris),
             const Divider(height: 24),
           ],
           if (sisanya.isNotEmpty)
-            Text('Semua dokumen', style: tema.textTheme.titleMedium),
+            Text(tr('Semua dokumen'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (daftar.isEmpty)
             const Padding(
@@ -263,7 +264,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Yang dibagikan (nomor sudah disamarkan):'),
+                  Text(tr('Yang dibagikan (nomor sudah disamarkan):')),
                   const SizedBox(height: 8),
                   Text(contoh.teks, key: const Key('pratinjau_bagikan')),
                   const SizedBox(height: 8),
@@ -273,7 +274,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                     onChanged: adaBerkas
                         ? (v) => setDialogState(() => sertakanBerkas = v ?? false)
                         : null,
-                    title: const Text('Sertakan berkas asli'),
+                    title: Text(tr('Sertakan berkas asli')),
                     subtitle: Text(adaBerkas
                         ? 'Berkas ditemukan & akan ikut terkirim beserta nomor aslinya'
                         : 'Berkas aslinya tidak ada di perangkat ini'),
@@ -289,7 +290,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
               FilledButton(
                 key: const Key('konfirmasi_bagikan'),
                 onPressed: () => Navigator.pop(c, true),
-                child: const Text('Bagikan'),
+                child: Text(tr('Bagikan')),
               ),
             ],
           );
@@ -438,8 +439,8 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
     final setuju = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Hapus lampiran?'),
-        content: const Text('Berkas terenkripsi ini akan dihapus dari HP ini.'),
+        title: Text(tr('Hapus lampiran?')),
+        content: Text(tr('Berkas terenkripsi ini akan dihapus dari HP ini.')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -502,11 +503,11 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
             Row(
               children: [
                 if (!d.aktif)
-                  Text('Pengingat dimatikan', style: tema.textTheme.bodySmall),
+                  Text(tr('Pengingat dimatikan'), style: tema.textTheme.bodySmall),
                 if (d.arsip)
                   Padding(
                     padding: const EdgeInsets.only(left: 8),
-                    child: Text('Di arsip', style: tema.textTheme.bodySmall),
+                    child: Text(tr('Di arsip'), style: tema.textTheme.bodySmall),
                   ),
               ],
             ),
@@ -527,13 +528,13 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                     key: Key('salin_nomor_${d.id}'),
                     onPressed: () => salinNomor(d),
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy, size: 18),
-                    label: const Text('Salin nomor'),
+                    label: Text(tr('Salin nomor')),
                   ),
                 TextButton.icon(
                   key: Key('bagikan_tersamar_${d.id}'),
                   onPressed: () => bagikanTersamar(d),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.shareNetwork, size: 18),
-                  label: const Text('Bagikan tersamar'),
+                  label: Text(tr('Bagikan tersamar')),
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -543,7 +544,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   key: Key('diperpanjang_${d.id}'),
                   onPressed: () => tandaiDiperpanjang(d),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.repeat, size: 18),
-                  label: const Text('Sudah diperpanjang'),
+                  label: Text(tr('Sudah diperpanjang')),
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -585,13 +586,13 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                     key: Key('tambah_lampiran_${d.id}'),
                     onPressed: () => _tambahLampiran(d),
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.paperclip),
-                    label: const Text('Lampirkan berkas'),
+                    label: Text(tr('Lampirkan berkas')),
                   ),
                 ),
               if (!_memuatLampiran.contains(d.id) &&
-                  (_lampiran[d.id] ?? const <LampiranData>[]).isEmpty)
-                const Text('Belum ada lampiran tersimpan.'),
-              for (final l in _lampiran[d.id] ?? const <LampiranData>[])
+                  (_lampiran[d.id] ?? <LampiranData>[]).isEmpty)
+                Text(tr('Belum ada lampiran tersimpan.')),
+              for (final l in _lampiran[d.id] ?? <LampiranData>[])
                 ListTile(
                   key: Key('lampiran_dokumen_item_${l.id}'),
                   dense: true,
@@ -603,13 +604,13 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                     children: [
                       IconButton(
                         key: Key('lihat_lampiran_dokumen_${l.id}'),
-                        tooltip: 'Buka sementara',
+                        tooltip: tr('Buka sementara'),
                         onPressed: () => _lihatLampiran(l),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowSquareOut),
                       ),
                       IconButton(
                         key: Key('hapus_lampiran_dokumen_${l.id}'),
-                        tooltip: 'Hapus lampiran',
+                        tooltip: tr('Hapus lampiran'),
                         onPressed: () => _hapusLampiran(d, l),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                       ),
@@ -696,7 +697,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         key: const Key('konfirmasi_hapus'),
-        title: const Text('Hapus dokumen?'),
+        title: Text(tr('Hapus dokumen?')),
         content: Text('Dokumen "${d.nama}" dan lampiran terenkripsinya akan '
             'dihapus dari HP ini. Berkas sumber di lokasi asal tidak disentuh.'),
         actions: [
@@ -804,13 +805,13 @@ class _StateDialogPerpanjang extends State<DialogPerpanjang> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Isi tanggal berakhir yang baru (boleh dikosongkan).'),
+          Text(tr('Isi tanggal berakhir yang baru (boleh dikosongkan).')),
           const SizedBox(height: 12),
           TextField(
             key: const Key('perpanjang_tanggal'),
             controller: kendali,
-            decoration: const InputDecoration(
-              labelText: 'Berlaku sampai',
+            decoration: InputDecoration(
+              labelText: tr('Berlaku sampai'),
               hintText: 'dd/mm/yyyy',
             ),
           ),
@@ -832,7 +833,7 @@ class _StateDialogPerpanjang extends State<DialogPerpanjang> {
         FilledButton(
           key: const Key('simpan_perpanjang'),
           onPressed: simpan,
-          child: const Text('Tandai'),
+          child: Text(tr('Tandai')),
         ),
       ],
     );
@@ -858,7 +859,7 @@ class _StateDialogEkspor extends State<DialogEkspor> {
         ? DokumenRepository.eksporJson(widget.daftar)
         : DokumenRepository.eksporTeks(widget.daftar);
     return AlertDialog(
-      title: const Text('Daftar dokumen'),
+      title: Text(tr('Daftar dokumen')),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -20,6 +20,7 @@ import '../../core/rumah/rumah_tangga.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class RumahTanggaScreen extends ConsumerStatefulWidget {
   const RumahTanggaScreen({super.key});
@@ -122,7 +123,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mode Rumah Tangga')),
+      appBar: AppBar(title: Text(tr('Mode Rumah Tangga'))),
       body: !_siap
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -151,7 +152,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _dialogRumahBaru(context),
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Rumah baru'),
+        label: Text(tr('Rumah baru')),
       ),
     );
   }
@@ -163,7 +164,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Rumah tangga & tagihan bersama',
+            Text(tr('Rumah tangga & tagihan bersama'),
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 6),
             const Text(
@@ -191,10 +192,10 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
           children: const [
             PhosphorDuotoneIcon(PhosphorIconsDuotone.house, size: 40),
             SizedBox(height: 8),
-            Text('Belum ada rumah tangga.',
+            Text(tr('Belum ada rumah tangga.'),
                 style: TextStyle(fontWeight: FontWeight.bold)),
             SizedBox(height: 4),
-            Text('Buat satu dulu, lalu isi anggota dan tagihan bersamanya.'),
+            Text(tr('Buat satu dulu, lalu isi anggota dan tagihan bersamanya.')),
           ],
         ),
       ),
@@ -218,7 +219,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
               title: Text(r.nama),
               subtitle: Text('Kode undangan: ${r.kodeUndangan ?? '-'}'),
               trailing: IconButton(
-                tooltip: 'Hapus rumah tangga',
+                tooltip: tr('Hapus rumah tangga'),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                 onPressed: () => _konfirmasiHapusRumah(context, r),
               ),
@@ -244,7 +245,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                   FilledButton.tonalIcon(
                     onPressed: () => _dialogTagihanBaru(context, hasil),
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt),
-                    label: const Text('Tambah tagihan bersama'),
+                    label: Text(tr('Tambah tagihan bersama')),
                   ),
                 ],
               ),
@@ -260,7 +261,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Perlu diperiksa',
+                Text(tr('Perlu diperiksa'),
                     style: TextStyle(fontWeight: FontWeight.bold)),
                 for (final p in hasil.peringatan)
                   Text('• $p', style: const TextStyle(fontSize: 12)),
@@ -276,7 +277,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Belum bisa dihitung',
+                Text(tr('Belum bisa dihitung'),
                     style: TextStyle(fontWeight: FontWeight.bold)),
                 for (final b in hasil.belumBisa)
                   Text('• $b', style: const TextStyle(fontSize: 12)),
@@ -318,7 +319,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                   style: const TextStyle(fontSize: 12)),
             const Divider(),
             if (ringkas.isEmpty)
-              const Text('Bagian anggota belum diisi.')
+              Text(tr('Bagian anggota belum diisi.'))
             else
               for (final b in ringkas)
                 ListTile(
@@ -332,14 +333,14 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       IconButton(
-                        tooltip: 'Catat bayar penuh',
+                        tooltip: tr('Catat bayar penuh'),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
                         onPressed: b.lunas
                             ? null
                             : () => _catatBayar(context, t, b),
                       ),
                       IconButton(
-                        tooltip: 'Siapkan pengingat',
+                        tooltip: tr('Siapkan pengingat'),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chatCircle),
                         onPressed: () => _pengingat(context, t, b),
                       ),
@@ -366,7 +367,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Siapa bayar apa',
+            Text(tr('Siapa bayar apa'),
                 style: TextStyle(fontWeight: FontWeight.bold)),
             for (final r in riwayat)
               Text('• ${r.waktu.day}/${r.waktu.month} · ${r.anggota} · '
@@ -384,8 +385,8 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
     final uid = _petaUid[kunciTagihanBersama(t)];
     if (uid == null || uid.isEmpty) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Tagihan ini belum punya penanda simpan.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(tr('Tagihan ini belum punya penanda simpan.'))));
       }
       return;
     }
@@ -430,11 +431,11 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
     final nama = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Rumah tangga baru'),
+        title: Text(tr('Rumah tangga baru')),
         content: TextField(
           controller: kontrol,
           autofocus: true,
-          decoration: const InputDecoration(labelText: 'Nama rumah tangga'),
+          decoration: InputDecoration(labelText: tr('Nama rumah tangga')),
         ),
         actions: [
           TextButton(
@@ -463,25 +464,25 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
       context: context,
       builder: (c) => StatefulBuilder(
         builder: (c, setDialog) => AlertDialog(
-          title: const Text('Tagihan bersama'),
+          title: Text(tr('Tagihan bersama')),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextField(
                   controller: judul,
-                  decoration: const InputDecoration(labelText: 'Judul'),
+                  decoration: InputDecoration(labelText: tr('Judul')),
                 ),
                 TextField(
                   controller: jumlah,
                   keyboardType: TextInputType.number,
                   decoration:
-                      const InputDecoration(labelText: 'Total (mis. 250000)'),
+                      InputDecoration(labelText: tr('Total (mis. 250000)')),
                 ),
                 const SizedBox(height: 8),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Jatuh tempo'),
+                  title: Text(tr('Jatuh tempo')),
                   subtitle: Text(
                       '${jatuhTempo.day}/${jatuhTempo.month}/${jatuhTempo.year}'),
                   trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
@@ -495,9 +496,9 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                     if (pilih != null) setDialog(() => jatuhTempo = pilih);
                   },
                 ),
-                const Align(
+                Align(
                   alignment: Alignment.centerLeft,
-                  child: Text('Dibagi rata ke:'),
+                  child: Text(tr('Dibagi rata ke:')),
                 ),
                 for (final nama in _namaKeluarga)
                   CheckboxListTile(
@@ -536,14 +537,14 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
     if (total <= 0) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Total tagihan belum benar.')));
+            SnackBar(content: Text(tr('Total tagihan belum benar.'))));
       }
       return;
     }
     if (judul.text.trim().isEmpty) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Judul tagihan masih kosong.')));
+            SnackBar(content: Text(tr('Judul tagihan masih kosong.'))));
       }
       return;
     }
@@ -563,7 +564,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text('Hapus ${r.nama}?'),
-        content: const Text('Tagihan bersama dan bagian anggotanya ikut terhapus.'),
+        content: Text(tr('Tagihan bersama dan bagian anggotanya ikut terhapus.')),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(c, false),

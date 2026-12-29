@@ -33,6 +33,7 @@ import 'form_kewajiban_screen.dart';
 import 'grafik_tren_kekayaan.dart';
 import '../../../core/theme/editorial.dart';
 import '../../../core/theme/app_tema.dart';
+import '../../../core/utils/bahasa.dart';
 
 /// Jumlah bulan yang digambar pada grafik (bulan terpilih + 5 bulan sebelum).
 const int _bulanGrafik = 6;
@@ -358,7 +359,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Kekayaan Bersih')),
+      appBar: AppBar(title: Text(tr('Kekayaan Bersih'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: [
@@ -373,7 +374,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
                   key: const Key('tambah_aset'),
                   onPressed: () => _bukaFormAset(null),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                  label: const Text('Tambah aset'),
+                  label: Text(tr('Tambah aset')),
                 ),
               ),
               const SizedBox(width: 8),
@@ -382,7 +383,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
                   key: const Key('tambah_kewajiban'),
                   onPressed: () => _bukaFormKewajiban(null),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                  label: const Text('Tambah kewajiban'),
+                  label: Text(tr('Tambah kewajiban')),
                 ),
               ),
             ],
@@ -394,9 +395,9 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
             _catatanBulanLampau(tema),
           ],
           if (_nilai == null && _memuat)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
-              child: Center(child: Text('Memuat data kekayaan…')),
+              child: Center(child: Text(tr('Memuat data kekayaan…'))),
             )
           else ...[
             const SizedBox(height: 16),
@@ -528,7 +529,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
           spacing: 8,
           runSpacing: 2,
           children: [
-            Text('Aset', style: tema.textTheme.titleMedium),
+            Text(tr('Aset'), style: tema.textTheme.titleMedium),
             Text('Subtotal ${fmtRpDariSen(subtotal)}',
                 key: const Key('subtotal_aset'),
                 style: tema.textTheme.titleSmall),
@@ -559,7 +560,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
           spacing: 8,
           runSpacing: 2,
           children: [
-            Text('Kewajiban', style: tema.textTheme.titleMedium),
+            Text(tr('Kewajiban'), style: tema.textTheme.titleMedium),
             Text('Subtotal ${fmtRpDariSen(subtotal)}',
                 key: const Key('subtotal_kewajiban'),
                 style: tema.textTheme.titleSmall),
@@ -691,7 +692,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       childrenPadding: const EdgeInsets.only(bottom: 8),
       title: Text('Aset diarsipkan (${_asetArsip.length})',
           style: tema.textTheme.bodyMedium),
-      subtitle: const Text('Tidak ikut dihitung pada nilai bersih.'),
+      subtitle: Text(tr('Tidak ikut dihitung pada nilai bersih.')),
       children: [
         for (final a in _asetArsip)
           ListTile(
@@ -709,7 +710,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                   ),
                   onPressed: () => _aksiAset(a, 'kembalikan'),
-                  child: const Text('Kembalikan'),
+                  child: Text(tr('Kembalikan')),
                 ),
                 _menuBaris(
                   key: Key('menu_arsip_aset_${a.id}'),
@@ -730,7 +731,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       childrenPadding: const EdgeInsets.only(bottom: 8),
       title: Text('Kewajiban diarsipkan (${_kewajibanArsip.length})',
           style: tema.textTheme.bodyMedium),
-      subtitle: const Text('Tidak ikut dihitung pada nilai bersih.'),
+      subtitle: Text(tr('Tidak ikut dihitung pada nilai bersih.')),
       children: [
         for (final k in _kewajibanArsip)
           ListTile(
@@ -748,7 +749,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                   ),
                   onPressed: () => _aksiKewajiban(k, 'kembalikan'),
-                  child: const Text('Kembalikan'),
+                  child: Text(tr('Kembalikan')),
                 ),
                 _menuBaris(
                   key: Key('menu_arsip_kewajiban_${k.id}'),
@@ -765,7 +766,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
   Widget _tombolIsiNilai({required Key key, required VoidCallback onPressed}) {
     return IconButton(
       key: key,
-      tooltip: 'Isi nilai bulan ini',
+      tooltip: tr('Isi nilai bulan ini'),
       iconSize: 20,
       visualDensity: VisualDensity.compact,
       padding: EdgeInsets.zero,
@@ -783,7 +784,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
   }) {
     return PopupMenuButton<String>(
       key: key,
-      tooltip: 'Aksi lain',
+      tooltip: tr('Aksi lain'),
       iconSize: 20,
       padding: EdgeInsets.zero,
       constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
@@ -794,7 +795,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
             ]
           : const [
               PopupMenuItem(value: 'ubah', child: Text('Ubah')),
-              PopupMenuItem(value: 'arsip', child: Text('Arsipkan')),
+              PopupMenuItem(value: 'arsip', child: Text(tr('Arsipkan'))),
               PopupMenuItem(value: 'hapus', child: Text('Hapus')),
             ],
     );
@@ -917,7 +918,7 @@ class _DialogNilaiState extends State<_DialogNilai> {
             autofocus: true,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
-              labelText: 'Nilai (Rp)',
+              labelText: tr('Nilai (Rp)'),
               errorText: _galat,
             ),
           ),
@@ -1004,7 +1005,7 @@ class _DialogAlasanState extends State<_DialogAlasan> {
             autofocus: true,
             maxLines: 2,
             decoration: InputDecoration(
-              labelText: 'Alasan perbaikan',
+              labelText: tr('Alasan perbaikan'),
               errorText: _galat,
             ),
           ),
@@ -1014,12 +1015,12 @@ class _DialogAlasanState extends State<_DialogAlasan> {
         TextButton(
           key: const Key('batal_alasan'),
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Jangan ubah'),
+          child: Text(tr('Jangan ubah')),
         ),
         FilledButton(
           key: const Key('simpan_alasan'),
           onPressed: _kirim,
-          child: const Text('Buka kunci & simpan'),
+          child: Text(tr('Buka kunci & simpan')),
         ),
       ],
     );
