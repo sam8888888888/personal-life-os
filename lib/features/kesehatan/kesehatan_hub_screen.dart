@@ -267,7 +267,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_air',
                         ikon: PhosphorIconsDuotone.drop,
-                        judul: 'Air',
+                        judul: tr('Air'),
                         keterangan: tr('Catat gelas & target harian'),
                         tujuan: '/kesehatan/air',
                       ),

@@ -141,7 +141,7 @@ List<TemuanKesehatan> cariTemuan(
     );
     if (r7 != null && r30 != null && (r7 - r30).abs() >= 10) {
       temuan.add(TemuanKesehatan(
-        judul: 'Rata-rata tekanan sistolik 7 hari berbeda ≥ 10 mmHg',
+        judul: tr('Rata-rata tekanan sistolik 7 hari berbeda ≥ 10 mmHg'),
         angka:
             'rata-rata 7 hari ${r7.toStringAsFixed(0)} · 30 hari ${r30.toStringAsFixed(0)} mmHg',
         penjelasan: 'Angka dari catatan Anda. Bila terasa mengganggu, '
@@ -159,7 +159,7 @@ List<TemuanKesehatan> cariTemuan(
   final a30 = rataRentang(aktivitas, sampai: awalHari, hari: 30);
   if (a7 != null && a30 != null && a30 > 0 && (a30 - a7) / a30 >= 0.2) {
     temuan.add(TemuanKesehatan(
-      judul: 'Menit aktivitas 7 hari terakhir lebih sedikit dari rata-rata 30 hari',
+      judul: tr('Menit aktivitas 7 hari terakhir lebih sedikit dari rata-rata 30 hari'),
       angka: 'rata-rata 7 hari ${a7.toStringAsFixed(0)} menit · '
           '30 hari ${a30.toStringAsFixed(0)} menit',
       penjelasan: 'Dihitung dari catatan aktivitas Anda sendiri.',
@@ -201,7 +201,7 @@ List<TemuanKesehatan> cariTemuan(
           .map((d) => d.nilai.toStringAsFixed(0))
           .toList();
       temuan.add(TemuanKesehatan(
-        judul: 'Catatan air 3 hari terakhir di bawah target Anda sendiri',
+        judul: tr('Catatan air 3 hari terakhir di bawah target Anda sendiri'),
         angka: '${tiga.join(' · ')} ml (target ${target.toStringAsFixed(0)} ml)',
         penjelasan: 'Target diisi oleh Anda di layar air.',
         tingkat: TingkatTemuan.catat,
@@ -215,7 +215,7 @@ List<TemuanKesehatan> cariTemuan(
   final s30 = rataRentang(bahan.suasana, sampai: awalHari, hari: 30);
   if (s7 != null && s30 != null && (s30 - s7) >= 1) {
     temuan.add(TemuanKesehatan(
-      judul: 'Rata-rata suasana hati 7 hari lebih rendah dari 30 hari',
+      judul: tr('Rata-rata suasana hati 7 hari lebih rendah dari 30 hari'),
       angka: 'rata-rata 7 hari ${s7.toStringAsFixed(1)} · '
           '30 hari ${s30.toStringAsFixed(1)} (skala 1–5)',
       penjelasan: 'Skala diisi oleh Anda sendiri pada jurnal suasana hati.',
@@ -227,7 +227,7 @@ List<TemuanKesehatan> cariTemuan(
   // 7. Obat: dua hari atau lebih terlewat dalam 7 hari terakhir (keterangan).
   if (bahan.obatTerlewatHari >= 2) {
     temuan.add(TemuanKesehatan(
-      judul: 'Ada hari tanpa catatan minum obat dalam 7 hari terakhir',
+      judul: tr('Ada hari tanpa catatan minum obat dalam 7 hari terakhir'),
       angka: '${bahan.obatTerlewatHari} hari tanpa catatan',
       penjelasan: 'Dihitung dari jadwal obat yang Anda isi sendiri. Jam minum '
           'tetap mengikuti anjuran dokter.',

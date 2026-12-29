@@ -315,9 +315,9 @@ class KunciGelombang3 {
     //    (MDEK baru = data lama tidak terbaca). Minta kode pulih.
     final adaAmplopPulih = daftar.any((a) => a['jenis'] == _jenisPulih);
     if (adaAmplopPulih) {
-      return const HasilKunci(
+      return HasilKunci(
         status: StatusKunci.perluKodePulih,
-        pesan: 'HP ini belum terdaftar untuk data Anda. Masukkan kode pulih.',
+        pesan: tr('HP ini belum terdaftar untuk data Anda. Masukkan kode pulih.'),
       );
     }
 
@@ -424,9 +424,9 @@ class KunciGelombang3 {
   }) async {
     final kunciPulih = kunciDariKodeRecovery(kode);
     if (kunciPulih == null) {
-      return const HasilKunci(
+      return HasilKunci(
         status: StatusKunci.pulihGagal,
-        pesan: 'Kode pulih tidak sah. Periksa penulisannya.',
+        pesan: tr('Kode pulih tidak sah. Periksa penulisannya.'),
       );
     }
     final daftar = await klien.ambilAmplopMdek(token: token);
@@ -444,9 +444,9 @@ class KunciGelombang3 {
       return terbaik;
     });
     if (amplopPulih.isEmpty) {
-      return const HasilKunci(
+      return HasilKunci(
         status: StatusKunci.pulihGagal,
-        pesan: 'Server tidak menyimpan amplop pemulihan untuk akun ini.',
+        pesan: tr('Server tidak menyimpan amplop pemulihan untuk akun ini.'),
       );
     }
     final mdek = bukaBungkusMdek(
@@ -454,9 +454,9 @@ class KunciGelombang3 {
       kunci: kunciPulih,
     );
     if (mdek == null) {
-      return const HasilKunci(
+      return HasilKunci(
         status: StatusKunci.pulihGagal,
-        pesan: 'Kode pulih tidak cocok dengan data di server.',
+        pesan: tr('Kode pulih tidak cocok dengan data di server.'),
       );
     }
 

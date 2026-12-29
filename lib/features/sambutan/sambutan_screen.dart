@@ -109,7 +109,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                   _Halaman(
                     ikon: PhosphorIconsDuotone.identificationBadge,
                     judul: tr('Mau dipanggil siapa?'),
-                    keterangan: 'Nama ini dipakai untuk sapaan di layar Hari Ini.',
+                    keterangan: tr('Nama ini dipakai untuk sapaan di layar Hari Ini.'),
                     anak: <Widget>[
                       TextField(
                         key: const Key('sambutan_nama'),

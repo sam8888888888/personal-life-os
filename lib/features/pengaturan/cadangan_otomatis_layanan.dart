@@ -208,7 +208,7 @@ class LayananCadanganOtomatis {
             waktu: _jam(),
             namaBerkas: null,
             utuh: false,
-            pesan: 'Belum ada berkas cadangan untuk diperiksa.',
+            pesan: tr('Belum ada berkas cadangan untuk diperiksa.'),
           );
           await _simpanPeriksa(kosong);
           return kosong;

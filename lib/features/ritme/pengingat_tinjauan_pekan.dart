@@ -73,7 +73,7 @@ List<Pengingat> pengingatTinjauanPekanUntuk(
       tagihanId: 0,
       waktu: waktu,
       kanal: KanalNotifikasi.ringkasan,
-      judul: 'Tinjauan pekan siap diisi',
+      judul: tr('Tinjauan pekan siap diisi'),
       isi: 'Tinjauan pekan: lihat apa yang membaik dan apa yang perlu '
           'perhatian pekan ini, lalu tetapkan fokus pekan depan '
           '(pekan ${fmtTanggalRingkasRitme(pekan)}).',

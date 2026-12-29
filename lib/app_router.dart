@@ -235,12 +235,12 @@ GoRouter buatRouter({String awal = '/'}) => GoRouter(
     ),
     GoRoute(
       path: '/tambah',
-      builder: (c, s) => const HalamanJudul(
-          judul: 'Tambah Tagihan', isi: FormTagihanScreen()),
+      builder: (c, s) => HalamanJudul(
+          judul: tr('Tambah Tagihan'), isi: FormTagihanScreen()),
     ),
     GoRoute(
       path: '/pengingat',
-      builder: (c, s) => const HalamanJudul(
+      builder: (c, s) => HalamanJudul(
           judul: tr('Pengingat & Izin'), isi: PengingatScreen()),
     ),
     GoRoute(
@@ -734,7 +734,7 @@ GoRouter buatRouter({String awal = '/'}) => GoRouter(
     GoRoute(
       path: '/ubah/:id',
       builder: (c, s) => HalamanJudul(
-        judul: 'Ubah Tagihan',
+        judul: tr('Ubah Tagihan'),
         isi: FormTagihanScreen(id: int.parse(s.pathParameters['id']!)),
       ),
     ),
@@ -762,9 +762,9 @@ class KerangkaNavigasi extends StatelessWidget {
   final Widget child;
 
   // Desain baru (§5): ikon Phosphor duotone, warnanya tetap per tab.
-  static const _tab = [
-    (path: '/today', label: 'Hari Ini', ikon: PhosphorIconsDuotone.sunHorizon, warna: Color(0xFFC2510C)),
-    (path: '/uang', label: 'Uang', ikon: PhosphorIconsDuotone.wallet, warna: Color(0xFF047857)),
+  static _tab = [
+    (path: '/today', label: tr('Hari Ini'), ikon: PhosphorIconsDuotone.sunHorizon, warna: Color(0xFFC2510C)),
+    (path: '/uang', label: tr('Uang'), ikon: PhosphorIconsDuotone.wallet, warna: Color(0xFF047857)),
     (path: '/kerja', label: 'Kerja', ikon: PhosphorIconsDuotone.briefcase, warna: Color(0xFF1D4ED8)),
     (path: '/ibadah', label: 'Ibadah', ikon: PhosphorIconsDuotone.mosque, warna: Color(0xFF6D28D9)),
     (path: '/lainnya', label: 'Lainnya', ikon: PhosphorIconsDuotone.squaresFour, warna: Color(0xFFBE185D)),

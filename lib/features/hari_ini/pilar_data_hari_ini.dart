@@ -36,10 +36,10 @@ final pilarKesehatanProvider = FutureProvider<NilaiPilar?>((ref) async {
           'Obat ${obatHariIni.jumlahDiminum}/${obatHariIni.jumlahJadwal}');
     }
     if (bagian.isEmpty) {
-      return const NilaiPilar(
+      return NilaiPilar(
         pilar: Pilar.health,
         angka: 'Belum ada data',
-        keterangan: 'Belum ada catatan air, aktivitas, atau obat hari ini',
+        keterangan: tr('Belum ada catatan air, aktivitas, atau obat hari ini'),
         belumAdaData: true,
         rute: '/kesehatan',
       );
@@ -76,7 +76,7 @@ final pilarKeluargaProvider = FutureProvider<NilaiPilar?>((ref) async {
     return NilaiPilar(
       pilar: Pilar.family,
       angka: '$anggota anggota · $tugasTerbuka tugas belum selesai',
-      keterangan: 'dari modul Keluarga',
+      keterangan: tr('dari modul Keluarga'),
       tingkat: tugasTerbuka == 0
           ? TingkatPrioritas.hijau
           : TingkatPrioritas.kuning,

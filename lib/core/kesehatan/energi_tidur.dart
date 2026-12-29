@@ -90,12 +90,12 @@ PolaEnergi hitungPolaEnergi(
   final urut = [...hari]..sort((a, b) => a.tanggal.compareTo(b.tanggal));
   final jumlahHari = urut.length;
   if (jumlahHari == 0) {
-    return const PolaEnergi(
+    return PolaEnergi(
       cukupData: false,
       jumlahHari: 0,
       jumlahHariEnergi: 0,
       jumlahHariProduktif: 0,
-      pesan: 'Belum ada catatan tidur. Catat dulu di menu Tidur.',
+      pesan: tr('Belum ada catatan tidur. Catat dulu di menu Tidur.'),
       dasar: 'tabel tidur · belum ada catatan',
     );
   }

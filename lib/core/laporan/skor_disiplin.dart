@@ -101,12 +101,12 @@ HasilSkorDisiplin hitungSkorDisiplin(
   if (streak >= 10) {
     capaian.add(Capaian(
         judul: tr('Sepuluh tanpa jeda'),
-        keterangan: 'Sepuluh pelunasan berturut-turut tepat waktu'));
+        keterangan: tr('Sepuluh pelunasan berturut-turut tepat waktu')));
   }
   if (semuaTepatBulanIni) {
     capaian.add(Capaian(
         judul: tr('Bulan ini tuntas tepat waktu'),
-        keterangan: 'Semua pelunasan bulan ini tercatat tepat waktu'));
+        keterangan: tr('Semua pelunasan bulan ini tercatat tepat waktu')));
   }
   if (jumlah >= 10 && persenTepat >= 90) {
     capaian.add(Capaian(

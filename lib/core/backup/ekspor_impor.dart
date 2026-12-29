@@ -612,7 +612,7 @@ class LayananCadangan {
       return HasilImpor(
         berhasil: false,
         namaBerkas: _namaBerkas(path),
-        pesan: 'Pemulihan belum dikonfirmasi, jadi belum ada data yang diubah.',
+        pesan: tr('Pemulihan belum dikonfirmasi, jadi belum ada data yang diubah.'),
       );
     }
 

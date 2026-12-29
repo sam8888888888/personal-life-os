@@ -115,10 +115,10 @@ class MasjidRepository {
   Future<HasilMasjid> dariSimpanan() async {
     final teks = await _pengaturan.baca(kunciSimpanan);
     if (teks == null || teks.trim().isEmpty) {
-      return const HasilMasjid(
+      return HasilMasjid(
         daftar: [],
         dariSimpanan: true,
-        pesan: 'Belum ada daftar masjid tersimpan di perangkat ini.',
+        pesan: tr('Belum ada daftar masjid tersimpan di perangkat ini.'),
       );
     }
     try {
@@ -139,10 +139,10 @@ class MasjidRepository {
       );
     } catch (e) {
       catatGalatTertelan('masjid.simpananRusak', e);
-      return const HasilMasjid(
+      return HasilMasjid(
         daftar: [],
         dariSimpanan: true,
-        pesan: 'Simpanan masjid rusak dan tidak bisa dibaca.',
+        pesan: tr('Simpanan masjid rusak dan tidak bisa dibaca.'),
       );
     }
   }
