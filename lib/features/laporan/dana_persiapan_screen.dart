@@ -111,7 +111,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
                           Text(dasbor.dasar,
                               style: const TextStyle(fontWeight: FontWeight.w700)),
                           const SizedBox(height: 4),
-                          Text(tr('Alokasi per bulan: ')
+                          Text('Alokasi per bulan: '
                               '${fmtRpDariSen(dasbor.totalAlokasiBulananSen)}'),
                           Text(dasbor.arusKasBersihSen == null
                               ? 'Arus kas bersih: belum bisa dihitung.'

@@ -290,7 +290,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
                     value: _izin,
                     onChanged: _ubahIzin,
                     title: Text(tr('rumah.pengingatHalus')),
-                    subtitle: Text(tr('Pengingat hanya dikirim kalau saklar ini ')
+                    subtitle: Text('Pengingat hanya dikirim kalau saklar ini '
                         'menyala, maksimal sekali sehari, pada jam wajar '
                         '08.00–21.00. Tidak ada pesan otomatis ke anggota lain.'),
                   ),

@@ -140,7 +140,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
           Card(
             child: Padding(
               padding: EdgeInsets.all(16),
-              child: Text(tr('Belum ada riwayat pembayaran. Pola mulai terbaca ')
+              child: Text('Belum ada riwayat pembayaran. Pola mulai terbaca '
                   'setelah 3 kali pembayaran.'),
             ),
           )

@@ -4,6 +4,8 @@
 /// di layar, jadi "angka identik dengan data aplikasi" (kriteria terima PRD).
 library;
 
+import '../utils/bahasa.dart';
+
 import 'dart:typed_data';
 
 import 'package:pdf/pdf.dart';

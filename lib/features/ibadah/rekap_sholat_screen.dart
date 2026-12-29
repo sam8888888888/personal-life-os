@@ -121,7 +121,7 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
                           key: const Key('total_rekap'),
                         ),
                         const SizedBox(height: 6),
-                        Text(tr('Catatan pribadi Anda — hanya rekap apa yang ')
+                        Text('Catatan pribadi Anda — hanya rekap apa yang '
                             'Anda tandai, bukan penilaian ibadah.'),
                       ],
                     ),

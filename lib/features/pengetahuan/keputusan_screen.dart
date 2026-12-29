@@ -252,7 +252,7 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                                 style: const TextStyle(
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 4),
-                            Text(tr('Jadwal tinjau ')
+                            Text('Jadwal tinjau '
                                 '${fmtTanggalPendekAman(k.tinjauPada!)}'),
                             const SizedBox(height: 8),
                             // Tombol ditaruh di bawah teks (bukan sebagai

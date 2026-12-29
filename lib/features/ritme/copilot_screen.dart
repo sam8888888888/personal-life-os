@@ -112,7 +112,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
                             key: const Key('copilot_izin'),
                             contentPadding: EdgeInsets.zero,
                             title: Text(tr('copilot.izin')),
-                            subtitle: Text(tr('Copilot tidak mengirim apa pun ')
+                            subtitle: Text('Copilot tidak mengirim apa pun '
                                 'sebelum ini menyala.'),
                             value: r.konfig.izinDiberikan,
                             onChanged: (v) async {
@@ -291,7 +291,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerLeft,
-              child: Text(tr('Kunci disimpan di perangkat ini saja dan tidak ')
+              child: Text('Kunci disimpan di perangkat ini saja dan tidak '
                   'pernah ditampilkan utuh.',
                   style: TextStyle(fontSize: 12)),
             ),

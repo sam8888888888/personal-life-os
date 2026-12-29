@@ -95,7 +95,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                   data: (daftar) => daftar.isEmpty
                       ? Padding(
                           padding: EdgeInsets.symmetric(vertical: 12),
-                          child: Text(tr('Belum ada pengingat. Tambahkan tagihan dulu, ')
+                          child: Text('Belum ada pengingat. Tambahkan tagihan dulu, '
                               'lalu buka layar ini lagi.'),
                         )
                       : Column(

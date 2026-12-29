@@ -202,7 +202,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
           if (snap.hasError) {
             return Padding(
               padding: const EdgeInsets.all(16),
-              child: Text(tr('Catatan tidak bisa dibaca saat ini. ')
+              child: Text('Catatan tidak bisa dibaca saat ini. '
                   'Penyebab: ${snap.error}'),
             );
           }

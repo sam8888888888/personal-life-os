@@ -88,7 +88,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
                   Text(tr('Bukti untuk spreadsheet'),
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
-                  Text(tr('Dua berkas: daftar tagihan dan riwayat pembayaran. ')
+                  Text('Dua berkas: daftar tagihan dan riwayat pembayaran. '
                       'Pemisah kolom titik-koma (;) supaya rapi dibuka di Excel '
                       'Indonesia; ada kolom bilangan bulat (sen) untuk dihitung '
                       'dan kolom teks untuk dibaca.'),
@@ -130,7 +130,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            Text(tr('Berkas tersimpan di folder aplikasi di HP ini. ')
+            Text('Berkas tersimpan di folder aplikasi di HP ini. '
                 'Buka lewat aplikasi Files/My Files lalu pilih Excel atau '
                 'Google Sheets.'),
           ],

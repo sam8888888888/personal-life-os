@@ -68,7 +68,7 @@ class _SkorDisiplinScreenState extends ConsumerState<SkorDisiplinScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (!h.adaRiwayat) ...[
-                    Text(tr('Belum ada riwayat pembayaran. Setelah Anda ')
+                    Text('Belum ada riwayat pembayaran. Setelah Anda '
                         'menandai tagihan lunas, skornya mulai terhitung.'),
                   ] else ...[
                     Row(

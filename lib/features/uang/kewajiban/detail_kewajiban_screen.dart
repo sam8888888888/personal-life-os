@@ -162,7 +162,7 @@ class DetailKewajibanScreenState
       builder: (c) => AlertDialog(
         key: const Key('dialog_hapus_kewajiban'),
         title: Text('Hapus kewajiban "${r.kewajiban.nama}"?'),
-        content: Text(tr('Catatan pembayarannya ikut terhapus. Bila hanya ')
+        content: Text('Catatan pembayarannya ikut terhapus. Bila hanya '
             'ingin menyembunyikannya, pakai "Arsipkan" di layar Kekayaan '
             'bersih.'),
         actions: [
@@ -241,7 +241,7 @@ class DetailKewajibanScreenState
                         leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                         title: Text('Belum ada data'),
                         subtitle:
-                            Text(tr('Belum ada pembayaran tercatat untuk ')
+                            Text('Belum ada pembayaran tercatat untuk '
                                 'kewajiban ini.'),
                       ),
                     )
@@ -282,13 +282,13 @@ class DetailKewajibanScreenState
               value: r.bagianPokokTerbayar,
             ),
             const SizedBox(height: 8),
-            Text(tr('Bagian pokok terbayar ')
+            Text('Bagian pokok terbayar '
                 '${fmtRpDariSen(r.totalPokokDibayarSen)} dari '
                 '${fmtRpDariSen(r.pokokAcuanSen)}'),
             Text('Bagian bunga terbayar ${fmtRpDariSen(r.totalBungaDibayarSen)}'),
             Text('Jumlah pembayaran tercatat: ${r.jumlahPembayaran}'),
             if (r.terakhirDibayarPada != null)
-              Text(tr('Pembayaran terakhir ')
+              Text('Pembayaran terakhir '
                   '${fmtTanggalAman(r.terakhirDibayarPada!)}'),
             const SizedBox(height: 8),
             Text(

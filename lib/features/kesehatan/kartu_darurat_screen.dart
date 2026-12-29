@@ -95,7 +95,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
                 title: Text(tr('Profil kesehatan belum diisi')),
-                subtitle: Text(tr('Isi golongan darah, alergi, dan kontak ')
+                subtitle: Text('Isi golongan darah, alergi, dan kontak '
                     'darurat dulu supaya kartu ini berguna.'),
                 onTap: () => Navigator.of(context)
                     .pushNamed('/kesehatan/profil-kesehatan'),
@@ -145,7 +145,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
                 child: ListTile(
                   leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
                   title: Text(tr('Rincian disembunyikan')),
-                  subtitle: Text(tr('Perangkat sedang terkunci. Buka kunci ')
+                  subtitle: Text('Perangkat sedang terkunci. Buka kunci '
                       'perangkat untuk melihat kondisi & obat penting.'),
                 ),
               ),
@@ -157,7 +157,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
                 await Clipboard.setData(ClipboardData(text: _teksKartu));
                 if (!mounted) return;
                 pengumum.showSnackBar(SnackBar(
-                    content: Text(tr('Teks kartu disalin — bisa ditempel di ')
+                    content: Text('Teks kartu disalin — bisa ditempel di '
                         'catatan atau dikirim ke penolong.')));
               },
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),

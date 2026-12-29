@@ -189,7 +189,7 @@ class FormPengeluaranTerencanaScreenState
               value: aktif,
               onChanged: (v) => setState(() => aktif = v),
               title: Text(tr('Ikut dihitung')),
-              subtitle: Text(tr('Matikan bila rencana ini belum ingin ')
+              subtitle: Text('Matikan bila rencana ini belum ingin '
                   'dihitung dalam total persiapan.'),
             ),
             const SizedBox(height: 12),

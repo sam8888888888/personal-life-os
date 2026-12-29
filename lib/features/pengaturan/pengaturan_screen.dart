@@ -308,7 +308,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Hapus semua data?')),
-        content: Text(tr('Seluruh tagihan, riwayat pembayaran, dan pemasukan ')
+        content: Text('Seluruh tagihan, riwayat pembayaran, dan pemasukan '
             'akan dihapus dari perangkat ini. Tindakan ini tidak bisa dibatalkan.'),
         actions: [
           TextButton(onPressed: () => c.pop(false), child: const Text('Batal')),

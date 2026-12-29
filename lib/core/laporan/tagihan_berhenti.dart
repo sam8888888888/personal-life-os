@@ -6,6 +6,8 @@
 /// jadi pengingatnya perlu dimatikan (bukan tagihannya dihapus).
 library;
 
+import '../utils/bahasa.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../data/database/database.dart';

@@ -200,11 +200,11 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
                     const SizedBox(height: 6),
                     Text(pola.pesan),
                     const SizedBox(height: 8),
-                    Text(tr('Rata-rata tidur: ')
+                    Text('Rata-rata tidur: '
                         '${pola.rataMenitTidur == null ? '—' : '${(pola.rataMenitTidur! / 60).toStringAsFixed(1)} jam'}'),
-                    Text(tr('Rata-rata energi: ')
+                    Text('Rata-rata energi: '
                         '${pola.rataEnergi == null ? '—' : pola.rataEnergi!.toStringAsFixed(1)}/5'),
-                    Text(tr('Rata-rata fokus: ')
+                    Text('Rata-rata fokus: '
                         '${pola.rataFokus == null ? '—' : pola.rataFokus!.toStringAsFixed(1)}/5'),
                     Text(
                       pola.jamProduktif == null
@@ -226,7 +226,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.moon),
                 title: Text(tr('Belum ada catatan tidur')),
-                subtitle: Text(tr('Catat tidur dulu di menu Tidur, lalu isi energi ')
+                subtitle: Text('Catat tidur dulu di menu Tidur, lalu isi energi '
                     '& jam produktifnya di sini.'),
               ),
             ),

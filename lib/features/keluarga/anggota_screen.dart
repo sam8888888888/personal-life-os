@@ -93,7 +93,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
     if (_daftar.isEmpty) {
       return Padding(
         padding: EdgeInsets.all(24),
-        child: Text(tr('Belum ada anggota keluarga. Tombol "Tambah anggota" ')
+        child: Text('Belum ada anggota keluarga. Tombol "Tambah anggota" '
             'mengisi nama, hubungan, dan (opsional) tanggal lahir.'),
       );
     }
@@ -105,7 +105,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
               title: Text(tr('Sebagian data disembunyikan')),
-              subtitle: Text(tr('Anggota bertanda pribadi hanya tampil setelah ')
+              subtitle: Text('Anggota bertanda pribadi hanya tampil setelah '
                   'perangkat dibuka (kunci layar dilepas).'),
             ),
           ),

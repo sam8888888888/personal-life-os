@@ -224,7 +224,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
                   Text('Pembayaran: ${rekap.jumlahPembayaran} · '
                       'tepat waktu ${rekap.persenTepatWaktu}% · lewat jatuh '
                       'tempo ${rekap.lewatJatuhTempo}×'),
-                  Text(tr('Rata-rata per pembayaran: ')
+                  Text('Rata-rata per pembayaran: '
                       '${rupiahRingkas(rekap.rataRataSen)}'),
                   if (rekap.bulanTersibuk != null)
                     Text('Bulan tersibuk: ${namaBulan(rekap.bulanTersibuk!)}'),

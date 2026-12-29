@@ -263,7 +263,7 @@ class PengeluaranTerencanaScreenState
                     child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text('Belum ada data'),
-                      subtitle: Text(tr('Belum ada pengeluaran terencana ')
+                      subtitle: Text('Belum ada pengeluaran terencana '
                           'yang dicatat.'),
                     ),
                   )

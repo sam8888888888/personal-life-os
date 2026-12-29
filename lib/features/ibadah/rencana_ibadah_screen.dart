@@ -125,7 +125,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                       labelText: tr('Target berangkat (YYYY-MM-DD)')),
                 ),
                 const SizedBox(height: 8),
-                Text(tr('Aplikasi tidak menyarankan produk keuangan apa pun — ')
+                Text('Aplikasi tidak menyarankan produk keuangan apa pun — '
                     'target & setoran diisi Anda sendiri.',
                     style: TextStyle(fontSize: 12)),
               ],
@@ -260,7 +260,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
       context: context,
       builder: (konteks) => AlertDialog(
         title: Text('Hapus ${r.nama}?'),
-        content: Text(tr('Rencana beserta daftar persiapannya dihapus. ')
+        content: Text('Rencana beserta daftar persiapannya dihapus. '
             'Catatan lain (tagihan, tabungan) tidak ikut terhapus.'),
         actions: [
           TextButton(
@@ -305,7 +305,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.mosque),
               title: Text(tr('Target dana & persiapan')),
-              subtitle: Text(tr('Aplikasi hanya menghitung: persen tercapai, sisa, ')
+              subtitle: Text('Aplikasi hanya menghitung: persen tercapai, sisa, '
                   'dan perkiraan sisihan per bulan. Tidak ada saran produk '
                   'keuangan, dan tidak ada nomor dokumen yang disimpan.'),
             ),

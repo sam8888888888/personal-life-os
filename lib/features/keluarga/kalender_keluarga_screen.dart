@@ -206,7 +206,7 @@ class _KalenderKeluargaScreenState
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarCheck),
                 title: Text(tr('Belum ada agenda bulan ini')),
-                subtitle: Text(tr('Tagihan, tugas, janji, jadwal perawatan, dan ')
+                subtitle: Text('Tagihan, tugas, janji, jadwal perawatan, dan '
                     'ulang tahun anggota akan muncul di sini.'),
               ),
             ),

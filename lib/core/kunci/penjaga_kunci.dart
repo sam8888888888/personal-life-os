@@ -5,6 +5,8 @@
 /// pemasangan ini tidak mengubah apa pun bagi pengguna yang tidak memakainya.
 library;
 
+import '../utils/bahasa.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';

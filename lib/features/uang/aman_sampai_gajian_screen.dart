@@ -192,7 +192,7 @@ class _AmanSampaiGajianScreenState
                   Text('untuk ${h.jumlahButir} tagihan/langganan'),
                   if (h.saldoSen == null) ...[
                     const Divider(height: 24),
-                    Text(tr('Isi saldo sekarang di atas untuk melihat ')
+                    Text('Isi saldo sekarang di atas untuk melihat '
                         'sisa uang setelah tagihan dibayar.'),
                   ] else ...[
                     const Divider(height: 24),

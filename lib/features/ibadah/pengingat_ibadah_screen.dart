@@ -201,7 +201,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: Text(tr('Satu notifikasi sehari: jumlah tagihan 7 hari ke depan ')
+            child: Text('Satu notifikasi sehari: jumlah tagihan 7 hari ke depan '
                 'dan ajakan membuka aplikasi.'),
           ),
           SwitchListTile(
@@ -238,7 +238,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Text(tr('Bila jam ini sudah lewat hari ini, ringkasan pertama ')
+              child: Text('Bila jam ini sudah lewat hari ini, ringkasan pertama '
                   'dikirim besok pada jam yang sama.'),
             ),
           ],
@@ -261,7 +261,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: Text(tr('Satu pengingat per waktu per hari — paling banyak 5 ')
+            child: Text('Satu pengingat per waktu per hari — paling banyak 5 '
                 'sehari. Tidak ada pengingat berulang.'),
           ),
           SwitchListTile(

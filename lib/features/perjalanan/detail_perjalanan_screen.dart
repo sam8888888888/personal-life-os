@@ -191,7 +191,7 @@ class _DetailPerjalananScreenState
                   context: context,
                   builder: (c) => AlertDialog(
                     title: Text(tr('Hapus perjalanan ini?')),
-                    content: Text(tr('Agenda, tiket, hotel, daftar bawaan ')
+                    content: Text('Agenda, tiket, hotel, daftar bawaan '
                         'dan jurnalnya ikut terhapus. Pengeluaran yang sudah '
                         'tercatat di laporan keuangan TIDAK dihapus.'),
                     actions: [
@@ -236,7 +236,7 @@ class _DetailPerjalananScreenState
                       key: const Key('detail_prj_jurnal'),
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bookOpenText),
                       title: Text(tr('perjalanan.jurnal')),
-                      subtitle: Text(tr('Foto, pengeluaran, tempat, penilaian, ')
+                      subtitle: Text('Foto, pengeluaran, tempat, penilaian, '
                           'kenangan — pengeluaran langsung masuk laporan keuangan.'),
                       trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                       onTap: () async {
@@ -257,7 +257,7 @@ class _DetailPerjalananScreenState
                     key: const Key('detail_prj_kosong'),
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text(tr('Belum ada isi perjalanan. Tekan "Isi ')
+                      child: Text('Belum ada isi perjalanan. Tekan "Isi '
                           'perjalanan" untuk menambah agenda, tiket, hotel, '
                           'dokumen, atau daftar bawaan.'),
                     ),

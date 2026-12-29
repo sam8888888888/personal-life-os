@@ -112,7 +112,7 @@ class _PatunganScreenState extends ConsumerState<PatunganScreen> {
                     key: Key('grup_${g.id}'),
                     child: ListTile(
                       title: Text(g.nama),
-                      subtitle: Text(tr('Kode undangan: ')
+                      subtitle: Text('Kode undangan: '
                           '${(g.kodeUndangan ?? '').isEmpty ? '—' : g.kodeUndangan}'),
                       trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                       onTap: () async {
@@ -256,7 +256,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                   ),
                 ]),
                 if (_anggota.isEmpty)
-                  Text(tr('Belum ada anggota. Tambahkan dulu sebelum ')
+                  Text('Belum ada anggota. Tambahkan dulu sebelum '
                       'mencatat belanja.'),
                 for (final a in _anggota)
                   ListTile(
@@ -364,7 +364,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                         if (!dibuka) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                                content: Text(tr('Tidak ada aplikasi yang bisa ')
+                                content: Text('Tidak ada aplikasi yang bisa '
                                     'membuka tautan WhatsApp — ringkasannya '
                                     'bisa disalin.')),
                           );
@@ -455,7 +455,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
             const SizedBox(height: 4),
             Align(
               alignment: Alignment.centerLeft,
-              child: Text(tr('Bagian dibagi sama rata ke semua anggota ')
+              child: Text('Bagian dibagi sama rata ke semua anggota '
                   '(sisa pembulatan dibebankan berurutan).',
                   style: TextStyle(fontSize: 12)),
             ),

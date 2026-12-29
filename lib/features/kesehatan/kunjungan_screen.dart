@@ -119,7 +119,7 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
               title: Text(tr('Satu halaman, angka sama dengan aplikasi')),
-              subtitle: Text(tr('Ringkasan 30 hari terakhir — berat, tekanan darah, ')
+              subtitle: Text('Ringkasan 30 hari terakhir — berat, tekanan darah, '
                   'tidur, aktivitas, suasana hati, dan keluhan yang pernah '
                   'dicatat. Bukan diagnosis.'),
             ),

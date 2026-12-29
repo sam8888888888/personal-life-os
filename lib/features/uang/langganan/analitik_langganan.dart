@@ -178,7 +178,7 @@ class KartuAnalitikLangganan extends StatelessWidget {
               tilePadding: EdgeInsets.zero,
               childrenPadding: const EdgeInsets.only(bottom: 8),
               title: Text(tr('Proyeksi 12 bulan')),
-              subtitle: Text(tr('Total yang jatuh tempo tiap bulan ')
+              subtitle: Text('Total yang jatuh tempo tiap bulan '
                   '(${ringkasan.proyeksi12Bulan.length} bulan)'),
               children: [
                 for (final p in ringkasan.proyeksi12Bulan)

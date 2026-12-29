@@ -136,7 +136,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.folderOpen),
                 title: Text(tr('Belum ada catatan')),
-                subtitle: Text(tr('Simpan hasil lab, resep, atau catatan dokter — ')
+                subtitle: Text('Simpan hasil lab, resep, atau catatan dokter — '
                     'semuanya bisa dicari dengan kata.'),
               ),
             ),

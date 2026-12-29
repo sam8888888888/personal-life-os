@@ -450,7 +450,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     return [
       Text(tr('Cadangan data'), style: tema.textTheme.titleMedium),
       const SizedBox(height: 6),
-      Text(tr('Cadangan berisi seluruh data aplikasi dalam satu berkas ')
+      Text('Cadangan berisi seluruh data aplikasi dalam satu berkas '
           'di folder dokumen: tagihan, riwayat pembayaran, transaksi, '
           'anggaran, langganan, aset, kewajiban, dan pengaturan. Berkas itu '
           'bisa Anda salin ke HP baru.'),
@@ -540,7 +540,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                           key: Key('jumlah_baris_${e.key}')),
                     )),
                 const SizedBox(height: 4),
-                Text(tr('Folder: dokumen aplikasi (lihat keterangan di ')
+                Text('Folder: dokumen aplikasi (lihat keterangan di '
                     'bawah).'),
               ],
             ),
@@ -689,7 +689,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     return [
       Text(tr('Pulihkan dari cadangan'), style: tema.textTheme.titleMedium),
       const SizedBox(height: 6),
-      Text(tr('Ketuk satu berkas untuk melihat isinya (tanggal, versi ')
+      Text('Ketuk satu berkas untuk melihat isinya (tanggal, versi '
           'skema, dan jumlah baris per tabel) sebelum ada data yang diubah.'),
       const SizedBox(height: 8),
       if (_berkas.isEmpty)
@@ -802,7 +802,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             const SizedBox(height: 4),
             Text(hasil.pesan, key: const Key('pesan_hasil_impor')),
             if (hasil.pathCadanganPengaman != null)
-              Text(tr('Cadangan pengaman sebelum pemulihan: ')
+              Text('Cadangan pengaman sebelum pemulihan: '
                   '${hasil.pathCadanganPengaman!.split(Platform.pathSeparator).last}'),
             if (hasil.berhasil) ...[
               const SizedBox(height: 8),

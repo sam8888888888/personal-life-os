@@ -220,7 +220,7 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Hapus aset ini?')),
-        content: Text(tr('Aset dan seluruh riwayat nilai bulanannya akan ')
+        content: Text('Aset dan seluruh riwayat nilai bulanannya akan '
             'dihapus. Untuk sekadar menyembunyikannya, pilih "Arsipkan" pada '
             'daftar aset.'),
         actions: [
