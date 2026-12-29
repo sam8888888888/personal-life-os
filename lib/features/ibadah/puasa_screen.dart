@@ -188,7 +188,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                 const SizedBox(height: 12),
                 SegmentedButton<StatusPuasa>(
                   key: const Key('status_puasa'),
-                  segments: const <ButtonSegment<StatusPuasa>>[
+                  segments: <ButtonSegment<StatusPuasa>>[
                     ButtonSegment<StatusPuasa>(
                         value: StatusPuasa.puasa, label: Text(tr('Puasa'))),
                     ButtonSegment<StatusPuasa>(
