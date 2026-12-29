@@ -421,14 +421,23 @@ void main() {
 
   group('FR-152 bahasa', () {
     test('kamus Bahasa Indonesia/Melayu/Inggris lengkap & berbeda', () {
+      // Bahasa aktif itu keadaan global: apa pun hasil uji, kembalikan ke Indonesia.
+      addTearDown(() => pakaiBahasa(Bahasa.indonesia));
       expect(jumlahKunciKamus > 40, isTrue);
       for (final kunci in semuaKunciKamus) {
+        final hasil = <String, String>{};
         for (final b in Bahasa.values) {
           pakaiBahasa(b);
           final teks = tr(kunci);
           expect(teks.isNotEmpty, isTrue, reason: '$kunci kosong di ${b.kode}');
-          expect(teks, isNot(kunci), reason: '$kunci tidak diterjemahkan');
+          hasil[b.kode] = teks;
         }
+        // Kunci gaya kalimat: teks Indonesia boleh SAMA dengan kuncinya, tetapi
+        // minimal satu bahasa lain wajib berbeda (bukti benar-benar diterjemahkan).
+        expect(hasil['id'], kunci, reason: '$kunci: teks Indonesia harus = kunci');
+        expect(hasil['en'] != hasil['id'] || hasil['ms'] != hasil['id'], isTrue,
+            reason: '$kunci tidak diterjemahkan ke Melayu/Inggris');
+        expect(hasil['en'], isNot(hasil['id']), reason: '$kunci: Inggris masih Indonesia');
       }
       pakaiBahasa(Bahasa.indonesia);
       expect(tr('tab.hariIni'), 'Hari Ini');
