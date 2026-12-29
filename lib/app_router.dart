@@ -124,6 +124,7 @@ import 'features/pengaturan/kunci_screen.dart';
 import 'features/pengaturan/profil_screen.dart';
 import 'features/pengaturan/ikon_layar_utama_screen.dart';
 import 'features/ringkasan/ringkasan_screen.dart';
+import 'features/sambutan/sambutan_screen.dart';
 import 'features/tagihan/daftar_tagihan_screen.dart';
 import 'features/tagihan/kelola_kategori_tagihan_screen.dart';
 import 'features/tagihan/form_tagihan_screen.dart';
@@ -150,7 +151,21 @@ GoRouter buatRouter({String awal = '/'}) => GoRouter(
   initialLocation: awal,
   routes: [
     // Alamat lama "/" diarahkan ke tab pertama (rancangan §2.3).
-    GoRoute(path: '/', redirect: (c, s) => '/today'),
+    // Panduan awal 3 layar (FR-153) hanya pada pembukaan pertama.
+    GoRoute(path: '/sambutan', builder: (c, s) => const SambutanScreen()),
+    GoRoute(
+      path: '/',
+      redirect: (c, s) async {
+        try {
+          final perlu = await ProviderScope.containerOf(c, listen: false)
+              .read(sambutanPerluProvider.future);
+          if (perlu) return '/sambutan';
+        } catch (_) {
+          // Gagal membaca penanda → langsung ke Hari Ini.
+        }
+        return '/today';
+      },
+    ),
     ShellRoute(
       builder: (context, state, child) => KerangkaNavigasi(child: child),
       routes: [
