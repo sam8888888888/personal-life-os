@@ -739,7 +739,10 @@ void main() {
 
     testWidgets('tombol tambah membuka form tagihan', (t) async {
       await bukaRouter(t);
-      await t.tap(find.byType(FloatingActionButton));
+      // Hari Ini: satu tombol "+ Catat" → lembar → pilih Tagihan.
+      await t.tap(find.byKey(const Key('tombol_catat')));
+      await t.pumpAndSettle(const Duration(milliseconds: 50));
+      await t.tap(find.byKey(const Key('catat_tagihan')));
       await t.pumpAndSettle(const Duration(milliseconds: 50));
       expect(find.text('Tambah Tagihan'), findsOneWidget);
       await tutup(t);

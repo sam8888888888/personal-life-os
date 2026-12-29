@@ -803,7 +803,7 @@ class KerangkaNavigasi extends StatelessWidget {
     final i = _indeks(context);
     return Scaffold(
       body: child,
-      floatingActionButton: i <= 1
+      floatingActionButton: i == 1
           ? FloatingActionButton.extended(
               onPressed: () => context.push('/tambah'),
               backgroundColor: AppTema.zamrud,
