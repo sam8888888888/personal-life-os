@@ -434,7 +434,7 @@ void main() {
         }
         // Kunci gaya kalimat: teks Indonesia boleh SAMA dengan kuncinya, tetapi
         // minimal satu bahasa lain wajib berbeda (bukti benar-benar diterjemahkan).
-        if (kunci.contains('.')) {
+        if (kunci.contains('.') && !kunci.contains(' ')) {
           // Kunci bertitik (mis. tab.hariIni) — teks Indonesia wajib berbeda.
           expect(hasil['id'], isNot(kunci), reason: '$kunci tidak diterjemahkan (id)');
         } else {
