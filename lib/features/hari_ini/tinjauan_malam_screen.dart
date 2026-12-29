@@ -17,6 +17,7 @@ import '../../data/repository/aksi_repository.dart';
 import '../../data/repository/kebiasaan_repository.dart';
 import '../../data/repository/kesehatan_repository.dart';
 import '../../data/repository/pengaturan_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Saklar pengguna: tampilkan kartu "Tinjauan malam" di Hari Ini?
 final tinjauanMalamAktifProvider = FutureProvider<bool>(
@@ -202,7 +203,7 @@ class _TinjauanMalamScreenState extends ConsumerState<TinjauanMalamScreen> {
     final aktif = aktifAsync.value ?? true;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Tinjauan malam')),
+      appBar: AppBar(title: Text(tr('Tinjauan malam'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
@@ -213,9 +214,9 @@ class _TinjauanMalamScreenState extends ConsumerState<TinjauanMalamScreen> {
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(child: CircularProgressIndicator()),
             ),
-            error: (_, _) => const Padding(
+            error: (_, _) => Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
-              child: Text('Belum bisa membaca data hari ini.'),
+              child: Text(tr('Belum bisa membaca data hari ini.')),
             ),
             data: (isi) => Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -240,7 +241,7 @@ class _TinjauanMalamScreenState extends ConsumerState<TinjauanMalamScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Satu pertanyaan',
+                        Text(tr('Satu pertanyaan'),
                             style: tema.textTheme.titleMedium),
                         const SizedBox(height: 4),
                         Text(isi.pertanyaan,
@@ -275,15 +276,15 @@ class _TinjauanMalamScreenState extends ConsumerState<TinjauanMalamScreen> {
                     key: const Key('saklar_tinjauan_malam'),
                     value: aktif,
                     onChanged: _ubahSaklar,
-                    title: const Text('Tampilkan tinjauan malam'),
+                    title: Text(tr('Tampilkan tinjauan malam')),
                     subtitle: const Text('Muncul di layar Hari Ini setelah '
                         'pukul 17.00. Mematikan tidak menghapus catatan.'),
                   ),
                 ),
                 if (_sudahUbahSaklar)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 6),
-                    child: Text('Pengaturan tersimpan di perangkat ini.'),
+                    child: Text(tr('Pengaturan tersimpan di perangkat ini.')),
                   ),
               ],
             ),

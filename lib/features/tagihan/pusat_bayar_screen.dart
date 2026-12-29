@@ -19,6 +19,7 @@ import '../../data/repository/tagihan_repository.dart';
 import '../../data/repository/pusat_bayar.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Format waktu catatan: "21 Sep 2026 14:05".
 String capCatatan(DateTime w) {
@@ -93,8 +94,8 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
     final p = _pref(t.id);
     final nomor = _nomor[t.id]?.text.trim() ?? p.nomor;
     if (nomor.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Isi nomor VA/QRIS-nya dulu, baru bisa disalin.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Isi nomor VA/QRIS-nya dulu, baru bisa disalin.'))));
       return;
     }
     if (nomor != p.nomor) {
@@ -124,8 +125,8 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
               controller: teks,
               maxLines: 3,
               autofocus: true,
-              decoration: const InputDecoration(
-                  border: OutlineInputBorder(), hintText: 'Tulis catatan…'),
+              decoration: InputDecoration(
+                  border: OutlineInputBorder(), hintText: tr('Tulis catatan…')),
             ),
           ],
         ),
@@ -182,7 +183,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Pusat Bayar', style: tema.textTheme.titleMedium),
+                Text(tr('Pusat Bayar'), style: tema.textTheme.titleMedium),
                 const SizedBox(height: 6),
                 const Text(
                     'Siapkan pembayaran sebelum jatuh tempo: pilih aplikasi '
@@ -237,8 +238,8 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
                   aplikasiBayarBawaan.contains(p.aplikasi) && p.aplikasi.isNotEmpty
                       ? p.aplikasi
                       : null,
-              decoration: const InputDecoration(
-                  labelText: 'Aplikasi bayar', isDense: true),
+              decoration: InputDecoration(
+                  labelText: tr('Aplikasi bayar'), isDense: true),
               items: [
                 for (final a in aplikasiBayarBawaan)
                   DropdownMenuItem(value: a, child: Text(a)),
@@ -266,9 +267,9 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
               key: Key('nomor_${t.id}'),
               controller: _nomor[t.id],
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Nomor VA / isi QRIS',
-                hintText: 'mis. 8808 1234 5678 9012',
+              decoration: InputDecoration(
+                labelText: tr('Nomor VA / isi QRIS'),
+                hintText: tr('mis. 8808 1234 5678 9012'),
                 border: OutlineInputBorder(),
                 isDense: true,
               ),

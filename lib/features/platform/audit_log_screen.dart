@@ -22,6 +22,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/audit_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Repositori audit untuk layar ini.
 final auditRepoProvider = Provider<AuditRepository>(
@@ -133,7 +134,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
     final setuju = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Bersihkan catatan lama'),
+        title: Text(tr('Bersihkan catatan lama')),
         content: Text(
             'Catatan yang lebih tua dari $lamaSimpanAuditHari hari akan '
             'dihapus dari perangkat ini. Catatan yang lebih baru tetap ada. '
@@ -182,7 +183,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
     final tema = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Catatan Aktivitas'),
+        title: Text(tr('Catatan Aktivitas')),
         actions: [
           IconButton(
             key: const Key('bersihkan_audit'),
@@ -282,7 +283,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
         children: [
           FilterChip(
             key: const Key('saring_semua'),
-            label: const Text('Semua modul'),
+            label: Text(tr('Semua modul')),
             selected: _modul == null,
             onSelected: (_) => _saring(null),
           ),
@@ -304,13 +305,13 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
             key: const Key('ekspor_json'),
             onPressed: _sibuk ? null : () => _ekspor(json: true),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bracketsCurly),
-            label: const Text('Ekspor JSON'),
+            label: Text(tr('Ekspor JSON')),
           ),
           OutlinedButton.icon(
             key: const Key('ekspor_teks'),
             onPressed: _sibuk ? null : () => _ekspor(json: false),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
-            label: const Text('Ekspor teks'),
+            label: Text(tr('Ekspor teks')),
           ),
         ],
       );

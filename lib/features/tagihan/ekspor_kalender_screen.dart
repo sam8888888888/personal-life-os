@@ -14,6 +14,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Menulis berkas .ics ke [folder]. Dipisah dari layar supaya bisa diuji
 /// dengan berkas & database sungguhan (uji widget memakai waktu palsu).
@@ -92,7 +93,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ekspor kalender')),
+      appBar: AppBar(title: Text(tr('Ekspor kalender'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
@@ -103,7 +104,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Jadwal tagihan ke kalender Anda',
+                  Text(tr('Jadwal tagihan ke kalender Anda'),
                       style:
                           TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
@@ -117,13 +118,13 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
                   DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_rentang_bulan'),
                     initialValue: _bulanKeDepan,
-                    decoration: const InputDecoration(
-                        labelText: 'Rentang ke depan', isDense: true),
-                    items: const [
-                      DropdownMenuItem(value: 3, child: Text('3 bulan')),
-                      DropdownMenuItem(value: 6, child: Text('6 bulan')),
-                      DropdownMenuItem(value: 12, child: Text('12 bulan')),
-                      DropdownMenuItem(value: 24, child: Text('24 bulan')),
+                    decoration: InputDecoration(
+                        labelText: tr('Rentang ke depan'), isDense: true),
+                    items: [
+                      DropdownMenuItem(value: 3, child: Text(tr('3 bulan'))),
+                      DropdownMenuItem(value: 6, child: Text(tr('6 bulan'))),
+                      DropdownMenuItem(value: 12, child: Text(tr('12 bulan'))),
+                      DropdownMenuItem(value: 24, child: Text(tr('24 bulan'))),
                     ],
                     onChanged: (v) =>
                         setState(() => _bulanKeDepan = v ?? _bulanKeDepan),
@@ -138,7 +139,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
                             height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2))
                         : const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
-                    label: const Text('Buat berkas .ics'),
+                    label: Text(tr('Buat berkas .ics')),
                   ),
                 ],
               ),

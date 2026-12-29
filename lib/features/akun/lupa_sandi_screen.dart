@@ -18,6 +18,7 @@ import '../../core/providers/akun_providers.dart';
 import '../../core/sinkron/kunci_gelombang3.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/theme/editorial.dart';
+import '../../core/utils/bahasa.dart';
 
 class LupaSandiScreen extends ConsumerStatefulWidget {
   const LupaSandiScreen({super.key, this.emailAwal = ''});
@@ -123,7 +124,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
       backgroundColor: AppTema.kertas,
       appBar: AppBar(
         backgroundColor: AppTema.kertas,
-        title: Text('Lupa sandi', style: AppTema.judul(ukuran: 22)),
+        title: Text(tr('Lupa sandi'), style: AppTema.judul(ukuran: 22)),
       ),
       body: Form(
         key: _kunciForm,
@@ -152,7 +153,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
               key: const Key('lupa_email'),
               controller: _email,
               keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(labelText: 'Email akun'),
+              decoration: InputDecoration(labelText: tr('Email akun')),
               validator: (v) => (v == null || !v.contains('@'))
                   ? 'Tulis email yang Anda pakai mendaftar'
                   : null,
@@ -165,7 +166,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
                 onPressed: _sibuk ? null : _tanyaTahap1,
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.question,
                     size: 18),
-                label: const Text('Cek langkahnya dulu'),
+                label: Text(tr('Cek langkahnya dulu')),
               ),
             ),
             if (_tahap1 != null) ...<Widget>[
@@ -196,7 +197,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
               controller: _sandiBaru,
               obscureText: !_lihatSandi,
               decoration: InputDecoration(
-                labelText: 'Sandi baru (minimal 8 karakter)',
+                labelText: tr('Sandi baru (minimal 8 karakter)'),
                 suffixIcon: IconButton(
                   key: const Key('lupa_lihat_sandi'),
                   onPressed: () => setState(() => _lihatSandi = !_lihatSandi),
@@ -233,7 +234,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const PhosphorDuotoneIcon(PhosphorIconsDuotone.lockKey,
                         size: 18),
-                label: const Text('Simpan sandi baru'),
+                label: Text(tr('Simpan sandi baru')),
               ),
             ),
             const SizedBox(height: 12),

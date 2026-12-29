@@ -175,7 +175,7 @@ class FormPengeluaranTerencanaScreenState
               onChanged: (v) => setState(() => kategori = v ?? kategoriKosong),
             ),
             const SizedBox(height: 12),
-            Text('Tanggal', style: Theme.of(context).textTheme.labelLarge),
+            Text(tr('Tanggal'), style: Theme.of(context).textTheme.labelLarge),
             const SizedBox(height: 4),
             OutlinedButton.icon(
               key: const Key('tanggal_pengeluaran'),

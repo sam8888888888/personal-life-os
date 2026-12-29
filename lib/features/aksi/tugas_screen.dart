@@ -22,6 +22,7 @@ import '../../data/repository/aksi_repository.dart';
 import 'aksi_providers.dart';
 import 'tugas_cepat_sheet.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class TugasScreen extends ConsumerStatefulWidget {
   const TugasScreen({
@@ -127,7 +128,7 @@ class _StateTugas extends ConsumerState<TugasScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Perubahan belum tersimpan. Coba lagi.')),
+        SnackBar(content: Text(tr('Perubahan belum tersimpan. Coba lagi.'))),
       );
       return;
     }
@@ -146,7 +147,7 @@ class _StateTugas extends ConsumerState<TugasScreen> {
         actions: <Widget>[
           IconButton(
             key: const Key('tombol_tugas_baru'),
-            tooltip: 'Tambah tugas lengkap',
+            tooltip: tr('Tambah tugas lengkap'),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
             onPressed: _dialogTugas,
           ),
@@ -156,7 +157,7 @@ class _StateTugas extends ConsumerState<TugasScreen> {
         key: const Key('tombol_tugas_cepat'),
         onPressed: _tugasCepat,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lightning),
-        label: const Text('Tugas cepat'),
+        label: Text(tr('Tugas cepat')),
       ),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
@@ -164,7 +165,7 @@ class _StateTugas extends ConsumerState<TugasScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
               children: <Widget>[
                 if (widget.proyekId == null && widget.tujuanId == null) ...<Widget>[
-                  Text('Tugas cepat hari ini',
+                  Text(tr('Tugas cepat hari ini'),
                       style: Theme.of(context).textTheme.titleSmall),
                   const SizedBox(height: 8),
                   if (_cepatHariIni.isEmpty)
@@ -255,7 +256,7 @@ class _StateTugas extends ConsumerState<TugasScreen> {
               Text('Prioritas ${AksiRepository.labelPrioritas(t.prioritas)}'),
             if (t.frekuensi != 'sekali') Text('Berulang: ${t.frekuensi}'),
             if (t.proyekId == null && t.tujuanId == null)
-              const Text('Berdiri sendiri (tanpa proyek)')
+              Text(tr('Berdiri sendiri (tanpa proyek)'))
             else if (tampilkanProyek && t.proyekId != null)
               Text('Proyek #${t.proyekId}'),
           ],
@@ -329,7 +330,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Tugas baru'),
+      title: Text(tr('Tugas baru')),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -339,7 +340,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
               key: const Key('form_nama_tugas'),
               controller: _kendaliNama,
               autofocus: true,
-              decoration: const InputDecoration(labelText: 'Nama tugas'),
+              decoration: InputDecoration(labelText: tr('Nama tugas')),
             ),
             const SizedBox(height: 12),
             TextField(

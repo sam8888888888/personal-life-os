@@ -148,7 +148,7 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
           ),
           const Divider(height: 32),
           if (!aktif) ...[
-            const Text('Pasang kunci',
+            Text(tr('Pasang kunci'),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             const SizedBox(height: 12),
             TextField(
@@ -157,8 +157,8 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
               keyboardType: TextInputType.number,
               obscureText: true,
               maxLength: kunciPanjangMaks,
-              decoration: const InputDecoration(
-                labelText: 'PIN baru (4–12 angka)',
+              decoration: InputDecoration(
+                labelText: tr('PIN baru (4–12 angka)'),
                 border: OutlineInputBorder(),
                 counterText: '',
               ),
@@ -170,8 +170,8 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
               keyboardType: TextInputType.number,
               obscureText: true,
               maxLength: kunciPanjangMaks,
-              decoration: const InputDecoration(
-                labelText: 'Ulangi PIN baru',
+              decoration: InputDecoration(
+                labelText: tr('Ulangi PIN baru'),
                 border: OutlineInputBorder(),
                 counterText: '',
               ),
@@ -181,7 +181,7 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
               key: const Key('pasang_kunci'),
               onPressed: _sibuk ? null : _pasang,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
-              label: const Text('Pasang kunci'),
+              label: Text(tr('Pasang kunci')),
             ),
           ] else ...[
             Text(tr('Ganti PIN atau matikan kunci'),
@@ -193,8 +193,8 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
               keyboardType: TextInputType.number,
               obscureText: true,
               maxLength: kunciPanjangMaks,
-              decoration: const InputDecoration(
-                labelText: 'PIN lama',
+              decoration: InputDecoration(
+                labelText: tr('PIN lama'),
                 border: OutlineInputBorder(),
                 counterText: '',
               ),
@@ -206,8 +206,8 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
               keyboardType: TextInputType.number,
               obscureText: true,
               maxLength: kunciPanjangMaks,
-              decoration: const InputDecoration(
-                labelText: 'PIN baru',
+              decoration: InputDecoration(
+                labelText: tr('PIN baru'),
                 border: OutlineInputBorder(),
                 counterText: '',
               ),
@@ -219,8 +219,8 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
               keyboardType: TextInputType.number,
               obscureText: true,
               maxLength: kunciPanjangMaks,
-              decoration: const InputDecoration(
-                labelText: 'Ulangi PIN baru',
+              decoration: InputDecoration(
+                labelText: tr('Ulangi PIN baru'),
                 border: OutlineInputBorder(),
                 counterText: '',
               ),

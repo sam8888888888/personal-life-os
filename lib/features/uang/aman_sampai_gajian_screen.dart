@@ -15,6 +15,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 const String kunciTanggalGajian = 'gajian_tanggal';
 const String kunciSaldoSekarang = 'saldo_sekarang_sen';
@@ -115,7 +116,7 @@ class _AmanSampaiGajianScreenState
     }
     final h = _hasil!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Uang aman sampai gajian')),
+      appBar: AppBar(title: Text(tr('Uang aman sampai gajian'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
@@ -126,11 +127,11 @@ class _AmanSampaiGajianScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Pengaturan', style: Theme.of(context).textTheme.titleMedium),
+                  Text(tr('Pengaturan'), style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Expanded(child: Text('Tanggal gajian tiap bulan')),
+                      Expanded(child: Text(tr('Tanggal gajian tiap bulan'))),
                       DropdownButton<int>(style: AppTema.gayaIsiIsian, 
                         key: const Key('pilih_tanggal_gajian'),
                         value: _tanggalGajian,
@@ -148,7 +149,7 @@ class _AmanSampaiGajianScreenState
                     controller: _kendaliSaldo,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                      labelText: 'Saldo sekarang (opsional)',
+                      labelText: tr('Saldo sekarang (opsional)'),
                       helperText: 'Contoh: 2500000',
                       errorText: _galatSaldo,
                       border: const OutlineInputBorder(),
@@ -159,7 +160,7 @@ class _AmanSampaiGajianScreenState
                     key: const Key('simpan_pengaturan_gajian'),
                     onPressed: _simpan,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                    label: const Text('Simpan & hitung'),
+                    label: Text(tr('Simpan & hitung')),
                   ),
                 ],
               ),
@@ -173,7 +174,7 @@ class _AmanSampaiGajianScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Sampai gajian berikutnya',
+                  Text(tr('Sampai gajian berikutnya'),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 4),
                   Text(
@@ -215,11 +216,11 @@ class _AmanSampaiGajianScreenState
           ),
           const SizedBox(height: 16),
           if (h.butir.isEmpty)
-            const Card(
+            Card(
               margin: EdgeInsets.zero,
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Tidak ada tagihan yang jatuh tempo sampai gajian.'),
+                child: Text(tr('Tidak ada tagihan yang jatuh tempo sampai gajian.')),
               ),
             )
           else

@@ -26,6 +26,7 @@ import 'visi_screen.dart';
 import 'tugas_cepat_sheet.dart';
 import 'tugas_screen.dart';
 import 'tujuan_screen.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Batas hari sorotan perawatan (sama dengan FR-83 & layar perawatan).
 const int batasHariSorotanPerawatan = 30;
@@ -125,7 +126,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Aksi & Tujuan')),
+      appBar: AppBar(title: Text(tr('Aksi & Tujuan'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -138,7 +139,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Tugas cepat', style: tema.textTheme.titleSmall),
+                        Text(tr('Tugas cepat'), style: tema.textTheme.titleSmall),
                         const SizedBox(height: 4),
                         Text(
                           'Simpan tugas singkat tanpa memilih proyek: '
@@ -150,7 +151,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                           key: const Key('tombol_tugas_cepat_hub'),
                           onPressed: _tugasCepat,
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lightning),
-                          label: const Text('Tugas cepat'),
+                          label: Text(tr('Tugas cepat')),
                         ),
                       ],
                     ),
@@ -183,7 +184,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                       ListTile(
                         key: const Key('buka_tugas'),
                         leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.listChecks),
-                        title: const Text('Tugas'),
+                        title: Text(tr('Tugas')),
                         subtitle: Text(
                           '${_angka(_tugasBelumSelesai, (n) => '$n belum selesai')} · '
                           '${_angka(_tugasHariIni, (n) => '$n jatuh tempo hari ini')}',
@@ -200,7 +201,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text('Rutinitas', style: tema.textTheme.titleSmall),
+                Text(tr('Rutinitas'), style: tema.textTheme.titleSmall),
                 const SizedBox(height: 8),
                 Card(
                   margin: EdgeInsets.zero,
@@ -228,7 +229,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                       ListTile(
                         key: const Key('buka_visi'),
                         leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
-                        title: const Text('Visi & Area hidup'),
+                        title: Text(tr('Visi & Area hidup')),
                         subtitle: const Text(
                             'Rantai: Visi → Area → Tujuan → Proyek → Tugas'),
                         trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),

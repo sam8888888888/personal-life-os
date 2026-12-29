@@ -23,6 +23,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/notifikasi_riwayat_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Repositori riwayat notifikasi untuk layar ini.
 final notifikasiRiwayatRepoProvider = Provider<NotifikasiRiwayatRepository>(
@@ -201,7 +202,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Tunda pengingat',
+                      Text(tr('Tunda pengingat'),
                           style: tema.textTheme.titleMedium),
                       const SizedBox(height: 4),
                       Text(
@@ -232,7 +233,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Pusat Notifikasi')),
+      appBar: AppBar(title: Text(tr('Pusat Notifikasi'))),
       body: FutureBuilder<DataNotifikasi>(
         future: _masaDepan,
         builder: (context, snap) {
@@ -257,7 +258,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
               SwitchListTile(
                 key: const Key('saring_belum_dibaca'),
                 value: _hanyaBelumDibaca,
-                title: const Text('Hanya yang belum dibaca'),
+                title: Text(tr('Hanya yang belum dibaca')),
                 onChanged: (v) => setState(() {
                   _hanyaBelumDibaca = v;
                   _masaDepan = _muat();
@@ -388,7 +389,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
                       color: tema.colorScheme.primaryContainer,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Text('Belum dibaca',
+                    child: Text(tr('Belum dibaca'),
                         style: TextStyle(fontSize: 11)),
                   ),
               ],
@@ -418,7 +419,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
                   TextButton(
                     key: Key('baca_${b.id}'),
                     onPressed: () => _ubahStatus(b.id, selesai: false),
-                    child: const Text('Tandai dibaca'),
+                    child: Text(tr('Tandai dibaca')),
                   ),
                 if (status != StatusNotifikasi.selesai)
                   TextButton(

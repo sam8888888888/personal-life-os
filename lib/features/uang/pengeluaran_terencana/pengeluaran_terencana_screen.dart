@@ -133,7 +133,7 @@ class PengeluaranTerencanaScreenState
       builder: (c) => AlertDialog(
         key: const Key('dialog_hapus_pengeluaran'),
         title: Text('Hapus "${baris.nama}"?'),
-        content: const Text('Rencana pengeluaran ini akan dihapus dari daftar.'),
+        content: Text(tr('Rencana pengeluaran ini akan dihapus dari daftar.')),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
@@ -169,7 +169,7 @@ class PengeluaranTerencanaScreenState
     final ringkasan = repo.ringkasanDari(daftar, batasEksklusif);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pengeluaran terencana')),
+      appBar: AppBar(title: Text(tr('Pengeluaran terencana'))),
       body: memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -190,7 +190,7 @@ class PengeluaranTerencanaScreenState
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Perlu disiapkan', style: tema.textTheme.labelLarge),
+                        Text(tr('Perlu disiapkan'), style: tema.textTheme.labelLarge),
                         const SizedBox(height: 4),
                         Text(
                           ringkasan.kosong
@@ -222,7 +222,7 @@ class PengeluaranTerencanaScreenState
                   children: [
                     ChoiceChip(
                       key: const Key('batas_hari_ini'),
-                      label: const Text('Sampai hari ini'),
+                      label: Text(tr('Sampai hari ini')),
                       selected: hariSama(batas, sekarang),
                       onSelected: (_) => geserBatas(0),
                     ),
@@ -252,7 +252,7 @@ class PengeluaranTerencanaScreenState
                   key: const Key('tambah_pengeluaran'),
                   onPressed: () => bukaForm(null),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                  label: const Text('Tambah pengeluaran terencana'),
+                  label: Text(tr('Tambah pengeluaran terencana')),
                 ),
                 const SizedBox(height: 16),
                 Text(tr('Daftar rencana'), style: tema.textTheme.titleSmall),
@@ -299,7 +299,7 @@ class PengeluaranTerencanaScreenState
               key: Key('tanggal_pengeluaran_${baris.id}'),
             ),
             Text(sudah ? 'Sudah terjadi' : 'Belum terjadi'),
-            if (!baris.aktif) const Text('Tidak dihitung (dimatikan)'),
+            if (!baris.aktif) Text(tr('Tidak dihitung (dimatikan)')),
             if (baris.catatan != null && baris.catatan!.isNotEmpty)
               Text(baris.catatan!),
           ],

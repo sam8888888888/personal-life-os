@@ -114,7 +114,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                 controller: _sisa,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  labelText: 'Sisa pokok saat ini (Rp) *',
+                  labelText: tr('Sisa pokok saat ini (Rp) *'),
                   hintText: tr('200000000 atau 200jt'),
                   helperText: 'Dipakai bila belum ada catatan nilai bulanan.',
                 ),
@@ -129,8 +129,8 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                 key: const Key('pokok_kewajiban'),
                 controller: _pokok,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Pokok pinjaman awal (Rp)',
+                decoration: InputDecoration(
+                  labelText: tr('Pokok pinjaman awal (Rp)'),
                   helperText: 'Boleh dikosongkan.',
                 ),
                 validator: (v) {
@@ -159,8 +159,8 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                 key: const Key('jatuh_tempo_kewajiban'),
                 controller: _jatuhTempo,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Tanggal jatuh tempo tiap bulan (1-31)',
+                decoration: InputDecoration(
+                  labelText: tr('Tanggal jatuh tempo tiap bulan (1-31)'),
                   helperText: 'Kosong = tidak diubah saat menyimpan perubahan.',
                 ),
                 validator: (v) {

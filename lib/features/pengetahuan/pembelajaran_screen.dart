@@ -15,6 +15,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import 'komponen_pengetahuan.dart';
 import 'provider_pengetahuan.dart';
+import '../../core/utils/bahasa.dart';
 
 class PembelajaranScreen extends ConsumerStatefulWidget {
   const PembelajaranScreen({super.key, this.jamSekarang});
@@ -62,26 +63,26 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setel) => AlertDialog(
-          title: const Text('Catat belajar'),
+          title: Text(tr('Catat belajar')),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                bidangTeks(pengendali: topik, label: 'Topik'),
+                bidangTeks(pengendali: topik, label: tr('Topik')),
                 bidangTeks(
                   pengendali: sumber,
-                  label: 'Sumber (boleh dikosongkan)',
+                  label: tr('Sumber (boleh dikosongkan)'),
                   petunjuk: 'Mis. buku, kursus, video',
                 ),
                 bidangTeks(
                   pengendali: menit,
-                  label: 'Menit',
+                  label: tr('Menit'),
                   jenisPapanKetik: TextInputType.number,
                 ),
                 pemilihChip(
                   kunci: 'tahap',
-                  label: 'Tahap',
+                  label: tr('Tahap'),
                   pilihan: const <String>['belajar', 'latihan', 'selesai'],
                   terpilih: status,
                   onPilih: (p) => setel(() => status = p),
@@ -141,12 +142,12 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
     final urut = [..._baris]..sort((a, b) => b.tanggal.compareTo(a.tanggal));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pembelajaran')),
+      appBar: AppBar(title: Text(tr('Pembelajaran'))),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_pembelajaran'),
         onPressed: _form,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Catat belajar'),
+        label: Text(tr('Catat belajar')),
       ),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())

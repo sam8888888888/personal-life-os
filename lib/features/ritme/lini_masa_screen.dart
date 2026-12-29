@@ -13,6 +13,7 @@ import '../../core/timeline/lini_masa.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../ritme/ritme_providers.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Modul yang bisa disaring di lini masa.
 const List<String> modulLiniMasa = [
@@ -81,7 +82,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Lini masa hidup')),
+      appBar: AppBar(title: Text(tr('Lini masa hidup'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -89,14 +90,14 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
             child: ListTile(
               key: const Key('lini_ringkas'),
               leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sparkle),
-              title: const Text('Apa yang terjadi bulan ini'),
+              title: Text(tr('Apa yang terjadi bulan ini')),
               subtitle: Text(_ringkas),
             ),
           ),
           TextField(
             key: const Key('lini_cari'),
-            decoration: const InputDecoration(
-              labelText: 'Cari kejadian',
+            decoration: InputDecoration(
+              labelText: tr('Cari kejadian'),
               prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
               border: OutlineInputBorder(),
             ),
@@ -111,7 +112,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
             children: [
               ChoiceChip(
                 key: const Key('lini_saring_semua'),
-                label: const Text('Semua modul'),
+                label: Text(tr('Semua modul')),
                 selected: _modul == null,
                 onSelected: (_) {
                   _modul = null;
@@ -153,10 +154,10 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
             ),
           const SizedBox(height: 8),
           if (_bulan.isEmpty)
-            const Card(
+            Card(
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLine),
-                title: Text('Belum ada kejadian pada rentang ini'),
+                title: Text(tr('Belum ada kejadian pada rentang ini')),
                 subtitle: Text('Catatan dari semua modul akan tersusun di sini '
                     'secara otomatis.'),
               ),

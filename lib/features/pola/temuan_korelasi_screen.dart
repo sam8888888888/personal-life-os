@@ -24,6 +24,7 @@ import '../../core/providers/pola_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/temuan_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 class TemuanKorelasiScreen extends ConsumerStatefulWidget {
   const TemuanKorelasiScreen({super.key});
@@ -129,7 +130,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Pola di Catatan Anda')),
+      appBar: AppBar(title: Text(tr('Pola di Catatan Anda'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -142,7 +143,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Cara kerja', style: tema.textTheme.titleMedium),
+                        Text(tr('Cara kerja'), style: tema.textTheme.titleMedium),
                         const SizedBox(height: 6),
                         const Text(
                           'Aplikasi membandingkan catatan Anda sendiri antar '
@@ -234,13 +235,13 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                                 key: Key('temuan_sadar_${t.id}'),
                                 onPressed: () =>
                                     _umpanBalik(t, sadar: true),
-                                child: const Text('Ya, saya sadar'),
+                                child: Text(tr('Ya, saya sadar')),
                               ),
                               TextButton(
                                 key: Key('temuan_bukan_${t.id}'),
                                 onPressed: () =>
                                     _umpanBalik(t, sadar: false),
-                                child: const Text('Bukan begitu'),
+                                child: Text(tr('Bukan begitu')),
                               ),
                             ],
                           ),
@@ -272,7 +273,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                                         .kembalikan(t.id);
                                     await _muat();
                                   },
-                                  child: const Text('Hidupkan lagi'),
+                                  child: Text(tr('Hidupkan lagi')),
                                 ),
                               ],
                             ),
@@ -289,7 +290,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Pasangan yang belum bisa diuji',
+                        Text(tr('Pasangan yang belum bisa diuji'),
                             style: tema.textTheme.titleMedium),
                         const SizedBox(height: 4),
                         const Text(

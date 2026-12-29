@@ -151,7 +151,7 @@ class DetailKewajibanScreenState
     await muat();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pembayaran dihapus.')));
+        SnackBar(content: Text(tr('Pembayaran dihapus.'))));
   }
 
   Future<void> hapusKewajiban() async {
@@ -201,7 +201,7 @@ class DetailKewajibanScreenState
           if (r != null)
             IconButton(
               key: const Key('ubah_kewajiban'),
-              tooltip: 'Ubah kewajiban',
+              tooltip: tr('Ubah kewajiban'),
               onPressed: bukaFormUbah,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
             ),
@@ -232,7 +232,7 @@ class DetailKewajibanScreenState
                     label: Text(tr('Catat pembayaran')),
                   ),
                   const SizedBox(height: 16),
-                  Text('Riwayat pembayaran', style: tema.textTheme.titleSmall),
+                  Text(tr('Riwayat pembayaran'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   if (pembayaran.isEmpty)
                     const Card(
@@ -269,7 +269,7 @@ class DetailKewajibanScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Sisa utang', style: tema.textTheme.labelLarge),
+            Text(tr('Sisa utang'), style: tema.textTheme.labelLarge),
             const SizedBox(height: 4),
             Text(
               fmtRpDariSen(r.sisaSen),
@@ -301,7 +301,7 @@ class DetailKewajibanScreenState
             ),
             if (k.minimumBayarSen != null)
               Text('Minimum bayar ${fmtRpDariSen(k.minimumBayarSen!)}'),
-            if (r.lunas) const Text('Sudah tuntas'),
+            if (r.lunas) Text(tr('Sudah tuntas')),
           ],
         ),
       ),

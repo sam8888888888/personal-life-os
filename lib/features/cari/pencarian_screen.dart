@@ -15,6 +15,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/pencarian/model_hasil_cari.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/repository/pencarian_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 class PencarianScreen extends ConsumerStatefulWidget {
   const PencarianScreen({super.key, this.repo, this.tundaKetik});
@@ -77,7 +78,7 @@ class _PencarianScreenState extends ConsumerState<PencarianScreen> {
   Widget build(BuildContext context) {
     final RingkasanCari? hasil = _hasil;
     return Scaffold(
-      appBar: AppBar(title: const Text('Cari')),
+      appBar: AppBar(title: Text(tr('Cari'))),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -87,9 +88,9 @@ class _PencarianScreenState extends ConsumerState<PencarianScreen> {
               key: const Key('kata_cari'),
               controller: _kendali,
               autofocus: true,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
-                hintText: 'Cari tagihan, tugas, obat, dokumen, catatan…',
+                hintText: tr('Cari tagihan, tugas, obat, dokumen, catatan…'),
                 border: OutlineInputBorder(),
               ),
               onChanged: _ketik,
@@ -126,19 +127,19 @@ class _PencarianScreenState extends ConsumerState<PencarianScreen> {
 
   Widget _isi(BuildContext context, RingkasanCari? hasil) {
     if (hasil == null) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Ketik kata kunci untuk mencari.',
+          child: Text(tr('Ketik kata kunci untuk mencari.'),
               key: Key('pencarian_kosong')),
         ),
       );
     }
     if (hasil.kosong) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Belum ada data yang cocok.'),
+          child: Text(tr('Belum ada data yang cocok.')),
         ),
       );
     }

@@ -27,6 +27,7 @@ import '../../data/database/database.dart';
 import 'ibadah_pagi_card.dart';
 import 'pemetaan_tagihan.dart';
 import 'warna_tingkat.dart';
+import '../../core/utils/bahasa.dart';
 
 class BriefingPagiScreen extends ConsumerStatefulWidget {
   const BriefingPagiScreen({
@@ -107,9 +108,9 @@ class _BriefingPagiScreenState extends ConsumerState<BriefingPagiScreen> {
         title: const Text('Ringkasan pagi'),
         actions: [
           if (!widget.daring)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(right: 12),
-              child: Center(child: Text('Offline')),
+              child: Center(child: Text(tr('Offline'))),
             ),
         ],
       ),
@@ -143,7 +144,7 @@ class _BriefingPagiScreenState extends ConsumerState<BriefingPagiScreen> {
             margin: EdgeInsets.zero,
             child: ListTile(
               leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.mosque),
-              title: const Text('Waktu sholat berikutnya'),
+              title: Text(tr('Waktu sholat berikutnya')),
               subtitle: Text(isi.sholatBerikutnya ?? 'Belum ada data jadwal sholat'),
             ),
           ),
@@ -154,7 +155,7 @@ class _BriefingPagiScreenState extends ConsumerState<BriefingPagiScreen> {
             margin: EdgeInsets.zero,
             child: ListTile(
               leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.cloud),
-              title: const Text('Cuaca'),
+              title: Text(tr('Cuaca')),
               subtitle: Text(
                 widget.daring
                     ? 'Belum ada data cuaca — modul cuaca menyusul'
@@ -168,7 +169,7 @@ class _BriefingPagiScreenState extends ConsumerState<BriefingPagiScreen> {
               Expanded(
                 child: FilledButton(
                   onPressed: () => context.go('/today'),
-                  child: const Text('Mulai hari'),
+                  child: Text(tr('Mulai hari')),
                 ),
               ),
               const SizedBox(width: 8),

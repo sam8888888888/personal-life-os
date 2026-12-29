@@ -352,7 +352,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     await showDialog<void>(
       context: context,
       builder: (BuildContext c) => AlertDialog(
-        title: const Text('Pulihkan data dari berkas ini?'),
+        title: Text(tr('Pulihkan data dari berkas ini?')),
         content: Text(
             'Seluruh data di perangkat ini akan diganti dengan isi berkas '
             '${lihat.namaBerkas} (${lihat.totalBaris} baris). Data yang '
@@ -370,7 +370,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               Navigator.of(c).pop();
               unawaited(_terapkan(lihat));
             },
-            child: const Text('Ya, pulihkan'),
+            child: Text(tr('Ya, pulihkan')),
           ),
         ],
       ),
@@ -433,7 +433,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                   const SizedBox(height: 16),
                   const LinearProgressIndicator(),
                   const SizedBox(height: 8),
-                  const Text('Sedang bekerja… mohon tunggu sebentar.'),
+                  Text(tr('Sedang bekerja… mohon tunggu sebentar.')),
                 ],
                 if (_pesan != null) ...[
                   const SizedBox(height: 16),
@@ -643,7 +643,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             key: const Key('periksa_keutuhan_cadangan'),
             onPressed: _sibuk ? null : _periksaKeutuhan,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clipboardText),
-            label: const Text('Periksa keutuhan berkas'),
+            label: Text(tr('Periksa keutuhan berkas')),
           ),
         ],
       ),
@@ -687,7 +687,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   List<Widget> _bagianImpor() {
     final tema = Theme.of(context);
     return [
-      Text('Pulihkan dari cadangan', style: tema.textTheme.titleMedium),
+      Text(tr('Pulihkan dari cadangan'), style: tema.textTheme.titleMedium),
       const SizedBox(height: 6),
       const Text('Ketuk satu berkas untuk melihat isinya (tanggal, versi '
           'skema, dan jumlah baris per tabel) sebelum ada data yang diubah.'),
@@ -771,7 +771,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                   key: const Key('pulihkan_berkas'),
                   onPressed: _sibuk ? null : _mintaKonfirmasi,
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowUUpLeft),
-                  label: const Text('Pulihkan…'),
+                  label: Text(tr('Pulihkan…')),
                 ),
                 OutlinedButton(
                   key: const Key('tutup_pratinjau'),

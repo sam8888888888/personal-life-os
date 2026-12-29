@@ -18,6 +18,7 @@ import '../../data/repository/aksi_repository.dart';
 import 'aksi_providers.dart';
 import 'navigasi_aksi.dart';
 import 'tugas_screen.dart';
+import '../../core/utils/bahasa.dart';
 
 class ProyekScreen extends ConsumerStatefulWidget {
   const ProyekScreen({super.key, this.tujuanId, this.namaTujuan});
@@ -93,7 +94,7 @@ class _StateProyek extends ConsumerState<ProyekScreen> {
           FilledButton(
             key: const Key('konfirmasi_hapus_proyek'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Hapus proyek'),
+            child: Text(tr('Hapus proyek')),
           ),
         ],
       ),
@@ -104,7 +105,7 @@ class _StateProyek extends ConsumerState<ProyekScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Proyek belum terhapus. Coba lagi.')),
+        SnackBar(content: Text(tr('Proyek belum terhapus. Coba lagi.'))),
       );
       return;
     }
@@ -122,7 +123,7 @@ class _StateProyek extends ConsumerState<ProyekScreen> {
         actions: <Widget>[
           IconButton(
             key: const Key('tombol_proyek_baru'),
-            tooltip: 'Tambah proyek',
+            tooltip: tr('Tambah proyek'),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
             onPressed: _dialogProyek,
           ),
@@ -185,7 +186,7 @@ class _StateProyek extends ConsumerState<ProyekScreen> {
               TextButton.icon(
                 key: Key('buka_tugas_${p.id}'),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.listChecks),
-                label: const Text('Buka tugas'),
+                label: Text(tr('Buka tugas')),
                 onPressed: () => bukaLayarAksi(
                   context,
                   TugasScreen(proyekId: p.id, namaProyek: p.nama),
@@ -250,7 +251,7 @@ class _StateDialogProyek extends ConsumerState<_DialogProyek> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Proyek baru'),
+      title: Text(tr('Proyek baru')),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,7 +260,7 @@ class _StateDialogProyek extends ConsumerState<_DialogProyek> {
             key: const Key('form_nama_proyek'),
             controller: _kendaliNama,
             autofocus: true,
-            decoration: const InputDecoration(labelText: 'Nama proyek'),
+            decoration: InputDecoration(labelText: tr('Nama proyek')),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(

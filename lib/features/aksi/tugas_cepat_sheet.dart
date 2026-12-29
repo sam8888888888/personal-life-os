@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/utils/waktu.dart';
 import '../../data/repository/aksi_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Tampilkan lembar tugas cepat. Mengembalikan tugas yang tersimpan, atau
 /// null bila dibatalkan.
@@ -84,7 +85,7 @@ class _StateTugasCepat extends State<_DialogTugasCepat> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Tugas cepat'),
+      title: Text(tr('Tugas cepat')),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,9 +96,9 @@ class _StateTugasCepat extends State<_DialogTugasCepat> {
             autofocus: true,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _simpan(),
-            decoration: const InputDecoration(
-              labelText: 'Apa yang ingin Anda kerjakan?',
-              hintText: 'Mis. telepon tukang servis',
+            decoration: InputDecoration(
+              labelText: tr('Apa yang ingin Anda kerjakan?'),
+              hintText: tr('Mis. telepon tukang servis'),
             ),
           ),
           const SizedBox(height: 12),
@@ -113,14 +114,14 @@ class _StateTugasCepat extends State<_DialogTugasCepat> {
               ),
               ChoiceChip(
                 key: const Key('cepat_besok'),
-                label: const Text('Besok'),
+                label: Text(tr('Besok')),
                 selected: _tanggal == _PilihanTanggal.besok,
                 onSelected: (_) =>
                     setState(() => _tanggal = _PilihanTanggal.besok),
               ),
               ChoiceChip(
                 key: const Key('cepat_tanpa_tanggal'),
-                label: const Text('Tanpa tanggal'),
+                label: Text(tr('Tanpa tanggal')),
                 selected: _tanggal == _PilihanTanggal.tanpaTanggal,
                 onSelected: (_) =>
                     setState(() => _tanggal = _PilihanTanggal.tanpaTanggal),
