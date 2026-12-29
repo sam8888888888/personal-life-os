@@ -34,6 +34,7 @@ import 'logika_ramadan.dart';
 import 'pengaturan_ibadah.dart';
 import 'setelan_ibadah_lanjutan.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Layar Ramadan (FR-91).
 class RamadanScreen extends ConsumerStatefulWidget {
@@ -201,7 +202,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                           style: tema.textTheme.titleMedium,
                         ),
                       if (rencana.hariIdulFitri)
-                        const Text('Hari ini 1 Syawal menurut perhitungan',
+                        Text(tr('Hari ini 1 Syawal menurut perhitungan'),
                             key: Key('status_syawal'))
                       else if (rencana.hariMenujuSyawal != null)
                         BarisRingkasan(
@@ -222,7 +223,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                       const Divider(height: 20),
                       Row(
                         children: <Widget>[
-                          const Expanded(child: Text('Acuan Hijriah')),
+                          Expanded(child: Text(tr('Acuan Hijriah'))),
                           SizedBox(
                             width: 190,
                             child: DropdownButtonFormField<AcuanHijriah>(style: AppTema.gayaIsiIsian, 
@@ -323,7 +324,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                   key: const Key('saklar_sahur'),
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Pengingat sahur'),
-                  subtitle: const Text('Bawaan mati — nyalakan bila Anda mau.'),
+                  subtitle: Text(tr('Bawaan mati — nyalakan bila Anda mau.')),
                   value: _pengingatSahur,
                   onChanged: (bool v) => _ubahSaklar(sahur: true, aktif: v),
                 ),
@@ -331,7 +332,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                   key: const Key('saklar_iftar'),
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Pengingat iftar (maghrib)'),
-                  subtitle: const Text('Bawaan mati — nyalakan bila Anda mau.'),
+                  subtitle: Text(tr('Bawaan mati — nyalakan bila Anda mau.')),
                   value: _pengingatIftar,
                   onChanged: (bool v) => _ubahSaklar(sahur: false, aktif: v),
                 ),
@@ -352,10 +353,10 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       BarisRingkasan(
-                          label: 'Catatan berstatus puasa',
+                          label: tr('Catatan berstatus puasa'),
                           nilai: '${ringkas.puasa} hari'),
                       BarisRingkasan(
-                          label: 'Catatan berstatus tidak puasa',
+                          label: tr('Catatan berstatus tidak puasa'),
                           nilai: '${ringkas.tidak} hari'),
                       BarisRingkasan(
                           label: catatanHariIni == null

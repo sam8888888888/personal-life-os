@@ -15,6 +15,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class HifzScreen extends ConsumerStatefulWidget {
   const HifzScreen({super.key, this.db, this.sekarang});
@@ -133,7 +134,7 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
     final ringkas = ringkasHafalan(_daftar, _sekarang);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Hafalan (hifz)')),
+      appBar: AppBar(title: Text(tr('Hafalan (hifz)'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -208,9 +209,9 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
                           key: const Key('isi_ulang_hafalan'),
                           controller: _ulang,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Diulang setiap (hari)',
-                            hintText: '0 = tanpa jadwal',
+                          decoration: InputDecoration(
+                            labelText: tr('Diulang setiap (hari)'),
+                            hintText: tr('0 = tanpa jadwal'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -222,8 +223,8 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
                         child: TextField(
                           key: const Key('isi_catatan_hafalan'),
                           controller: _catatan,
-                          decoration: const InputDecoration(
-                            labelText: 'Catatan (boleh kosong)',
+                          decoration: InputDecoration(
+                            labelText: tr('Catatan (boleh kosong)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -270,13 +271,13 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Text('Daftar hafalan', style: tema.textTheme.titleMedium),
+          Text(tr('Daftar hafalan'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (_daftar.isEmpty)
-            const Card(
+            Card(
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Belum ada hafalan yang tercatat.'),
+                child: Text(tr('Belum ada hafalan yang tercatat.')),
               ),
             )
           else

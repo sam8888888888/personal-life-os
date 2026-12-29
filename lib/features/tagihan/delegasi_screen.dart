@@ -127,7 +127,7 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
                       },
                     ),
                   ),
-                for (final b in ringkas?.belumBisa ?? const <String>[])
+                for (final b in ringkas?.belumBisa ?? <String>[])
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Text('${tr('umum.belumBisa')}: $b',

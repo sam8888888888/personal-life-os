@@ -16,6 +16,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kunci pengaturan: tinggi badan & target berat (dipakai IMT + progres).
 const String kunciTinggiBadan = 'tinggi_badan_cm';
@@ -150,7 +151,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Berat & ukuran tubuh')),
+      appBar: AppBar(title: Text(tr('Berat & ukuran tubuh'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -260,10 +261,10 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
           Text('Riwayat terakhir', style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (_riwayat.isEmpty)
-            const Card(
+            Card(
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Belum ada catatan ukuran tubuh.'),
+                child: Text(tr('Belum ada catatan ukuran tubuh.')),
               ),
             )
           else
@@ -311,8 +312,8 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
                     key: Key('isi_${j.nilaiDb}'),
                     controller: _nilai[j.nilaiDb],
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Angka baru',
+                    decoration: InputDecoration(
+                      labelText: tr('Angka baru'),
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),

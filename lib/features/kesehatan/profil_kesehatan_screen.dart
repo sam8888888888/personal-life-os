@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/repository/medis_repository.dart';
 import 'kesehatan_medis_providers.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class ProfilKesehatanScreen extends ConsumerStatefulWidget {
   const ProfilKesehatanScreen({super.key});
@@ -96,10 +97,10 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
-          const Card(
+          Card(
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.identificationBadge),
-              title: Text('Dipakai untuk kartu darurat'),
+              title: Text(tr('Dipakai untuk kartu darurat')),
               subtitle: Text('Kartu darurat membuka data ini tanpa internet. '
                   'Rincian sensitif bisa disembunyikan saat perangkat terkunci.'),
             ),
@@ -107,7 +108,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
           DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
             key: const Key('profil_darah'),
             initialValue: _golongan.contains(_darah.text) ? _darah.text : null,
-            decoration: const InputDecoration(labelText: 'Golongan darah'),
+            decoration: InputDecoration(labelText: tr('Golongan darah')),
             items: [
               for (final g in _golongan)
                 DropdownMenuItem(value: g, child: Text(g)),
@@ -156,7 +157,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
             key: const Key('profil_buka_kartu'),
             onPressed: () => Navigator.of(context).pushNamed('/kesehatan/kartu-darurat'),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.siren),
-            label: const Text('Buka kartu darurat'),
+            label: Text(tr('Buka kartu darurat')),
           ),
           if (_pesan != null)
             Padding(

@@ -19,6 +19,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kunci pengaturan: satuan yang dipakai per jenis.
 const String kunciSatuanKesehatan = 'satuan_kesehatan';
@@ -204,7 +205,7 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Catat angka baru', style: tema.textTheme.titleSmall),
+                  Text(tr('Catat angka baru'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -242,8 +243,8 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
                             key: const Key('isi_nilai_kedua'),
                             controller: _kedua,
                             keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                              labelText: 'Diastolik',
+                            decoration: InputDecoration(
+                              labelText: tr('Diastolik'),
                               isDense: true,
                               border: OutlineInputBorder(),
                             ),
@@ -279,8 +280,8 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
                   TextField(
                     key: const Key('isi_catatan_kesehatan'),
                     controller: _catatan,
-                    decoration: const InputDecoration(
-                      labelText: 'Catatan (boleh dikosongkan)',
+                    decoration: InputDecoration(
+                      labelText: tr('Catatan (boleh dikosongkan)'),
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),
@@ -335,13 +336,13 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
             ),
           ],
           const SizedBox(height: 12),
-          Text('Catatan tersimpan', style: tema.textTheme.titleMedium),
+          Text(tr('Catatan tersimpan'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (_riwayat.isEmpty)
-            const Card(
+            Card(
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Belum ada catatan angka kesehatan.'),
+                child: Text(tr('Belum ada catatan angka kesehatan.')),
               ),
             )
           else

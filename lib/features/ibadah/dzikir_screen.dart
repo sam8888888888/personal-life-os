@@ -22,6 +22,7 @@ import '../../data/repository/ibadah_lanjutan_repository.dart';
 import 'ibadah_lanjutan_provider.dart';
 import 'komponen_ibadah_lanjutan.dart';
 import 'setelan_ibadah_lanjutan.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Nama lafaz yang lazim dipakai sebagai contoh (bukan ketetapan aplikasi).
 const List<String> contohNamaDzikir = <String>[
@@ -143,8 +144,8 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
     } on Object {
       if (!mounted) return;
       setState(() => _tercatat = _tercatat - 1);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Hitungan belum bisa disimpan saat ini')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Hitungan belum bisa disimpan saat ini'))));
     }
   }
 
@@ -164,8 +165,8 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
       await _muat();
     } on Object {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Hitungan belum bisa disimpan saat ini')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Hitungan belum bisa disimpan saat ini'))));
     }
   }
 
@@ -186,7 +187,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
     final Map<DateTime, int> totalHarian = totalDzikirHarian(_rentang);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Dzikir')),
+      appBar: AppBar(title: Text(tr('Dzikir'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -265,7 +266,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                       key: const Key('hitung_dzikir'),
                       onPressed: _hitung,
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                      label: const Text('Hitung'),
+                      label: Text(tr('Hitung')),
                     ),
                     const SizedBox(width: 12),
                     OutlinedButton.icon(
@@ -304,7 +305,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
             isi: _memuat
                 ? const Text('Membaca catatan...')
                 : _galat
-                    ? const Text('Catatan belum bisa dibaca saat ini')
+                    ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : _hariIni.isEmpty
                         ? const BarisKosong(
                             keterangan:
@@ -324,7 +325,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                                     key: Key('hapus_dzikir_${b.id}'),
                                     onPressed: () => _hapus(b),
                                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                                    tooltip: 'Hapus catatan',
+                                    tooltip: tr('Hapus catatan'),
                                   ),
                                 ),
                             ],

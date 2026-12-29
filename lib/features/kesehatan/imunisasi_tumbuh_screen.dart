@@ -24,6 +24,7 @@ import '../../data/repository/imunisasi_repository.dart';
 import '../../data/repository/tumbuh_kembang_repository.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 // ───────────────────────────────────────────────────────────── imunisasi
 class ImunisasiScreen extends ConsumerStatefulWidget {
@@ -145,7 +146,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Catat imunisasi', style: tema.textTheme.titleMedium),
+                  Text(tr('Catat imunisasi'), style: tema.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   anggota.when(
                     loading: () => const LinearProgressIndicator(),
@@ -204,8 +205,8 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                         child: DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                           key: const Key('imun_dosis'),
                           initialValue: _dosis,
-                          decoration: const InputDecoration(
-                            labelText: 'Dosis ke',
+                          decoration: InputDecoration(
+                            labelText: tr('Dosis ke'),
                             border: OutlineInputBorder(),
                           ),
                           items: <DropdownMenuItem<int>>[
@@ -428,7 +429,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Catat pengukuran', style: tema.textTheme.titleMedium),
+                  Text(tr('Catat pengukuran'), style: tema.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   anggota.when(
                     loading: () => const LinearProgressIndicator(),
@@ -443,8 +444,8 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                         : DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                             key: const Key('tk_anggota'),
                             initialValue: _anggotaId,
-                            decoration: const InputDecoration(
-                              labelText: 'Anak yang diukur',
+                            decoration: InputDecoration(
+                              labelText: tr('Anak yang diukur'),
                               border: OutlineInputBorder(),
                             ),
                             items: <DropdownMenuItem<int>>[
@@ -476,8 +477,8 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                           controller: _berat,
                           keyboardType: const TextInputType.numberWithOptions(
                               decimal: true),
-                          decoration: const InputDecoration(
-                            labelText: 'Berat (kg)',
+                          decoration: InputDecoration(
+                            labelText: tr('Berat (kg)'),
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -576,11 +577,11 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
             ),
           ),
           if (_anggotaId != null && !_memuat && _deret.isEmpty)
-            const Card(
+            Card(
               margin: EdgeInsets.only(top: 12),
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Belum ada pengukuran untuk anak ini.',
+                child: Text(tr('Belum ada pengukuran untuk anak ini.'),
                     key: Key('tk_kosong')),
               ),
             ),

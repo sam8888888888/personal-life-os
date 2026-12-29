@@ -20,6 +20,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/waktu.dart';
 import 'pengaturan_ibadah.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Jam yang bisa dipilih langsung (tanpa pemilih waktu sistem).
 const List<String> jamBriefingPilihan = <String>[
@@ -326,7 +327,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
             child: OutlinedButton.icon(
               key: const Key('buka_jadwal_sholat'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock),
-              label: const Text('Atur kota & cara perhitungan'),
+              label: Text(tr('Atur kota & cara perhitungan')),
               onPressed: () async {
                 await context.push('/ibadah/jadwal-sholat');
                 // Setelah kembali, baca lagi supaya pratinjau memakai pilihan
@@ -381,7 +382,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
           if (mode != ModePengingatSholat.tepat)
             Row(
               children: <Widget>[
-                const Text('Geser'),
+                Text(tr('Geser')),
                 const SizedBox(width: 8),
                 DropdownButton<int>(style: AppTema.gayaIsiIsian, 
                   key: Key('geser_${w.name}'),

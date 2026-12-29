@@ -12,6 +12,7 @@ import '../../core/ibadah/model_sholat.dart';
 import '../../core/ibadah/penyimpanan_log_sholat.dart';
 import '../../core/ibadah/rekap_sholat.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Bentuk ringkas untuk label rentang, mis. "1 Sep".
 final DateFormat _fmtRentang = DateFormat('d MMM', 'id_ID');
@@ -88,14 +89,14 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
                   children: <Widget>[
                     ChoiceChip(
                       key: const Key('pilih_7'),
-                      label: const Text('7 hari'),
+                      label: Text(tr('7 hari')),
                       selected: _hari == 7,
                       onSelected: (_) => _ubahHari(7),
                     ),
                     const SizedBox(width: 8),
                     ChoiceChip(
                       key: const Key('pilih_30'),
-                      label: const Text('30 hari'),
+                      label: Text(tr('30 hari')),
                       selected: _hari == 30,
                       onSelected: (_) => _ubahHari(30),
                     ),
@@ -128,11 +129,11 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
                 ),
                 const SizedBox(height: 12),
                 if (!adaCatatan)
-                  const Card(
+                  Card(
                     margin: EdgeInsets.zero,
                     child: Padding(
                       padding: EdgeInsets.all(16),
-                      child: Text('Belum ada catatan pada rentang ini'),
+                      child: Text(tr('Belum ada catatan pada rentang ini')),
                     ),
                   )
                 else

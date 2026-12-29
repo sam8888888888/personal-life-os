@@ -18,6 +18,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kunci pengaturan untuk acuan harga emas & awal haul.
 const String kunciHargaEmas = 'zakat_harga_emas';
@@ -230,7 +231,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Catat infaq/sedekah/zakat',
+                  Text(tr('Catat infaq/sedekah/zakat'),
                       style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   Wrap(
@@ -279,8 +280,8 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                   TextField(
                     key: const Key('isi_catatan_zakat'),
                     controller: _catatanSedekah,
-                    decoration: const InputDecoration(
-                      labelText: 'Catatan (boleh kosong)',
+                    decoration: InputDecoration(
+                      labelText: tr('Catatan (boleh kosong)'),
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),
@@ -315,7 +316,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Asisten perhitungan zakat maal',
+                  Text(tr('Asisten perhitungan zakat maal'),
                       style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   Row(
@@ -325,8 +326,8 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                           key: const Key('isi_harga_emas'),
                           controller: _hargaEmas,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Harga emas per gram (Rp)',
+                          decoration: InputDecoration(
+                            labelText: tr('Harga emas per gram (Rp)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -377,8 +378,8 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                           key: const Key('isi_emas_gram'),
                           controller: _harta['emas_gram'],
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Emas (gram)',
+                          decoration: InputDecoration(
+                            labelText: tr('Emas (gram)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -455,8 +456,8 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                           key: const Key('isi_harga_beras'),
                           controller: _hargaBeras,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Harga beras/kg (Rp)',
+                          decoration: InputDecoration(
+                            labelText: tr('Harga beras/kg (Rp)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -476,13 +477,13 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Text('Catatan tersimpan', style: tema.textTheme.titleMedium),
+          Text(tr('Catatan tersimpan'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (_catatan.isEmpty)
-            const Card(
+            Card(
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Belum ada catatan zakat/sedekah.'),
+                child: Text(tr('Belum ada catatan zakat/sedekah.')),
               ),
             )
           else

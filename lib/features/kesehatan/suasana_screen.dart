@@ -17,6 +17,7 @@ import '../../core/utils/waktu.dart';
 import '../pengetahuan/komponen_pengetahuan.dart';
 import '../pengetahuan/provider_pengetahuan.dart';
 import 'kartu_bagian.dart';
+import '../../core/utils/bahasa.dart';
 
 class SuasanaHatiScreen extends ConsumerStatefulWidget {
   const SuasanaHatiScreen({super.key, this.jamSekarang});
@@ -66,7 +67,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setel) => AlertDialog(
-          title: const Text('Catat suasana hati'),
+          title: Text(tr('Catat suasana hati')),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -83,7 +84,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                 const SizedBox(height: 10),
                 pemilihChip(
                   kunci: 'energi',
-                  label: 'Energi (boleh dikosongkan)',
+                  label: tr('Energi (boleh dikosongkan)'),
                   pilihan: const <String>['1', '2', '3', '4', '5'],
                   terpilih: energi == null ? '' : '$energi',
                   onPilih: (p) => setel(() => energi = int.parse(p)),
@@ -100,7 +101,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                   label: 'Pemicu (boleh dikosongkan)',
                   petunjuk: 'Mis. rapat, kurang tidur, keluarga',
                 ),
-                bidangTeks(pengendali: catatan, label: 'Catatan singkat', baris: 3),
+                bidangTeks(pengendali: catatan, label: tr('Catatan singkat'), baris: 3),
               ],
             ),
           ),

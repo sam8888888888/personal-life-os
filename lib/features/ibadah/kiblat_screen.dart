@@ -192,7 +192,7 @@ class _KiblatScreenState extends ConsumerState<KiblatScreen> {
                   key: const Key('kiblat_cari_masjid'),
                   onPressed: _memuatMasjid ? null : _cariMasjid,
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
-                  label: const Text('Cari masjid di sekitar kota ini'),
+                  label: Text(tr('Cari masjid di sekitar kota ini')),
                 ),
                 if (_memuatMasjid)
                   const Padding(

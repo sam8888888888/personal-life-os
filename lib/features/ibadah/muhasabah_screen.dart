@@ -21,6 +21,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/ibadah_lanjutan_repository.dart';
 import 'ibadah_lanjutan_provider.dart';
 import 'komponen_ibadah_lanjutan.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Nama keadaan satu butir refleksi.
 String labelNilaiRefleksi(bool? nilai) {
@@ -206,7 +207,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
             isi: _memuat
                 ? const Text('Membaca catatan...')
                 : _galat
-                    ? const Text('Catatan belum bisa dibaca saat ini')
+                    ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[

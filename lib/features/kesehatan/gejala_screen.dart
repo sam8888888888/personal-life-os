@@ -19,6 +19,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/gejala_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class GejalaScreen extends ConsumerStatefulWidget {
   const GejalaScreen({super.key});
@@ -122,7 +123,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Catatan Gejala')),
+      appBar: AppBar(title: Text(tr('Catatan Gejala'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
@@ -133,13 +134,13 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Catat gejala', style: tema.textTheme.titleMedium),
+                  Text(tr('Catat gejala'), style: tema.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   TextField(
                     key: const Key('gejala_nama'),
                     controller: _nama,
-                    decoration: const InputDecoration(
-                      labelText: 'Gejala apa?',
+                    decoration: InputDecoration(
+                      labelText: tr('Gejala apa?'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -195,8 +196,8 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                     key: const Key('gejala_catatan'),
                     controller: _catatan,
                     maxLines: 2,
-                    decoration: const InputDecoration(
-                      labelText: 'Catatan (mis. kurang tidur, habis makan apa)',
+                    decoration: InputDecoration(
+                      labelText: tr('Catatan (mis. kurang tidur, habis makan apa)'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -226,9 +227,9 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                   Text('Paling sering', style: tema.textTheme.titleMedium),
                   const SizedBox(height: 4),
                   if (_frekuensi.isEmpty)
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(bottom: 8),
-                      child: Text('Belum ada catatan.', key: Key('gejala_frek_kosong')),
+                      child: Text(tr('Belum ada catatan.'), key: Key('gejala_frek_kosong')),
                     ),
                   for (final FrekuensiGejala f in _frekuensi)
                     Text(
@@ -251,11 +252,11 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
             ),
           ),
           if (!_memuat && _daftar.isEmpty)
-            const Card(
+            Card(
               margin: EdgeInsets.only(top: 12),
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Belum ada gejala yang dicatat.',
+                child: Text(tr('Belum ada gejala yang dicatat.'),
                     key: Key('gejala_kosong')),
               ),
             ),
@@ -275,7 +276,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                 trailing: IconButton(
                   key: Key('gejala_hapus_${g.id}'),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                  tooltip: 'Hapus catatan ini',
+                  tooltip: tr('Hapus catatan ini'),
                   onPressed: () async {
                     await ref.read(repoGejalaProvider).hapus(g.id);
                     await _muat();

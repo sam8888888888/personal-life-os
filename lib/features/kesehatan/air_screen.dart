@@ -21,6 +21,7 @@ import 'grafik_batang_harian.dart';
 import 'kartu_bagian.dart';
 import 'label_hari.dart';
 import 'provider_kesehatan.dart';
+import '../../core/utils/bahasa.dart';
 
 class AirScreen extends ConsumerStatefulWidget {
   const AirScreen({super.key, this.jamSekarang});
@@ -228,7 +229,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                         OutlinedButton(
                           key: const Key('batalkan_air_terakhir'),
                           onPressed: _batalkanTerakhir,
-                          child: const Text('Batalkan catatan terakhir'),
+                          child: Text(tr('Batalkan catatan terakhir')),
                         ),
                       ],
                     ),
@@ -240,9 +241,9 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                             key: const Key('input_jumlah_air'),
                             controller: _jumlah,
                             keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               labelText: 'Jumlah lain (ml)',
-                              hintText: 'Contoh: 200',
+                              hintText: tr('Contoh: 200'),
                             ),
                           ),
                         ),

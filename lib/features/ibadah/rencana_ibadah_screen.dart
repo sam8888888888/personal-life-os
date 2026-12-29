@@ -14,6 +14,7 @@ import '../../core/providers/batch9_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Ubah ketikan rupiah ("1.500.000" / "1500000") menjadi sen.
 int? bacaRupiahKeSen(String teks) {
@@ -315,11 +316,11 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
               child: ListTile(title: Text(_galat!)),
             ),
           if (_daftar.isEmpty)
-            const Card(
+            Card(
               key: Key('ibadah_kosong'),
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
-                title: Text('Belum ada rencana'),
+                title: Text(tr('Belum ada rencana')),
                 subtitle: Text('Tekan tombol "Rencana" di bawah untuk mulai.'),
               ),
             ),
@@ -347,7 +348,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                 ),
                 IconButton(
                   key: Key('ibadah_hapus_$kunci'),
-                  tooltip: 'Hapus rencana',
+                  tooltip: tr('Hapus rencana'),
                   onPressed: () => _hapus(r),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                 ),

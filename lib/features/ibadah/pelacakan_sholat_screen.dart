@@ -25,6 +25,7 @@ import '../../core/ibadah/penyimpanan_jadwal.dart';
 import '../../core/ibadah/penyimpanan_log_sholat.dart';
 import 'pengaturan_ibadah.dart';
 import 'rekap_sholat_screen.dart';
+import '../../core/utils/bahasa.dart';
 
 class PelacakanSholatScreen extends StatefulWidget {
   const PelacakanSholatScreen({
@@ -290,7 +291,7 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('Catatan hari ini', style: tema.textTheme.labelLarge),
+            Text(tr('Catatan hari ini'), style: tema.textTheme.labelLarge),
             const SizedBox(height: 4),
             Text(
               !sudahDibaca
@@ -318,7 +319,7 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('Catatan', style: tema.textTheme.titleSmall),
+              Text(tr('Catatan'), style: tema.textTheme.titleSmall),
               const SizedBox(height: 4),
               const Text(
                 'Catatan ini hanya untuk Anda sendiri. Aplikasi tidak memberi '

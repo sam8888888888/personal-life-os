@@ -11,6 +11,7 @@ import 'package:personal_life_os/core/utils/waktu.dart';
 import '../../core/ibadah/kalender_hijriah.dart';
 import '../../core/ibadah/model_sholat.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class KalenderHijriahScreen extends StatefulWidget {
   const KalenderHijriahScreen({
@@ -128,8 +129,8 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
                   child: DropdownButtonFormField<AcuanHijriah>(style: AppTema.gayaIsiIsian, 
                     initialValue: _acuan,
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Acuan perhitungan',
+                    decoration: InputDecoration(
+                      labelText: tr('Acuan perhitungan'),
                       border: OutlineInputBorder(),
                     ),
                     items: <DropdownMenuItem<AcuanHijriah>>[
@@ -183,13 +184,13 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Text('Hari besar bulan ini', style: tema.textTheme.titleMedium),
+          Text(tr('Hari besar bulan ini'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (b.peringatan.isEmpty)
-            const Card(
+            Card(
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
-                title: Text('Belum ada data hari besar pada bulan ini'),
+                title: Text(tr('Belum ada data hari besar pada bulan ini')),
               ),
             )
           else

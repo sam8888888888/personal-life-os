@@ -10,6 +10,7 @@ import '../../core/providers/app_providers.dart';
 import '../../data/repository/kesehatan_pemantau_repository.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class PeringatanDiniScreen extends ConsumerStatefulWidget {
   const PeringatanDiniScreen({super.key});
@@ -75,7 +76,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
         actions: [
           IconButton(
             key: const Key('peringatan_ambang'),
-            tooltip: 'Atur ambang batas',
+            tooltip: tr('Atur ambang batas'),
             onPressed: _aturAmbang,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders),
           ),
@@ -84,10 +85,10 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
-          const Card(
+          Card(
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
-              title: Text('Bukan diagnosis'),
+              title: Text(tr('Bukan diagnosis')),
               subtitle: Text('Peringatan dihitung dari catatan aplikasi '
                   'dibanding kebiasaan sendiri. Bukan hasil pemeriksaan dan '
                   'bukan penilaian.'),
@@ -108,11 +109,11 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
                 style: Theme.of(context).textTheme.bodySmall),
           ),
           if (_daftar.isEmpty)
-            const Card(
+            Card(
               key: Key('peringatan_kosong'),
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
-                title: Text('Belum ada yang perlu diperhatikan'),
+                title: Text(tr('Belum ada yang perlu diperhatikan')),
                 subtitle: Text('Belum ada pola yang melewati ambang. Ini bukan '
                     'berarti sehat atau tidak sehat — hanya belum ada polanya.'),
               ),
@@ -161,7 +162,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
                 ],
               );
           return AlertDialog(
-            title: const Text('Ambang peringatan'),
+            title: Text(tr('Ambang peringatan')),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

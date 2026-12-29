@@ -15,6 +15,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/repository/kesehatan_pemantau_repository.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Batas tunggu pekerjaan berkas (dipakai uji & HP) — sama pola dengan laporan.
 const Duration batasTungguKunjungan = Duration(seconds: 20);
@@ -161,8 +162,8 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
               controller: _kendali,
               maxLines: 3,
               onChanged: (v) => _catatan = v,
-              decoration: const InputDecoration(
-                labelText: 'Catatan tambahan sebelum dicetak (opsional)',
+              decoration: InputDecoration(
+                labelText: tr('Catatan tambahan sebelum dicetak (opsional)'),
                 border: OutlineInputBorder(),
               ),
             ),
@@ -179,7 +180,7 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
                 setState(() => _pesanTerakhir = '$pesan ${jalur ?? ''}'.trim());
               },
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.filePdf),
-              label: const Text('Buat PDF 1 halaman & bagikan'),
+              label: Text(tr('Buat PDF 1 halaman & bagikan')),
             ),
             if (_pesanTerakhir.isNotEmpty)
               Padding(

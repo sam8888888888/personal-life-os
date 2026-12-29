@@ -18,6 +18,7 @@ import '../../core/ibadah/penghitung_sholat.dart';
 import '../../core/ibadah/penyimpanan_jadwal.dart';
 import 'pengaturan_ibadah.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Layar **satu pintu** untuk pilihan hitungan sholat.
 ///
@@ -198,7 +199,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
         title: const Text('Jadwal Sholat'),
         actions: <Widget>[
           IconButton(
-            tooltip: 'Hitung ulang',
+            tooltip: tr('Hitung ulang'),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             onPressed: () {
               setState(_hitungUlang);
@@ -243,7 +244,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Berikutnya', style: tema.textTheme.labelLarge),
+                  Text(tr('Berikutnya'), style: tema.textTheme.labelLarge),
                   const SizedBox(height: 4),
                   Text(
                     berikut == null
@@ -316,8 +317,8 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                 ),
                 const SizedBox(height: 8),
                 SwitchListTile(
-                  title: const Text('Ashar madzhab Hanafi'),
-                  subtitle: const Text('Bila dimatikan: madzhab Syafii (lazim di Indonesia)'),
+                  title: Text(tr('Ashar madzhab Hanafi')),
+                  subtitle: Text(tr('Bila dimatikan: madzhab Syafii (lazim di Indonesia)')),
                   value: _hanafi,
                   onChanged: (bool v) {
                     setState(() {
@@ -375,7 +376,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Catatan', style: tema.textTheme.titleSmall),
+                  Text(tr('Catatan'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 4),
                   const Text(
                     'Perhitungan, bukan jadwal resmi. Hasil dapat berbeda 0-2 menit '
@@ -483,8 +484,8 @@ class _StateSheetKota extends State<_SheetPilihKota> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: TextField(
                   autofocus: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Cari kota atau provinsi',
+                  decoration: InputDecoration(
+                    labelText: tr('Cari kota atau provinsi'),
                     prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                     border: OutlineInputBorder(),
                   ),

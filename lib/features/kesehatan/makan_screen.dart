@@ -19,6 +19,7 @@ import '../pengetahuan/komponen_pengetahuan.dart';
 import '../pengetahuan/provider_pengetahuan.dart';
 import 'grafik_batang_harian.dart';
 import 'kartu_bagian.dart';
+import '../../core/utils/bahasa.dart';
 
 class MakanRingkasScreen extends ConsumerStatefulWidget {
   const MakanRingkasScreen({super.key, this.jamSekarang});
@@ -73,7 +74,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
             children: [
               bidangTeks(
                 pengendali: isi,
-                label: 'Apa yang dimakan',
+                label: tr('Apa yang dimakan'),
                 petunjuk: 'Tulis apa adanya, mis. nasi + telur',
               ),
               if (isiTersering(_catatan).isNotEmpty)
@@ -157,7 +158,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
       ..sort((a, b) => a.waktu.compareTo(b.waktu));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Catatan makan')),
+      appBar: AppBar(title: Text(tr('Catatan makan'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(

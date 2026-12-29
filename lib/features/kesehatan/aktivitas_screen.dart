@@ -21,6 +21,7 @@ import 'grafik_batang_harian.dart';
 import 'kartu_bagian.dart';
 import 'label_hari.dart';
 import 'provider_kesehatan.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Pilihan jenis aktivitas yang sering dipakai (boleh ditulis sendiri).
 const List<String> jenisAktivitasUmum = [
@@ -163,7 +164,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
     final ringkasan = _ringkasan;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Aktivitas')),
+      appBar: AppBar(title: Text(tr('Aktivitas'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -176,9 +177,9 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                     TextField(
                       key: const Key('input_jenis_aktivitas'),
                       controller: _jenis,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Jenis aktivitas',
-                        hintText: 'Contoh: jalan',
+                        hintText: tr('Contoh: jalan'),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -200,9 +201,9 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                       key: const Key('input_durasi_menit'),
                       controller: _durasi,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'Durasi (menit)',
-                        hintText: 'Contoh: 30',
+                      decoration: InputDecoration(
+                        labelText: tr('Durasi (menit)'),
+                        hintText: tr('Contoh: 30'),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -212,9 +213,9 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Jarak (km, boleh kosong)',
-                        hintText: 'Contoh: 5,2',
+                        hintText: tr('Contoh: 5,2'),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -261,8 +262,8 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                     TextField(
                       key: const Key('input_catatan_aktivitas'),
                       controller: _catatan,
-                      decoration: const InputDecoration(
-                        labelText: 'Catatan (boleh kosong)',
+                      decoration: InputDecoration(
+                        labelText: tr('Catatan (boleh kosong)'),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -324,7 +325,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                           trailing: IconButton(
                             key: Key('hapus_aktivitas_${a.id}'),
                             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                            tooltip: 'Hapus catatan',
+                            tooltip: tr('Hapus catatan'),
                             onPressed: () => _hapus(a),
                           ),
                         ),

@@ -24,6 +24,7 @@ import '../../data/repository/obat_repository.dart';
 import 'kartu_bagian.dart';
 import 'label_hari.dart';
 import 'provider_kesehatan.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Satuan yang biasa tertulis di kemasan (boleh ditulis sendiri).
 const List<String> satuanObatUmum = ['tablet', 'kapsul', 'ml', 'tetes', 'sachet'];
@@ -253,9 +254,9 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                     TextField(
                       key: const Key('input_dosis_teks'),
                       controller: _dosisTeks,
-                      decoration: const InputDecoration(
-                        labelText: 'Dosis sesuai kemasan (teks bebas)',
-                        hintText: 'Contoh: 1 tablet, sesuai tulisan di kemasan',
+                      decoration: InputDecoration(
+                        labelText: tr('Dosis sesuai kemasan (teks bebas)'),
+                        hintText: tr('Contoh: 1 tablet, sesuai tulisan di kemasan'),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -303,9 +304,9 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                           child: TextField(
                             key: const Key('input_jam_minum'),
                             controller: _jamBaru,
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               labelText: 'Jam minum (HH:mm)',
-                              hintText: 'Contoh: 08:00',
+                              hintText: tr('Contoh: 08:00'),
                             ),
                           ),
                         ),
@@ -336,8 +337,8 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                     TextField(
                       key: const Key('input_catatan_obat'),
                       controller: _catatan,
-                      decoration: const InputDecoration(
-                        labelText: 'Catatan (boleh kosong)',
+                      decoration: InputDecoration(
+                        labelText: tr('Catatan (boleh kosong)'),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -426,12 +427,12 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
               OutlinedButton(
                 key: Key('tunda_${j.obatId}_${j.jam}'),
                 onPressed: () => _catat(j, StatusMinum.ditunda),
-                child: const Text('Ditunda'),
+                child: Text(tr('Ditunda')),
               ),
               OutlinedButton(
                 key: Key('lewati_${j.obatId}_${j.jam}'),
                 onPressed: () => _catat(j, StatusMinum.dilewati),
-                child: const Text('Dilewati'),
+                child: Text(tr('Dilewati')),
               ),
             ],
           ),
@@ -553,7 +554,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
           IconButton(
             key: Key('hapus_obat_${o.id}'),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-            tooltip: 'Hapus obat',
+            tooltip: tr('Hapus obat'),
             onPressed: () => _hapusObat(o),
           ),
         ],

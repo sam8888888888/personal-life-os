@@ -16,6 +16,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../core/utils/waktu.dart';
+import '../../core/utils/bahasa.dart';
 
 class JanjiScreen extends ConsumerStatefulWidget {
   const JanjiScreen({super.key, this.db, this.sekarang});
@@ -159,7 +160,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Catat janji baru', style: tema.textTheme.titleSmall),
+                  Text(tr('Catat janji baru'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   TextField(
                     key: const Key('isi_judul_janji'),
@@ -218,8 +219,8 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                   TextField(
                     key: const Key('isi_catatan_janji'),
                     controller: _catatan,
-                    decoration: const InputDecoration(
-                      labelText: 'Catatan (boleh dikosongkan)',
+                    decoration: InputDecoration(
+                      labelText: tr('Catatan (boleh dikosongkan)'),
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),
@@ -285,13 +286,13 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Text('Daftar janji', style: tema.textTheme.titleMedium),
+          Text(tr('Daftar janji'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (_daftar.isEmpty)
-            const Card(
+            Card(
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Belum ada janji tercatat.'),
+                child: Text(tr('Belum ada janji tercatat.')),
               ),
             )
           else

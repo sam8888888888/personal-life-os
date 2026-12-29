@@ -20,6 +20,7 @@ import '../../data/repository/kesehatan_repository.dart';
 import 'kartu_bagian.dart';
 import 'label_hari.dart';
 import 'provider_kesehatan.dart';
+import '../../core/utils/bahasa.dart';
 
 class TidurScreen extends ConsumerStatefulWidget {
   const TidurScreen({super.key, this.jamSekarang});
@@ -251,18 +252,18 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                     TextField(
                       key: const Key('input_jam_tidur'),
                       controller: _jamTidur,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Jam tidur (HH:mm)',
-                        hintText: 'Contoh: 22:30',
+                        hintText: tr('Contoh: 22:30'),
                       ),
                     ),
                     const SizedBox(height: 8),
                     TextField(
                       key: const Key('input_jam_bangun'),
                       controller: _jamBangun,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Jam bangun (HH:mm, hari bangun)',
-                        hintText: 'Contoh: 06:15',
+                        hintText: tr('Contoh: 06:15'),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -327,7 +328,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                       key: const Key('input_catatan_tidur'),
                       controller: _catatan,
                       decoration:
-                          const InputDecoration(labelText: 'Catatan (boleh kosong)'),
+                          InputDecoration(labelText: tr('Catatan (boleh kosong)')),
                     ),
                     const SizedBox(height: 12),
                     FilledButton(
@@ -390,7 +391,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                           trailing: IconButton(
                             key: Key('hapus_tidur_${t.id}'),
                             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                            tooltip: 'Hapus catatan',
+                            tooltip: tr('Hapus catatan'),
                             onPressed: () => _hapus(t),
                           ),
                         ),

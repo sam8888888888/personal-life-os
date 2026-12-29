@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/kesehatan/energi_tidur.dart';
 import '../../core/providers/batch9_providers.dart';
+import '../../core/utils/bahasa.dart';
 
 class EnergiTidurScreen extends ConsumerStatefulWidget {
   const EnergiTidurScreen({super.key});
@@ -75,7 +76,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Energi hari itu (1–5)'),
+              Text(tr('Energi hari itu (1–5)')),
               ValueListenableBuilder<int?>(
                 valueListenable: energi,
                 builder: (_, nilai, _) => Wrap(
@@ -92,7 +93,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
                 ),
               ),
               const SizedBox(height: 10),
-              const Text('Fokus hari itu (1–5)'),
+              Text(tr('Fokus hari itu (1–5)')),
               ValueListenableBuilder<int?>(
                 valueListenable: fokus,
                 builder: (_, nilai, _) => Wrap(
@@ -177,7 +178,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
     }
     final pola = _pola;
     return Scaffold(
-      appBar: AppBar(title: const Text('Energi & jam produktif')),
+      appBar: AppBar(title: Text(tr('Energi & jam produktif'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -220,11 +221,11 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
             ),
           const SizedBox(height: 8),
           if (_hari.isEmpty)
-            const Card(
+            Card(
               key: Key('energi_kosong'),
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.moon),
-                title: Text('Belum ada catatan tidur'),
+                title: Text(tr('Belum ada catatan tidur')),
                 subtitle: Text('Catat tidur dulu di menu Tidur, lalu isi energi '
                     '& jam produktifnya di sini.'),
               ),

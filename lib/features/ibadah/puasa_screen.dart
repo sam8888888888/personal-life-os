@@ -19,6 +19,7 @@ import 'ibadah_lanjutan_provider.dart';
 import 'komponen_ibadah_lanjutan.dart';
 import 'setelan_ibadah_lanjutan.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Layar catatan puasa (FR-92).
 class PuasaScreen extends ConsumerStatefulWidget {
@@ -103,12 +104,12 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
       await _muat();
       if (!mounted) return;
       final ScaffoldMessengerState pesan = ScaffoldMessenger.of(context);
-      pesan.showSnackBar(const SnackBar(
-          content: Text('Catatan tersimpan di perangkat Anda')));
+      pesan.showSnackBar(SnackBar(
+          content: Text(tr('Catatan tersimpan di perangkat Anda'))));
     } on Object {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Catatan belum bisa disimpan saat ini')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Catatan belum bisa disimpan saat ini'))));
     }
   }
 
@@ -228,11 +229,11 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       BarisRingkasan(
-                          label: 'Catatan berstatus puasa',
+                          label: tr('Catatan berstatus puasa'),
                           nilai: '${ringkas.puasa} hari',
                           tebal: true),
                       BarisRingkasan(
-                          label: 'Catatan berstatus tidak puasa',
+                          label: tr('Catatan berstatus tidak puasa'),
                           nilai: '${ringkas.tidak} hari'),
                       BarisRingkasan(
                           label: 'Jumlah catatan bulan ini',
@@ -245,7 +246,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
             isi: _memuat
                 ? const Text('Membaca catatan...')
                 : _galat
-                    ? const Text('Catatan belum bisa dibaca saat ini')
+                    ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : _bulanIni.isEmpty
                         ? const BarisKosong()
                         : Column(
@@ -269,7 +270,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                           'catatan Ramadan tanpa puasa.')
                 else ...<Widget>[
                   BarisRingkasan(
-                      label: 'Catatan Ramadan tanpa puasa',
+                      label: tr('Catatan Ramadan tanpa puasa'),
                       nilai: '${qadha.ramadhanTanpaPuasa} hari'),
                   BarisRingkasan(
                       label: 'Qadha yang sudah tercatat',
@@ -348,7 +349,7 @@ class _BarisPuasa extends StatelessWidget {
         key: Key('hapus_puasa_${baris.id}'),
         onPressed: onHapus,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-        tooltip: 'Hapus catatan',
+        tooltip: tr('Hapus catatan'),
       ),
     );
   }

@@ -183,7 +183,7 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
   }
 
   Widget _kartu(PerjalananData p, RingkasanPerjalanan? r) {
-    final peringatan = r?.peringatan ?? const <String>[];
+    final peringatan = r?.peringatan ?? <String>[];
     return Card(
       key: Key('perjalanan_${p.id}'),
       child: InkWell(

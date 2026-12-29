@@ -22,6 +22,7 @@ import 'ibadah_lanjutan_provider.dart';
 import 'komponen_ibadah_lanjutan.dart';
 import 'setelan_ibadah_lanjutan.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Layar catatan Quran (FR-93).
 class QuranScreen extends ConsumerStatefulWidget {
@@ -125,12 +126,12 @@ class _StateQuran extends ConsumerState<QuranScreen> {
       _catatan.clear();
       await _muat();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Catatan Quran tersimpan di perangkat Anda')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Catatan Quran tersimpan di perangkat Anda'))));
     } on Object {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Catatan belum bisa disimpan saat ini')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Catatan belum bisa disimpan saat ini'))));
     }
   }
 
@@ -246,8 +247,8 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                 TextField(
                   key: const Key('bagian_quran'),
                   controller: _bagian,
-                  decoration: const InputDecoration(
-                    labelText: 'Bagian (opsional)',
+                  decoration: InputDecoration(
+                    labelText: tr('Bagian (opsional)'),
                     hintText: 'Misalnya Al-Baqarah 1-5',
                   ),
                 ),
@@ -340,7 +341,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
             isi: _memuat
                 ? const Text('Membaca catatan...')
                 : _galat
-                    ? const Text('Catatan belum bisa dibaca saat ini')
+                    ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : _baris.isEmpty
                         ? const BarisKosong(
                             keterangan:
@@ -413,7 +414,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                             key: Key('hapus_quran_${b.id}'),
                             onPressed: () => _hapus(b),
                             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                            tooltip: 'Hapus catatan',
+                            tooltip: tr('Hapus catatan'),
                           ),
                         ),
                     ],
