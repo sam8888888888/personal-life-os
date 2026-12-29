@@ -167,7 +167,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
               leading: KotakIkon(ikon: ikon, warna: warna, ukuran: 40, ukuranIkon: 22),
               title: Text(judul),
               subtitle: Text(keterangan),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
               onTap: () async {
                 Navigator.of(ctx).pop();
                 await buka();

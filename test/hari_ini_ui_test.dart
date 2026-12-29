@@ -181,6 +181,18 @@ void main() {
       await tutup(t);
     });
 
+    testWidgets('tombol + Catat membuka lembar 4 pintu catat', (t) async {
+      await tampilkan(t, HariIniScreen(jamSekarang: () => jamPagi));
+      expect(find.byKey(const Key('tombol_catat')), findsOneWidget);
+      await t.tap(find.byKey(const Key('tombol_catat')));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text('Mau catat apa?'), findsOneWidget);
+      for (final k in ['catat_tagihan', 'catat_pengeluaran', 'catat_tugas', 'catat_catatan']) {
+        expect(find.byKey(Key(k)), findsOneWidget, reason: k);
+      }
+      await tutup(t);
+    });
+
     testWidgets('lima kartu pilar tampil dengan nama tetap', (t) async {
       await tampilkan(t, HariIniScreen(jamSekarang: () => jamPagi));
       for (final p in Pilar.values) {
