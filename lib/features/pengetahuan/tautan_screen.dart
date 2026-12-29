@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -14,6 +15,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/waktu.dart';
 import 'komponen_pengetahuan.dart';
 import 'provider_pengetahuan.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Jenis butir yang bisa ditautkan (FR-123: catatan ↔ tujuan ↔ proyek ↔ tugas
 /// ↔ dokumen, ditambah butir modul pengetahuan sendiri).
@@ -104,7 +106,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
                     child: Text(judul,
                         style: const TextStyle(fontWeight: FontWeight.w700)),
                   ),
-                  DropdownButtonFormField<PilihanButir>(
+                  DropdownButtonFormField<PilihanButir>(style: AppTema.gayaIsiIsian, 
                     key: Key('pilih_${judul.replaceAll(' ', '_')}'),
                     initialValue: terpilih,
                     isExpanded: true,
@@ -209,7 +211,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_tautan'),
         onPressed: _butir.isEmpty ? null : _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Tautan baru'),
       ),
       body: _memuat
@@ -236,7 +238,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
                   Card(
                     key: Key('tautan_${t.jenisA}_${t.idA}_${t.jenisB}_${t.idB}'),
                     child: ListTile(
-                      leading: const Icon(Icons.link),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.link),
                       title: Text('${t.judulA} ↔ ${t.judulB}'),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -248,7 +250,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
                       ),
                       trailing: IconButton(
                         key: Key('hapus_tautan_${t.idA}_${t.idB}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapus(t),
                       ),
                     ),

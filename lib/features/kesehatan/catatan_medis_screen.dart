@@ -12,6 +12,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -22,6 +23,8 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/medis_repository.dart';
 import 'kesehatan_medis_providers.dart';
+import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 class CatatanMedisScreen extends ConsumerStatefulWidget {
   const CatatanMedisScreen({super.key, this.kanal});
@@ -76,7 +79,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('medis_tambah'),
         onPressed: _form,
-        icon: const Icon(Icons.note_add_outlined),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil),
         label: const Text('Tambah catatan'),
       ),
       body: ListView(
@@ -88,7 +91,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
             onChanged: (_) => muat(),
             decoration: InputDecoration(
               labelText: 'Cari kata (mis. kolesterol, dokter, lab)',
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
               border: const OutlineInputBorder(),
             ),
           ),
@@ -130,7 +133,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
             const Card(
               key: Key('medis_kosong'),
               child: ListTile(
-                leading: Icon(Icons.folder_open_outlined),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.folderOpen),
                 title: Text('Belum ada catatan'),
                 subtitle: Text('Simpan hasil lab, resep, atau catatan dokter — '
                     'semuanya bisa dicari dengan kata.'),
@@ -150,7 +153,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ListTile(
-            leading: const Icon(Icons.description_outlined),
+            leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
             title: Text('${JenisCatatanMedis.labelDari(c.jenis)} · ${c.judul}'),
             subtitle: Text('${fmtTanggalPendekAman(c.tanggal)}'
                 '${c.tenagaKesehatan == null ? '' : ' · ${c.tenagaKesehatan}'}'
@@ -175,7 +178,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                       OutlinedButton.icon(
                         key: Key('medis_lampir_${c.id}'),
                         onPressed: () => _lampirkan(c),
-                        icon: const Icon(Icons.attach_file),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.paperclip),
                         label: const Text('Lampirkan berkas'),
                       ),
                       const SizedBox(width: 8),
@@ -194,7 +197,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                       ListTile(
                         key: Key('medis_lampiran_${l.id}'),
                         dense: true,
-                        leading: const Icon(Icons.lock, size: 18),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock, size: 18),
                         title: Text(l.keterangan.isEmpty
                             ? _namaBerkas(l.berkas)
                             : l.keterangan),
@@ -203,7 +206,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                           key: Key('medis_buka_${l.id}'),
                           tooltip: 'Buka (didekripsi sementara)',
                           onPressed: () => _bukaLampiran(l),
-                          icon: const Icon(Icons.open_in_new),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowSquareOut),
                         ),
                       ),
                   ],
@@ -287,7 +290,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
       final dir = await getTemporaryDirectory();
       final tujuan = <String>[
         dir.path,
-        '${DateTime.now().millisecondsSinceEpoch}_${_namaBerkas(l.berkas)}',
+        '${waktuSekarang().millisecondsSinceEpoch}_${_namaBerkas(l.berkas)}',
       ].join(Platform.pathSeparator);
       final ok = await dekripsiBerkas(sumber: l.berkas, tujuan: tujuan);
       if (!ok) {
@@ -317,7 +320,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
     final tenaga = TextEditingController(text: lama?.tenagaKesehatan ?? '');
     final fasilitas = TextEditingController(text: lama?.fasilitas ?? '');
     var jenis = lama?.jenis ?? 'lab';
-    var tanggal = lama?.tanggal ?? DateTime.now();
+    var tanggal = lama?.tanggal ?? waktuSekarang();
     final simpan = await showDialog<bool>(
       context: context,
       builder: (c) => StatefulBuilder(
@@ -327,7 +330,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                DropdownButtonFormField<String>(
+                DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                   key: const Key('form_medis_jenis'),
                   initialValue: jenis,
                   decoration: const InputDecoration(labelText: 'Jenis'),

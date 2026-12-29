@@ -79,6 +79,40 @@ Future<void> _muatFont(String nama, List<String> berkas) async {
   await loader.load();
 }
 
+/// Muat huruf dari paket di `.dart_tool/package_config.json`
+/// (mis. `Phosphor-Duotone` milik `phosphor_glyphs`).
+Future<void> _muatFontPaket(String nama, String paket, String berkas) async {
+  final cfg = File('.dart_tool/package_config.json');
+  if (!cfg.existsSync()) return;
+  final data = jsonDecode(cfg.readAsStringSync()) as Map<String, dynamic>;
+  for (final dynamic isi in (data['packages'] as List<dynamic>)) {
+    final p = isi as Map<String, dynamic>;
+    if (p['name'] != paket) continue;
+    final akar = p['rootUri'] as String;
+    final uri = Uri.parse(akar.endsWith('/') ? akar : '$akar/').resolve(berkas);
+    final f = File.fromUri(uri);
+    if (!f.existsSync()) return;
+    final bytes = f.readAsBytesSync();
+    final loader = FontLoader(nama)
+      ..addFont(Future.value(ByteData.view(bytes.buffer)));
+    await loader.load();
+    return;
+  }
+}
+
+/// Muat huruf desain baru dari folder proyek (`assets/fonts/`) supaya gambar
+/// golden memakai Fraunces & Plus Jakarta Sans asli, bukan kotak-kotak.
+Future<void> _muatFontProyek(String nama, List<String> berkas) async {
+  final loader = FontLoader(nama);
+  for (final b in berkas) {
+    final File f = File('assets/fonts/$b');
+    if (!f.existsSync()) continue;
+    final data = f.readAsBytesSync();
+    loader.addFont(Future.value(ByteData.view(data.buffer)));
+  }
+  await loader.load();
+}
+
 /// Uji ini butuh font asli dari Flutter SDK; dilewati bila tidak tersedia
 /// (mis. di mesin lain) agar rangkaian uji biasa tetap hijau.
 final bool _fontTersedia =
@@ -100,6 +134,22 @@ void main() {
       'Roboto-Black.ttf',
     ]);
     await _muatFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
+    // Huruf desain baru (panduan 27 Des 2026).
+    await _muatFontProyek('Fraunces', [
+      'Fraunces9pt-SemiBold.ttf',
+      'Fraunces9pt-Bold.ttf',
+    ]);
+    await _muatFontProyek('PlusJakartaSans', [
+      'PlusJakartaSans-Medium.ttf',
+      'PlusJakartaSans-SemiBold.ttf',
+      'PlusJakartaSans-Bold.ttf',
+    ]);
+    // Ikon Phosphor (paket phosphor_glyphs) — tanpa ini ikon jadi kotak kosong.
+    // Huruf dari paket terdaftar sebagai "packages/<paket>/<family>".
+    await _muatFontPaket('packages/phosphor_glyphs/Phosphor-Duotone',
+        'phosphor_glyphs', 'fonts/Phosphor-Duotone.ttf');
+    await _muatFontPaket('packages/phosphor_glyphs/Phosphor-Regular',
+        'phosphor_glyphs', 'fonts/Phosphor-Regular.ttf');
   });
 
   setUp(() async {
@@ -261,9 +311,7 @@ void main() {
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        theme: AppTema.terang().copyWith(
-          textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-        ),
+        theme: AppTema.terang(),
         locale: const Locale('id', 'ID'),
         supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
         localizationsDelegates: const [
@@ -378,9 +426,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(420, 900));
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTema.terang().copyWith(
-        textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-      ),
+      theme: AppTema.terang(),
       locale: const Locale('id', 'ID'),
       supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
       localizationsDelegates: const [
@@ -457,9 +503,7 @@ void main() {
       overrides: [databaseProvider.overrideWithValue(_db)],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: AppTema.terang().copyWith(
-          textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-        ),
+        theme: AppTema.terang(),
         locale: const Locale('id', 'ID'),
         supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
         localizationsDelegates: const [
@@ -499,9 +543,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(420, 900));
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTema.terang().copyWith(
-        textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-      ),
+      theme: AppTema.terang(),
       locale: const Locale('id', 'ID'),
       supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
       localizationsDelegates: const [
@@ -682,9 +724,7 @@ Future<void> potretCadangan(WidgetTester tester, String nama) async {
     overrides: [databaseProvider.overrideWithValue(_db)],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTema.terang().copyWith(
-        textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-      ),
+      theme: AppTema.terang(),
       locale: const Locale('id', 'ID'),
       supportedLocales: const <Locale>[Locale('id', 'ID'), Locale('en', 'US')],
       localizationsDelegates: const <LocalizationsDelegate<Object>>[
@@ -738,9 +778,7 @@ Future<void> potretRekap(WidgetTester tester, String nama) async {
   await tester.binding.setSurfaceSize(const Size(420, 900));
   await tester.pumpWidget(MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: AppTema.terang().copyWith(
-      textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Roboto'),
-    ),
+    theme: AppTema.terang(),
     locale: const Locale('id', 'ID'),
     supportedLocales: const <Locale>[Locale('id', 'ID'), Locale('en', 'US')],
     localizationsDelegates: const <LocalizationsDelegate<Object>>[

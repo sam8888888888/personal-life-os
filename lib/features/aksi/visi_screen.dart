@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/app_providers.dart';
@@ -260,7 +261,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_visi'),
         onPressed: _tambahVisi,
-        icon: const Icon(Icons.flag_outlined),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
         label: const Text('Visi'),
       ),
       body: ListView(
@@ -292,7 +293,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
                     child: TextButton.icon(
                       key: const Key('tambah_area_tanpa_visi'),
                       onPressed: () => _tambahArea(),
-                      icon: const Icon(Icons.add, size: 18),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus, size: 18),
                       label: const Text('Area baru'),
                     ),
                   ),
@@ -316,7 +317,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
         children: [
           ListTile(
             key: Key('visi_${v.id}'),
-            leading: const Icon(Icons.flag_outlined),
+            leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
             title: Text(v.nama),
             subtitle: Text([
               if ((v.keterangan ?? '').isNotEmpty) v.keterangan!,
@@ -326,7 +327,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
               key: Key('hapus_visi_${v.id}'),
               tooltip: 'Hapus visi (area tetap ada)',
               onPressed: () => _hapusVisi(v),
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             ),
           ),
           Padding(
@@ -339,7 +340,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
             child: TextButton.icon(
               key: Key('tambah_area_${v.id}'),
               onPressed: () => _tambahArea(visiId: v.id),
-              icon: const Icon(Icons.add, size: 18),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus, size: 18),
               label: const Text('Area baru'),
             ),
           ),
@@ -351,7 +352,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
   Widget _barisArea(AreaHidupData a) => ListTile(
         key: Key('area_${a.id}'),
         dense: true,
-        leading: const Icon(Icons.category_outlined, size: 20),
+        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.squaresFour, size: 20),
         title: Text(a.nama),
         subtitle: Text('${_tujuanPerArea[a.id] ?? 0} tujuan'),
         onTap: () => _bukaRantaiArea(a),
@@ -359,7 +360,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
           key: Key('hapus_area_${a.id}'),
           tooltip: 'Hapus area (tujuan tetap ada)',
           onPressed: () => _hapusArea(a),
-          icon: const Icon(Icons.delete_outline, size: 20),
+          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, size: 20),
         ),
       );
 }

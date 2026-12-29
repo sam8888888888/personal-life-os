@@ -7,6 +7,7 @@ library;
 
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/kesehatan_ukur.dart';
@@ -14,6 +15,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
+import '../../core/utils/waktu.dart';
 
 /// Kunci pengaturan: tinggi badan & target berat (dipakai IMT + progres).
 const String kunciTinggiBadan = 'tinggi_badan_cm';
@@ -54,7 +56,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
   List<UkuranTubuhData> _riwayat = const [];
   String? _pesan;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   @override
   void initState() {
@@ -278,7 +280,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
                       subtitle: Text(fmtTanggalId(r.tanggal)),
                       trailing: IconButton(
                         key: Key('hapus_ukuran_${r.id}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapus(r),
                       ),
                     ),

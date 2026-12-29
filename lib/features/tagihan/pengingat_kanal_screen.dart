@@ -8,6 +8,7 @@ library;
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:drift/drift.dart' hide Column;
@@ -21,6 +22,7 @@ import '../../data/model/enums.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
 import 'pengingat_kanal.dart';
+import '../../core/utils/waktu.dart';
 
 /// Kunci penyimpanan nomor tujuan per tagihan.
 const String kunciKontakPengingat = 'kontak_pengingat';
@@ -121,7 +123,7 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
     await _repo.ubah(
       TagihanCompanion(
         kanalPengingat: Value(teksKanal(kanal)),
-        diubahPada: Value(DateTime.now()),
+        diubahPada: Value(waktuSekarang()),
       ),
       id: t.id,
     );
@@ -274,7 +276,7 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
                   FilledButton.tonalIcon(
                     key: Key('teruskan_${k.nilaiDb}_${t.id}'),
                     onPressed: () => _teruskan(t, k),
-                    icon: const Icon(Icons.send_outlined, size: 18),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.paperPlaneTilt, size: 18),
                     label: Text('Kirim ke ${k.label}'),
                   ),
               ],

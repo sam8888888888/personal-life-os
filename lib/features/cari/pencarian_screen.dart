@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -87,7 +88,7 @@ class _PencarianScreenState extends ConsumerState<PencarianScreen> {
               controller: _kendali,
               autofocus: true,
               decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                 hintText: 'Cari tagihan, tugas, obat, dokumen, catatan…',
                 border: OutlineInputBorder(),
               ),
@@ -156,7 +157,7 @@ class _PencarianScreenState extends ConsumerState<PencarianScreen> {
       for (final h in baris) {
         anak.add(ListTile(
           key: Key('hasil_${modul.name}_${h.idSumber ?? h.judul.hashCode}'),
-          leading: const Icon(Icons.chevron_right),
+          leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           title: Text(h.judul.isEmpty ? '(tanpa nama)' : h.judul),
           subtitle: Text(h.keterangan),
           onTap: h.rute == null ? null : () => context.push(h.rute!),

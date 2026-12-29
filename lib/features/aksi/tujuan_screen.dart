@@ -14,6 +14,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/tanggal_utils.dart';
@@ -23,6 +24,7 @@ import '../../data/repository/aksi_repository.dart';
 import 'aksi_providers.dart';
 import 'navigasi_aksi.dart';
 import 'proyek_screen.dart';
+import '../../core/theme/app_tema.dart';
 
 class TujuanScreen extends ConsumerStatefulWidget {
   const TujuanScreen({super.key});
@@ -91,7 +93,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
               ListTile(
                 key: Key('pilih_status_$s'),
                 title: Text(AksiRepository.labelStatus(s)),
-                trailing: s == t.status ? const Icon(Icons.check) : null,
+                trailing: s == t.status ? const PhosphorDuotoneIcon(PhosphorIconsDuotone.check) : null,
                 onTap: () => Navigator.of(ctx).pop(s),
               ),
           ],
@@ -158,7 +160,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
           IconButton(
             key: const Key('tombol_tujuan_baru'),
             tooltip: 'Tambah tujuan',
-            icon: const Icon(Icons.add),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
             onPressed: _dialogTujuan,
           ),
         ],
@@ -248,7 +250,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
             children: <Widget>[
               TextButton.icon(
                 key: Key('buka_proyek_${t.id}'),
-                icon: const Icon(Icons.folder_open_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.folderOpen),
                 label: const Text('Buka proyek'),
                 onPressed: () => bukaLayarAksi(
                   context,
@@ -350,7 +352,7 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
               decoration: const InputDecoration(labelText: 'Nama tujuan'),
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: const Key('form_area_tujuan'),
               initialValue: _area,
               decoration: const InputDecoration(labelText: 'Area hidup'),
@@ -395,7 +397,7 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
             const SizedBox(height: 12),
             OutlinedButton.icon(
               key: const Key('form_tanggal_target'),
-              icon: const Icon(Icons.event_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
               label: Text(
                 _tanggalTarget == null
                     ? 'Pilih tanggal target (opsional)'

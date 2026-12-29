@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,6 +15,7 @@ import '../../core/rumah/aset_fisik.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import 'rumah_providers.dart';
+import '../../core/utils/waktu.dart';
 
 class RumahAsetScreen extends ConsumerStatefulWidget {
   const RumahAsetScreen({super.key});
@@ -53,7 +55,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
                 _future = _muat();
               });
             },
-            icon: Icon(_sertakanArsip ? Icons.visibility : Icons.visibility_off),
+            icon: PhosphorDuotoneIcon(_sertakanArsip ? PhosphorIconsDuotone.eye : PhosphorIconsDuotone.eyeClosed),
           ),
         ],
       ),
@@ -63,7 +65,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
           final tersimpan = await context.push<bool>('/rumah/aset/form');
           if (tersimpan == true) _muatUlang();
         },
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Tambah aset'),
       ),
       body: FutureBuilder<List<AsetData>>(
@@ -82,14 +84,14 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
           }
           final daftar = snap.data ?? const <AsetData>[];
           final total = daftar.fold<int>(0, (a, b) => a + (b.hargaBeliSen ?? 0));
-          final sekarang = DateTime.now();
+          final sekarang = waktuSekarang();
           return ListView(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
             children: [
               Card(
                 child: ListTile(
                   key: const Key('aset_total'),
-                  leading: const Icon(Icons.account_balance_wallet_outlined),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wallet),
                   title: const Text('Total nilai aset fisik'),
                   subtitle: Text('${daftar.length} aset · masuk ke Kekayaan Bersih'),
                   trailing: Text(fmtRpDariSen(total),
@@ -133,7 +135,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
     return Card(
       child: ListTile(
         key: Key('aset_baris_${a.id}'),
-        leading: Icon(_ikonJenis(jenis)),
+        leading: PhosphorDuotoneIcon(_ikonJenis(jenis)),
         title: Text(a.nama),
         subtitle: Text(bagian.isEmpty ? 'Belum ada keterangan' : bagian.join(' · ')),
         trailing: garansi.perluPerhatian
@@ -143,7 +145,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
                     : 'Garansi dekat'),
                 visualDensity: VisualDensity.compact,
               )
-            : const Icon(Icons.chevron_right),
+            : const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
         onTap: () async {
           await context.push('/rumah/aset/${a.id}');
           _muatUlang();
@@ -152,12 +154,12 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
     );
   }
 
-  IconData _ikonJenis(JenisAsetFisik? j) => switch (j) {
-        JenisAsetFisik.rumah => Icons.home_outlined,
-        JenisAsetFisik.kendaraan => Icons.directions_car_outlined,
-        JenisAsetFisik.perangkat => Icons.smartphone_outlined,
-        JenisAsetFisik.furnitur => Icons.chair_outlined,
-        JenisAsetFisik.elektronik => Icons.tv_outlined,
-        _ => Icons.inventory_2_outlined,
+  PhosphorDuotoneIconData _ikonJenis(JenisAsetFisik? j) => switch (j) {
+        JenisAsetFisik.rumah => PhosphorIconsDuotone.house,
+        JenisAsetFisik.kendaraan => PhosphorIconsDuotone.car,
+        JenisAsetFisik.perangkat => PhosphorIconsDuotone.deviceMobile,
+        JenisAsetFisik.furnitur => PhosphorIconsDuotone.chair,
+        JenisAsetFisik.elektronik => PhosphorIconsDuotone.television,
+        _ => PhosphorIconsDuotone.package,
       };
 }

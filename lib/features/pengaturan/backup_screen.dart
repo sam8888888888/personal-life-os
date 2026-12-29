@@ -16,6 +16,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -28,6 +29,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../ibadah/pengaturan_ibadah.dart';
 import 'cadangan_otomatis_layanan.dart';
+import '../../core/theme/app_tema.dart';
 
 class BackupScreen extends ConsumerStatefulWidget {
   const BackupScreen({
@@ -509,7 +511,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       FilledButton.icon(
         key: const Key('ekspor_sekarang'),
         onPressed: _sibuk ? null : _eksporSekarang,
-        icon: const Icon(Icons.save_alt),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.downloadSimple),
         label: const Text('Buat cadangan sekarang'),
       ),
       if (hasil != null) ...[
@@ -585,7 +587,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           const Text('Jeda'),
           const SizedBox(width: 12),
           Expanded(
-            child: DropdownButtonFormField<int>(
+            child: DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
               key: const Key('jeda_cadangan_otomatis'),
               initialValue: _autoJeda,
               isExpanded: true,
@@ -633,13 +635,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           OutlinedButton.icon(
             key: const Key('jalankan_cadangan_otomatis'),
             onPressed: _sibuk ? null : _jalankanOtomatis,
-            icon: const Icon(Icons.autorenew),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             label: const Text('Jalankan sekarang'),
           ),
           OutlinedButton.icon(
             key: const Key('periksa_keutuhan_cadangan'),
             onPressed: _sibuk ? null : _periksaKeutuhan,
-            icon: const Icon(Icons.fact_check_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clipboardText),
             label: const Text('Periksa keutuhan berkas'),
           ),
         ],
@@ -704,11 +706,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
                 key: Key('impor_berkas_${b.nama}'),
-                leading: const Icon(Icons.description_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
                 title: Text(b.nama),
                 subtitle: Text('Diubah ${fmtTanggalAman(b.diubahPada)} pukul '
                     '${fmtJam(b.diubahPada)} · ${_ukuran(b.ukuranByte)}'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onTap: _sibuk ? null : () => _pilihBerkas(b),
               ),
             )),
@@ -767,7 +769,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 FilledButton.icon(
                   key: const Key('pulihkan_berkas'),
                   onPressed: _sibuk ? null : _mintaKonfirmasi,
-                  icon: const Icon(Icons.restore),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowUUpLeft),
                   label: const Text('Pulihkan…'),
                 ),
                 OutlinedButton(

@@ -12,6 +12,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/uang/strategi_pelunasan.dart';
@@ -20,6 +21,7 @@ import '../../../core/utils/uang_utils.dart';
 import '../../../core/utils/waktu.dart';
 import '../../../data/repository/pembayaran_kewajiban_repository.dart';
 import '../kewajiban/provider_uang_lanjutan.dart';
+import '../../../core/theme/app_tema.dart';
 
 class StrategiPelunasanScreen extends ConsumerStatefulWidget {
   const StrategiPelunasanScreen({super.key, this.jamSekarang});
@@ -136,7 +138,7 @@ class StrategiPelunasanScreenState
                   Card(
                     key: const Key('pesan_galat'),
                     child: ListTile(
-                      leading: const Icon(Icons.inbox_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text(galat!),
                       subtitle: const Text('Kewajiban belum bisa dibaca.'),
                     ),
@@ -161,7 +163,7 @@ class StrategiPelunasanScreenState
                           ),
                         ),
                         const SizedBox(height: 12),
-                        DropdownButtonFormField<MetodePelunasan>(
+                        DropdownButtonFormField<MetodePelunasan>(style: AppTema.gayaIsiIsian, 
                           key: const Key('metode_pelunasan'),
                           initialValue: metode,
                           isExpanded: true,
@@ -180,7 +182,7 @@ class StrategiPelunasanScreenState
                         FilledButton.icon(
                           key: const Key('hitung_simulasi'),
                           onPressed: daftar.isEmpty ? null : hitung,
-                          icon: const Icon(Icons.calculate_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calculator),
                           label: const Text('Hitung simulasi'),
                         ),
                       ],
@@ -192,7 +194,7 @@ class StrategiPelunasanScreenState
                   const Card(
                     key: Key('kosong_kewajiban'),
                     child: ListTile(
-                      leading: Icon(Icons.inbox_outlined),
+                      leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text('Belum ada data'),
                       subtitle: Text('Belum ada kewajiban yang dicatat, jadi '
                           'belum ada yang bisa disimulasikan.'),
@@ -202,7 +204,7 @@ class StrategiPelunasanScreenState
                   const Card(
                     key: Key('belum_dihitung'),
                     child: ListTile(
-                      leading: Icon(Icons.insights_outlined),
+                      leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
                       title: Text('Simulasi belum dihitung'),
                       subtitle: Text('Isi setoran bulanan, lalu tekan '
                           '"Hitung simulasi".'),

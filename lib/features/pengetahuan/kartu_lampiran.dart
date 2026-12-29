@@ -8,6 +8,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/platform/kanal_media.dart';
@@ -229,19 +230,19 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
               FilledButton.icon(
                 key: const Key('lampiran_ambil_foto'),
                 onPressed: !didukung || _sibuk ? null : () => _tambah('foto', _kanal.ambilFoto),
-                icon: const Icon(Icons.photo_camera_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.camera),
                 label: const Text('Foto'),
               ),
               OutlinedButton.icon(
                 key: const Key('lampiran_pilih_foto'),
                 onPressed: !didukung || _sibuk ? null : () => _tambah('foto', _kanal.pilihFoto),
-                icon: const Icon(Icons.photo_library_outlined),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.images),
                 label: const Text('Album'),
               ),
               OutlinedButton.icon(
                 key: const Key('lampiran_rekam'),
                 onPressed: !didukung || _sibuk ? null : _rekam,
-                icon: Icon(_merekam ? Icons.stop_circle_outlined : Icons.mic_none),
+                icon: PhosphorDuotoneIcon(_merekam ? PhosphorIconsDuotone.stopCircle : PhosphorIconsDuotone.microphone),
                 label: Text(_merekam ? 'Stop rekam' : 'Rekam suara'),
               ),
             ],
@@ -292,16 +293,16 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
                             TextButton.icon(
                               key: Key('putar_lampiran_${baris.id}'),
                               onPressed: () => _putar(baris),
-                              icon: Icon(_diputar == baris.id
-                                  ? Icons.stop_circle_outlined
-                                  : Icons.play_circle_outline),
+                              icon: PhosphorDuotoneIcon(_diputar == baris.id
+                                  ? PhosphorIconsDuotone.stopCircle
+                                  : PhosphorIconsDuotone.playCircle),
                               label: Text(_diputar == baris.id ? 'Stop' : 'Putar'),
                             ),
                           const Spacer(),
                           TextButton.icon(
                             key: Key('hapus_lampiran_${baris.id}'),
                             onPressed: () => _hapus(baris),
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             label: const Text('Hapus'),
                           ),
                         ],

@@ -4,6 +4,7 @@ library;
 import '../../core/utils/waktu.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,6 +18,7 @@ import '../../data/repository/template_pribadi.dart';
 import '../../data/repository/template_tagihan.dart';
 import 'ikon_warna_kategori.dart';
 import 'kelola_kategori_tagihan_screen.dart';
+import '../../core/theme/app_tema.dart';
 
 class FormTagihanScreen extends ConsumerStatefulWidget {
   const FormTagihanScreen({super.key, this.id});
@@ -170,7 +172,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                         padding: const EdgeInsets.only(right: 8),
                         child: ActionChip(
                           label: Text(t.nama),
-                          avatar: const Icon(Icons.auto_awesome, size: 16),
+                          avatar: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sparkle, size: 16),
                           onPressed: () => setState(() {
                             _nama.text = t.nama;
                             _jumlah.text = (t.perkiraanSen / 100).round().toString();
@@ -198,8 +200,8 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                       child: InputChip(
                         key: Key('template_pribadi_${t.nama}'),
                         label: Text(t.nama),
-                        avatar: const Icon(Icons.person_outline, size: 16),
-                        deleteIcon: const Icon(Icons.close, size: 16),
+                        avatar: const PhosphorDuotoneIcon(PhosphorIconsDuotone.user, size: 16),
+                        deleteIcon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.x, size: 16),
                         onDeleted: () => _hapusTemplatePribadi(t.nama),
                         onPressed: () => setState(() {
                           _nama.text = t.nama;
@@ -222,7 +224,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
             child: OutlinedButton.icon(
               key: const Key('simpan_template_pribadi'),
               onPressed: _simpanTemplatePribadi,
-              icon: const Icon(Icons.bookmark_add_outlined, size: 18),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bookmarkSimple, size: 18),
               label: const Text('Simpan isian sebagai template'),
             ),
           ),
@@ -251,7 +253,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           // Ikon & warna kategori ikut terlihat (FR-08).
           KeyedSubtree(
             key: const Key('dropdown_kategori'),
-            child: DropdownButtonFormField<int?>(
+            child: DropdownButtonFormField<int?>(style: AppTema.gayaIsiIsian, 
               // Kunci ikut nilai: saat data kategori berubah, kolom ini dibuat
               // ulang dengan nilai yang sah (tidak tertinggal di kategori yang
               // sudah tidak ada).
@@ -263,14 +265,14 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                 const DropdownMenuItem(
                     value: null,
                     child: Row(children: [
-                      Icon(Icons.label_off_outlined, size: 18),
+                      PhosphorDuotoneIcon(PhosphorIconsDuotone.tagSimple, size: 18),
                       SizedBox(width: 8),
                       Text('Tanpa kategori'),
                     ])),
                 ...kategori.map((k) => DropdownMenuItem(
                       value: k.id,
                       child: Row(children: [
-                        Icon(ikonTagihan(k.ikon),
+                        PhosphorDuotoneIcon(ikonTagihan(k.ikon),
                             size: 18, color: warnaTagihan(k.warna)),
                         const SizedBox(width: 8),
                         Flexible(
@@ -288,7 +290,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
             child: TextButton.icon(
               key: const Key('buka_kelola_kategori'),
               onPressed: _bukaKelolaKategori,
-              icon: const Icon(Icons.tune, size: 18),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders, size: 18),
               label: const Text('Kelola kategori'),
             ),
           ),
@@ -301,13 +303,13 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(fmtTanggalId(_jatuhTempo)),
-                  const Icon(Icons.calendar_month),
+                  const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<Frekuensi>(
+          DropdownButtonFormField<Frekuensi>(style: AppTema.gayaIsiIsian, 
             initialValue: _frekuensi,
             decoration: const InputDecoration(labelText: 'Pengulangan'),
             items: Frekuensi.values
@@ -345,13 +347,13 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
                 children: [
                   Text('${_jam.hour.toString().padLeft(2, '0')}:'
                       '${_jam.minute.toString().padLeft(2, '0')}'),
-                  const Icon(Icons.alarm),
+                  const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<PrioritasTagihan>(
+          DropdownButtonFormField<PrioritasTagihan>(style: AppTema.gayaIsiIsian, 
             initialValue: _prioritas,
             decoration: const InputDecoration(labelText: 'Prioritas'),
             items: PrioritasTagihan.values
@@ -378,14 +380,14 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           const SizedBox(height: 20),
           FilledButton.icon(
             onPressed: _simpan,
-            icon: const Icon(Icons.save),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
             label: Text(widget.id == null ? 'Simpan tagihan' : 'Simpan perubahan'),
           ),
           if (widget.id != null) ...[
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _hapus,
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
               label: const Text('Hapus tagihan ini'),
             ),
           ],

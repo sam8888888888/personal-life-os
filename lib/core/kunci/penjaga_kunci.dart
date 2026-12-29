@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
@@ -154,7 +155,7 @@ class LayarKunciBermasalah extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.lock_clock, size: 56),
+                  const PhosphorDuotoneIcon(PhosphorIconsDuotone.lockKey, size: 56),
                   const SizedBox(height: 12),
                   const Text(
                     'Kunci aplikasi tidak bisa diperiksa',
@@ -172,7 +173,7 @@ class LayarKunciBermasalah extends StatelessWidget {
                   FilledButton.icon(
                     key: const Key('kunci_coba_lagi'),
                     onPressed: onCobaLagi,
-                    icon: const Icon(Icons.refresh),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
                     label: const Text('Coba lagi'),
                   ),
                 ],
@@ -310,7 +311,7 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.lock_outline, size: 56),
+                  const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock, size: 56),
                   const SizedBox(height: 12),
                   const Text(
                     'Aplikasi terkunci',
@@ -322,7 +323,7 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                     _rusak
                         ? 'PIN tidak bisa diperiksa di perangkat ini. Atur ulang PIN '
                             'untuk masuk kembali — data Anda tidak dihapus.'
-                        : 'Masukkan PIN Anda untuk membuka Personal Life OS.',
+                        : 'Masukkan PIN Anda untuk membuka SAM Life OS.',
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
@@ -346,7 +347,7 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                     FilledButton.icon(
                       key: const Key('buka_kunci'),
                       onPressed: _sibuk ? null : _buka,
-                      icon: const Icon(Icons.lock_open),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lockOpen),
                       label: const Text('Buka'),
                     ),
                   ] else ...[
@@ -382,7 +383,7 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                     FilledButton.icon(
                       key: const Key('atur_ulang_kunci'),
                       onPressed: _sibuk ? null : _aturUlang,
-                      icon: const Icon(Icons.key),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.key),
                       label: const Text('Atur ulang PIN'),
                     ),
                     if (_pesanReset != null) ...[
@@ -401,7 +402,7 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                     OutlinedButton.icon(
                       key: const Key('buka_perangkat'),
                       onPressed: _sibuk ? null : _bukaDenganPerangkat,
-                      icon: const Icon(Icons.fingerprint),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fingerprint),
                       label: const Text('Buka dengan kunci HP'),
                     ),
                   ],

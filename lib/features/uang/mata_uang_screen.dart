@@ -15,6 +15,8 @@ import '../../core/providers/app_providers.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 class MataUangScreen extends ConsumerStatefulWidget {
   const MataUangScreen({super.key, this.db, this.sekarang});
@@ -84,7 +86,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
     await _repo.ubah(
       TagihanCompanion(
         kodeMataUang: Value(kode),
-        diubahPada: Value(DateTime.now()),
+        diubahPada: Value(waktuSekarang()),
       ),
       id: t.id,
     );
@@ -106,7 +108,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
       kode: m.kode,
       rupiahPerUnit: nilai,
       sumber: sumber.isEmpty ? 'diisi sendiri' : sumber,
-      diperbarui: widget.sekarang ?? DateTime.now(),
+      diperbarui: widget.sekarang ?? waktuSekarang(),
     ));
     await _muat();
     if (!mounted) return;
@@ -225,7 +227,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
               subtitle: Text(t.jumlahSen == null
                   ? 'nominal belum diisi'
                   : fmtMataUang(t.jumlahSen!, t.kodeMataUang)),
-              trailing: DropdownButton<String>(
+              trailing: DropdownButton<String>(style: AppTema.gayaIsiIsian, 
                 key: Key('pilih_mata_uang_${t.id}'),
                 value: infoMataUang(t.kodeMataUang)?.kode ?? 'IDR',
                 items: [

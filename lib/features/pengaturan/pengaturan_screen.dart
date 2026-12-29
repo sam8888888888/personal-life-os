@@ -4,10 +4,12 @@ library;
 import '../../core/versi.dart';
 import '../../core/utils/waktu.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/profil/nama_pengguna.dart';
+import '../../core/theme/app_tema.dart';
 import '../../core/providers/akun_providers.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/mata_uang.dart';
@@ -103,173 +105,175 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
     });
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-      children: [
-        const Text('Uang masuk bulan ini',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        Text('Dipakai untuk menghitung "uang tersisa" setelah semua tagihan '
-            '(${fmtBulanId(bulan)}).'),
-        const SizedBox(height: 12),
-        TextField(
-          controller: _pemasukan,
-          keyboardType: TextInputType.number,
-          decoration: const InputDecoration(
-              labelText: 'Pemasukan (Rp)', hintText: 'Contoh: 8000000 atau 8jt'),
-        ),
-        const SizedBox(height: 12),
-        FilledButton.icon(
-          onPressed: _simpanPemasukan,
-          icon: const Icon(Icons.savings),
-          label: const Text('Simpan pemasukan'),
-        ),
-        const Divider(height: 40),
-        const Text('Mata uang',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        const Text('Dipakai untuk semua angka uang di aplikasi. '
-            'Bawaan: Rupiah (Rp).'),
-        const SizedBox(height: 8),
-        DropdownButtonFormField<MataUang>(
-          key: const Key('pilih_mata_uang'),
-          isExpanded: true,
-          initialValue: mataUangSekarang,
-          decoration: const InputDecoration(labelText: 'Mata uang'),
-          items: MataUang.values
-              .map((m) => DropdownMenuItem(value: m, child: Text(m.label)))
-              .toList(),
-          onChanged: (m) {
-            if (m != null) _ubahMataUang(m);
-          },
-        ),
-        const Divider(height: 40),
-        const PilihanBahasa(),
-        const SizedBox(height: 8),
-        const Divider(height: 40),
-        const BagianKurs(),
-        const Divider(height: 40),
-        const Text('Data',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        const Text('Semua data tersimpan di perangkat ini (offline). '
-            'Belum ada data yang dikirim ke internet.'),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: _isiContoh,
-          icon: const Icon(Icons.playlist_add),
-          label: const Text('Isi contoh data (7 template)'),
-        ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: _hapusSemua,
-          icon: const Icon(Icons.delete_forever),
-          label: const Text('Hapus semua data tagihan'),
-        ),
-        const Divider(height: 40),
-        const Text('Cadangan',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        const Text('Simpan seluruh data ke satu berkas JSON, atau pulihkan '
-            'dari berkas cadangan. Berguna saat ganti HP.'),
-        const SizedBox(height: 12),
-        FilledButton.icon(
-          key: const Key('buka_cadangan'),
-          onPressed: () => context.push('/cadangan'),
-          icon: const Icon(Icons.backup_outlined),
-          label: const Text('Cadangan & pemulihan'),
-        ),
-        const Divider(height: 40),
-        const Text('Pengingat',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        const Text('Atur izin notifikasi, uji pengingat, dan lihat panduan '
-            'khusus merek HP Anda.'),
-        const SizedBox(height: 12),
-        FilledButton.icon(
-          onPressed: () => context.push('/pengingat'),
-          icon: const Icon(Icons.notifications_active),
-          label: const Text('Pengingat & izin'),
-        ),
-        const SizedBox(height: 12),
-        ref.watch(pengingatBerikutnyaProvider).when(
-              data: (d) => Text('Pengingat terjadwal berikutnya: ${d.length}'),
-              loading: () => const Text('Menghitung pengingat…'),
-              error: (e, _) => Text('Gagal menghitung pengingat: $e'),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 40),
+      children: <Widget>[
+        _Bagian(
+          judul: 'Uang masuk bulan ini',
+          keterangan: 'Dipakai untuk menghitung "uang tersisa" setelah semua '
+              'tagihan (${fmtBulanId(bulan)}).',
+          anak: <Widget>[
+            TextField(
+              controller: _pemasukan,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                  labelText: 'Pemasukan (Rp)',
+                  hintText: 'Contoh: 8000000 atau 8jt'),
             ),
-        const Divider(height: 40),
-        const Text('Ibadah',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        const Text('Waktu sholat dihitung di perangkat (offline). '
-            'Hasil perhitungan, bukan jadwal resmi Kementerian Agama.'),
-        const SizedBox(height: 12),
-        FilledButton.icon(
-          onPressed: () => context.push('/ibadah/jadwal-sholat'),
-          icon: const Icon(Icons.access_time),
-          label: const Text('Jadwal sholat'),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: _simpanPemasukan,
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
+              label: const Text('Simpan pemasukan'),
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: () => context.push('/ibadah/kalender-hijriah'),
-          icon: const Icon(Icons.calendar_month),
-          label: const Text('Kalender Hijriah'),
+        _Bagian(
+          judul: 'Mata uang',
+          keterangan: 'Dipakai untuk semua angka uang di aplikasi. '
+              'Bawaan: Rupiah (Rp).',
+          anak: <Widget>[
+            DropdownButtonFormField<MataUang>(style: AppTema.gayaIsiIsian, 
+              key: const Key('pilih_mata_uang'),
+              isExpanded: true,
+              initialValue: mataUangSekarang,
+              decoration: const InputDecoration(labelText: 'Mata uang'),
+              items: MataUang.values
+                  .map((m) => DropdownMenuItem(value: m, child: Text(m.label)))
+                  .toList(),
+              onChanged: (m) {
+                if (m != null) _ubahMataUang(m);
+              },
+            ),
+          ],
         ),
-        const Divider(height: 40),
-        const Text('Sapaan',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        const Text('Nama yang dipakai menyapa di layar Hari Ini, '
-            'misalnya "Selamat pagi, Budi".'),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          key: const Key('atur_nama_panggilan'),
-          onPressed: _aturNamaPanggilan,
-          icon: const Icon(Icons.badge_outlined),
-          label: Text('Nama panggilan: '
-              '${ref.watch(namaPanggilanProvider).value ?? namaPanggilanBawaan}'),
+        const _Bagian(judul: null, anak: <Widget>[PilihanBahasa()]),
+        const _Bagian(judul: null, anak: <Widget>[BagianKurs()]),
+        _Bagian(
+          judul: 'Data',
+          keterangan: 'Semua data tersimpan di perangkat ini (offline). '
+              'Belum ada data yang dikirim ke internet.',
+          anak: <Widget>[
+            OutlinedButton.icon(
+              onPressed: _isiContoh,
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.playlist),
+              label: const Text('Isi contoh data (7 template)'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _hapusSemua,
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
+              label: const Text('Hapus semua data tagihan'),
+            ),
+          ],
         ),
-        const Divider(height: 40),
-        const Text('Kunci, profil & ikon',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        const Text('Kunci aplikasi dengan PIN, pisahkan data per profil '
-            '(pribadi/keluarga/usaha), dan atur lencana ikon serta widget '
-            'layar utama.'),
-        const SizedBox(height: 12),
-        FilledButton.icon(
-          onPressed: () => context.push('/pengaturan/kunci'),
-          icon: const Icon(Icons.lock_outline),
-          label: const Text('Kunci aplikasi'),
+        _Bagian(
+          judul: 'Cadangan',
+          keterangan: 'Simpan seluruh data ke satu berkas JSON, atau pulihkan '
+              'dari berkas cadangan. Berguna saat ganti HP.',
+          anak: <Widget>[
+            FilledButton.icon(
+              key: const Key('buka_cadangan'),
+              onPressed: () => context.push('/cadangan'),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.cloudArrowUp),
+              label: const Text('Cadangan & pemulihan'),
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: () => context.push('/pengaturan/profil'),
-          icon: const Icon(Icons.people_outline),
-          label: const Text('Profil (pribadi / keluarga / usaha)'),
+        _Bagian(
+          judul: 'Pengingat',
+          keterangan: 'Atur izin notifikasi, uji pengingat, dan lihat panduan '
+              'khusus merek HP Anda.',
+          anak: <Widget>[
+            FilledButton.icon(
+              onPressed: () => context.push('/pengingat'),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging),
+              label: const Text('Pengingat & izin'),
+            ),
+            const SizedBox(height: 12),
+            ref.watch(pengingatBerikutnyaProvider).when(
+                  data: (d) =>
+                      Text('Pengingat terjadwal berikutnya: ${d.length}'),
+                  loading: () => const Text('Menghitung pengingat…'),
+                  error: (e, _) => Text('Gagal menghitung pengingat: $e'),
+                ),
+          ],
         ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: () => context.push('/pengaturan/ikon-widget'),
-          icon: const Icon(Icons.widgets_outlined),
-          label: const Text('Ikon & widget layar utama'),
+        _Bagian(
+          judul: 'Ibadah',
+          keterangan: 'Waktu sholat dihitung di perangkat (offline). '
+              'Hasil perhitungan, bukan jadwal resmi Kementerian Agama.',
+          anak: <Widget>[
+            FilledButton.icon(
+              onPressed: () => context.push('/ibadah/jadwal-sholat'),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock),
+              label: const Text('Jadwal sholat'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => context.push('/ibadah/kalender-hijriah'),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
+              label: const Text('Kalender Hijriah'),
+            ),
+          ],
         ),
-        const Divider(height: 40),
-        const Text('Tentang',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 10),
-        Center(
-          child: Image.asset(
-            'assets/logo/logo_lifeos.png',
-            width: 200,
-            semanticLabel: 'Logo Personal Life OS',
-          ),
+        _Bagian(
+          judul: 'Sapaan',
+          keterangan: 'Nama yang dipakai menyapa di layar Hari Ini, '
+              'misalnya "Selamat pagi, Budi".',
+          anak: <Widget>[
+            OutlinedButton.icon(
+              key: const Key('atur_nama_panggilan'),
+              onPressed: _aturNamaPanggilan,
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.identificationBadge),
+              label: Text('Nama panggilan: '
+                  '${ref.watch(namaPanggilanProvider).value ?? namaPanggilanBawaan}'),
+            ),
+          ],
         ),
-        const SizedBox(height: 10),
-        const Text('Personal Life OS · versi $versiAplikasi (build $nomorBuild) · $jalurPengembangan'),
-        const Text('Zona waktu & format: Indonesia (id-ID), Rupiah'),
-        const SizedBox(height: 6),
-        const Text('Pengingat berjalan di perangkat (tanpa internet).',
-            style: TextStyle(fontStyle: FontStyle.italic)),
+        _Bagian(
+          judul: 'Kunci, profil & ikon',
+          keterangan: 'Kunci aplikasi dengan PIN, pisahkan data per profil '
+              '(pribadi/keluarga/usaha), dan atur lencana ikon serta widget '
+              'layar utama.',
+          anak: <Widget>[
+            FilledButton.icon(
+              onPressed: () => context.push('/pengaturan/kunci'),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
+              label: const Text('Kunci aplikasi'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => context.push('/pengaturan/profil'),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.users),
+              label: const Text('Profil (pribadi / keluarga / usaha)'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => context.push('/pengaturan/ikon-widget'),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.appWindow),
+              label: const Text('Ikon & widget layar utama'),
+            ),
+          ],
+        ),
+        _Bagian(
+          judul: 'Tentang',
+          anak: <Widget>[
+            Center(
+              child: Image.asset(
+                'assets/logo/logo_lifeos.png',
+                width: 200,
+                semanticLabel: 'Logo SAM Life OS',
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+                'SAM Life OS · versi $versiAplikasi (build $nomorBuild) · $jalurPengembangan'),
+            const Text('Zona waktu & format: Indonesia (id-ID), Rupiah'),
+            const SizedBox(height: 6),
+            const Text('Pengingat berjalan di perangkat (tanpa internet).',
+                style: TextStyle(fontStyle: FontStyle.italic)),
+          ],
+        ),
       ],
     );
   }
@@ -320,5 +324,44 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Semua data dihapus.')));
     }
+  }
+}
+
+/// Satu bagian Pengaturan: kartu putih, judul serif (Fraunces), keterangan,
+/// lalu isinya. Desain baru 27 Des 2026 — bentuk yang dipakai ulang di layar
+/// turunan lain.
+class _Bagian extends StatelessWidget {
+  const _Bagian({this.judul, this.keterangan, required this.anak});
+
+  final String? judul;
+  final String? keterangan;
+  final List<Widget> anak;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: tema.colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          if (judul != null)
+            Text(judul!, style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
+          if (keterangan != null) ...<Widget>[
+            const SizedBox(height: 6),
+            Text(keterangan!,
+                style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
+          ],
+          const SizedBox(height: 12),
+          ...anak,
+        ],
+      ),
+    );
   }
 }

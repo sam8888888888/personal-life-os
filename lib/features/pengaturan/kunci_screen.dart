@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/kunci/kunci_aplikasi.dart';
@@ -178,7 +179,7 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
             FilledButton.icon(
               key: const Key('pasang_kunci'),
               onPressed: _sibuk ? null : _pasang,
-              icon: const Icon(Icons.lock_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
               label: const Text('Pasang kunci'),
             ),
           ] else ...[
@@ -227,21 +228,21 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
             FilledButton.icon(
               key: const Key('ganti_kunci'),
               onPressed: _sibuk ? null : _gantiPin,
-              icon: const Icon(Icons.password),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.password),
               label: const Text('Ganti PIN'),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               key: const Key('matikan_kunci'),
               onPressed: _sibuk ? null : _matikan,
-              icon: const Icon(Icons.lock_open),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lockOpen),
               label: const Text('Matikan kunci'),
             ),
             const SizedBox(height: 8),
             TextButton.icon(
               key: const Key('kunci_sekarang'),
               onPressed: _sibuk ? null : _kunciSekarang,
-              icon: const Icon(Icons.info_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
               label: const Text('Kapan aplikasi terkunci?'),
             ),
           ],

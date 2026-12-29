@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/aksi/pemulihan_kebiasaan.dart';
@@ -147,7 +148,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_kebiasaan_baru'),
         onPressed: _bukaDialogBaru,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Tambah'),
       ),
       body: _isiLayar(),
@@ -277,7 +278,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
             key: Key('baris_kebiasaan_${k.id}'),
             leading: CircleAvatar(
               backgroundColor: _warnaDari(k.warna),
-              child: Icon(_ikonDari(k.ikon), color: Colors.white, size: 20),
+              child: PhosphorDuotoneIcon(_ikonDari(k.ikon), color: Colors.white, size: 20),
             ),
             title: Text(
               k.nama,
@@ -458,17 +459,17 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
   }
 
   /// Ikon bawaan Material yang dikenali; nama lain memakai ikon `repeat`.
-  static IconData _ikonDari(String nama) => switch (nama) {
-        'repeat' => Icons.repeat,
-        'water_drop' => Icons.water_drop,
-        'directions_run' => Icons.directions_run,
-        'menu_book' => Icons.menu_book,
-        'self_improvement' => Icons.self_improvement,
-        'bedtime' => Icons.bedtime,
-        'fitness_center' => Icons.fitness_center,
-        'savings' => Icons.savings,
-        'edit_note' => Icons.edit_note,
-        _ => Icons.repeat,
+  static PhosphorDuotoneIconData _ikonDari(String nama) => switch (nama) {
+        'repeat' => PhosphorIconsDuotone.repeat,
+        'water_drop' => PhosphorIconsDuotone.drop,
+        'directions_run' => PhosphorIconsDuotone.personSimpleRun,
+        'menu_book' => PhosphorIconsDuotone.bookOpen,
+        'self_improvement' => PhosphorIconsDuotone.personSimpleTaiChi,
+        'bedtime' => PhosphorIconsDuotone.moon,
+        'fitness_center' => PhosphorIconsDuotone.barbell,
+        'savings' => PhosphorIconsDuotone.piggyBank,
+        'edit_note' => PhosphorIconsDuotone.notePencil,
+        _ => PhosphorIconsDuotone.repeat,
       };
 
   /// Warna hex "#RRGGBB" dari basis data; bila bentuknya tidak dikenal,

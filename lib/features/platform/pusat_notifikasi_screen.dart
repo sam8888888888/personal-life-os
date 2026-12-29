@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -214,7 +215,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
                 for (final p in PilihanTunda.values)
                   ListTile(
                     key: Key('pilihan_${p.name}'),
-                    leading: const Icon(Icons.snooze),
+                    leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
                     title: Text(p.label),
                     subtitle: Text('Pengingat berikutnya '
                         '${fmtTanggalAman(hitungWaktuTunda(p, _sekarang))} '
@@ -297,7 +298,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.phonelink_lock_outlined, size: 18),
+                  const PhosphorDuotoneIcon(PhosphorIconsDuotone.devices, size: 18),
                   const SizedBox(width: 8),
                   Expanded(child: Text(catatanLokalNotifikasi)),
                 ],
@@ -358,11 +359,11 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
           children: [
             Row(
               children: [
-                Icon(
+                PhosphorDuotoneIcon(
                   switch (tingkat) {
-                    TingkatNotifikasi.mendesak => Icons.priority_high,
-                    TingkatNotifikasi.penting => Icons.error_outline,
-                    TingkatNotifikasi.biasa => Icons.notifications_none,
+                    TingkatNotifikasi.mendesak => PhosphorIconsDuotone.warning,
+                    TingkatNotifikasi.penting => PhosphorIconsDuotone.warningCircle,
+                    TingkatNotifikasi.biasa => PhosphorIconsDuotone.bellSimple,
                   },
                   size: 18,
                   color: baru

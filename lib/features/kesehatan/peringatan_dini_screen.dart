@@ -2,12 +2,14 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/kesehatan/peringatan_dini.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/repository/kesehatan_pemantau_repository.dart';
 import '../../data/repository/pengaturan_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class PeringatanDiniScreen extends ConsumerStatefulWidget {
   const PeringatanDiniScreen({super.key});
@@ -41,7 +43,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
       });
       final repo = KesehatanPemantauRepository(ref.read(databaseProvider));
       final hasil = susunPeringatanDini(
-        sekarang: DateTime.now(),
+        sekarang: waktuSekarang(),
         berat: await repo.berat(),
         tidur: await repo.tidur(),
         aktivitas: await repo.aktivitas(),
@@ -75,7 +77,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
             key: const Key('peringatan_ambang'),
             tooltip: 'Atur ambang batas',
             onPressed: _aturAmbang,
-            icon: const Icon(Icons.tune),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders),
           ),
         ],
       ),
@@ -84,7 +86,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
         children: [
           const Card(
             child: ListTile(
-              leading: Icon(Icons.info_outline),
+              leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
               title: Text('Bukan diagnosis'),
               subtitle: Text('Peringatan dihitung dari catatan aplikasi '
                   'dibanding kebiasaan sendiri. Bukan hasil pemeriksaan dan '
@@ -109,7 +111,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
             const Card(
               key: Key('peringatan_kosong'),
               child: ListTile(
-                leading: Icon(Icons.check_circle_outline),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
                 title: Text('Belum ada yang perlu diperhatikan'),
                 subtitle: Text('Belum ada pola yang melewati ambang. Ini bukan '
                     'berarti sehat atau tidak sehat — hanya belum ada polanya.'),
@@ -119,7 +121,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
             Card(
               key: Key('peringatan_${p.jenis.name}'),
               child: ListTile(
-                leading: const Icon(Icons.notifications_active_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging),
                 title: Text(p.judul),
                 subtitle: Text('${p.dasar}\n${p.saran}'),
                 isThreeLine: true,
@@ -147,14 +149,14 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
                     onPressed: nilai <= min
                         ? null
                         : () => setDialog(() => kerja = ubah(nilai - langkah)),
-                    icon: const Icon(Icons.remove),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minus),
                   ),
                   IconButton(
                     key: Key('${kunci}_tambah'),
                     onPressed: nilai >= max
                         ? null
                         : () => setDialog(() => kerja = ubah(nilai + langkah)),
-                    icon: const Icon(Icons.add),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                   ),
                 ],
               );

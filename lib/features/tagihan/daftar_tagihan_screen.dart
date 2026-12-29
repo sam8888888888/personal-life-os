@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -15,6 +16,8 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../widgets/kartu_tagihan.dart';
 import 'ikon_warna_kategori.dart';
+import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 enum FilterTagihan { semua, belumDibayar, sudahDibayar, nonaktif }
 
@@ -116,7 +119,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                       key: const Key('cari_tagihan'),
                       decoration: const InputDecoration(
                         isDense: true,
-                        prefixIcon: Icon(Icons.search, size: 20),
+                        prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass, size: 20),
                         hintText: 'Cari nama tagihan atau catatan',
                         border: OutlineInputBorder(),
                       ),
@@ -124,7 +127,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  DropdownButton<DateTime?>(
+                  DropdownButton<DateTime?>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_bulan_tagihan'),
                     value: _bulan,
                     hint: const Text('Semua bulan'),
@@ -165,13 +168,15 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 children: [
-                  Text('${terfilter.length} tagihan'),
+                  Text('${terfilter.length} tagihan',
+                      style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
                   const Spacer(),
                   Flexible(
                     child: Text('Belum dibayar: ${fmtRpDariSen(total)}',
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.right,
-                        style: const TextStyle(fontWeight: FontWeight.w600)),
+                        style: AppTema.isi(
+                            ukuran: 13, tebal: FontWeight.w700, warna: AppTema.emasTeks)),
                   ),
                 ],
               ),
@@ -183,7 +188,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.inbox,
+                          PhosphorDuotoneIcon(PhosphorIconsDuotone.tray,
                               size: 48,
                               color: Theme.of(context).colorScheme.outline),
                           const SizedBox(height: 8),
@@ -243,7 +248,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
           _chipKategori(
             kunci: 'kategori_semua',
             label: 'Semua kategori',
-            ikon: Icons.apps,
+            ikon: PhosphorIconsDuotone.squaresFour,
             warna: Theme.of(context).colorScheme.primary,
             dipilih: dipilih == null,
             onPilih: () => setState(() => _kategori = null),
@@ -260,7 +265,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
           _chipKategori(
             kunci: 'kategori_tanpa',
             label: 'Tanpa kategori',
-            ikon: Icons.label_off_outlined,
+            ikon: PhosphorIconsDuotone.tagSimple,
             warna: Theme.of(context).colorScheme.outline,
             dipilih: dipilih == saringTanpaKategori,
             onPilih: () => setState(() => _kategori = saringTanpaKategori),
@@ -273,7 +278,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
   Widget _chipKategori({
     required String kunci,
     required String label,
-    required IconData ikon,
+    required PhosphorDuotoneIconData ikon,
     required Color warna,
     required bool dipilih,
     required VoidCallback onPilih,
@@ -282,7 +287,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
         padding: const EdgeInsets.only(right: 8),
         child: FilterChip(
           key: ValueKey(kunci),
-          avatar: Icon(ikon, size: 16, color: warna),
+          avatar: PhosphorDuotoneIcon(ikon, size: 16, color: warna),
           label: Text(label),
           selected: dipilih,
           onSelected: (_) => onPilih(),
@@ -298,7 +303,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(ikonTagihan(k.ikon), size: 14, color: warna),
+          PhosphorDuotoneIcon(ikonTagihan(k.ikon), size: 14, color: warna),
           const SizedBox(width: 5),
           Flexible(
             child: Text(
@@ -385,7 +390,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
 /// Bulan mendatang ikut ditampilkan karena tagihan berulang sering jatuh tempo
 /// bulan depan — tanpa itu pengguna tidak bisa melihatnya dari daftar.
 List<DateTime> pilihanBulan({DateTime? acuan, int mundur = 12, int maju = 6}) {
-  final kini = acuan ?? DateTime.now();
+  final kini = acuan ?? waktuSekarang();
   final bulan = <DateTime>[];
   for (var i = 0; i <= mundur; i++) {
     bulan.add(DateTime(kini.year, kini.month - i, 1));

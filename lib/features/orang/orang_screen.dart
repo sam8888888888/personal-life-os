@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -19,6 +20,8 @@ import '../../core/providers/pola_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/orang_repository.dart';
+import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 const String kunciSaklarUltah = 'ingatkan_ultah_orang';
 
@@ -88,7 +91,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
       context: context,
       initialDate: _ulangTahun ?? DateTime(1990, 1, 1),
       firstDate: DateTime(1900),
-      lastDate: DateTime(DateTime.now().year + 1),
+      lastDate: DateTime(waktuSekarang().year + 1),
     );
     if (pilih == null) return;
     setState(() => _ulangTahun = pilih);
@@ -162,7 +165,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  DropdownButtonFormField<String>(
+                  DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                     key: const Key('orang_hubungan'),
                     initialValue: _hubungan,
                     decoration: const InputDecoration(
@@ -203,7 +206,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                       OutlinedButton.icon(
                         key: const Key('orang_ultah'),
                         onPressed: _pilihUltah,
-                        icon: const Icon(Icons.cake_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.cake),
                         label: Text(_ulangTahun == null
                             ? 'Ulang tahun (boleh kosong)'
                             : fmtTanggalAman(_ulangTahun!)),
@@ -211,7 +214,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                       FilledButton.icon(
                         key: const Key('orang_simpan'),
                         onPressed: _simpan,
-                        icon: const Icon(Icons.save_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                         label: const Text('Simpan'),
                       ),
                     ],
@@ -293,7 +296,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
                         key: const Key('orang_cari_tombol'),
-                        icon: const Icon(Icons.search),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                         onPressed: _muat,
                       ),
                     ),
@@ -319,14 +322,14 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
               key: Key('orang_baris_${o.id}'),
               margin: const EdgeInsets.only(top: 12),
               child: ListTile(
-                leading: const Icon(Icons.person_outline),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.user),
                 title: Text(o.nama),
                 subtitle: Text(<String>[
                   o.hubungan,
                   if (o.peran != null) o.peran!,
                   if (o.telepon != null) o.telepon!,
                 ].join(' · ')),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onTap: () => context.push('/orang/${o.id}'),
               ),
             ),
@@ -451,7 +454,7 @@ class _OrangDetailScreenState extends ConsumerState<OrangDetailScreen> {
                           FilledButton.icon(
                             key: const Key('orang_tandai_dihubungi'),
                             onPressed: _tandaiDihubungi,
-                            icon: const Icon(Icons.phone_in_talk_outlined),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.phone),
                             label: const Text('Tandai baru dihubungi hari ini'),
                           ),
                         ],

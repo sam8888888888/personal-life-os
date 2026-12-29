@@ -1,4 +1,4 @@
-/// Model enum inti Personal Life OS.
+/// Model enum inti SAM Life OS.
 /// Disimpan sebagai TEXT di database agar migrasi ke depan mudah.
 library;
 

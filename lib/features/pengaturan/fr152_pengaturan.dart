@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/bahasa.dart';
@@ -13,6 +14,7 @@ import '../../core/utils/kurs.dart';
 import '../../core/providers/batch10_providers.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/kurs_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Kunci baris bahasa di tabel `pengaturan`.
 const String kunciBahasa = 'bahasa';
@@ -49,14 +51,15 @@ class PilihanBahasa extends ConsumerWidget {
     final sekarang = ref.watch(bahasaProvider).value ?? bahasaAktif;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(tr('pengaturan.bahasa'),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 4),
+          style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
+      const SizedBox(height: 6),
       Text('${tr('pengaturan.bahasa')}: teks kerangka aplikasi, Pengaturan, dan '
           'layar baru mengikuti pilihan ini. $jumlahKunciKamus kalimat sudah '
           'diterjemahkan; layar lama yang dibuat sebelum lapisan bahasa masih '
-          'berbahasa Indonesia (dicatat apa adanya, bukan diklaim tuntas).'),
-      const SizedBox(height: 8),
-      DropdownButtonFormField<Bahasa>(
+          'berbahasa Indonesia (dicatat apa adanya, bukan diklaim tuntas).',
+          style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
+      const SizedBox(height: 12),
+      DropdownButtonFormField<Bahasa>(style: AppTema.gayaIsiIsian, 
         key: const Key('pilih_bahasa'),
         isExpanded: true,
         initialValue: sekarang,
@@ -167,11 +170,12 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
     final k = _kurs;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(tr('pengaturan.kurs'),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 4),
+          style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
+      const SizedBox(height: 6),
       Text('Dipakai untuk menampilkan nilai Rupiah dalam Ringgit/USD. Setiap '
-          'angka kurs selalu menyebut sumber dan waktu pembaruannya.'),
-      const SizedBox(height: 8),
+          'angka kurs selalu menyebut sumber dan waktu pembaruannya.',
+          style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
+      const SizedBox(height: 12),
       if (k == null)
         const Text('Belum ada kurs tersimpan di perangkat ini.',
             key: Key('kurs_kosong'))
@@ -190,7 +194,7 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
           child: FilledButton.icon(
             key: const Key('kurs_ambil'),
             onPressed: _sibuk ? null : _ambil,
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             label: Text(tr('kurs.ambil')),
           ),
         ),
@@ -199,7 +203,7 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
           child: OutlinedButton.icon(
             key: const Key('kurs_manual_tombol'),
             onPressed: _sibuk ? null : _manual,
-            icon: const Icon(Icons.edit),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
             label: Text(tr('kurs.manual')),
           ),
         ),

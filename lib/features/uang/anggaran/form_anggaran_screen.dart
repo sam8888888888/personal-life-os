@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audit/audit_log.dart';
@@ -19,6 +20,7 @@ import '../../../data/database/database.dart';
 import '../../../data/model/enums.dart';
 import '../../../data/repository/anggaran_repository.dart';
 import '../../../data/repository/kategori_transaksi_repository.dart';
+import '../../../core/theme/app_tema.dart';
 
 class FormAnggaranScreen extends ConsumerStatefulWidget {
   const FormAnggaranScreen({super.key, required this.periode, this.kategoriId});
@@ -191,7 +193,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                         child: Text(_namaKategori(widget.kategoriId!)),
                       )
                     else
-                      DropdownButtonFormField<int>(
+                      DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                         key: const Key('pilih_kategori'),
                         initialValue: _kategoriId,
                         // isExpanded: label terpanjang ("Total bulan (semua
@@ -241,7 +243,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                     const SizedBox(height: 20),
                     FilledButton.icon(
                       onPressed: _simpan,
-                      icon: const Icon(Icons.save),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                       label: Text(ubah ? 'Simpan perubahan' : 'Simpan anggaran'),
                     ),
                     if (ubah) ...[
@@ -249,7 +251,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                       OutlinedButton.icon(
                         key: const Key('hapus_anggaran'),
                         onPressed: _hapus,
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         label: const Text('Hapus anggaran ini'),
                       ),
                     ],

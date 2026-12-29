@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -155,7 +156,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_suasana'),
         onPressed: _catat,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Catat'),
       ),
       body: _memuat
@@ -165,7 +166,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
               children: [
                 KartuBagian(
                   judul: 'Ringkasan',
-                  ikon: Icons.insights_outlined,
+                  ikon: PhosphorIconsDuotone.chartLineUp,
                   anak: [
                     if (r.jumlahCatatan == 0)
                       const TeksBelumAdaData()
@@ -190,7 +191,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                 if (r.jumlahCatatan > 0)
                   KartuBagian(
                     judul: 'Rata-rata per hari (14 hari)',
-                    ikon: Icons.bar_chart,
+                    ikon: PhosphorIconsDuotone.chartBar,
                     anak: [
                       SizedBox(
                         height: 110,
@@ -258,7 +259,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                       ),
                       trailing: IconButton(
                         key: Key('hapus_suasana_${s.id}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapus(s),
                       ),
                     ),

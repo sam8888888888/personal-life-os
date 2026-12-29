@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -18,6 +19,7 @@ import '../../core/providers/v19_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/catatan_harian_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class CatatanHarianScreen extends ConsumerStatefulWidget {
   const CatatanHarianScreen({super.key});
@@ -31,7 +33,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
   final TextEditingController _tulis = TextEditingController();
   final TextEditingController _sorotanBaru = TextEditingController();
 
-  DateTime _hari = DateTime.now();
+  DateTime _hari = waktuSekarang();
   CatatanHarianData? _halaman;
   List<SorotanData> _sorotan = const <SorotanData>[];
   List<TautanData> _rujukan = const <TautanData>[];
@@ -136,7 +138,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     final bool iniHariIni =
-        kunciTanggalHarian(_hari) == kunciTanggalHarian(DateTime.now());
+        kunciTanggalHarian(_hari) == kunciTanggalHarian(waktuSekarang());
     final List<String> sorotanTeks = _halaman == null
         ? const <String>[]
         : ref.read(repoCatatanHarianProvider).sorotanDari(_halaman!);
@@ -147,13 +149,13 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
           IconButton(
             key: const Key('ch_prev'),
             onPressed: () => _geserHari(-1),
-            icon: const Icon(Icons.chevron_left),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
             tooltip: 'Hari sebelumnya',
           ),
           IconButton(
             key: const Key('ch_next'),
             onPressed: () => _geserHari(1),
-            icon: const Icon(Icons.chevron_right),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
             tooltip: 'Hari berikutnya',
           ),
         ],
@@ -167,7 +169,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                   margin: EdgeInsets.zero,
                   child: ListTile(
                     key: const Key('ch_tanggal'),
-                    leading: const Icon(Icons.event_note_outlined),
+                    leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil),
                     title: Text(fmtTanggalAman(_hari)),
                     subtitle: Text(iniHariIni
                         ? 'Hari ini'
@@ -197,7 +199,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                         FilledButton.icon(
                           key: const Key('ch_simpan'),
                           onPressed: _simpan,
-                          icon: const Icon(Icons.save_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                           label: const Text('Simpan catatan'),
                         ),
                         if (_pesan != null) ...<Widget>[
@@ -260,7 +262,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                const Icon(Icons.auto_awesome, size: 16),
+                                const PhosphorDuotoneIcon(PhosphorIconsDuotone.sparkle, size: 16),
                                 const SizedBox(width: 6),
                                 Expanded(child: Text(s)),
                               ],
@@ -272,7 +274,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                const Icon(Icons.format_quote, size: 16),
+                                const PhosphorDuotoneIcon(PhosphorIconsDuotone.quotes, size: 16),
                                 const SizedBox(width: 6),
                                 Expanded(child: Text(s.kutipan)),
                               ],
@@ -317,7 +319,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                           ListTile(
                             dense: true,
                             contentPadding: EdgeInsets.zero,
-                            leading: const Icon(Icons.link, size: 18),
+                            leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.link, size: 18),
                             title: Text(t.judulA.isEmpty
                                 ? t.entitasA
                                 : t.judulA),

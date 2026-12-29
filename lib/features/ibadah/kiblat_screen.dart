@@ -10,6 +10,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ibadah/kiblat.dart';
@@ -21,6 +22,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/bahasa.dart';
 import '../../data/repository/masjid_repository.dart';
 import '../../data/repository/pengaturan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 const String kunciKotaKiblat = 'kiblat.kota';
 
@@ -169,7 +171,7 @@ class _KiblatScreenState extends ConsumerState<KiblatScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                DropdownButtonFormField<KotaSholat>(
+                DropdownButtonFormField<KotaSholat>(style: AppTema.gayaIsiIsian, 
                   key: const Key('kiblat_kota'),
                   isExpanded: true,
                   initialValue: _kota,
@@ -189,7 +191,7 @@ class _KiblatScreenState extends ConsumerState<KiblatScreen> {
                 FilledButton.icon(
                   key: const Key('kiblat_cari_masjid'),
                   onPressed: _memuatMasjid ? null : _cariMasjid,
-                  icon: const Icon(Icons.search),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                   label: const Text('Cari masjid di sekitar kota ini'),
                 ),
                 if (_memuatMasjid)
@@ -210,7 +212,7 @@ class _KiblatScreenState extends ConsumerState<KiblatScreen> {
                     ListTile(
                       key: Key('masjid_${m.nama}'),
                       dense: true,
-                      leading: const Icon(Icons.mosque_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.mosque),
                       title: Text(m.nama),
                       subtitle: Text('${m.jarakTeks}'
                           '${(m.alamat ?? '').isEmpty ? '' : ' · ${m.alamat}'}'),

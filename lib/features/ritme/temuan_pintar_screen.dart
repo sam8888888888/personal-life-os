@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/temuan_pintar.dart';
@@ -59,7 +60,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
         children: [
           const Card(
             child: ListTile(
-              leading: Icon(Icons.lightbulb_outline),
+              leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lightbulb),
               title: Text('Temuan dari catatan Anda'),
               subtitle: Text('Setiap temuan menyebut tabel & periode datanya. '
                   'Temuan hanya muncul bila datanya cukup — yang belum cukup '
@@ -70,7 +71,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
             Card(
               key: const Key('temuan_galat'),
               child: ListTile(
-                leading: const Icon(Icons.error_outline),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.warningCircle),
                 title: const Text('Belum bisa dihitung'),
                 subtitle: Text(_galat!),
               ),
@@ -79,7 +80,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
             const Card(
               key: Key('temuan_kosong'),
               child: ListTile(
-                leading: Icon(Icons.search_off),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlassMinus),
                 title: Text('Belum ada temuan yang menonjol'),
                 subtitle: Text('Catatan Anda belum menunjukkan hal yang perlu '
                     'ditonjolkan. Tambah catatan, lalu buka lagi.'),
@@ -90,9 +91,9 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
               Card(
                 key: Key('temuan_${t.kode}'),
                 child: ListTile(
-                  leading: Icon(t.penting
-                      ? Icons.priority_high
-                      : Icons.check_circle_outline),
+                  leading: PhosphorDuotoneIcon(t.penting
+                      ? PhosphorIconsDuotone.warning
+                      : PhosphorIconsDuotone.checkCircle),
                   title: Text(t.judul),
                   trailing: t.angka == null
                       ? null

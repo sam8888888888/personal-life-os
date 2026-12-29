@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/ramalan_saldo.dart';
@@ -63,7 +64,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
         children: [
           Card(
             child: ListTile(
-              leading: const Icon(Icons.trending_up),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trendUp),
               title: Text('Mulai dari ${fmtRpDariSen(r?.saldoAwalSen ?? 0)}'),
               subtitle: const Text('Perkiraan, bukan janji: angkanya bergerak '
                   'sesuai catatan Anda.'),
@@ -95,7 +96,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
               key: const Key('ramalan_peringatan'),
               color: Theme.of(context).colorScheme.errorContainer,
               child: ListTile(
-                leading: const Icon(Icons.warning_amber_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.warning),
                 title: Text('Saldo bisa minus pada ${minus.label}'),
                 subtitle: Text(
                     'Hitungan pesimis ${fmtRpDariSen(minus.saldoPesimisSen)}. '

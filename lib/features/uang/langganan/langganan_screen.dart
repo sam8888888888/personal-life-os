@@ -14,6 +14,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/app_providers.dart';
@@ -168,7 +169,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_langganan'),
         onPressed: () => _bukaForm(),
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Langganan'),
       ),
       body: async.when(
@@ -375,23 +376,23 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
               spacing: 2,
               children: [
                 if (status != StatusLangganan.aktif)
-                  _tombol('Aktifkan', Icons.play_arrow_outlined,
+                  _tombol('Aktifkan', PhosphorIconsDuotone.play,
                       Key('aksi_aktifkan_${l.id}'), () => _aktifkan(l)),
                 if (status != StatusLangganan.pause)
-                  _tombol('Pause', Icons.pause_circle_outline,
+                  _tombol('Pause', PhosphorIconsDuotone.pauseCircle,
                       Key('aksi_pause_${l.id}'), () => _pause(l)),
                 if (status != StatusLangganan.berhenti)
-                  _tombol('Berhenti', Icons.stop_circle_outlined,
+                  _tombol('Berhenti', PhosphorIconsDuotone.stopCircle,
                       Key('aksi_berhenti_${l.id}'), () => _berhentikan(l)),
                 if (tagihanId == null)
-                  _tombol('Tautkan ke tagihan', Icons.link,
+                  _tombol('Tautkan ke tagihan', PhosphorIconsDuotone.link,
                       Key('aksi_tautkan_${l.id}'), () => _tautkan(l, semua))
                 else
-                  _tombol('Lepas tautan', Icons.link_off,
+                  _tombol('Lepas tautan', PhosphorIconsDuotone.linkBreak,
                       Key('aksi_lepas_${l.id}'), () => _lepasTautan(l)),
-                _tombol('Ubah', Icons.edit_outlined, Key('aksi_ubah_${l.id}'),
+                _tombol('Ubah', PhosphorIconsDuotone.pencilSimple, Key('aksi_ubah_${l.id}'),
                     () => _bukaForm(id: l.id)),
-                _tombol('Hapus', Icons.delete_outline, Key('aksi_hapus_${l.id}'),
+                _tombol('Hapus', PhosphorIconsDuotone.trash, Key('aksi_hapus_${l.id}'),
                     () => _hapusDenganKonfirmasi(l)),
               ],
             ),
@@ -401,11 +402,11 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
     );
   }
 
-  Widget _tombol(String label, IconData ikon, Key key, VoidCallback aksi) =>
+  Widget _tombol(String label, PhosphorDuotoneIconData ikon, Key key, VoidCallback aksi) =>
       TextButton.icon(
         key: key,
         onPressed: aksi,
-        icon: Icon(ikon, size: 18),
+        icon: PhosphorDuotoneIcon(ikon, size: 18),
         label: Text(label),
         style: TextButton.styleFrom(
           visualDensity: VisualDensity.compact,

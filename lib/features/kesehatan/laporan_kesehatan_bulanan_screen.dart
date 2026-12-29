@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,6 +17,7 @@ import '../pengetahuan/komponen_pengetahuan.dart';
 import '../pengetahuan/provider_pengetahuan.dart';
 import 'kartu_bagian.dart';
 import 'provider_kesehatan.dart';
+import '../../core/theme/app_tema.dart';
 
 class LaporanKesehatanBulananScreen extends ConsumerStatefulWidget {
   const LaporanKesehatanBulananScreen({super.key, this.jamSekarang});
@@ -145,9 +147,9 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                 if (_pilihan.isNotEmpty)
                   KartuBagian(
                     judul: 'Pilih bulan',
-                    ikon: Icons.calendar_month_outlined,
+                    ikon: PhosphorIconsDuotone.calendarBlank,
                     anak: [
-                      DropdownButtonFormField<DateTime>(
+                      DropdownButtonFormField<DateTime>(style: AppTema.gayaIsiIsian, 
                         key: const Key('pilih_bulan'),
                         initialValue: _bulan,
                         items: [
@@ -172,7 +174,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                 else ...[
                   KartuBagian(
                     judul: l.judulBulan,
-                    ikon: Icons.summarize_outlined,
+                    ikon: PhosphorIconsDuotone.fileText,
                     anak: [
                       Text('Hari ada catatan: ${l.hariAdaCatatan} '
                           'dari ${l.jumlahHari} hari'),
@@ -213,7 +215,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                         ),
                       );
                     },
-                    icon: const Icon(Icons.copy_all_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
                     label: const Text('Salin teks laporan'),
                   ),
                 ],

@@ -11,6 +11,7 @@ library;
 
 import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/app_providers.dart';
@@ -177,7 +178,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
           TextButton.icon(
             key: const Key('pilih_kategori'),
             onPressed: _bukaKelolaKategori,
-            icon: const Icon(Icons.category_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.squaresFour),
             label: const Text('Kategori'),
           ),
         ],
@@ -185,7 +186,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_transaksi'),
         onPressed: () => _bukaForm(),
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Transaksi'),
       ),
       body: ListView(
@@ -211,7 +212,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
             key: const Key('bulan_sebelumnya'),
             tooltip: 'Bulan sebelumnya',
             onPressed: () => _geserBulan(-1),
-            icon: const Icon(Icons.chevron_left),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
           ),
           Expanded(
             child: Center(
@@ -223,7 +224,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
             key: const Key('bulan_berikutnya'),
             tooltip: 'Bulan berikutnya',
             onPressed: () => _geserBulan(1),
-            icon: const Icon(Icons.chevron_right),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           ),
         ],
       );
@@ -244,17 +245,17 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
                 style: tema.textTheme.titleMedium),
             const SizedBox(height: 8),
             _barisAngka('Pemasukan', fmtRpDariSen(masuk),
-                Icons.south_west, warnaArusMasuk),
+                PhosphorIconsDuotone.arrowDownLeft, warnaArusMasuk),
             const SizedBox(height: 4),
             _barisAngka('Pengeluaran', fmtRpDariSen(keluar),
-                Icons.north_east, warnaArusKeluar),
+                PhosphorIconsDuotone.arrowUpRight, warnaArusKeluar),
             const Divider(height: 16),
             _barisAngka(
                 'Arus kas bersih',
                 fmtRpDariSen(bersih),
                 bersih < 0
-                    ? Icons.trending_down_outlined
-                    : Icons.trending_up_outlined,
+                    ? PhosphorIconsDuotone.trendDown
+                    : PhosphorIconsDuotone.trendUp,
                 tema.colorScheme.primary,
                 tebal: true),
             const SizedBox(height: 6),
@@ -269,13 +270,13 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
   Widget _barisAngka(
     String label,
     String nilai,
-    IconData ikon,
+    PhosphorDuotoneIconData ikon,
     Color warna, {
     bool tebal = false,
   }) =>
       Row(
         children: [
-          Icon(ikon, size: 18, color: warna),
+          PhosphorDuotoneIcon(ikon, size: 18, color: warna),
           const SizedBox(width: 8),
           Expanded(child: Text(label)),
           Text(
@@ -336,7 +337,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
-              Icon(Icons.receipt_long_outlined,
+              PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt,
                   size: 40, color: tema.colorScheme.outline),
               const SizedBox(height: 8),
               const Text('Belum ada transaksi di bulan ini.'),
@@ -390,7 +391,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
           color: Theme.of(context).colorScheme.errorContainer,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: const Icon(Icons.delete_outline),
+        child: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
       ),
       confirmDismiss: (_) => _tanyaLaluHapus(t, namaKategori),
       child: Card(
@@ -398,7 +399,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
         child: ListTile(
           leading: CircleAvatar(
             backgroundColor: warna.withValues(alpha: 0.15),
-            child: Icon(ikonKategori(k?.ikon), color: warna, size: 20),
+            child: PhosphorDuotoneIcon(ikonKategori(k?.ikon), color: warna, size: 20),
           ),
           title: Text(judul),
           subtitle: Text('$namaKategori · ${jenis.label}'),
@@ -440,7 +441,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Row(
             children: [
-              Icon(ikonKategori(k?.ikon), size: 16, color: warnaKategori(k?.warna)),
+              PhosphorDuotoneIcon(ikonKategori(k?.ikon), size: 16, color: warnaKategori(k?.warna)),
               const SizedBox(width: 8),
               Expanded(child: Text(k?.nama ?? 'Tanpa kategori')),
               Text(fmtRpDariSen(e.value)),

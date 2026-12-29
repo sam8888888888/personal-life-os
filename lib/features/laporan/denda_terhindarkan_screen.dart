@@ -5,12 +5,14 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/denda_terhindarkan.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/utils/waktu.dart';
 
 class DendaTerhindarkanScreen extends ConsumerStatefulWidget {
   const DendaTerhindarkanScreen({super.key, this.acuan});
@@ -150,7 +152,7 @@ class _DendaTerhindarkanScreenState
         : rupiahKeSen(parseRupiah(kendaliNominal.text) ?? 0);
     // Dicatat per HARI (bukan jam-menit): denda dihitung mulai hari aturan
     // dibuat, jadi pelunasan hari ini tetap ikut terhitung.
-    final kini = widget.acuan ?? DateTime.now();
+    final kini = widget.acuan ?? waktuSekarang();
     final aturan = AturanDenda(
       persenPerBulan: persen,
       nominalSen: nominal,
@@ -206,7 +208,7 @@ class _DendaTerhindarkanScreenState
                   for (final d in h.daftar)
                     ListTile(
                       key: Key('denda_hemat_${d.namaTagihan}-${d.tanggalBayar.day}'),
-                      leading: const Icon(Icons.savings_outlined),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
                       title: Text(d.namaTagihan),
                       subtitle: Text('Dibayar ${fmtTanggalAman(d.tanggalBayar)} · '
                           'nominal ${fmtRpDariSen(d.nominalSen)}'),
@@ -245,7 +247,7 @@ class _DendaTerhindarkanScreenState
                             ? '${_aturan[n]!.persenPerBulan}% per bulan'
                                 '${_aturan[n]!.nominalSen > 0 ? " · min ${fmtRpDariSen(_aturan[n]!.nominalSen)}" : ""}'
                             : 'Belum diatur'),
-                        trailing: const Icon(Icons.edit_outlined),
+                        trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
                         onTap: () => _aturDenda(n),
                       ),
                 ],

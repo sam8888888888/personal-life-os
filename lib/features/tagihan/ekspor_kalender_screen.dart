@@ -4,6 +4,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -11,6 +12,8 @@ import '../../core/laporan/ekspor_ics.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 /// Menulis berkas .ics ke [folder]. Dipisah dari layar supaya bisa diuji
 /// dengan berkas & database sungguhan (uji widget memakai waktu palsu).
@@ -58,7 +61,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
   String? _galat;
   ({String jalur, int acara, int tagihan})? _hasil;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   Future<void> _ekspor() async {
     setState(() {
@@ -111,7 +114,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
                       'di HP lalu pilih Kalender. Setiap acara sudah memuat '
                       'pengingat sesuai lead hari tagihan.'),
                   const SizedBox(height: 12),
-                  DropdownButtonFormField<int>(
+                  DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_rentang_bulan'),
                     initialValue: _bulanKeDepan,
                     decoration: const InputDecoration(
@@ -134,7 +137,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
                             width: 16,
                             height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2))
-                        : const Icon(Icons.event_outlined),
+                        : const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                     label: const Text('Buat berkas .ics'),
                   ),
                 ],
@@ -153,7 +156,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
               margin: EdgeInsets.zero,
               child: ListTile(
                 key: const Key('berkas_ics'),
-                leading: const Icon(Icons.insert_drive_file_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.file),
                 title: Text(namaBerkasIcs),
                 subtitle: Text('${_hasil!.acara} acara · ${_hasil!.tagihan} '
                     'tagihan\n${_hasil!.jalur}'),

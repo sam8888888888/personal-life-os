@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/keluarga/kalender_keluarga.dart';
@@ -122,7 +123,7 @@ class _KalenderKeluargaScreenState
               IconButton(
                 key: const Key('kalender_sebelum'),
                 onPressed: () => _geserBulan(-1),
-                icon: const Icon(Icons.chevron_left),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
                 tooltip: 'Bulan sebelumnya',
               ),
               Expanded(
@@ -136,7 +137,7 @@ class _KalenderKeluargaScreenState
               IconButton(
                 key: const Key('kalender_sesudah'),
                 onPressed: () => _geserBulan(1),
-                icon: const Icon(Icons.chevron_right),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 tooltip: 'Bulan berikutnya',
               ),
             ],
@@ -202,7 +203,7 @@ class _KalenderKeluargaScreenState
           if (_hari.isEmpty)
             const Card(
               child: ListTile(
-                leading: Icon(Icons.event_available_outlined),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarCheck),
                 title: Text('Belum ada agenda bulan ini'),
                 subtitle: Text('Tagihan, tugas, janji, jadwal perawatan, dan '
                     'ulang tahun anggota akan muncul di sini.'),

@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -72,7 +73,7 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
           key: Key('pengetahuan_$rute'),
           title: Text(judul, style: const TextStyle(fontWeight: FontWeight.w700)),
           subtitle: Text(keterangan),
-          trailing: const Icon(Icons.chevron_right),
+          trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           onTap: () => c.push(rute),
         ),
       );
@@ -94,32 +95,32 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
               children: [
                 KartuBagian(
                   judul: 'Catatan & ide',
-                  ikon: Icons.sticky_note_2_outlined,
+                  ikon: PhosphorIconsDuotone.note,
                   anak: [Text('${catatan?.total ?? 0} catatan · '
                       '${catatan?.jumlahDisematkan ?? 0} disematkan · '
                       '${catatan?.jumlahDiarsipkan ?? 0} diarsipkan')],
                 ),
                 KartuBagian(
                   judul: 'Jurnal keputusan',
-                  ikon: Icons.account_tree_outlined,
+                  ikon: PhosphorIconsDuotone.treeStructure,
                   anak: [Text('${keputusan?.total ?? 0} keputusan · '
                       '${keputusan?.menungguTinjauan ?? 0} siap ditinjau')],
                 ),
                 KartuBagian(
                   judul: 'Kartu ulangan',
-                  ikon: Icons.style_outlined,
+                  ikon: PhosphorIconsDuotone.swatches,
                   anak: [Text('${ulangan?.total ?? 0} kartu · '
                       '${ulangan?.jatuhTempo ?? 0} siap diulang hari ini')],
                 ),
                 KartuBagian(
                   judul: 'Buku & bacaan',
-                  ikon: Icons.menu_book_outlined,
+                  ikon: PhosphorIconsDuotone.bookOpen,
                   anak: [Text('${bacaan?.sedangDibaca.length ?? 0} sedang dibaca · '
                       '${bacaan?.selesaiTahunIni ?? 0} selesai tahun ini')],
                 ),
                 KartuBagian(
                   judul: 'Pembelajaran',
-                  ikon: Icons.school_outlined,
+                  ikon: PhosphorIconsDuotone.graduationCap,
                   anak: [
                     Text('${belajar?.menitRentang ?? 0} menit 7 hari terakhir · '
                         'topik terbanyak: '
@@ -128,7 +129,7 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
                 ),
                 KartuBagian(
                   judul: 'Penghubung pengetahuan',
-                  ikon: Icons.hub_outlined,
+                  ikon: PhosphorIconsDuotone.shareNetwork,
                   anak: [Text('$_jumlahTautan tautan antar butir')],
                 ),
                 const SizedBox(height: 8),

@@ -599,7 +599,7 @@ void main() {
     test('JSON sah tapi bukan berkas cadangan (format salah)', () async {
       await tolakBerkas('plo_backup_format.json',
           jsonEncode(<String, Object?>{'format': 'lain', 'versiSkema': 3, 'tabel': <String, Object?>{}}),
-          <String>['bukan cadangan Personal Life OS', 'tidak diubah'],
+          <String>['bukan cadangan SAM Life OS', 'tidak diubah'],
           label: 'format salah');
     });
 

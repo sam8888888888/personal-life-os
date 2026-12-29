@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -212,7 +213,7 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_keputusan'),
         onPressed: () => _form(),
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Keputusan baru'),
       ),
       body: _memuat

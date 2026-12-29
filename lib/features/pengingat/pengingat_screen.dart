@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -137,7 +138,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
           children: [
             Row(
               children: [
-                Icon(siap ? Icons.notifications_active : Icons.notifications_off,
+                PhosphorDuotoneIcon(siap ? PhosphorIconsDuotone.bellRinging : PhosphorIconsDuotone.bellSlash,
                     color: siap ? Theme.of(context).colorScheme.primary : Colors.orange),
                 const SizedBox(width: 8),
                 const Expanded(
@@ -169,7 +170,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(
           children: [
-            Icon(ok ? Icons.check_circle : Icons.error_outline,
+            PhosphorDuotoneIcon(ok ? PhosphorIconsDuotone.checkCircle : PhosphorIconsDuotone.warningCircle,
                 size: 18, color: ok ? Colors.green : Colors.orange),
             const SizedBox(width: 8),
             Expanded(child: Text(label)),
@@ -183,11 +184,11 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
   Widget _pintuPusatNotifikasi() => Card(
         child: ListTile(
           key: const Key('buka_pusat_notifikasi'),
-          leading: const Icon(Icons.notifications_none),
+          leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellSimple),
           title: const Text('Pusat notifikasi'),
           subtitle: const Text(
               'Riwayat pengingat: tandai dibaca, tandai selesai, atau tunda.'),
-          trailing: const Icon(Icons.chevron_right),
+          trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           onTap: () => context.push('/notifikasi'),
         ),
       );
@@ -202,7 +203,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               await _pesan(ok ? 'Izin notifikasi diberikan.' : 'Izin notifikasi belum diberikan.');
               await _muatStatus();
             },
-            icon: const Icon(Icons.notifications),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bell),
             label: const Text('Minta izin notifikasi'),
           ),
           OutlinedButton.icon(
@@ -213,7 +214,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                   : 'Izin alarm tepat belum aktif. Notifikasi tetap jalan, waktu bisa bergeser.');
               await _muatStatus();
             },
-            icon: const Icon(Icons.alarm),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
             label: const Text('Izin alarm tepat'),
           ),
           OutlinedButton.icon(
@@ -222,7 +223,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                   .tampilkanUji(tunda: const Duration(seconds: 10));
               await _pesan('Notifikasi uji dijadwalkan 10 detik lagi. Kunci HP untuk mengujinya.');
             },
-            icon: const Icon(Icons.science),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flask),
             label: const Text('Uji notifikasi (10 detik)'),
           ),
           OutlinedButton.icon(
@@ -233,7 +234,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                   '${hasil.galat != null ? ' Gagal: ${hasil.galat}' : ''}');
               await _muatStatus();
             },
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             label: const Text('Segarkan jadwal'),
           ),
         ],
@@ -250,8 +251,8 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Icon(
-              p.kanal == KanalNotifikasi.ringkasan ? Icons.summarize : Icons.alarm,
+            child: PhosphorDuotoneIcon(
+              p.kanal == KanalNotifikasi.ringkasan ? PhosphorIconsDuotone.fileText : PhosphorIconsDuotone.alarm,
               size: 16,
               color: warna,
             ),

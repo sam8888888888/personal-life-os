@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/perjalanan/jurnal_perjalanan.dart';
@@ -17,6 +18,7 @@ import '../../core/utils/bahasa.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/lampiran_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class JurnalPerjalananScreen extends ConsumerStatefulWidget {
   const JurnalPerjalananScreen({
@@ -77,7 +79,7 @@ class _JurnalPerjalananScreenState
     final cerita = TextEditingController();
     final pengeluaran = TextEditingController();
     int? nilai;
-    final hariIni = DateTime.now();
+    final hariIni = waktuSekarang();
     var tanggal = DateTime(hariIni.year, hariIni.month, hariIni.day);
     var jalurFoto = '';
 
@@ -140,7 +142,7 @@ class _JurnalPerjalananScreenState
                         final j = await _kanal.ambilFoto();
                         if (j != null) setD(() => jalurFoto = j);
                       },
-                      icon: const Icon(Icons.photo_camera_outlined),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.camera),
                       label: const Text('Foto'),
                     ),
                     if (jalurFoto.isNotEmpty)
@@ -214,7 +216,7 @@ class _JurnalPerjalananScreenState
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('jurnal_tambah'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('umum.tambah')),
       ),
       body: !_siap
@@ -327,7 +329,7 @@ class _JurnalPerjalananScreenState
                                       .hapus(c.id);
                                   await _muat();
                                 },
-                                icon: const Icon(Icons.delete_outline),
+                                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                                 label: Text(tr('umum.hapus')),
                               ),
                             ),

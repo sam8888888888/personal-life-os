@@ -12,6 +12,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/waktu.dart';
@@ -20,6 +21,7 @@ import '../../data/repository/ibadah_lanjutan_repository.dart';
 import 'ibadah_lanjutan_provider.dart';
 import 'komponen_ibadah_lanjutan.dart';
 import 'setelan_ibadah_lanjutan.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Layar catatan Quran (FR-93).
 class QuranScreen extends ConsumerStatefulWidget {
@@ -192,7 +194,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Row(
                       children: <Widget>[
-                        const Icon(Icons.event_outlined, size: 18),
+                        const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
                         const SizedBox(width: 8),
                         Text('Tanggal: ${teksTanggal(_tanggal)}'),
                         const Spacer(),
@@ -203,7 +205,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                     ),
                   ),
                 ),
-                DropdownButtonFormField<JenisQuran>(
+                DropdownButtonFormField<JenisQuran>(style: AppTema.gayaIsiIsian, 
                   isExpanded: true,
                   key: const Key('jenis_quran'),
                   initialValue: _jenis,
@@ -227,7 +229,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                DropdownButtonFormField<SatuanQuran>(
+                DropdownButtonFormField<SatuanQuran>(style: AppTema.gayaIsiIsian, 
                   isExpanded: true,
                   key: const Key('satuan_quran'),
                   initialValue: _satuan,
@@ -271,7 +273,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                DropdownButtonFormField<SatuanQuran>(
+                DropdownButtonFormField<SatuanQuran>(style: AppTema.gayaIsiIsian, 
                   isExpanded: true,
                   key: const Key('satuan_target_quran'),
                   initialValue: _satuanTarget,
@@ -396,7 +398,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                           key: Key('baris_quran_${b.id}'),
                           contentPadding: EdgeInsets.zero,
                           dense: true,
-                          leading: const Icon(Icons.menu_book_outlined),
+                          leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bookOpen),
                           title: Text('${teksTanggal(b.tanggal)} · '
                               '${JenisQuran.dariDb(b.jenis).label} · '
                               '${teksAngkaDesimal(b.jumlah)} '
@@ -410,7 +412,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                           trailing: IconButton(
                             key: Key('hapus_quran_${b.id}'),
                             onPressed: () => _hapus(b),
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             tooltip: 'Hapus catatan',
                           ),
                         ),

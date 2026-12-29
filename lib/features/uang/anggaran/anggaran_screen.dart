@@ -11,6 +11,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // `hide kunciBulan`: nama itu juga ada di app_providers.dart; versi yang
@@ -291,7 +292,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
             key: const Key('bulan_sebelum'),
             tooltip: 'Bulan sebelumnya',
             onPressed: () => _geserBulan(-1),
-            icon: const Icon(Icons.chevron_left),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
           ),
           Expanded(
             child: Text(
@@ -304,7 +305,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
             key: const Key('bulan_berikut'),
             tooltip: 'Bulan berikutnya',
             onPressed: () => _geserBulan(1),
-            icon: const Icon(Icons.chevron_right),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           ),
         ],
       ),
@@ -331,7 +332,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              const Icon(Icons.info_outline, color: Color(0xFFF9A825)),
+              const PhosphorDuotoneIcon(PhosphorIconsDuotone.info, color: Color(0xFFF9A825)),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -399,7 +400,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
                   child: TextButton.icon(
                     key: const Key('tambah_anggaran'),
                     onPressed: () => _bukaForm(b.kategoriId),
-                    icon: const Icon(Icons.add),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     label: const Text('Atur anggaran'),
                   ),
                 ),

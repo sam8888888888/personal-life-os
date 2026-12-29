@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/profil/profil.dart';
@@ -91,17 +92,17 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
             Card(
               key: Key('profil_${p.id}'),
               child: ListTile(
-                leading: Icon(p.jenis == JenisProfil.usaha
-                    ? Icons.storefront
+                leading: PhosphorDuotoneIcon(p.jenis == JenisProfil.usaha
+                    ? PhosphorIconsDuotone.storefront
                     : p.jenis == JenisProfil.keluarga
-                        ? Icons.family_restroom
-                        : Icons.person),
+                        ? PhosphorIconsDuotone.users
+                        : PhosphorIconsDuotone.user),
                 title: Text(p.nama),
                 subtitle: Text(p.id == daftar.aktif
                     ? '${p.jenis.label} · sedang dipakai'
                     : p.jenis.label),
                 trailing: p.id == daftar.aktif
-                    ? const Icon(Icons.check_circle)
+                    ? const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle)
                     : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -114,7 +115,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
                             key: Key('hapus_${p.id}'),
                             onPressed:
                                 _sibuk ? null : () => _hapus(p),
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             tooltip: 'Hapus profil',
                           ),
                         ],
@@ -150,7 +151,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
           FilledButton.icon(
             key: const Key('tambah_profil'),
             onPressed: _sibuk ? null : _tambah,
-            icon: const Icon(Icons.add),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
             label: const Text('Tambah profil'),
           ),
           const SizedBox(height: 6),

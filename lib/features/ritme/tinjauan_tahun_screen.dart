@@ -6,11 +6,13 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/tinjauan_tahun.dart';
 import '../../core/providers/batch9_providers.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/utils/waktu.dart';
 
 class TinjauanTahunScreen extends ConsumerStatefulWidget {
   const TinjauanTahunScreen({super.key, this.tahunAwal});
@@ -31,7 +33,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
   @override
   void initState() {
     super.initState();
-    _tahun = widget.tahunAwal ?? DateTime.now().year;
+    _tahun = widget.tahunAwal ?? waktuSekarang().year;
     muat();
   }
 
@@ -55,7 +57,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final tahunIni = DateTime.now().year;
+    final tahunIni = waktuSekarang().year;
     return Scaffold(
       appBar: AppBar(title: const Text('Tinjauan tahun')),
       body: ListView(
@@ -91,7 +93,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
             Card(
               key: const Key('tinjauan_belum_cukup'),
               child: ListTile(
-                leading: const Icon(Icons.hourglass_empty),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.hourglass),
                 title: const Text('Datanya belum cukup'),
                 subtitle: Text(_hasil!.pesan),
               ),
@@ -99,7 +101,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
           if (_siap && _hasil != null && _hasil!.cukupData) ...[
             Card(
               child: ListTile(
-                leading: const Icon(Icons.event_note_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil),
                 title: Text('Sepanjang $_tahun'),
                 subtitle: Text(_hasil!.pesan),
               ),

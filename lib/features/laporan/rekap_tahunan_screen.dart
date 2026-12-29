@@ -14,6 +14,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -23,6 +24,7 @@ import '../../core/platform/bagikan.dart';
 import '../../core/platform/kartu_gambar.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/waktu.dart';
 
 class RekapTahunanScreen extends ConsumerStatefulWidget {
   const RekapTahunanScreen({
@@ -64,7 +66,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
   List<PembayaranRingkas> _baris = const [];
   String? _pesan;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   @override
   void initState() {
@@ -197,7 +199,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
                 child: FilledButton.icon(
                   key: const Key('bagikan_wrapped'),
                   onPressed: () => _bagikan(rekap),
-                  icon: const Icon(Icons.ios_share),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
                   label: const Text('Bagikan kartu'),
                 ),
               ),

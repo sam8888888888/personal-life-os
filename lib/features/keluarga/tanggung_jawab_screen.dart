@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/notifikasi/model_pengingat.dart';
@@ -17,6 +18,7 @@ import '../../core/rumah/tanggung_jawab_rumah.dart';
 import '../../core/utils/bahasa.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/waktu.dart';
 
 /// Rentang ID notifikasi khusus fitur ini (jangan bertabrakan dengan tagihan,
 /// briefing, atau sholat — lihat `perencana_pengingat.dart`).
@@ -164,7 +166,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
       lunas: baris.lunas,
       diingatkanPada: baris.diingatkanPada,
     );
-    final sekarang = DateTime.now();
+    final sekarang = waktuSekarang();
     final alasan = alasanTidakBolehDiingatkan(item,
         sekarang: sekarang, persetujuanMenyala: _izin);
     if (alasan.isNotEmpty) {
@@ -235,7 +237,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('rumah_tambah'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('umum.tambah')),
       ),
       body: !_siap
@@ -304,7 +306,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
                     ListTile(
                       key: Key('rumah_riwayat_${h.nama}'),
                       dense: true,
-                      leading: const Icon(Icons.check_circle_outline),
+                      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
                       title: Text(h.nama),
                       subtitle: Text([
                         fmtRingkasRp(h.jumlahSen),
@@ -329,7 +331,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
       diingatkanPada: b.diingatkanPada,
     );
     final alasan = alasanTidakBolehDiingatkan(item,
-        sekarang: DateTime.now(), persetujuanMenyala: _izin);
+        sekarang: waktuSekarang(), persetujuanMenyala: _izin);
     return Card(
       key: Key('rumah_${b.id}'),
       child: Padding(
@@ -356,14 +358,14 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
             TextButton.icon(
               key: Key('rumah_ingat_${b.id}'),
               onPressed: b.lunas ? null : () => _ingatkan(b),
-              icon: const Icon(Icons.notifications_active_outlined, size: 18),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging, size: 18),
               label: Text(tr('rumah.ingatkan')),
             ),
             if (!b.lunas)
               TextButton.icon(
                 key: Key('rumah_lunas_${b.id}'),
                 onPressed: () => _lunas(b),
-                icon: const Icon(Icons.check, size: 18),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.check, size: 18),
                 label: Text(tr('rumah.lunas')),
               )
             else
@@ -373,13 +375,13 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
                   await ref.read(repoTanggungJawabProvider).batalkanLunas(b.id);
                   await _muat();
                 },
-                icon: const Icon(Icons.undo, size: 18),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowCounterClockwise, size: 18),
                 label: const Text('Batalkan lunas'),
               ),
             const Spacer(),
             IconButton(
               key: Key('rumah_hapus_${b.id}'),
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
               tooltip: tr('umum.hapus'),
               onPressed: () async {
                 await ref.read(repoTanggungJawabProvider).hapus(b.id);

@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,6 +15,7 @@ import '../../core/kesehatan/rencana_obat.dart';
 import '../../core/utils/bahasa.dart';
 import '../../data/repository/obat_repository.dart';
 import 'provider_kesehatan.dart';
+import '../../core/utils/waktu.dart';
 
 class JadwalObatScreen extends ConsumerStatefulWidget {
   const JadwalObatScreen({super.key});
@@ -29,7 +31,7 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
   List<SlotObat> _berikutnya = const [];
   String? _galat;
 
-  DateTime get _sekarang => DateTime.now();
+  DateTime get _sekarang => waktuSekarang();
 
   @override
   void initState() {
@@ -119,10 +121,10 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
                 Card(
                   key: const Key('kelola_obat'),
                   child: ListTile(
-                    leading: const Icon(Icons.medication_liquid_outlined),
+                    leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flask),
                     title: const Text('Kelola obat & jam minum'),
                     subtitle: const Text('Tambah obat, dosis, dan jam minum'),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                     onTap: () => context.push('/kesehatan/obat'),
                   ),
                 ),

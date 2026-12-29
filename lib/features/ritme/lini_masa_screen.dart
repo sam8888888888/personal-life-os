@@ -6,11 +6,13 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/timeline/lini_masa.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../ritme/ritme_providers.dart';
+import '../../core/utils/waktu.dart';
 
 /// Modul yang bisa disaring di lini masa.
 const List<String> modulLiniMasa = [
@@ -48,7 +50,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
   Future<void> muat() async {
     try {
       final repo = ref.read(repoHidupProvider);
-      final sampai = DateTime.now();
+      final sampai = waktuSekarang();
       final dari = sampai.subtract(Duration(days: _hari));
       final kejadian = await repo.peristiwa(dari: dari, sampai: sampai);
       if (!mounted) return;
@@ -71,7 +73,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
   }
 
   String _labelModul(String m) =>
-      PeristiwaHidup(tanggal: DateTime.now(), modul: m, judul: '').labelModul;
+      PeristiwaHidup(tanggal: waktuSekarang(), modul: m, judul: '').labelModul;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +88,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
           Card(
             child: ListTile(
               key: const Key('lini_ringkas'),
-              leading: const Icon(Icons.auto_awesome_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sparkle),
               title: const Text('Apa yang terjadi bulan ini'),
               subtitle: Text(_ringkas),
             ),
@@ -95,7 +97,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
             key: const Key('lini_cari'),
             decoration: const InputDecoration(
               labelText: 'Cari kejadian',
-              prefixIcon: Icon(Icons.search),
+              prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
               border: OutlineInputBorder(),
             ),
             onChanged: (v) {
@@ -153,7 +155,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
           if (_bulan.isEmpty)
             const Card(
               child: ListTile(
-                leading: Icon(Icons.timeline_outlined),
+                leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLine),
                 title: Text('Belum ada kejadian pada rentang ini'),
                 subtitle: Text('Catatan dari semua modul akan tersusun di sini '
                     'secara otomatis.'),

@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/peta_fitur/data_peta_fitur.dart';
@@ -28,10 +29,10 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
     StatusFitur.belum: 'Belum',
   };
 
-  static const Map<StatusFitur, IconData> _ikon = {
-    StatusFitur.selesai: Icons.check_circle,
-    StatusFitur.sebagian: Icons.contrast,
-    StatusFitur.belum: Icons.radio_button_unchecked,
+  static const Map<StatusFitur, PhosphorDuotoneIconData> _ikon = {
+    StatusFitur.selesai: PhosphorIconsDuotone.checkCircle,
+    StatusFitur.sebagian: PhosphorIconsDuotone.circleHalf,
+    StatusFitur.belum: PhosphorIconsDuotone.circle,
   };
 
   List<ButirFitur> get _tampil {
@@ -157,7 +158,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
               key: const Key('peta_cari'),
               decoration: const InputDecoration(
                 isDense: true,
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                 hintText: 'Cari fitur (mis. listrik, langganan, tidur)',
                 border: OutlineInputBorder(),
               ),
@@ -217,7 +218,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
                                   if (j > 0) const Divider(height: 1),
                                   ListTile(
                                     key: Key('peta_${butir[j].id}'),
-                                    leading: Icon(_ikon[butir[j].status],
+                                    leading: PhosphorDuotoneIcon(_ikon[butir[j].status]!,
                                         color: _warna(c, butir[j].status)),
                                     title: Text(butir[j].nama),
                                     subtitle: Text(
@@ -229,7 +230,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
                                     ),
                                     trailing: butir[j].rute == null
                                         ? null
-                                        : const Icon(Icons.chevron_right),
+                                        : const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                                     onTap: () => _buka(butir[j]),
                                   ),
                                 ],
@@ -249,7 +250,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
   Widget _legenda(BuildContext c, StatusFitur s, int n) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(_ikon[s], size: 16, color: _warna(c, s)),
+          PhosphorDuotoneIcon(_ikon[s]!, size: 16, color: _warna(c, s)),
           const SizedBox(width: 6),
           Text('${_label[s]} $n'),
         ],

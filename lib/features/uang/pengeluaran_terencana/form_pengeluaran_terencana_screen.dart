@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/utils/tanggal_utils.dart';
@@ -13,6 +14,7 @@ import '../../../core/utils/waktu.dart';
 import '../../../data/database/database.dart';
 import '../../../data/repository/pengeluaran_terencana_repository.dart';
 import '../kewajiban/provider_uang_lanjutan.dart';
+import '../../../core/theme/app_tema.dart';
 
 /// Nilai penanda untuk "tanpa kategori" pada daftar pilihan kategori.
 const int kategoriKosong = 0;
@@ -157,7 +159,7 @@ class FormPengeluaranTerencanaScreenState
               },
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<int>(
+            DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
               key: const Key('kategori_pengeluaran'),
               initialValue: kategori,
               isExpanded: true,
@@ -177,7 +179,7 @@ class FormPengeluaranTerencanaScreenState
             OutlinedButton.icon(
               key: const Key('tanggal_pengeluaran'),
               onPressed: pilihTanggal,
-              icon: const Icon(Icons.event),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
               label: Text(fmtTanggalAman(tanggal)),
             ),
             const SizedBox(height: 12),
@@ -201,7 +203,7 @@ class FormPengeluaranTerencanaScreenState
             FilledButton.icon(
               key: const Key('simpan_pengeluaran'),
               onPressed: simpan,
-              icon: const Icon(Icons.save),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
               label: Text(baru ? 'Simpan rencana' : 'Simpan perubahan'),
             ),
           ],

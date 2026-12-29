@@ -14,6 +14,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/kalender_keuangan/peristiwa_keuangan.dart';
@@ -22,6 +23,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/repository/kalender_keuangan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Warna penanda tiap jenis peristiwa (dipakai titik di sel tanggal dan
 /// keterangan warna di bawah kalender).
@@ -154,7 +156,7 @@ class _KalenderKeuanganScreenState
             key: const Key('bulan_sebelum'),
             tooltip: 'Bulan sebelumnya',
             onPressed: () => _ubahBulan(-1),
-            icon: const Icon(Icons.chevron_left),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
           ),
           Expanded(
             child: Column(
@@ -162,8 +164,7 @@ class _KalenderKeuanganScreenState
                 Text(
                   fmtBulanId(_bulan),
                   key: const Key('label_bulan'),
-                  style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w700),
+                  style: AppTema.judul(ukuran: 18),
                 ),
                 Text(
                   '${ringkasan.jumlahPeristiwa} peristiwa · $kedua hari',
@@ -176,7 +177,7 @@ class _KalenderKeuanganScreenState
             key: const Key('bulan_berikut'),
             tooltip: 'Bulan berikutnya',
             onPressed: () => _ubahBulan(1),
-            icon: const Icon(Icons.chevron_right),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           ),
         ],
       ),
@@ -385,7 +386,7 @@ class _KalenderKeuanganScreenState
             hariTerpilih == null
                 ? 'Pilih satu tanggal untuk melihat peristiwanya.'
                 : fmtTanggalPendekAman(hariTerpilih),
-            style: const TextStyle(fontWeight: FontWeight.w700),
+            style: AppTema.judul(ukuran: 16),
           ),
           const SizedBox(height: 4),
           if (hariTerpilih == null)

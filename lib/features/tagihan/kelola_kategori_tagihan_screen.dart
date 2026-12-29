@@ -14,6 +14,7 @@ library;
 import 'package:drift/drift.dart'
     show Value, OrderingTerm, Selectable, BaseAggregate;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/app_providers.dart';
@@ -330,7 +331,7 @@ class _KelolaKategoriTagihanScreenState
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_kategori_tagihan'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Kategori'),
       ),
       body: Column(
@@ -395,7 +396,7 @@ class _KelolaKategoriTagihanScreenState
       onTap: () => _ubah(k),
       leading: CircleAvatar(
         backgroundColor: warna.withValues(alpha: 0.15),
-        child: Icon(ikonTagihan(k.ikon), color: warna, size: 20),
+        child: PhosphorDuotoneIcon(ikonTagihan(k.ikon), color: warna, size: 20),
       ),
       title: Text(k.nama, overflow: TextOverflow.ellipsis),
       subtitle: Text(
@@ -409,21 +410,21 @@ class _KelolaKategoriTagihanScreenState
             tooltip: 'Naikkan urutan',
             visualDensity: VisualDensity.compact,
             onPressed: pertama ? null : () => _geser(k, naik: true),
-            icon: const Icon(Icons.arrow_upward, size: 18),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowUp, size: 18),
           ),
           IconButton(
             key: ValueKey('turun_${k.id}'),
             tooltip: 'Turunkan urutan',
             visualDensity: VisualDensity.compact,
             onPressed: terakhir ? null : () => _geser(k, naik: false),
-            icon: const Icon(Icons.arrow_downward, size: 18),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowDown, size: 18),
           ),
           IconButton(
             key: ValueKey('hapus_${k.id}'),
             tooltip: 'Hapus kategori',
             visualDensity: VisualDensity.compact,
             onPressed: () => _hapus(k),
-            icon: const Icon(Icons.delete_outline, size: 20),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, size: 20),
           ),
         ],
       ),
@@ -505,7 +506,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                   CircleAvatar(
                     key: const Key('pratinjau_kategori'),
                     backgroundColor: warnaPratinjau.withValues(alpha: 0.15),
-                    child: Icon(ikonTagihan(_ikon), color: warnaPratinjau, size: 20),
+                    child: PhosphorDuotoneIcon(ikonTagihan(_ikon), color: warnaPratinjau, size: 20),
                   ),
                   const SizedBox(width: 10),
                   Text('Contoh tampilan', style: tema.textTheme.bodySmall),
@@ -546,7 +547,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                           tooltip: nama,
                           isSelected: _ikon == nama,
                           onPressed: () => setState(() => _ikon = nama),
-                          icon: Icon(ikonTagihan(nama)),
+                          icon: PhosphorDuotoneIcon(ikonTagihan(nama)),
                         ),
                     ],
                   ),

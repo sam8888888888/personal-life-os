@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -135,12 +136,12 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
             children: [
               OutlinedButton.icon(
                 onPressed: () => _paketBerbagi(context, a),
-                icon: const Icon(Icons.ios_share),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
                 label: const Text('Buat paket berbagi'),
               ),
               TextButton.icon(
                 onPressed: () => _cabutAkses(context, a),
-                icon: const Icon(Icons.block),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.prohibit),
                 label: const Text('Cabut semua akses'),
               ),
             ],

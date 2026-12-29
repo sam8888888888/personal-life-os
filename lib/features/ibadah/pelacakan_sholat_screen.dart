@@ -13,6 +13,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:personal_life_os/core/utils/waktu.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
@@ -207,13 +208,13 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
                 FilledButton.icon(
                   key: const Key('tandai_semua'),
                   onPressed: () => unawaited(_tandaiSemua()),
-                  icon: const Icon(Icons.done_all),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checks),
                   label: const Text('Tandai semua tercatat'),
                 ),
                 OutlinedButton.icon(
                   key: const Key('kosongkan_hari'),
                   onPressed: () => unawaited(_kosongkanHari()),
-                  icon: const Icon(Icons.remove_done),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.xCircle),
                   label: const Text('Kosongkan catatan hari ini'),
                 ),
               ],
@@ -223,7 +224,7 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
               key: const Key('buka_rekap'),
               onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
                   builder: (_) => const RekapSholatScreen())),
-              icon: const Icon(Icons.insights_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
               label: const Text('Lihat riwayat 7 hari'),
             ),
             const SizedBox(height: 12),
@@ -379,10 +380,10 @@ class _BarisPelacakan extends StatelessWidget {
             const SizedBox(width: 8),
             ActionChip(
               key: Key('status_${waktu.name}'),
-              avatar: Icon(
+              avatar: PhosphorDuotoneIcon(
                 tercatat
-                    ? Icons.check_circle_outline
-                    : Icons.radio_button_unchecked,
+                    ? PhosphorIconsDuotone.checkCircle
+                    : PhosphorIconsDuotone.circle,
                 size: 18,
                 color: tercatat
                     ? tema.colorScheme.primary

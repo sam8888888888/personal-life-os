@@ -5,10 +5,12 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/repository/medis_repository.dart';
 import 'kesehatan_medis_providers.dart';
+import '../../core/theme/app_tema.dart';
 
 class ProfilKesehatanScreen extends ConsumerStatefulWidget {
   const ProfilKesehatanScreen({super.key});
@@ -96,13 +98,13 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
         children: [
           const Card(
             child: ListTile(
-              leading: Icon(Icons.badge_outlined),
+              leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.identificationBadge),
               title: Text('Dipakai untuk kartu darurat'),
               subtitle: Text('Kartu darurat membuka data ini tanpa internet. '
                   'Rincian sensitif bisa disembunyikan saat perangkat terkunci.'),
             ),
           ),
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
             key: const Key('profil_darah'),
             initialValue: _golongan.contains(_darah.text) ? _darah.text : null,
             decoration: const InputDecoration(labelText: 'Golongan darah'),
@@ -120,7 +122,7 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
           Text('Kontak darurat',
               style: Theme.of(context).textTheme.titleMedium),
           _bidang('profil_kontak_nama', _kontakNama, 'Nama kontak'),
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
             key: const Key('profil_kontak_hubungan'),
             initialValue: _hubungan,
             decoration: const InputDecoration(labelText: 'Hubungan kontak'),
@@ -146,14 +148,14 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
           FilledButton.icon(
             key: const Key('profil_simpan'),
             onPressed: _simpan,
-            icon: const Icon(Icons.save_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
             label: const Text('Simpan profil'),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             key: const Key('profil_buka_kartu'),
             onPressed: () => Navigator.of(context).pushNamed('/kesehatan/kartu-darurat'),
-            icon: const Icon(Icons.emergency_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.siren),
             label: const Text('Buka kartu darurat'),
           ),
           if (_pesan != null)

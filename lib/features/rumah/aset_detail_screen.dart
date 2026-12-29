@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,6 +12,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import 'rumah_providers.dart';
+import '../../core/utils/waktu.dart';
 
 class AsetDetailScreen extends ConsumerStatefulWidget {
   const AsetDetailScreen({super.key, required this.id});
@@ -75,7 +77,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
         ),
       );
     }
-    final sekarang = DateTime.now();
+    final sekarang = waktuSekarang();
     final garansi = periksaGaransi(a.garansiSampai, sekarang);
     final umur = perkiraanUmurPakai(
       tanggalBeli: a.tanggalBeli,
@@ -95,13 +97,13 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
               await context.push<bool>('/rumah/aset/form?id=${a.id}');
               await _muat();
             },
-            icon: const Icon(Icons.edit_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
           ),
           IconButton(
             key: const Key('aset_arsipkan'),
             tooltip: 'Sembunyikan aset',
             onPressed: _arsipkan,
-            icon: const Icon(Icons.archive_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.archive),
           ),
         ],
       ),
@@ -129,7 +131,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
           Card(
             key: const Key('aset_garansi_kartu'),
             child: ListTile(
-              leading: const Icon(Icons.verified_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sealCheck),
               title: const Text('Garansi'),
               subtitle: Text(garansi.keterangan),
             ),
@@ -137,7 +139,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
           Card(
             key: const Key('aset_umur_kartu'),
             child: ListTile(
-              leading: const Icon(Icons.timelapse_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.timer),
               title: const Text('Perkiraan umur pakai (estimasi)'),
               subtitle: Text(umur == null
                   ? 'Isi tanggal beli & masa pakai (bulan) supaya bisa diperkirakan.'
@@ -151,7 +153,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
             TextButton.icon(
               key: const Key('jadwal_tambah'),
               onPressed: _tambahJadwal,
-              icon: const Icon(Icons.add_alarm_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
               label: const Text('Tambah jadwal'),
             ),
           ]),
@@ -165,7 +167,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
             TextButton.icon(
               key: const Key('riwayat_tambah'),
               onPressed: _tambahRiwayat,
-              icon: const Icon(Icons.add_circle_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plusCircle),
               label: const Text('Catat perbaikan'),
             ),
           ]),
@@ -221,7 +223,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
     return Card(
       key: Key('jadwal_baris_${p.id}'),
       child: ListTile(
-        leading: const Icon(Icons.build_outlined),
+        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wrench),
         title: Text(p.nama),
         subtitle: Text(sisa < 0
             ? 'Jadwal lewat ${-sisa} hari · ${fmtTanggalPendekAman(p.berikutnya)}'
@@ -238,7 +240,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
                 await ref.read(repoRumahProvider).tandaiJadwalSelesai(p.id);
                 await _muat();
               },
-              icon: const Icon(Icons.check_circle_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
             ),
             IconButton(
               key: Key('jadwal_hapus_${p.id}'),
@@ -247,7 +249,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
                 await ref.read(repoRumahProvider).hapusJadwal(p.id);
                 await _muat();
               },
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             ),
           ],
         ),
@@ -258,7 +260,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
   Widget _barisRiwayat(RiwayatPerawatanAsetData r) => Card(
         key: Key('riwayat_baris_${r.id}'),
         child: ListTile(
-          leading: const Icon(Icons.receipt_long_outlined),
+          leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt),
           title: Text(r.uraian),
           subtitle: Text('${fmtTanggalPendekAman(r.tanggal)} · '
               '${fmtRpDariSen(r.biayaSen)}'
@@ -270,7 +272,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
               await ref.read(repoRumahProvider).hapusRiwayat(r.id);
               await _muat();
             },
-            icon: const Icon(Icons.delete_outline),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
           ),
         ),
       );
@@ -379,7 +381,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
       await ref.read(repoRumahProvider).tambahRiwayat(
             asetId: widget.id,
             uraian: uraian.text,
-            tanggal: DateTime.now(),
+            tanggal: waktuSekarang(),
             biayaSen: rupiah == null ? 0 : rupiahKeSen(rupiah),
           );
       await _muat();

@@ -12,6 +12,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -167,7 +168,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                                   height: 16,
                                   child:
                                       CircularProgressIndicator(strokeWidth: 2))
-                              : const Icon(Icons.refresh),
+                              : const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
                           label: Text(_hitung
                               ? 'Menghitung…'
                               : 'Hitung ulang dari catatan sekarang'),

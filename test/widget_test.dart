@@ -35,7 +35,8 @@ void main() {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        routerConfig: buatRouter(),
+        // Panduan awal hanya di pembukaan pertama ("/"), uji ini memeriksa tab.
+        routerConfig: buatRouter(awal: '/today'),
       ),
     ));
     await tester.pump();

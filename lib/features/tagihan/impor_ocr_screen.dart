@@ -10,6 +10,7 @@ import 'dart:async';
 
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/parsing/ocr_tagihan.dart';
@@ -20,6 +21,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../data/repository/transaksi_repository.dart';
+import '../../core/utils/waktu.dart';
 
 /// Pilihan cara menyimpan hasil impor.
 enum CaraSimpanOcr {
@@ -88,11 +90,11 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                       ButtonSegment(
                           value: JenisOcr.tagihan,
                           label: Text('Tagihan'),
-                          icon: Icon(Icons.receipt_long)),
+                          icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt)),
                       ButtonSegment(
                           value: JenisOcr.struk,
                           label: Text('Struk/nota'),
-                          icon: Icon(Icons.shopping_bag_outlined)),
+                          icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.shoppingBag)),
                     ],
                     selected: {_mode},
                     onSelectionChanged: (s) => setState(() => _mode = s.first),
@@ -103,18 +105,18 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                     children: [
                       FilledButton.icon(
                         onPressed: _sibuk ? null : () => _pilih(true),
-                        icon: const Icon(Icons.photo_camera_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.camera),
                         label: const Text('Ambil foto'),
                       ),
                       OutlinedButton.icon(
                         onPressed: _sibuk ? null : () => _pilih(false),
-                        icon: const Icon(Icons.photo_library_outlined),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.images),
                         label: const Text('Pilih dari galeri'),
                       ),
                       if (_jalurGambar != null)
                         TextButton.icon(
                           onPressed: _sibuk ? null : _baca,
-                          icon: const Icon(Icons.refresh),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
                           label: const Text('Baca ulang'),
                         ),
                     ],
@@ -200,7 +202,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                     ? 'Belum diisi'
                     : '${_jatuhTempo!.day}/${_jatuhTempo!.month}/'
                         '${_jatuhTempo!.year}'),
-                trailing: const Icon(Icons.calendar_month),
+                trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                 onTap: _pilihTanggal,
               ),
             if (d.item.isNotEmpty) ...[
@@ -230,7 +232,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                     onPressed: (!siapTagihan || _sibuk)
                         ? null
                         : () => _simpan(CaraSimpanOcr.tagihan),
-                    icon: const Icon(Icons.save_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                     label: const Text('Simpan tagihan'),
                   )
                 else
@@ -238,12 +240,12 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                     onPressed: (!siapPengeluaran || _sibuk)
                         ? null
                         : () => _simpan(CaraSimpanOcr.pengeluaran),
-                    icon: const Icon(Icons.save_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                     label: const Text('Simpan pengeluaran'),
                   ),
                 TextButton.icon(
                   onPressed: () => _ubahTeks(d),
-                  icon: const Icon(Icons.text_fields),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.textT),
                   label: const Text('Lihat teks hasil baca'),
                 ),
               ],
@@ -316,7 +318,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
         });
         return;
       }
-      final draf = uraikanTeksOcr(hasil.teks, sekarang: DateTime.now());
+      final draf = uraikanTeksOcr(hasil.teks, sekarang: waktuSekarang());
       _nama.text = draf.nama;
       _nominal.text = draf.adaNominal
           ? (draf.nominalSen! ~/ 100).toString()
@@ -347,7 +349,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
   Future<void> _pilihTanggal() async {
     final pilih = await showDatePicker(
       context: context,
-      initialDate: _jatuhTempo ?? DateTime.now(),
+      initialDate: _jatuhTempo ?? waktuSekarang(),
       firstDate: DateTime(2015),
       lastDate: DateTime(2100),
     );
@@ -398,7 +400,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
             ));
         _selesai('Tagihan "$nama" disimpan.');
       } else {
-        final waktu = DateTime.now();
+        final waktu = waktuSekarang();
         final item = _draf?.item ?? const <ItemOcr>[];
         final catatan = StringBuffer('Dari foto');
         if (item.isNotEmpty) catatan.write(': ${item.length} barang terbaca');

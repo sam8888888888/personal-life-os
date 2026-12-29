@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/platform/berkas_medis.dart';
@@ -21,6 +22,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/keluarga_repository.dart';
 import 'keluarga_providers.dart';
+import '../../core/theme/app_tema.dart';
 
 class AnggotaScreen extends ConsumerStatefulWidget {
   const AnggotaScreen({super.key});
@@ -73,13 +75,13 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
             : IconButton(
                 key: const Key('anggota_kembali'),
                 onPressed: () => setState(() => _pilihAnggota = null),
-                icon: const Icon(Icons.arrow_back),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowLeft),
               ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('anggota_tambah'),
         onPressed: () => _formAnggota(),
-        icon: const Icon(Icons.person_add_alt),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.userPlus),
         label: const Text('Tambah anggota'),
       ),
       body: terpilih == null ? _daftarAnggota() : _rincianAnggota(terpilih),
@@ -100,7 +102,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
         if (!_sertakanPribadi)
           const Card(
             child: ListTile(
-              leading: Icon(Icons.lock_outline),
+              leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
               title: Text('Sebagian data disembunyikan'),
               subtitle: Text('Anggota bertanda pribadi hanya tampil setelah '
                   'perangkat dibuka (kunci layar dilepas).'),
@@ -110,15 +112,15 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
           Card(
             key: Key('anggota_baris_${d.anggota.id}'),
             child: ListTile(
-              leading: Icon(d.anggota.pribadi
-                  ? Icons.lock_person_outlined
-                  : Icons.person_outline),
+              leading: PhosphorDuotoneIcon(d.anggota.pribadi
+                  ? PhosphorIconsDuotone.lock
+                  : PhosphorIconsDuotone.user),
               title: Text(d.anggota.nama),
               subtitle: Text('${d.anggota.hubungan} · '
                   '${d.jumlahTagihan} tagihan'
                   '${d.totalTagihanSen == 0 ? '' : ' (${fmtRpDariSen(d.totalTagihanSen)})'}'
                   ' · ${d.jumlahTugas} tugas terbuka'),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
               onTap: () => setState(() => _pilihAnggota = d.anggota.id),
               onLongPress: () => _formAnggota(d.anggota),
             ),
@@ -186,7 +188,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
             OutlinedButton.icon(
               key: const Key('anggota_ubah'),
               onPressed: () => _formAnggota(d.anggota),
-              icon: const Icon(Icons.edit_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
               label: const Text('Ubah anggota'),
             ),
           ],
@@ -227,7 +229,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                   decoration: const InputDecoration(labelText: 'Nama'),
                 ),
                 const SizedBox(height: 8),
-                DropdownButtonFormField<String>(
+                DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
                   key: const Key('form_anggota_hubungan'),
                   initialValue: hubungan,
                   decoration: const InputDecoration(labelText: 'Hubungan'),

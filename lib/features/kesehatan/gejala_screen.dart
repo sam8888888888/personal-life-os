@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -17,6 +18,7 @@ import '../../core/providers/kesehatan_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/gejala_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class GejalaScreen extends ConsumerStatefulWidget {
   const GejalaScreen({super.key});
@@ -29,7 +31,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
   final TextEditingController _nama = TextEditingController();
   final TextEditingController _catatan = TextEditingController();
 
-  DateTime _mulai = DateTime.now();
+  DateTime _mulai = waktuSekarang();
   int? _berat;
   String? _lokasi;
 
@@ -156,7 +158,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                   OutlinedButton.icon(
                     key: const Key('gejala_mulai'),
                     onPressed: _pilihMulai,
-                    icon: const Icon(Icons.schedule),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock),
                     label: Text('Mulai: ${fmtTanggalAman(_mulai)}'),
                   ),
                   const SizedBox(height: 8),
@@ -202,7 +204,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                   FilledButton.icon(
                     key: const Key('gejala_simpan'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.save_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                     label: const Text('Simpan gejala'),
                   ),
                   if (_pesan != null) ...<Widget>[
@@ -262,7 +264,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
               key: Key('gejala_baris_${g.id}'),
               margin: const EdgeInsets.only(top: 12),
               child: ListTile(
-                leading: const Icon(Icons.healing_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bandaids),
                 title: Text(g.nama),
                 subtitle: Text(
                   '${fmtTanggalAman(g.mulai)}'
@@ -272,7 +274,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                 ),
                 trailing: IconButton(
                   key: Key('gejala_hapus_${g.id}'),
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                   tooltip: 'Hapus catatan ini',
                   onPressed: () async {
                     await ref.read(repoGejalaProvider).hapus(g.id);

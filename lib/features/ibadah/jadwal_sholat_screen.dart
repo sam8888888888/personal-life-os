@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:personal_life_os/core/utils/waktu.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
@@ -16,6 +17,7 @@ import '../../core/ibadah/model_sholat.dart';
 import '../../core/ibadah/penghitung_sholat.dart';
 import '../../core/ibadah/penyimpanan_jadwal.dart';
 import 'pengaturan_ibadah.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Layar **satu pintu** untuk pilihan hitungan sholat.
 ///
@@ -197,7 +199,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
         actions: <Widget>[
           IconButton(
             tooltip: 'Hitung ulang',
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             onPressed: () {
               setState(_hitungUlang);
               _simpanKeCache();
@@ -271,21 +273,21 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
             child: Column(
               children: <Widget>[
                 ListTile(
-                  leading: const Icon(Icons.location_city_outlined),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.buildings),
                   title: const Text('Kota'),
                   subtitle: Text(_kota.labelLengkap),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                   onTap: _pilihKota,
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.calculate_outlined),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calculator),
                   title: const Text('Metode perhitungan'),
                   subtitle: Text(_metode.label),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: DropdownButtonFormField<MetodeHitungSholat>(
+                  child: DropdownButtonFormField<MetodeHitungSholat>(style: AppTema.gayaIsiIsian, 
                     initialValue: _metode,
                     // isExpanded wajib: label metode terpanjang membuat
                     // deretan meluber di layar HP (ditemukan uji UI).
@@ -328,7 +330,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.tune),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.sliders),
                   title: const Text('Koreksi kehati-hatian'),
                   subtitle: Text(_ihtiyati == 0
                       ? 'Tanpa koreksi'
@@ -341,14 +343,14 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                         onPressed: _ihtiyati <= -_batasIhtiyati
                             ? null
                             : () => _ubahIhtiyati(-1),
-                        icon: const Icon(Icons.remove_circle_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minusCircle),
                       ),
                       IconButton(
                         tooltip: 'Tambah satu menit',
                         onPressed: _ihtiyati >= _batasIhtiyati
                             ? null
                             : () => _ubahIhtiyati(1),
-                        icon: const Icon(Icons.add_circle_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plusCircle),
                       ),
                     ],
                   ),
@@ -423,8 +425,8 @@ class _BarisWaktu extends StatelessWidget {
     return Card(
       color: aktif ? tema.colorScheme.primaryContainer : null,
       child: ListTile(
-        leading: Icon(
-          waktu.wajib ? Icons.schedule : Icons.wb_sunny_outlined,
+        leading: PhosphorDuotoneIcon(
+          waktu.wajib ? PhosphorIconsDuotone.clock : PhosphorIconsDuotone.sun,
           color: aktif ? tema.colorScheme.primary : null,
         ),
         title: Text(waktu.label,
@@ -483,7 +485,7 @@ class _StateSheetKota extends State<_SheetPilihKota> {
                   autofocus: true,
                   decoration: const InputDecoration(
                     labelText: 'Cari kota atau provinsi',
-                    prefixIcon: Icon(Icons.search),
+                    prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass),
                     border: OutlineInputBorder(),
                   ),
                   onChanged: (String v) => setState(() => _kata = v),
@@ -499,7 +501,7 @@ class _StateSheetKota extends State<_SheetPilihKota> {
                       title: Text(k.nama),
                       subtitle: Text('${k.provinsi} - ${k.zona.label}'),
                       trailing: k.nama == widget.kotaTerpilih.nama
-                          ? const Icon(Icons.check)
+                          ? const PhosphorDuotoneIcon(PhosphorIconsDuotone.check)
                           : null,
                       onTap: () => Navigator.of(context).pop(k),
                     );

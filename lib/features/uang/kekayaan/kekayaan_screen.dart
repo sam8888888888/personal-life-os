@@ -16,6 +16,7 @@ library;
 // `Column` milik Flutter.
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // `kunciBulan` diambil dari data/repository/periode.dart (versi DateTime),
@@ -30,6 +31,8 @@ import '../../../data/repository/periode.dart';
 import 'form_aset_screen.dart';
 import 'form_kewajiban_screen.dart';
 import 'grafik_tren_kekayaan.dart';
+import '../../../core/theme/editorial.dart';
+import '../../../core/theme/app_tema.dart';
 
 /// Jumlah bulan yang digambar pada grafik (bulan terpilih + 5 bulan sebelum).
 const int _bulanGrafik = 6;
@@ -369,7 +372,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
                 child: FilledButton.icon(
                   key: const Key('tambah_aset'),
                   onPressed: () => _bukaFormAset(null),
-                  icon: const Icon(Icons.add),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                   label: const Text('Tambah aset'),
                 ),
               ),
@@ -378,7 +381,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
                 child: OutlinedButton.icon(
                   key: const Key('tambah_kewajiban'),
                   onPressed: () => _bukaFormKewajiban(null),
-                  icon: const Icon(Icons.add),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                   label: const Text('Tambah kewajiban'),
                 ),
               ),
@@ -416,7 +419,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
             IconButton(
               key: const Key('bulan_sebelum'),
               tooltip: 'Bulan sebelumnya',
-              icon: const Icon(Icons.chevron_left),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
               onPressed: () => _geserBulan(-1),
             ),
             Expanded(
@@ -431,7 +434,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
             IconButton(
               key: const Key('bulan_berikut'),
               tooltip: 'Bulan berikutnya',
-              icon: const Icon(Icons.chevron_right),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
               // Bulan depan belum terjadi: cukup sampai bulan berjalan.
               onPressed: _bulan.compareTo(_bulanSekarang) >= 0
                   ? null
@@ -587,7 +590,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       child: ListTile(
         key: Key('aset_${a.id}'),
         contentPadding: const EdgeInsets.only(left: 12, right: 0),
-        leading: Icon(_ikonAset(jenis), color: tema.colorScheme.primary),
+        leading: KotakIkon(ikon: _ikonAset(jenis), warna: WarnaMenu.hijau, ukuran: 40, ukuranIkon: 22),
         title: Text(a.nama, maxLines: 1, overflow: TextOverflow.ellipsis),
         // Nilai dan keterangan ditaruh di bawah judul supaya tidak berebut
         // ruang dengan tombol aksi pada layar sempit.
@@ -640,7 +643,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       child: ListTile(
         key: Key('kewajiban_${k.id}'),
         contentPadding: const EdgeInsets.only(left: 12, right: 0),
-        leading: Icon(_ikonKewajiban(jenis), color: tema.colorScheme.error),
+        leading: KotakIkon(ikon: _ikonKewajiban(jenis), warna: WarnaMenu.merah, ukuran: 40, ukuranIkon: 22),
         title: Text(k.nama, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -768,7 +771,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       padding: EdgeInsets.zero,
       // Tombol dibuat ringkas supaya judul baris tetap punya ruang.
       constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-      icon: const Icon(Icons.edit_calendar_outlined),
+      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
       onPressed: onPressed,
     );
   }
@@ -812,24 +815,24 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
     );
   }
 
-  IconData _ikonAset(JenisAset jenis) => switch (jenis) {
-        JenisAset.kas => Icons.payments_outlined,
-        JenisAset.bank => Icons.account_balance_outlined,
-        JenisAset.investasi => Icons.trending_up,
-        JenisAset.properti => Icons.home_outlined,
-        JenisAset.kendaraan => Icons.directions_car_outlined,
-        JenisAset.emas => Icons.workspace_premium_outlined,
-        JenisAset.kripto => Icons.currency_bitcoin,
-        JenisAset.bisnis => Icons.storefront_outlined,
-        JenisAset.lain => Icons.savings_outlined,
+  PhosphorDuotoneIconData _ikonAset(JenisAset jenis) => switch (jenis) {
+        JenisAset.kas => PhosphorIconsDuotone.money,
+        JenisAset.bank => PhosphorIconsDuotone.bank,
+        JenisAset.investasi => PhosphorIconsDuotone.trendUp,
+        JenisAset.properti => PhosphorIconsDuotone.house,
+        JenisAset.kendaraan => PhosphorIconsDuotone.car,
+        JenisAset.emas => PhosphorIconsDuotone.medal,
+        JenisAset.kripto => PhosphorIconsDuotone.currencyBtc,
+        JenisAset.bisnis => PhosphorIconsDuotone.storefront,
+        JenisAset.lain => PhosphorIconsDuotone.piggyBank,
       };
 
-  IconData _ikonKewajiban(JenisKewajiban jenis) => switch (jenis) {
-        JenisKewajiban.kartuKredit => Icons.credit_card,
-        JenisKewajiban.kpr => Icons.home_work_outlined,
-        JenisKewajiban.pinjaman => Icons.request_quote_outlined,
-        JenisKewajiban.cicilan => Icons.event_repeat_outlined,
-        JenisKewajiban.lain => Icons.receipt_long_outlined,
+  PhosphorDuotoneIconData _ikonKewajiban(JenisKewajiban jenis) => switch (jenis) {
+        JenisKewajiban.kartuKredit => PhosphorIconsDuotone.creditCard,
+        JenisKewajiban.kpr => PhosphorIconsDuotone.buildings,
+        JenisKewajiban.pinjaman => PhosphorIconsDuotone.receipt,
+        JenisKewajiban.cicilan => PhosphorIconsDuotone.repeat,
+        JenisKewajiban.lain => PhosphorIconsDuotone.receipt,
       };
 }
 

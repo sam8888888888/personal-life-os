@@ -17,6 +17,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/utils/waktu.dart';
 
 /// "H-7, H-3, H-1, H" — 0 ditulis "H" (hari jatuh tempo).
 String teksLeadRingkas(List<int> lead) {
@@ -92,7 +93,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
     await _repo.ubah(
       TagihanCompanion(
         pengingatLeadHari: Value(leadKeTeks(u.leadUsul)),
-        diubahPada: Value(DateTime.now()),
+        diubahPada: Value(waktuSekarang()),
       ),
       id: u.tagihanId,
     );

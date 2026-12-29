@@ -1,4 +1,4 @@
-/// Klien API akun & sinkron — Personal Life OS.
+/// Klien API akun & sinkron — SAM Life OS.
 ///
 /// Sengaja TIDAK memakai paket tambahan: cukup `dart:io` + `dart:convert`.
 /// Pengiriman HTTP bisa diganti (disuntik) supaya bisa diuji tanpa jaringan.

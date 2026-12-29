@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audit/audit_log.dart';
@@ -13,6 +14,7 @@ import '../../../core/utils/uang_utils.dart';
 import '../../../data/database/database.dart';
 import '../../../data/model/enums.dart';
 import '../../../data/repository/aset_repository.dart';
+import '../../../core/theme/app_tema.dart';
 
 class FormKewajibanScreen extends ConsumerStatefulWidget {
   const FormKewajibanScreen({super.key, this.kewajiban, this.jamSekarang});
@@ -96,7 +98,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                     : null,
               ),
               const SizedBox(height: 12),
-              DropdownButtonFormField<JenisKewajiban>(
+              DropdownButtonFormField<JenisKewajiban>(style: AppTema.gayaIsiIsian, 
                 initialValue: _jenis,
                 decoration: const InputDecoration(labelText: 'Jenis kewajiban'),
                 items: JenisKewajiban.values
@@ -181,7 +183,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
               FilledButton.icon(
                 key: const Key('simpan_kewajiban'),
                 onPressed: _simpan,
-                icon: const Icon(Icons.save),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                 label: Text(_baru ? 'Simpan kewajiban' : 'Simpan perubahan'),
               ),
               if (!_baru) ...[
@@ -189,7 +191,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                 OutlinedButton.icon(
                   key: const Key('hapus_kewajiban_form'),
                   onPressed: _hapus,
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                   label: const Text('Hapus kewajiban ini'),
                 ),
               ],

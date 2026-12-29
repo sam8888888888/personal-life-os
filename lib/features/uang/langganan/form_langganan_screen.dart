@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/app_providers.dart';
@@ -17,6 +18,7 @@ import '../../../data/database/database.dart';
 import '../../../data/model/enums.dart';
 import '../../../data/repository/kategori_transaksi_repository.dart';
 import '../../../data/repository/langganan_repository.dart';
+import '../../../core/theme/app_tema.dart';
 
 /// Label siklus langganan untuk tampilan (daftar & form memakai ini).
 String labelSiklusLangganan(Frekuensi f) => switch (f) {
@@ -133,7 +135,7 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                       },
                     ),
                     const SizedBox(height: 12),
-                    DropdownButtonFormField<Frekuensi>(
+                    DropdownButtonFormField<Frekuensi>(style: AppTema.gayaIsiIsian, 
                       key: const Key('form_siklus'),
                       initialValue: _siklus,
                       decoration: const InputDecoration(labelText: 'Siklus'),
@@ -155,7 +157,7 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(fmtTanggalId(_tanggalMulai)),
-                            const Icon(Icons.calendar_month),
+                            const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                           ],
                         ),
                       ),
@@ -190,7 +192,7 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                     FilledButton.icon(
                       key: const Key('form_simpan'),
                       onPressed: _simpan,
-                      icon: const Icon(Icons.save),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                       label: Text(widget.id == null
                           ? 'Simpan langganan'
                           : 'Simpan perubahan'),
@@ -219,7 +221,7 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
     return kategori.when(
       loading: () => const SizedBox.shrink(),
       error: (_, _) => const Text('Daftar kategori tidak bisa dimuat.'),
-      data: (daftar) => DropdownButtonFormField<int?>(
+      data: (daftar) => DropdownButtonFormField<int?>(style: AppTema.gayaIsiIsian, 
         key: const Key('form_kategori'),
         initialValue: _kategoriId,
         decoration: const InputDecoration(labelText: 'Kategori (opsional)'),

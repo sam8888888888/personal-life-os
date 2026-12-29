@@ -1,13 +1,23 @@
 /// Layar masuk / daftar akun — pintu ke sinkron antar HP.
+///
+/// Gaya: desain baru (panduan 27 Des 2026 §6 Masuk) — latar zamrud penuh,
+/// lingkaran "SAM", judul besar Fraunces, kolom putih, tombol krem-emas.
+/// Semua Key `akun_*`, mode Masuk/Daftar, kolom Nama, validasi, pesan galat,
+/// keadaan sibuk, baris "Server: …", dan judul "Masuk akun"/"Daftar akun"
+/// DIPERTAHANKAN.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/akun/klien_akun.dart';
 import '../../core/providers/akun_providers.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/sinkron/kunci_gelombang3.dart';
+import '../../core/theme/app_tema.dart';
+import '../../core/theme/editorial.dart';
 import 'kode_pulih_screen.dart';
 
 class MasukScreen extends ConsumerStatefulWidget {
@@ -131,131 +141,222 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
     }
   }
 
+  InputDecoration _hiasan(String label) => InputDecoration(
+        labelText: label,
+        filled: true,
+        fillColor: Colors.white,
+        labelStyle: AppTema.isi(ukuran: 13, warna: AppTema.tintaRedup),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppTema.garis),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppTema.garis),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppTema.emasDiZamrud, width: 1.6),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final alamat = ref.watch(klienAkunProvider).alamat;
     return Scaffold(
-      appBar: AppBar(title: Text(_daftar ? 'Daftar akun' : 'Masuk akun')),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-        children: [
-          Card(
-            margin: EdgeInsets.zero,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
+      backgroundColor: AppTema.zamrud,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(22, 8, 22, 32),
+          children: <Widget>[
+            Align(
+              alignment: Alignment.centerLeft,
+              child: IconButton(
+                tooltip: 'Kembali',
+                onPressed: () => context.canPop() ? context.pop() : context.go('/lainnya'),
+                icon: const IkonDuo(PhosphorIconsDuotone.arrowLeft, ukuran: 22),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Center(
+              child: Container(
+                width: 74,
+                height: 74,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppTema.emasDiZamrud, width: 1.6),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  'SAM',
+                  style: AppTema.judul(
+                    ukuran: 20,
+                    warna: AppTema.emasDiZamrud,
+                  ).copyWith(letterSpacing: 1.4),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'Hidup tertata, hati tenang.',
+              textAlign: TextAlign.center,
+              style: AppTema.judul(ukuran: 32, warna: Colors.white),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Uang, kerja, keluarga, dan kesehatan — satu tempat yang aman.',
+              textAlign: TextAlign.center,
+              style: AppTema.isi(
+                ukuran: 13,
+                warna: Colors.white.withValues(alpha: 0.84),
+              ),
+            ),
+            const SizedBox(height: 26),
+            Text(
+              _daftar ? 'Daftar akun' : 'Masuk akun',
+              style: AppTema.isi(
+                ukuran: 12,
+                tebal: FontWeight.w700,
+                warna: AppTema.emasDiZamrud,
+              ).copyWith(letterSpacing: 1.3),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Satu akun untuk semua HP. Data tetap tersimpan di HP — akun ini '
+              'yang menyatukannya.',
+              style: AppTema.isi(
+                ukuran: 12.5,
+                warna: Colors.white.withValues(alpha: 0.8),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Form(
+              key: _kunciForm,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Satu akun untuk semua HP',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                children: <Widget>[
+                  TextFormField(
+                    key: const Key('akun_email'),
+                    controller: _email,
+                    keyboardType: TextInputType.emailAddress,
+                    autocorrect: false,
+                    style: AppTema.isi(ukuran: 14),
+                    decoration: _hiasan('Email'),
+                    validator: (v) {
+                      final t = (v ?? '').trim();
+                      if (t.isEmpty) return 'Email belum diisi.';
+                      if (!t.contains('@') || !t.contains('.')) {
+                        return 'Alamat email belum benar.';
+                      }
+                      return null;
+                    },
                   ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Masuk dengan akun yang sama di setiap HP, supaya isinya sama. '
-                    'Data tetap tersimpan di HP — akun ini yang menyatukannya.',
-                  ),
-                  const SizedBox(height: 16),
-                  Form(
-                    key: _kunciForm,
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          key: const Key('akun_email'),
-                          controller: _email,
-                          keyboardType: TextInputType.emailAddress,
-                          autocorrect: false,
-                          decoration: const InputDecoration(
-                            labelText: 'Email',
-                            border: OutlineInputBorder(),
-                          ),
-                          validator: (v) {
-                            final t = (v ?? '').trim();
-                            if (t.isEmpty) return 'Email belum diisi.';
-                            if (!t.contains('@') || !t.contains('.')) {
-                              return 'Alamat email belum benar.';
-                            }
-                            return null;
-                          },
-                        ),
-                        if (_daftar) ...[
-                          const SizedBox(height: 12),
-                          TextFormField(
-                            key: const Key('akun_nama'),
-                            controller: _nama,
-                            textCapitalization: TextCapitalization.words,
-                            decoration: const InputDecoration(
-                              labelText: 'Nama',
-                              border: OutlineInputBorder(),
-                            ),
-                            validator: (v) => (v ?? '').trim().isEmpty
-                                ? 'Nama belum diisi.'
-                                : null,
-                          ),
-                        ],
-                        const SizedBox(height: 12),
-                        TextFormField(
-                          key: const Key('akun_sandi'),
-                          controller: _sandi,
-                          obscureText: true,
-                          decoration: const InputDecoration(
-                            labelText: 'Sandi (minimal 8 huruf/angka)',
-                            border: OutlineInputBorder(),
-                          ),
-                          validator: (v) => (v ?? '').length < 8
-                              ? 'Sandi minimal 8 huruf/angka.'
-                              : null,
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (_galat != null) ...[
+                  if (_daftar) ...<Widget>[
                     const SizedBox(height: 12),
-                    Text(
-                      _galat!,
-                      key: const Key('akun_galat'),
-                      style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    TextFormField(
+                      key: const Key('akun_nama'),
+                      controller: _nama,
+                      textCapitalization: TextCapitalization.words,
+                      style: AppTema.isi(ukuran: 14),
+                      decoration: _hiasan('Nama'),
+                      validator: (v) => (v ?? '').trim().isEmpty
+                          ? 'Nama belum diisi.'
+                          : null,
                     ),
                   ],
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
-                    key: const Key('akun_kirim'),
-                    onPressed: _sibuk ? null : _kirim,
-                    icon: _sibuk
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.login),
-                    label: Text(_daftar ? 'Daftar & masuk' : 'Masuk'),
-                  ),
-                  const SizedBox(height: 8),
-                  TextButton(
-                    key: const Key('akun_ganti_mode'),
-                    onPressed: _sibuk
-                        ? null
-                        : () => setState(() {
-                              _daftar = !_daftar;
-                              _galat = null;
-                            }),
-                    child: Text(_daftar
-                        ? 'Sudah punya akun? Masuk di sini'
-                        : 'Belum punya akun? Daftar di sini'),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    key: const Key('akun_sandi'),
+                    controller: _sandi,
+                    obscureText: true,
+                    style: AppTema.isi(ukuran: 14),
+                    decoration: _hiasan('Sandi (minimal 8 huruf/angka)'),
+                    validator: (v) => (v ?? '').length < 8
+                        ? 'Sandi minimal 8 huruf/angka.'
+                        : null,
                   ),
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'Server: $alamat',
-            style: TextStyle(
-              fontSize: 12,
-              color: Theme.of(context).colorScheme.outline,
+            if (_galat != null) ...<Widget>[
+              const SizedBox(height: 12),
+              Text(
+                _galat!,
+                key: const Key('akun_galat'),
+                style: AppTema.isi(ukuran: 12.5, warna: const Color(0xFFFFD3CC)),
+              ),
+            ],
+            const SizedBox(height: 18),
+            SizedBox(
+              height: 52,
+              child: FilledButton.icon(
+                key: const Key('akun_kirim'),
+                onPressed: _sibuk ? null : _kirim,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppTema.emasDiZamrud,
+                  foregroundColor: AppTema.zamrud,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                icon: _sibuk
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const IkonDuo(PhosphorIconsDuotone.signIn,
+                        ukuran: 18, warna: AppTema.zamrud, opasitasKedua: 0.3),
+                label: Text(
+                  _daftar ? 'Daftar & masuk' : 'Masuk',
+                  style: AppTema.isi(
+                    ukuran: 14.5,
+                    tebal: FontWeight.w700,
+                    warna: AppTema.zamrud,
+                  ),
+                ),
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 10),
+            TextButton(
+              key: const Key('akun_ganti_mode'),
+              onPressed: _sibuk
+                  ? null
+                  : () => setState(() {
+                        _daftar = !_daftar;
+                        _galat = null;
+                      }),
+              child: Text(
+                _daftar
+                    ? 'Sudah punya akun? Masuk di sini'
+                    : 'Belum punya akun? Daftar di sini',
+                style: AppTema.isi(
+                  ukuran: 13,
+                  tebal: FontWeight.w600,
+                  warna: Colors.white,
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Server: $alamat',
+              textAlign: TextAlign.center,
+              style: AppTema.isi(
+                ukuran: 11.5,
+                warna: Colors.white.withValues(alpha: 0.6),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Isi catatan disandikan di HP sebelum dikirim. Kunci tidak ikut '
+              'tersimpan di server.',
+              textAlign: TextAlign.center,
+              style: AppTema.isi(
+                ukuran: 11,
+                warna: Colors.white.withValues(alpha: 0.55),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

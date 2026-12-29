@@ -8,8 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:personal_life_os/core/utils/waktu.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/audit/audit_log.dart';
+import '../../core/theme/app_tema.dart';
 import '../../core/theme/editorial.dart';
 import '../../core/hari_ini/hari_berat.dart';
 import '../../core/hari_ini/model_hari_ini.dart';
@@ -29,6 +31,8 @@ import 'kartu_pilar.dart';
 import 'pemetaan_tagihan.dart';
 import 'tinjauan_malam_screen.dart';
 import 'warna_tingkat.dart';
+import 'pilar_data_hari_ini.dart';
+import '../uang/transaksi/form_transaksi_screen.dart';
 
 class HariIniScreen extends ConsumerStatefulWidget {
   const HariIniScreen({
@@ -144,6 +148,79 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
         builder: (_) => TinjauanMalamScreen(hari: _sekarang)));
   }
 
+  /// Lembar "+ Catat": empat pintu ke fitur catat yang sudah ada.
+  Future<void> _lembarCatat(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) {
+        Widget butir({
+          required String kunci,
+          required PhosphorDuotoneIconData ikon,
+          required PasanganWarna warna,
+          required String judul,
+          required String keterangan,
+          required Future<void> Function() buka,
+        }) =>
+            ListTile(
+              key: Key(kunci),
+              leading: KotakIkon(ikon: ikon, warna: warna, ukuran: 40, ukuranIkon: 22),
+              title: Text(judul),
+              subtitle: Text(keterangan),
+              trailing: PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
+              onTap: () async {
+                Navigator.of(ctx).pop();
+                await buka();
+              },
+            );
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              const JudulBagian('Mau catat apa?'),
+              butir(
+                kunci: 'catat_tagihan',
+                ikon: PhosphorIconsDuotone.receipt,
+                warna: WarnaMenu.hijau,
+                judul: 'Tagihan',
+                keterangan: 'Jatuh tempo, nominal, pengingat',
+                buka: () => context.push('/tambah'),
+              ),
+              butir(
+                kunci: 'catat_pengeluaran',
+                ikon: PhosphorIconsDuotone.wallet,
+                warna: WarnaMenu.oranye,
+                judul: 'Pengeluaran',
+                keterangan: 'Catat uang keluar / masuk',
+                buka: () async => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                      builder: (_) => const FormTransaksiScreen()),
+                ),
+              ),
+              butir(
+                kunci: 'catat_tugas',
+                ikon: PhosphorIconsDuotone.listChecks,
+                warna: WarnaMenu.biru,
+                judul: 'Tugas',
+                keterangan: 'Tugas harian & tenggatnya',
+                buka: () => context.push('/aksi/tugas'),
+              ),
+              butir(
+                kunci: 'catat_catatan',
+                ikon: PhosphorIconsDuotone.note,
+                warna: WarnaMenu.ungu,
+                judul: 'Catatan',
+                keterangan: 'Catatan harian bebas',
+                buka: () => context.push('/catatan-harian'),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final tagihanAsync = ref.watch(semuaTagihanProvider);
@@ -187,207 +264,226 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
             asetId: w.asetId,
           ),
       ],
+      // FR-61: kartu Kesehatan & Keluarga memakai angka modul yang sudah ada.
+      pilarKesehatan: ref.watch(pilarKesehatanProvider).value,
+      pilarKeluarga: ref.watch(pilarKeluargaProvider).value,
     );
     final ringkas = susunHariIni(data);
     final hijri = hijriahDariMasehi(_sekarang);
+    final teksHijri = hijri?.label ?? 'Belum ada data Hijriah';
+    final kalimatPerhatian = ringkas.perhatian.isEmpty
+        ? 'Tidak ada yang mendesak hari ini'
+        : 'Ada ${ringkas.perhatian.length} hal yang perlu diperhatikan';
+    final kalimatAgenda = ringkas.jumlahAgenda > 0
+        ? '${ringkas.jumlahAgenda} acara hari ini'
+        : 'Belum ada acara terjadwal';
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Hari Ini'),
-        actions: [
-          IconButton(
-            tooltip: 'Ringkasan pagi',
-            onPressed: () => context.push('/briefing'),
-            icon: const Icon(Icons.wb_twilight),
-          ),
-        ],
+      // FR-63a: satu tombol "+ Catat" untuk tagihan, pengeluaran, tugas, catatan.
+      floatingActionButton: FloatingActionButton.extended(
+        key: const Key('tombol_catat'),
+        onPressed: () => _lembarCatat(context),
+        icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
+        label: const Text('Catat'),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
-        children: [
-          _Kepala(
-            nama: _namaSapaan,
-            tanggal: _sekarang,
-            hijriah: hijri?.label ?? 'Belum ada data Hijriah',
-            jumlahPerhatian: ringkas.perhatian.length,
-            jumlahAgenda: ringkas.jumlahAgenda,
-          ),
-          const SizedBox(height: 12),
-          if (_sekarang.hour < 12) ...[
-            _KartuRingkasanPagi(onTap: () => context.push('/briefing')),
-            const SizedBox(height: 12),
-          ],
-          if (hariBerat.berat) ...[
-            KartuHariBerat(
-              hasil: hariBerat,
-              onTunda: _tundaButir,
-              onBuka: _bukaButir,
+        padding: EdgeInsets.zero,
+        children: <Widget>[
+          KepalaLayar(
+            labelAtas: 'SAM LIFE OS',
+            judul: sapaanWaktu(_sekarang, _namaSapaan),
+            ukuranJudul: 31,
+            keterangan: '${fmtTanggalAman(_sekarang)}\n'
+                '$teksHijri · perhitungan, bukan penetapan resmi',
+            ikonSamar: PhosphorIconsDuotone.sunHorizon,
+            tombolKanan: _TombolBulat(
+              ikon: PhosphorIconsDuotone.sunHorizon,
+              tooltip: 'Ringkasan pagi',
+              onTap: () => context.push('/briefing'),
             ),
-            const SizedBox(height: 12),
-          ],
-          if (_sekarang.hour >= 17 && tinjauanAktif) ...[
-            Card(
-              margin: EdgeInsets.zero,
-              child: ListTile(
-                key: const Key('kartu_tinjauan_malam'),
-                leading: const Icon(Icons.nightlight_outlined),
-                title: const Text('Tinjauan malam'),
-                subtitle: const Text(
-                    'Apa yang selesai, apa yang belum, dan satu pertanyaan'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: _bukaTinjauanMalam,
-              ),
+            anak: _KartuKepala(
+              jumlah: ringkas.perhatian.length,
+              kalimat: kalimatPerhatian,
+              agenda: kalimatAgenda,
             ),
-            const SizedBox(height: 12),
-          ],
-          const _JudulBlok('Pilar hari ini'),
-          _GridPilar(
-            pilar: ringkas.pilar,
-            onTap: (p) {
-              final rute = p.rute;
-              if (rute == null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Modul ini menyusul.')),
-                );
-                return;
-              }
-              context.push(rute);
-            },
           ),
-          const SizedBox(height: 16),
-          _JudulBlok('Perhatian (${ringkas.perhatian.length})'),
-          if (ringkas.perhatian.isEmpty)
-            const _Kosong('Tidak ada yang perlu perhatian hari ini')
-          else
-            for (final b in ringkas.perhatian) _BarisPerhatian(butir: b),
-          const SizedBox(height: 16),
-          _JudulBlok('Agenda hari ini'),
-          if (!ringkas.adaAgenda)
-            const _Kosong('Belum ada agenda hari ini')
-          else ...[
-            for (final b in ringkas.agenda) _BarisAgenda(butir: b),
-            if (ringkas.jumlahAgenda > ringkas.agenda.length)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  onPressed: () => context.push('/kerja'),
-                  child: Text('Lihat semua (${ringkas.jumlahAgenda})'),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                if (_sekarang.hour < 12) ...<Widget>[
+                  BarisMenu(
+                    judul: 'Ringkasan pagi',
+                    keterangan:
+                        'Agenda, tagihan 7 hari, dan waktu sholat berikutnya',
+                    ikon: PhosphorIconsDuotone.sunHorizon,
+                    warna: WarnaMenu.oranye,
+                    onTap: () => context.push('/briefing'),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (hariBerat.berat) ...<Widget>[
+                  KartuHariBerat(
+                    hasil: hariBerat,
+                    onTunda: _tundaButir,
+                    onBuka: _bukaButir,
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (_sekarang.hour >= 17 && tinjauanAktif) ...<Widget>[
+                  BarisMenu(
+                    kunci: const Key('kartu_tinjauan_malam'),
+                    judul: 'Tinjauan malam',
+                    keterangan:
+                        'Apa yang selesai, apa yang belum, dan satu pertanyaan',
+                    ikon: PhosphorIconsDuotone.moonStars,
+                    warna: WarnaMenu.nila,
+                    onTap: _bukaTinjauanMalam,
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                const SizedBox(height: 2),
+                JudulBagian('Pilar hari ini'),
+                _GridPilar(
+                  pilar: ringkas.pilar,
+                  onTap: (p) {
+                    final rute = p.rute;
+                    if (rute == null) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Modul ini menyusul.')),
+                      );
+                      return;
+                    }
+                    context.push(rute);
+                  },
                 ),
-              ),
-          ],
-          if (!_sudahBacaSholat && widget.ambilJumlahSholatTercatat != null)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Text('Membaca catatan sholat…'),
+                const SizedBox(height: 20),
+                JudulBagian('Perhatian (${ringkas.perhatian.length})'),
+                if (ringkas.perhatian.isEmpty)
+                  const _Kosong('Tidak ada yang perlu perhatian hari ini')
+                else
+                  for (final b in ringkas.perhatian) _BarisPerhatian(butir: b),
+                const SizedBox(height: 18),
+                JudulBagian('Agenda hari ini'),
+                if (!ringkas.adaAgenda)
+                  const _Kosong('Belum ada agenda hari ini')
+                else ...<Widget>[
+                  for (final b in ringkas.agenda) _BarisAgenda(butir: b),
+                  if (ringkas.jumlahAgenda > ringkas.agenda.length)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton(
+                        onPressed: () => context.push('/kerja'),
+                        child: Text('Lihat semua (${ringkas.jumlahAgenda})'),
+                      ),
+                    ),
+                ],
+                if (!_sudahBacaSholat && widget.ambilJumlahSholatTercatat != null)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: Text('Membaca catatan sholat…'),
+                  ),
+                const SizedBox(height: 112),
+              ],
             ),
+          ),
         ],
       ),
     );
   }
 }
 
-class _Kepala extends StatelessWidget {
-  const _Kepala({
-    required this.nama,
-    required this.tanggal,
-    required this.hijriah,
-    this.jumlahPerhatian = 0,
-    this.jumlahAgenda = 0,
+class _TombolBulat extends StatelessWidget {
+  const _TombolBulat({
+    required this.ikon,
+    required this.tooltip,
+    required this.onTap,
   });
 
-  final String nama;
-  final DateTime tanggal;
-  final String hijriah;
-  final int jumlahPerhatian;
-  final int jumlahAgenda;
-
-  /// Satu kalimat yang menjawab "hari ini saya harus lihat apa?" sebelum
-  /// pengguna menggulir. Hanya menghitung butir yang sudah disusun layar ini.
-  String get _kalimatUtama => jumlahPerhatian > 0
-      ? 'Ada $jumlahPerhatian hal yang perlu diperhatikan'
-      : 'Tidak ada yang mendesak hari ini';
-
-  String get _kalimatAgenda => jumlahAgenda > 0
-      ? '$jumlahAgenda acara hari ini'
-      : 'Belum ada acara terjadwal';
-
-  @override
-  Widget build(BuildContext context) {
-    final tema = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(sapaanWaktu(tanggal, nama),
-                  style: tema.textTheme.headlineSmall),
-              const SizedBox(height: 6),
-              Text(
-                fmtTanggalAman(tanggal),
-                style: tema.textTheme.titleSmall
-                    ?.copyWith(color: tema.colorScheme.onSurfaceVariant),
-              ),
-              Text(
-                '$hijriah · perhitungan, bukan penetapan resmi',
-                style: tema.textTheme.bodySmall,
-              ),
-              const SizedBox(height: 14),
-            ],
-          ),
-        ),
-        KartuUtama(
-          label: 'Hari ini',
-          judul: _kalimatUtama,
-          anak: Text(
-            _kalimatAgenda,
-            style: tema.textTheme.bodySmall?.copyWith(
-              color: tema.colorScheme.onPrimaryContainer.withValues(alpha: 0.82),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _KartuRingkasanPagi extends StatelessWidget {
-  const _KartuRingkasanPagi({required this.onTap});
-
+  final PhosphorDuotoneIconData ikon;
+  final String tooltip;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Card(
-        margin: EdgeInsets.zero,
-        child: ListTile(
-          leading: const Icon(Icons.wb_twilight),
-          title: const Text('Ringkasan pagi'),
-          subtitle: const Text('Agenda, tagihan 7 hari, dan waktu sholat berikutnya'),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: onTap,
+  Widget build(BuildContext context) => Tooltip(
+        message: tooltip,
+        child: Material(
+          color: Colors.white.withValues(alpha: 0.14),
+          shape: const CircleBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: Center(child: IkonDuo(ikon, ukuran: 22)),
+            ),
+          ),
         ),
       );
 }
 
-class _JudulBlok extends StatelessWidget {
-  const _JudulBlok(this.teks);
+/// Kartu di dalam kepala zamrud: angka besar + kalimat perhatian.
+class _KartuKepala extends StatelessWidget {
+  const _KartuKepala({
+    required this.jumlah,
+    required this.kalimat,
+    required this.agenda,
+  });
 
-  final String teks;
+  final int jumlah;
+  final String kalimat;
+  final String agenda;
 
   @override
-  Widget build(BuildContext context) {
-    final tema = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 10, 4, 8),
-      child: Text(
-        teks,
-        style: tema.textTheme.labelSmall
-            ?.copyWith(color: tema.colorScheme.onSurfaceVariant),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+        decoration: BoxDecoration(
+          color: AppTema.zamrudKartu,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppTema.zamrudGaris.withValues(alpha: 0.55)),
+        ),
+        child: Row(
+          children: <Widget>[
+            // III-11: tanpa perhatian tulis "—", bukan angka 0.
+            Text(jumlah > 0 ? '$jumlah' : '—',
+                style: AppTema.judul(ukuran: 45, warna: Colors.white)),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    'HARI INI',
+                    style: AppTema.isi(
+                      ukuran: 10.5,
+                      tebal: FontWeight.w700,
+                      warna: AppTema.emasDiZamrud,
+                    ).copyWith(letterSpacing: 1.6),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(kalimat,
+                      style: AppTema.isi(
+                          ukuran: 13,
+                          tebal: FontWeight.w600,
+                          warna: Colors.white)),
+                  const SizedBox(height: 2),
+                  Text(
+                    agenda,
+                    style: AppTema.isi(
+                      ukuran: 11.5,
+                      warna: Colors.white.withValues(alpha: 0.82),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
 }
 
 class _Kosong extends StatelessWidget {
@@ -400,24 +496,23 @@ class _Kosong extends StatelessWidget {
     final tema = Theme.of(context);
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: tema.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
+        color: tema.colorScheme.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: tema.colorScheme.outlineVariant),
       ),
-      child: Text(teks, style: tema.textTheme.bodyMedium),
+      child: Text(teks,
+          style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
     );
   }
 }
 
 /// Dua kolom, tinggi baris disamakan supaya sisi kiri & kanan rata.
-///
-/// Sebelumnya memakai Wrap: tinggi kartu mengikuti isi masing-masing sehingga
-/// baris tampak bergerigi. Sekarang tiap pasangan dibungkus IntrinsicHeight.
 class _GridPilar extends StatelessWidget {
   const _GridPilar({required this.pilar, required this.onTap});
 
-  static const _jarak = 8.0;
+  static const _jarak = 12.0;
 
   final List<NilaiPilar> pilar;
   final void Function(NilaiPilar) onTap;
@@ -434,7 +529,7 @@ class _GridPilar extends StatelessWidget {
           child: IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
+              children: <Widget>[
                 Expanded(
                   child: KartuPilar(nilai: kiri, onTap: () => onTap(kiri)),
                 ),
@@ -464,31 +559,41 @@ class _BarisAgenda extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tema = Theme.of(context);
-    final warna = warnaTingkat(butir.tingkat, tema);
     return Card(
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: const EdgeInsets.only(bottom: 10),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: butir.rute == null ? null : () => context.push(butir.rute!),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(ikonButir(butir.jenis), color: warna, size: 20),
-              const SizedBox(width: 10),
+            children: <Widget>[
+              KotakIkon(
+                ikon: ikonButirDuo(butir.jenis),
+                warna: pasanganTingkat(butir.tingkat),
+                ukuran: 36,
+                ukuranIkon: 20,
+              ),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                  children: <Widget>[
                     Text(
                       butir.judul,
-                      style: tema.textTheme.bodyLarge,
+                      style: AppTema.isi(
+                          ukuran: 14,
+                          tebal: FontWeight.w700,
+                          warna: AppTema.tinta),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 2),
-                    Text(butir.alasan, style: tema.textTheme.bodySmall, maxLines: 2),
+                    Text(butir.alasan,
+                        style: AppTema.isi(
+                            ukuran: 11.5, warna: AppTema.tintaRedup),
+                        maxLines: 2),
                   ],
                 ),
               ),
@@ -508,34 +613,45 @@ class _BarisPerhatian extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final warna = warnaTingkat(butir.tingkat, tema);
+    final warnaStatus = warnaTingkat(butir.tingkat, tema);
     return Card(
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: const EdgeInsets.only(bottom: 10),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+          children: <Widget>[
             Row(
-              children: [
-                Icon(Icons.priority_high, size: 18, color: warna),
-                const SizedBox(width: 6),
+              children: <Widget>[
+                KotakIkon(
+                  ikon: ikonPerhatianDuo(butir.jenis),
+                  warna: pasanganTingkat(butir.tingkat),
+                  ukuran: 36,
+                  ukuranIkon: 20,
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     butir.judul,
-                    style: tema.textTheme.bodyLarge,
+                    style: AppTema.isi(
+                        ukuran: 14,
+                        tebal: FontWeight.w700,
+                        warna: AppTema.tinta),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 4),
-            Text(butir.alasan, style: tema.textTheme.bodySmall, maxLines: 3),
+            const SizedBox(height: 8),
+            Text(butir.alasan,
+                style: AppTema.isi(ukuran: 12, warna: warnaStatus),
+                maxLines: 3),
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: butir.rute == null ? null : () => context.push(butir.rute!),
+                onPressed:
+                    butir.rute == null ? null : () => context.push(butir.rute!),
                 child: Text(butir.labelTombol),
               ),
             ),

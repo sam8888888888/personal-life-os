@@ -24,7 +24,7 @@ class PanduanMerek {
 const panduanUmum = PanduanMerek(
   nama: 'Umum (Android)',
   langkah: [
-    'Buka Pengaturan HP → Aplikasi → Personal Life OS.',
+    'Buka Pengaturan HP → Aplikasi → SAM Life OS.',
     'Buka "Notifikasi" lalu izinkan semua kanal pengingat.',
     'Buka "Baterai" lalu pilih "Tidak dibatasi" / "Unrestricted".',
     'Aktifkan "Autostart" bila tersedia di HP Anda.',
@@ -37,8 +37,8 @@ const List<PanduanMerek> daftarPanduan = [
     nama: 'Xiaomi / Redmi / POCO (MIUI/HyperOS)',
     kunci: ['xiaomi', 'redmi', 'poco', 'mi'],
     langkah: [
-      'Pengaturan → Aplikasi → Kelola aplikasi → Personal Life OS → Autostart: aktifkan.',
-      'Pengaturan → Aplikasi → Personal Life OS → Penghemat baterai: "Tanpa batasan".',
+      'Pengaturan → Aplikasi → Kelola aplikasi → SAM Life OS → Autostart: aktifkan.',
+      'Pengaturan → Aplikasi → SAM Life OS → Penghemat baterai: "Tanpa batasan".',
       'Buka "Izin lainnya" → "Tampilkan di latar belakang": izinkan.',
       'Di layar terakhir (recent apps): kunci aplikasi (ikon gembok) agar tidak dibersihkan.',
     ],
@@ -48,8 +48,8 @@ const List<PanduanMerek> daftarPanduan = [
     kunci: ['oppo', 'realme'],
     langkah: [
       'Pengaturan → Baterai → Penggunaan latar belakang: pilih "Izinkan".',
-      'Pengaturan → Aplikasi → Personal Life OS → Autostart: aktifkan.',
-      'Optimasi baterai: matikan untuk Personal Life OS.',
+      'Pengaturan → Aplikasi → SAM Life OS → Autostart: aktifkan.',
+      'Optimasi baterai: matikan untuk SAM Life OS.',
       'Recent apps → kunci aplikasi agar tidak tertutup saat "bersihkan".',
     ],
   ),
@@ -58,7 +58,7 @@ const List<PanduanMerek> daftarPanduan = [
     kunci: ['vivo', 'iqoo'],
     langkah: [
       'Pengaturan → Baterai → Konsumsi latar belakang tinggi: izinkan.',
-      'Pengaturan → Aplikasi → Autostart → aktifkan Personal Life OS.',
+      'Pengaturan → Aplikasi → Autostart → aktifkan SAM Life OS.',
       'Pengaturan → Aplikasi → Izin → Notifikasi: aktifkan semua kanal.',
     ],
   ),
@@ -67,9 +67,9 @@ const List<PanduanMerek> daftarPanduan = [
     kunci: ['samsung'],
     langkah: [
       'Pengaturan → Baterai & perawatan perangkat → Baterai → Batas penggunaan latar belakang → '
-          'pilih "Aplikasi yang tidak pernah tidur" → tambahkan Personal Life OS.',
+          'pilih "Aplikasi yang tidak pernah tidur" → tambahkan SAM Life OS.',
       'Pengaturan → Notifikasi → Pengaturan lanjutan → aktifkan izin notifikasi aplikasi.',
-      'Matikan "Tidurkan aplikasi" untuk Personal Life OS.',
+      'Matikan "Tidurkan aplikasi" untuk SAM Life OS.',
     ],
   ),
   PanduanMerek(
@@ -78,8 +78,8 @@ const List<PanduanMerek> daftarPanduan = [
     langkah: [
       'Pengaturan → Baterai → Peluncuran aplikasi → kelola manual: aktifkan Autostart, '
           'jalankan sekunder, dan jalankan di latar belakang.',
-      'Pengaturan → Notifikasi → Personal Life OS: izinkan semua.',
-      'Pengaturan → Aplikasi → Personal Life OS → Konsumsi daya: pilih '
+      'Pengaturan → Notifikasi → SAM Life OS: izinkan semua.',
+      'Pengaturan → Aplikasi → SAM Life OS → Konsumsi daya: pilih '
           '"Kelola secara manual" lalu aktifkan ketiga opsi.',
       'Kunci aplikasi di daftar tugas terakhir (geser ke bawah pada kartu aplikasi) '
           'agar sistem tidak menutupnya.',
@@ -89,8 +89,8 @@ const List<PanduanMerek> daftarPanduan = [
     nama: 'Asus / Nokia / Infinix / Tecno / Itel',
     kunci: ['asus', 'nokia', 'infinix', 'tecno', 'itel'],
     langkah: [
-      'Pengaturan → Baterai → Penghemat daya otomatis: matikan untuk Personal Life OS.',
-      'Pengaturan → Aplikasi → Personal Life OS → Baterai: "Tidak dibatasi".',
+      'Pengaturan → Baterai → Penghemat daya otomatis: matikan untuk SAM Life OS.',
+      'Pengaturan → Aplikasi → SAM Life OS → Baterai: "Tidak dibatasi".',
       'Aktifkan Autostart bila ada.',
     ],
   ),

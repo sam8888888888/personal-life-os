@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/tanggal_utils.dart';
@@ -20,6 +21,7 @@ import '../../core/utils/waktu.dart';
 import '../../data/repository/aksi_repository.dart';
 import 'aksi_providers.dart';
 import 'tugas_cepat_sheet.dart';
+import '../../core/theme/app_tema.dart';
 
 class TugasScreen extends ConsumerStatefulWidget {
   const TugasScreen({
@@ -145,7 +147,7 @@ class _StateTugas extends ConsumerState<TugasScreen> {
           IconButton(
             key: const Key('tombol_tugas_baru'),
             tooltip: 'Tambah tugas lengkap',
-            icon: const Icon(Icons.add),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
             onPressed: _dialogTugas,
           ),
         ],
@@ -153,7 +155,7 @@ class _StateTugas extends ConsumerState<TugasScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_tugas_cepat'),
         onPressed: _tugasCepat,
-        icon: const Icon(Icons.bolt_outlined),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lightning),
         label: const Text('Tugas cepat'),
       ),
       body: _memuat
@@ -348,7 +350,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
             const SizedBox(height: 12),
             OutlinedButton.icon(
               key: const Key('form_jatuh_tempo_tugas'),
-              icon: const Icon(Icons.event_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
               label: Text(
                 _jatuhTempo == null
                     ? 'Pilih jatuh tempo (opsional)'
@@ -365,7 +367,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
               },
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: const Key('form_prioritas_tugas'),
               isExpanded: true,
               initialValue: _prioritas,
@@ -380,7 +382,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
               onChanged: (v) => setState(() => _prioritas = v ?? _prioritas),
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: const Key('form_frekuensi_tugas'),
               isExpanded: true,
               initialValue: _frekuensi,

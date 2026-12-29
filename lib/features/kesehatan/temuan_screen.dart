@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/temuan_kesehatan.dart';
@@ -108,7 +109,7 @@ class _TemuanKesehatanScreenState extends ConsumerState<TemuanKesehatanScreen> {
               children: [
                 KartuBagian(
                   judul: 'Cara membaca halaman ini',
-                  ikon: Icons.info_outline,
+                  ikon: PhosphorIconsDuotone.info,
                   anak: [
                     Text('Temuan dihitung dari $_titikData angka yang Anda catat '
                         'sendiri (120 hari terakhir untuk berat & tekanan darah, '

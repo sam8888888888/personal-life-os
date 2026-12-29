@@ -12,6 +12,7 @@ import 'dart:math';
 
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audit/audit_log.dart';
@@ -24,6 +25,7 @@ import '../../../data/model/enums.dart';
 import '../../../data/repository/kategori_transaksi_repository.dart';
 import '../../../data/repository/transaksi_repository.dart';
 import 'warna_ikon_kategori.dart';
+import '../../../core/theme/app_tema.dart';
 
 /// Kategori aktif (belum disembunyikan) untuk pilihan di form.
 final kategoriFormProvider =
@@ -199,12 +201,12 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                   ButtonSegment<JenisArus>(
                     value: JenisArus.pengeluaran,
                     label: Text('Pengeluaran'),
-                    icon: Icon(Icons.north_east),
+                    icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowUpRight),
                   ),
                   ButtonSegment<JenisArus>(
                     value: JenisArus.pemasukan,
                     label: Text('Pemasukan'),
-                    icon: Icon(Icons.south_west),
+                    icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowDownLeft),
                   ),
                 ],
                 selected: {_jenis},
@@ -243,7 +245,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                   errorText: _galatKategori,
                 ),
                 child: DropdownButtonHideUnderline(
-                  child: DropdownButton<int?>(
+                  child: DropdownButton<int?>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_kategori_transaksi'),
                     isExpanded: true,
                     value: pilihan.any((k) => k.id == _kategoriId)
@@ -256,7 +258,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                           value: k.id,
                           child: Row(
                             children: [
-                              Icon(ikonKategori(k.ikon),
+                              PhosphorDuotoneIcon(ikonKategori(k.ikon),
                                   size: 18, color: warnaKategori(k.warna)),
                               const SizedBox(width: 8),
                               Expanded(child: Text(k.nama)),
@@ -281,7 +283,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(fmtTanggalPendek(_tanggal)),
-                      const Icon(Icons.calendar_month),
+                      const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
                     ],
                   ),
                 ),
@@ -300,7 +302,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
               FilledButton.icon(
                 key: const Key('simpan_transaksi'),
                 onPressed: _menyimpan ? null : _simpan,
-                icon: const Icon(Icons.save),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                 label: Text(
                     widget.id == null ? 'Simpan transaksi' : 'Simpan perubahan'),
               ),

@@ -7,12 +7,14 @@ library;
 
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/kas_informal.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/waktu.dart';
 
 class KasInformalScreen extends ConsumerStatefulWidget {
   const KasInformalScreen({super.key, this.db, this.sekarang});
@@ -38,7 +40,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
   List<KasInformalData> _daftar = const [];
   String? _pesan;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   @override
   void initState() {
@@ -208,7 +210,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                       OutlinedButton.icon(
                         key: const Key('pilih_jatuh_tempo_kas'),
                         onPressed: _pilihJatuhTempo,
-                        icon: const Icon(Icons.event_outlined, size: 18),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
                         label: Text(_jatuhTempo == null
                             ? 'Jatuh tempo'
                             : fmtTanggalId(_jatuhTempo!)),
@@ -219,7 +221,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                   FilledButton.icon(
                     key: const Key('simpan_kas'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.add),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     label: const Text('Simpan catatan'),
                   ),
                   if (_pesan != null) ...[
@@ -294,9 +296,9 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                   for (final d in _daftar)
                     ListTile(
                       key: Key('kas_${d.id}'),
-                      leading: Icon(d.lunas
-                          ? Icons.check_circle_outline
-                          : Icons.receipt_long_outlined),
+                      leading: PhosphorDuotoneIcon(d.lunas
+                          ? PhosphorIconsDuotone.checkCircle
+                          : PhosphorIconsDuotone.receipt),
                       title: Text('${d.pihak} · ${rupiahKas(d.jumlahSen)}'),
                       subtitle: Text([
                         labelJenisKas(d.jenis),
@@ -313,15 +315,15 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                           IconButton(
                             key: Key('lunas_kas_${d.id}'),
                             tooltip: d.lunas ? 'Tandai belum lunas' : 'Tandai lunas',
-                            icon: Icon(d.lunas
-                                ? Icons.undo_outlined
-                                : Icons.check_outlined),
+                            icon: PhosphorDuotoneIcon(d.lunas
+                                ? PhosphorIconsDuotone.arrowCounterClockwise
+                                : PhosphorIconsDuotone.checkSquare),
                             onPressed: () => _tandaiLunas(d, !d.lunas),
                           ),
                           IconButton(
                             key: Key('hapus_kas_${d.id}'),
                             tooltip: 'Hapus',
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             onPressed: () => _hapus(d),
                           ),
                         ],

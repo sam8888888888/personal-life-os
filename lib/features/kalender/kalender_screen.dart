@@ -3,6 +3,7 @@ library;
 
 import '../../core/utils/waktu.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -10,6 +11,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 class KalenderScreen extends ConsumerStatefulWidget {
   const KalenderScreen({super.key});
@@ -60,14 +62,13 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                   IconButton(
                     onPressed: () => setState(
                         () => _bulan = DateTime(_bulan.year, _bulan.month - 1)),
-                    icon: const Icon(Icons.chevron_left),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
                   ),
                   Expanded(
                     child: Column(
                       children: [
                         Text(fmtBulanId(_bulan),
-                            style: const TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.w700)),
+                            style: AppTema.judul(ukuran: 18)),
                         Text('${barisBulan.length} tagihan · ${fmtRpDariSen(totalBulan)}',
                             style:
                                 TextStyle(fontSize: 12, color: skema.onSurfaceVariant)),
@@ -77,7 +78,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                   IconButton(
                     onPressed: () => setState(
                         () => _bulan = DateTime(_bulan.year, _bulan.month + 1)),
-                    icon: const Icon(Icons.chevron_right),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                   ),
                 ],
               ),
@@ -90,7 +91,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.event_busy,
+                          PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarX,
                               size: 40, color: skema.outline),
                           const SizedBox(height: 6),
                           Text(_pilih == null
@@ -105,17 +106,17 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                           child: Text(fmtTanggalId(_pilih!),
-                              style: const TextStyle(fontWeight: FontWeight.w600)),
+                              style: AppTema.judul(ukuran: 16)),
                         ),
                         ...terpilih.map((b) => ListTile(
-                              leading: Icon(
-                                  b.lunas ? Icons.check_circle : Icons.circle_outlined,
+                              leading: PhosphorDuotoneIcon(
+                                  b.lunas ? PhosphorIconsDuotone.checkCircle : PhosphorIconsDuotone.circle,
                                   color: b.lunas ? skema.primary : skema.error),
                               title: Text(b.nama),
                               subtitle: Text(
                                   b.lunas ? 'Sudah dibayar' : 'Belum dibayar'),
                               trailing: Text(fmtRpDariSen(b.jumlahSen),
-                                  style: const TextStyle(fontWeight: FontWeight.w600)),
+                                  style: AppTema.judul(ukuran: 15)),
                               onTap: () => context.push('/ubah/${b.tagihanId}'),
                             )),
                       ],

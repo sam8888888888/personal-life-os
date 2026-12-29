@@ -9,6 +9,7 @@ library;
 
 import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audit/audit_log.dart';
@@ -188,7 +189,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_kategori'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Kategori'),
       ),
       body: Column(
@@ -268,7 +269,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
       onTap: () => _ubah(k),
       leading: CircleAvatar(
         backgroundColor: warna.withValues(alpha: 0.15),
-        child: Icon(ikonKategori(k.ikon), color: warna, size: 20),
+        child: PhosphorDuotoneIcon(ikonKategori(k.ikon), color: warna, size: 20),
       ),
       title: Text(
         k.nama,
@@ -286,16 +287,16 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
             key: ValueKey('arsip_${k.id}'),
             tooltip: k.arsip ? 'Tampilkan' : 'Sembunyikan',
             onPressed: () => _ubahArsip(k),
-            icon: Icon(k.arsip
-                ? Icons.visibility_outlined
-                : Icons.visibility_off_outlined),
+            icon: PhosphorDuotoneIcon(k.arsip
+                ? PhosphorIconsDuotone.eye
+                : PhosphorIconsDuotone.eyeClosed),
           ),
           if (!k.bawaanSistem)
             IconButton(
               key: ValueKey('hapus_kategori_${k.id}'),
               tooltip: 'Hapus',
               onPressed: () => _hapus(k),
-              icon: const Icon(Icons.delete_outline),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             ),
         ],
       ),
@@ -400,7 +401,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                           tooltip: nama,
                           isSelected: _ikon == nama,
                           onPressed: () => setState(() => _ikon = nama),
-                          icon: Icon(ikonKategori(nama)),
+                          icon: PhosphorDuotoneIcon(ikonKategori(nama)),
                         ),
                     ],
                   ),

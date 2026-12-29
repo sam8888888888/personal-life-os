@@ -15,6 +15,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/app_providers.dart';
@@ -22,6 +23,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/perawatan_repository.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Repositori perawatan untuk layar ini.
 ///
@@ -101,7 +103,7 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_perawatan_baru'),
         onPressed: _dialogPerawatanBaru,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Perawatan'),
       ),
       body: _isi(),
@@ -201,7 +203,7 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
               child: TextButton.icon(
                 key: Key('sudah_dilakukan_${p.id}'),
                 onPressed: () => _tandaiDilakukan(p),
-                icon: const Icon(Icons.check_circle_outline, size: 18),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle, size: 18),
                 label: const Text('Sudah dilakukan hari ini'),
                 style: TextButton.styleFrom(
                   visualDensity: VisualDensity.compact,
@@ -345,7 +347,7 @@ class _StateDialogPerawatanBaru extends State<_DialogPerawatanBaru> {
               ),
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: const Key('perawatan_kategori'),
               initialValue: _kategori,
               isExpanded: true,

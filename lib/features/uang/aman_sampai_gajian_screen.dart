@@ -6,12 +6,15 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/aman_sampai_gajian.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
+import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 const String kunciTanggalGajian = 'gajian_tanggal';
 const String kunciSaldoSekarang = 'saldo_sekarang_sen';
@@ -70,7 +73,7 @@ class _AmanSampaiGajianScreenState
     final hasil = hitungAmanSampaiGajian(
       tagihan: tagihan,
       langganan: langganan,
-      hariIni: widget.hariIni ?? DateTime.now(),
+      hariIni: widget.hariIni ?? waktuSekarang(),
       tanggalGajian: _tanggalGajian,
       saldoSen: _saldoSen,
     );
@@ -128,7 +131,7 @@ class _AmanSampaiGajianScreenState
                   Row(
                     children: [
                       const Expanded(child: Text('Tanggal gajian tiap bulan')),
-                      DropdownButton<int>(
+                      DropdownButton<int>(style: AppTema.gayaIsiIsian, 
                         key: const Key('pilih_tanggal_gajian'),
                         value: _tanggalGajian,
                         items: [
@@ -155,7 +158,7 @@ class _AmanSampaiGajianScreenState
                   FilledButton.icon(
                     key: const Key('simpan_pengaturan_gajian'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.save_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                     label: const Text('Simpan & hitung'),
                   ),
                 ],
@@ -231,11 +234,11 @@ class _AmanSampaiGajianScreenState
                       // kunci kembar membuat Flutter melempar
                       // "Duplicate keys found." (audit 27 Des 2026).
                       key: Key('gajian_butir_$i'),
-                      leading: Icon(b.sudahLewat
-                          ? Icons.error_outline
+                      leading: PhosphorDuotoneIcon(b.sudahLewat
+                          ? PhosphorIconsDuotone.warningCircle
                           : (b.langganan
-                              ? Icons.autorenew
-                              : Icons.receipt_long_outlined)),
+                              ? PhosphorIconsDuotone.arrowsClockwise
+                              : PhosphorIconsDuotone.receipt)),
                       title: Text(b.nama),
                       subtitle: Text(b.sudahLewat
                           ? 'Sudah lewat jatuh tempo (${fmtTanggalAman(b.tanggal)})'

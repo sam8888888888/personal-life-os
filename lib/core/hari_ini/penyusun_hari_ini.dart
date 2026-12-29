@@ -130,6 +130,8 @@ class DataHariIni {
     this.daring = true,
     this.garansiAset = const [],
     this.perawatanAset = const [],
+    this.pilarKesehatan,
+    this.pilarKeluarga,
   });
 
   final DateTime sekarang;
@@ -145,6 +147,12 @@ class DataHariIni {
   final String? cuaca;
   final String sumberCuaca;
   final bool daring;
+
+  /// Angka kartu pilar Kesehatan dari modul Kesehatan (null = belum dibaca).
+  final NilaiPilar? pilarKesehatan;
+
+  /// Angka kartu pilar Keluarga dari modul Keluarga (null = belum dibaca).
+  final NilaiPilar? pilarKeluarga;
 
   /// Garansi aset yang berakhir ≤ 30 hari (FR-126).
   final List<RingkasGaransiAset> garansiAset;
@@ -222,19 +230,25 @@ HitunganUang hitungUang(List<TagihanRingkas> semua, DateTime sekarang) {
 NilaiPilar angkaPilar(Pilar pilar, DataHariIni data) {
   switch (pilar) {
     case Pilar.health:
-      return const NilaiPilar(
-        pilar: Pilar.health,
-        angka: 'Belum ada data',
-        keterangan: 'Modul kesehatan menyusul',
-        belumAdaData: true,
-      );
+      // Dibaca dari modul Kesehatan (air, aktivitas, obat hari ini).
+      return data.pilarKesehatan ??
+          const NilaiPilar(
+            pilar: Pilar.health,
+            angka: 'Belum ada data',
+            keterangan: 'Belum ada catatan hari ini',
+            belumAdaData: true,
+            rute: '/kesehatan',
+          );
     case Pilar.family:
-      return const NilaiPilar(
-        pilar: Pilar.family,
-        angka: 'Belum ada data',
-        keterangan: 'Modul keluarga menyusul',
-        belumAdaData: true,
-      );
+      // Dibaca dari modul Keluarga (anggota & tugas terbuka).
+      return data.pilarKeluarga ??
+          const NilaiPilar(
+            pilar: Pilar.family,
+            angka: 'Belum ada data',
+            keterangan: 'Belum ada anggota keluarga tercatat',
+            belumAdaData: true,
+            rute: '/keluarga',
+          );
     case Pilar.money:
       return _pilarUang(data);
     case Pilar.productivity:

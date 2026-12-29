@@ -1041,7 +1041,7 @@ class LayananCadangan {
 
     if (akar['format'] != formatCadangan) {
       throw const GalatCadangan(
-          'Berkas ini bukan cadangan Personal Life OS (penanda "format" tidak '
+          'Berkas ini bukan cadangan SAM Life OS (penanda "format" tidak '
           'sesuai). Data di perangkat Anda tidak diubah.');
     }
 

@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:personal_life_os/core/utils/waktu.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -141,7 +142,7 @@ class _BriefingPagiScreenState extends ConsumerState<BriefingPagiScreen> {
           Card(
             margin: EdgeInsets.zero,
             child: ListTile(
-              leading: const Icon(Icons.mosque_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.mosque),
               title: const Text('Waktu sholat berikutnya'),
               subtitle: Text(isi.sholatBerikutnya ?? 'Belum ada data jadwal sholat'),
             ),
@@ -152,7 +153,7 @@ class _BriefingPagiScreenState extends ConsumerState<BriefingPagiScreen> {
           Card(
             margin: EdgeInsets.zero,
             child: ListTile(
-              leading: const Icon(Icons.cloud_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.cloud),
               title: const Text('Cuaca'),
               subtitle: Text(
                 widget.daring
@@ -226,7 +227,7 @@ class _Blok extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(ikonButir(b.jenis), size: 16, color: warnaTingkat(b.tingkat, tema)),
+                      PhosphorDuotoneIcon(ikonButir(b.jenis), size: 16, color: warnaTingkat(b.tingkat, tema)),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Column(

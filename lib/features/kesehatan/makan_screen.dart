@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -164,7 +165,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
               children: [
                 KartuBagian(
                   judul: 'Catat cepat',
-                  ikon: Icons.restaurant_outlined,
+                  ikon: PhosphorIconsDuotone.forkKnife,
                   anak: [
                     Wrap(
                       spacing: 6,
@@ -182,7 +183,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
                 ),
                 KartuBagian(
                   judul: 'Hari ini',
-                  ikon: Icons.today_outlined,
+                  ikon: PhosphorIconsDuotone.calendarBlank,
                   anak: [
                     if (ringkas.jumlahCatatan == 0)
                       const TeksBelumAdaData()
@@ -200,7 +201,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
                 ),
                 KartuBagian(
                   judul: 'Catatan per hari (7 hari)',
-                  ikon: Icons.bar_chart,
+                  ikon: PhosphorIconsDuotone.chartBar,
                   anak: [
                     if (_catatan.isEmpty)
                       const TeksBelumAdaData()
@@ -228,7 +229,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
                           '${(m.mutu ?? '').isEmpty ? '' : ' · menurut saya: ${m.mutu}'}'),
                       trailing: IconButton(
                         key: Key('hapus_makan_${m.id}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapus(m),
                       ),
                     ),

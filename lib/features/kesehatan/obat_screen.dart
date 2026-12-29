@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -214,7 +215,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
               children: [
                 KartuBagian(
                   judul: 'Hari ini',
-                  ikon: Icons.today_outlined,
+                  ikon: PhosphorIconsDuotone.calendarBlank,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaJadwal)
                       const TeksBelumAdaData()
@@ -239,7 +240,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                 ),
                 KartuBagian(
                   judul: 'Tambah obat / vitamin',
-                  ikon: Icons.add_circle_outline,
+                  ikon: PhosphorIconsDuotone.plusCircle,
                   anak: [
                     TextField(
                       key: const Key('input_nama_obat'),
@@ -356,7 +357,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                 ),
                 KartuBagian(
                   judul: 'Daftar obat',
-                  ikon: Icons.medication_outlined,
+                  ikon: PhosphorIconsDuotone.pill,
                   anak: [
                     if (_semuaObat.isEmpty)
                       const TeksBelumAdaData()
@@ -366,7 +367,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                 ),
                 KartuBagian(
                   judul: 'Riwayat 7 hari',
-                  ikon: Icons.history_outlined,
+                  ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_riwayat.isEmpty)
                       const TeksBelumAdaData()
@@ -524,14 +525,14 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                     sisa: o.sisa,
                     dosisPerHari: dosisHari,
                     satuan: o.satuan,
-                    sekarang: widget.jamSekarang?.call() ?? DateTime.now(),
+                    sekarang: widget.jamSekarang?.call() ?? waktuSekarang(),
                   ),
                   key: Key('sisa_obat_${o.id}'),
                 ),
                 TextButton.icon(
                   key: Key('isi_sisa_${o.id}'),
                   onPressed: () => _dialogSisa(o, dosisHari),
-                  icon: const Icon(Icons.inventory_2_outlined, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.package, size: 18),
                   label: Text(o.sisa == null
                       ? 'Isi sisa obat'
                       : 'Ubah sisa (${o.sisa} ${o.satuan})'),
@@ -551,7 +552,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
           ),
           IconButton(
             key: Key('hapus_obat_${o.id}'),
-            icon: const Icon(Icons.delete_outline),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             tooltip: 'Hapus obat',
             onPressed: () => _hapusObat(o),
           ),

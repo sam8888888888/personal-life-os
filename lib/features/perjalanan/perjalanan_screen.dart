@@ -4,6 +4,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/perjalanan/perjalanan.dart';
@@ -147,7 +148,7 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('perjalanan_tambah'),
         onPressed: _tambah,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('umum.tambah')),
       ),
       body: !_siap

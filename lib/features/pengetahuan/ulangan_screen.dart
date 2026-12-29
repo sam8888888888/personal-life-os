@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -173,7 +174,7 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
         appBar: AppBar(
           title: Text('Ulangan ${_posisi + 1}/${_sesi.length}'),
           leading: IconButton(
-            icon: const Icon(Icons.close),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.x),
             onPressed: () => setState(() => _sesi = const <KartuUlanganRingkas>[]),
           ),
         ),
@@ -227,7 +228,7 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tambah_kartu'),
         onPressed: _tambahKartu,
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Kartu baru'),
       ),
       body: _memuat
@@ -259,7 +260,7 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
                 FilledButton.icon(
                   key: const Key('mulai_ulangan'),
                   onPressed: ringkas.jatuhTempo == 0 ? null : _mulaiSesi,
-                  icon: const Icon(Icons.play_arrow),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.play),
                   label: Text(ringkas.jatuhTempo == 0
                       ? 'Belum ada kartu yang siap diulang'
                       : 'Mulai ulangan (${ringkas.jatuhTempo} kartu)'),
@@ -289,7 +290,7 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
                       ),
                       trailing: IconButton(
                         key: Key('hapus_kartu_${k.id}'),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                         onPressed: () => _hapus(k),
                       ),
                     ),

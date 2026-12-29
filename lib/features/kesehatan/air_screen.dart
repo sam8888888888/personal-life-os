@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -178,7 +179,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
               children: [
                 KartuBagian(
                   judul: 'Hari ini',
-                  ikon: Icons.water_drop_outlined,
+                  ikon: PhosphorIconsDuotone.drop,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaCatatan)
                       const TeksBelumAdaData()
@@ -215,13 +216,13 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                         FilledButton.icon(
                           key: const Key('tambah_gelas'),
                           onPressed: () => _tambah(_ukuranGelasMl),
-                          icon: const Icon(Icons.local_drink_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.coffee),
                           label: Text('Tambah gelas ($_ukuranGelasMl ml)'),
                         ),
                         OutlinedButton.icon(
                           key: const Key('tambah_botol'),
                           onPressed: () => _tambah(botolMl),
-                          icon: const Icon(Icons.water_drop_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.drop),
                           label: Text('Tambah botol ($botolMl ml)'),
                         ),
                         OutlinedButton(
@@ -257,7 +258,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                 ),
                 KartuBagian(
                   judul: 'Pengaturan air',
-                  ikon: Icons.tune_outlined,
+                  ikon: PhosphorIconsDuotone.sliders,
                   anak: [
                     Row(
                       children: [
@@ -294,7 +295,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                 ),
                 KartuBagian(
                   judul: 'Riwayat 7 hari',
-                  ikon: Icons.history_outlined,
+                  ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_hariIni.isEmpty &&
                         _riwayat.every((b) => b.totalMl == 0))

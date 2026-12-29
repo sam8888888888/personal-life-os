@@ -9,6 +9,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/waktu.dart';
@@ -17,6 +18,7 @@ import '../../data/repository/ibadah_lanjutan_repository.dart';
 import 'ibadah_lanjutan_provider.dart';
 import 'komponen_ibadah_lanjutan.dart';
 import 'setelan_ibadah_lanjutan.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Layar catatan puasa (FR-92).
 class PuasaScreen extends ConsumerStatefulWidget {
@@ -157,7 +159,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Row(
                       children: <Widget>[
-                        const Icon(Icons.event_outlined, size: 18),
+                        const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
                         const SizedBox(width: 8),
                         Text('Tanggal: ${teksTanggal(_tanggal)}'),
                         const Spacer(),
@@ -169,7 +171,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                DropdownButtonFormField<JenisPuasa>(
+                DropdownButtonFormField<JenisPuasa>(style: AppTema.gayaIsiIsian, 
                   isExpanded: true,
                   key: const Key('jenis_puasa'),
                   initialValue: _jenis,
@@ -337,7 +339,7 @@ class _BarisPuasa extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       dense: true,
-      leading: const Icon(Icons.event_available_outlined),
+      leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarCheck),
       title: Text('${teksTanggal(baris.tanggal)} · ${jenis.label}'),
       subtitle: Text(catatan == null
           ? 'Status: ${status.label}'
@@ -345,7 +347,7 @@ class _BarisPuasa extends StatelessWidget {
       trailing: IconButton(
         key: Key('hapus_puasa_${baris.id}'),
         onPressed: onHapus,
-        icon: const Icon(Icons.delete_outline),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
         tooltip: 'Hapus catatan',
       ),
     );

@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,6 +17,8 @@ import '../../data/database/database.dart';
 import '../../data/repository/pengaturan_repository.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../data/repository/pusat_bayar.dart';
+import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 /// Format waktu catatan: "21 Sep 2026 14:05".
 String capCatatan(DateTime w) {
@@ -154,7 +157,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
           catatan: hasil,
           catatanPada: hasil.trim().isEmpty
               ? null
-              : (widget.sekarang ?? DateTime.now()),
+              : (widget.sekarang ?? waktuSekarang()),
         ),
       );
     }
@@ -228,7 +231,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
             Text('Jatuh tempo ${fmtTanggalId(t.jatuhTempo)}',
                 style: tema.textTheme.bodySmall),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 
               key: Key('aplikasi_${t.id}'),
               initialValue:
                   aplikasiBayarBawaan.contains(p.aplikasi) && p.aplikasi.isNotEmpty
@@ -278,13 +281,13 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
                 OutlinedButton.icon(
                   key: Key('salin_${t.id}'),
                   onPressed: () => _salin(t),
-                  icon: const Icon(Icons.copy_outlined, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy, size: 18),
                   label: const Text('Salin nomor'),
                 ),
                 OutlinedButton.icon(
                   key: Key('catatan_${t.id}'),
                   onPressed: () => _tulisCatatan(t),
-                  icon: const Icon(Icons.edit_note_outlined, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil, size: 18),
                   label: Text(p.adaCatatan ? 'Ubah catatan' : 'Catatan konfirmasi'),
                 ),
               ],

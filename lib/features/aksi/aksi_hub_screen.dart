@@ -12,6 +12,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/app_providers.dart';
@@ -148,7 +149,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                         FilledButton.icon(
                           key: const Key('tombol_tugas_cepat_hub'),
                           onPressed: _tugasCepat,
-                          icon: const Icon(Icons.bolt_outlined),
+                          icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lightning),
                           label: const Text('Tugas cepat'),
                         ),
                       ],
@@ -164,14 +165,14 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                     children: <Widget>[
                       ListTile(
                         key: const Key('buka_tujuan'),
-                        leading: const Icon(Icons.flag_outlined),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
                         title: const Text('Tujuan'),
                         subtitle: Text(
                           '${_angka(_tujuanAktif, (n) => '$n tujuan aktif')} · '
                           '${_angka(_proyek, (n) => '$n proyek')}',
                           key: const Key('ringkas_tujuan'),
                         ),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                         onTap: () => bukaLayarAksi(
                           context,
                           const TujuanScreen(),
@@ -181,14 +182,14 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                       const Divider(height: 1),
                       ListTile(
                         key: const Key('buka_tugas'),
-                        leading: const Icon(Icons.checklist_outlined),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.listChecks),
                         title: const Text('Tugas'),
                         subtitle: Text(
                           '${_angka(_tugasBelumSelesai, (n) => '$n belum selesai')} · '
                           '${_angka(_tugasHariIni, (n) => '$n jatuh tempo hari ini')}',
                           key: const Key('ringkas_tugas'),
                         ),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                         onTap: () => bukaLayarAksi(
                           context,
                           const TugasScreen(),
@@ -207,7 +208,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                     children: <Widget>[
                       ListTile(
                         key: const Key('buka_kebiasaan'),
-                        leading: const Icon(Icons.repeat_outlined),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.repeat),
                         title: const Text('Kebiasaan'),
                         subtitle: Text(
                           _angka(
@@ -216,7 +217,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                           ),
                           key: const Key('ringkas_kebiasaan'),
                         ),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                         onTap: () => bukaLayarAksi(
                           context,
                           const KebiasaanScreen(),
@@ -226,11 +227,11 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                       const Divider(height: 1),
                       ListTile(
                         key: const Key('buka_visi'),
-                        leading: const Icon(Icons.flag_outlined),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
                         title: const Text('Visi & Area hidup'),
                         subtitle: const Text(
                             'Rantai: Visi → Area → Tujuan → Proyek → Tugas'),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                         onTap: () => bukaLayarAksi(
                           context,
                           const VisiScreen(),
@@ -240,7 +241,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                       const Divider(height: 1),
                       ListTile(
                         key: const Key('buka_perawatan'),
-                        leading: const Icon(Icons.build_outlined),
+                        leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wrench),
                         title: const Text('Perawatan berkala'),
                         subtitle: Text(
                           _angka(
@@ -250,7 +251,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                           ),
                           key: const Key('ringkas_perawatan'),
                         ),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                         onTap: () => bukaLayarAksi(
                           context,
                           const PerawatanScreen(),

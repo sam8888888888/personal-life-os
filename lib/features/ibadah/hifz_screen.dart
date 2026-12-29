@@ -7,12 +7,14 @@ library;
 
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/laporan/hifz.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/waktu.dart';
 
 class HifzScreen extends ConsumerStatefulWidget {
   const HifzScreen({super.key, this.db, this.sekarang});
@@ -39,7 +41,7 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
   List<HafalanData> _daftar = const [];
   String? _pesan;
 
-  DateTime get _sekarang => widget.sekarang ?? DateTime.now();
+  DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
 
   @override
   void initState() {
@@ -233,7 +235,7 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
                   FilledButton.icon(
                     key: const Key('simpan_hafalan'),
                     onPressed: _simpan,
-                    icon: const Icon(Icons.add),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     label: const Text('Simpan hafalan'),
                   ),
                   if (_pesan != null) ...[
@@ -325,7 +327,7 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
           IconButton(
             key: Key('diulang_hafalan_${h.id}'),
             tooltip: 'Tandai sudah diulang',
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             onPressed: () => _tandaiDiulang(h),
           ),
           PopupMenuButton<String>(
@@ -340,7 +342,7 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
           IconButton(
             key: Key('hapus_hafalan_${h.id}'),
             tooltip: 'Hapus',
-            icon: const Icon(Icons.delete_outline),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             onPressed: () => _hapus(h),
           ),
         ],

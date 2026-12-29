@@ -12,6 +12,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../../core/utils/tanggal_utils.dart';
 import '../../../core/utils/uang_utils.dart';
@@ -175,7 +176,7 @@ class PanelPerhatianLangganan extends StatelessWidget {
                       TextButton.icon(
                         key: Key('tandai_dipakai_${t.baris.first.id}'),
                         onPressed: () => onTandaiDipakai(t.baris.first),
-                        icon: const Icon(Icons.check_circle_outline, size: 18),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle, size: 18),
                         label: const Text('Masih dipakai'),
                       ),
                     if (t.jenis == JenisTemuanLangganan.tarifNaik)
@@ -183,7 +184,7 @@ class PanelPerhatianLangganan extends StatelessWidget {
                         key: Key('sesuaikan_nominal_${t.baris.first.id}'),
                         onPressed: () => onSesuaikanNominal(
                             t.baris.first, t.nominalAcuanSen ?? 0),
-                        icon: const Icon(Icons.edit_outlined, size: 18),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple, size: 18),
                         label: const Text('Sesuaikan nominal'),
                       ),
                   ],

@@ -12,6 +12,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/sinkron/enkripsi_perangkat.dart';
@@ -108,7 +109,7 @@ class _KodePulihTampilScreenState extends State<KodePulihTampilScreen> {
                         const SnackBar(content: Text('Kode pulih disalin.')),
                       );
                     },
-                    icon: const Icon(Icons.copy),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
                     label: const Text('Salin kode'),
                   ),
                 ],
@@ -211,7 +212,7 @@ class _KodePulihMasukScreenState extends State<KodePulihMasukScreen> {
                   FilledButton.icon(
                     key: kKeyKodePulihKirim,
                     onPressed: _kirim,
-                    icon: const Icon(Icons.key),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.key),
                     label: const Text('Buka data'),
                   ),
                 ],

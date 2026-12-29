@@ -7,6 +7,7 @@ library;
 
 import 'package:drift/drift.dart' show DoNothing, Value;
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,6 +19,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/tagihan_repository.dart';
+import '../../core/utils/waktu.dart';
 
 class SuaraScreen extends ConsumerStatefulWidget {
   const SuaraScreen({super.key});
@@ -73,7 +75,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                                 height: 16,
                                 child:
                                     CircularProgressIndicator(strokeWidth: 2))
-                            : const Icon(Icons.mic),
+                            : const PhosphorDuotoneIcon(PhosphorIconsDuotone.microphone),
                         label: const Text('Dengar'),
                       ),
                       TextButton(
@@ -150,13 +152,13 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                     d.jenis == JenisDraf.pengeluaran)
                   FilledButton.icon(
                     onPressed: () => _simpanPengeluaran(d),
-                    icon: const Icon(Icons.save_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
                     label: const Text('Simpan pengeluaran'),
                   ),
                 if (drafSiapSimpan(d) && d.jenis == JenisDraf.tagihan)
                   FilledButton.icon(
                     onPressed: () => _simpanTagihan(d),
-                    icon: const Icon(Icons.receipt_long),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt),
                     label: const Text('Simpan tagihan'),
                   ),
                 if (d.jenis == JenisDraf.dana)
@@ -165,7 +167,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                       Clipboard.setData(ClipboardData(text: d.mentah));
                       context.push('/laporan/dana-persiapan');
                     },
-                    icon: const Icon(Icons.savings_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
                     label: const Text('Buka dana persiapan'),
                   ),
                 if (d.jenis == JenisDraf.perawatan)
@@ -174,7 +176,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                       Clipboard.setData(ClipboardData(text: d.mentah));
                       context.push('/aksi/perawatan');
                     },
-                    icon: const Icon(Icons.build_outlined),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wrench),
                     label: const Text('Buka perawatan'),
                   ),
                 TextButton.icon(
@@ -184,7 +186,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                           ? '/tagihan'
                           : '/uang')
                       : null,
-                  icon: const Icon(Icons.list_alt),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.listBullets),
                   label: const Text('Lihat daftarnya'),
                 ),
               ],
@@ -238,7 +240,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
 
   Future<void> _simpanPengeluaran(DrafHasil d) async {
     final nominal = d.nominalSen!;
-    final waktu = d.tanggal ?? DateTime.now();
+    final waktu = d.tanggal ?? waktuSekarang();
     final db = ref.read(databaseProvider);
     final idTransaksi = 'suara-${waktu.millisecondsSinceEpoch}-$nominal';
     await db.into(db.transaksi).insert(

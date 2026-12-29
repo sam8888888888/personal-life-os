@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/lencana/lencana_ikon.dart';
@@ -164,7 +165,7 @@ class _IkonLayarUtamaScreenState
                                   setState(() => _pesan = hasil.pesan);
                                 }
                               },
-                        icon: const Icon(Icons.check),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.check),
                         label: const Text('Tandai lunas'),
                       ),
                       OutlinedButton.icon(
@@ -176,7 +177,7 @@ class _IkonLayarUtamaScreenState
                                   aksi: 'tambah-pengeluaran'));
                           if (mounted) setState(() => _pesan = hasil.pesan);
                         },
-                        icon: const Icon(Icons.add),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                         label: const Text('Catat pengeluaran'),
                       ),
                     ],
@@ -198,7 +199,7 @@ class _IkonLayarUtamaScreenState
                     _pesan = 'Isi widget dikirim ulang ke layar utama.');
               }
             },
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             label: const Text('Kirim ulang isi widget'),
           ),
           const Divider(height: 32),
@@ -206,7 +207,7 @@ class _IkonLayarUtamaScreenState
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           const Text('1. Tekan lama area kosong di layar utama HP.\n'
-              '2. Pilih "Widget" → cari "Personal Life OS".\n'
+              '2. Pilih "Widget" → cari "SAM Life OS".\n'
               '3. Tarik widget "Tagihan 7 hari" ke layar utama.'),
           const SizedBox(height: 6),
           const Text(

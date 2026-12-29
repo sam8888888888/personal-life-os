@@ -22,6 +22,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -105,7 +106,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
           IconButton(
             key: const Key('ekspor_dokumen'),
             tooltip: 'Salin daftar',
-            icon: const Icon(Icons.ios_share),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
             onPressed:
                 (semua ?? const <DokumenData>[]).isEmpty ? null : dialogEkspor,
           ),
@@ -114,7 +115,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('tombol_dokumen_baru'),
         onPressed: () => bukaForm(null),
-        icon: const Icon(Icons.add),
+        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: const Text('Dokumen'),
       ),
       body: isi(),
@@ -518,20 +519,20 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   tooltip: _lampiran.containsKey(d.id)
                       ? 'Lampiran terenkripsi (${_lampiran[d.id]!.length})'
                       : 'Lampiran terenkripsi',
-                  icon: const Icon(Icons.lock_outline, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock, size: 18),
                   visualDensity: VisualDensity.compact,
                 ),
                 if (d.nomor != null && d.nomor!.isNotEmpty)
                   TextButton.icon(
                     key: Key('salin_nomor_${d.id}'),
                     onPressed: () => salinNomor(d),
-                    icon: const Icon(Icons.copy_all_outlined, size: 18),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy, size: 18),
                     label: const Text('Salin nomor'),
                   ),
                 TextButton.icon(
                   key: Key('bagikan_tersamar_${d.id}'),
                   onPressed: () => bagikanTersamar(d),
-                  icon: const Icon(Icons.share_outlined, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.shareNetwork, size: 18),
                   label: const Text('Bagikan tersamar'),
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
@@ -541,7 +542,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                 TextButton.icon(
                   key: Key('diperpanjang_${d.id}'),
                   onPressed: () => tandaiDiperpanjang(d),
-                  icon: const Icon(Icons.event_repeat, size: 18),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.repeat, size: 18),
                   label: const Text('Sudah diperpanjang'),
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
@@ -552,15 +553,15 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   key: Key('ubah_dokumen_${d.id}'),
                   tooltip: 'Ubah',
                   visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.edit_outlined, size: 20),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple, size: 20),
                   onPressed: () => bukaForm(d),
                 ),
                 IconButton(
                   key: Key('arsip_dokumen_${d.id}'),
                   tooltip: d.arsip ? 'Kembalikan ke daftar' : 'Arsipkan',
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(
-                      d.arsip ? Icons.unarchive_outlined : Icons.archive_outlined,
+                  icon: PhosphorDuotoneIcon(
+                      d.arsip ? PhosphorIconsDuotone.boxArrowUp : PhosphorIconsDuotone.archive,
                       size: 20),
                   onPressed: () => ubahArsip(d),
                 ),
@@ -568,7 +569,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   key: Key('hapus_dokumen_${d.id}'),
                   tooltip: 'Hapus',
                   visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.delete_outline, size: 20),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, size: 20),
                   onPressed: () => hapus(d),
                 ),
               ],
@@ -583,7 +584,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   child: TextButton.icon(
                     key: Key('tambah_lampiran_${d.id}'),
                     onPressed: () => _tambahLampiran(d),
-                    icon: const Icon(Icons.attach_file),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.paperclip),
                     label: const Text('Lampirkan berkas'),
                   ),
                 ),
@@ -594,7 +595,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                 ListTile(
                   key: Key('lampiran_dokumen_item_${l.id}'),
                   dense: true,
-                  leading: const Icon(Icons.lock, size: 18),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock, size: 18),
                   title: Text(l.keterangan.isEmpty ? 'Lampiran' : l.keterangan),
                   subtitle: Text(
                       '${LampiranRepository.ukuranRapi(l.ukuranByte)} · terenkripsi di HP ini'),
@@ -604,13 +605,13 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                         key: Key('lihat_lampiran_dokumen_${l.id}'),
                         tooltip: 'Buka sementara',
                         onPressed: () => _lihatLampiran(l),
-                        icon: const Icon(Icons.open_in_new),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowSquareOut),
                       ),
                       IconButton(
                         key: Key('hapus_lampiran_dokumen_${l.id}'),
                         tooltip: 'Hapus lampiran',
                         onPressed: () => _hapusLampiran(d, l),
-                        icon: const Icon(Icons.delete_outline),
+                        icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                       ),
                     ],
                   ),

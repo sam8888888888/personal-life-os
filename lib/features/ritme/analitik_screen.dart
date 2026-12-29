@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analitik/analitik_hidup.dart';
@@ -37,7 +38,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
     try {
       final repo = ref.read(repoHidupProvider);
       // Sumber waktu tunggal aplikasi (bisa dikunci saat uji) — bukan
-      // DateTime.now() langsung. Lihat lib/core/utils/waktu.dart.
+      // waktuSekarang() langsung. Lihat lib/core/utils/waktu.dart.
       final sampai = waktuSekarang();
       final dari = sampai.subtract(Duration(days: _hari));
       final bahan = await repo.bahan(dari: dari, sampai: sampai, hari: _hari);
@@ -72,7 +73,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
         children: [
           Card(
             child: ListTile(
-              leading: const Icon(Icons.insights_outlined),
+              leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
               title: Text('Ringkasan ${labelRentang(_hari)} terakhir'),
               subtitle: const Text('Semua angka dihitung dari catatan aplikasi. '
                   'Setiap kartu menyebut tabel asalnya.'),
@@ -103,7 +104,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
             Card(
               key: const Key('analitik_kosong'),
               child: ListTile(
-                leading: const Icon(Icons.query_stats_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
                 title: const Text('Belum ada angka pada rentang ini'),
                 subtitle: Text('Catat aktivitas, transaksi, atau tugas dulu — '
                     'analitik mengikuti data yang ada (${labelRentang(_hari)}).'),

@@ -18,6 +18,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
@@ -32,6 +33,7 @@ import 'komponen_ibadah_lanjutan.dart';
 import 'logika_ramadan.dart';
 import 'pengaturan_ibadah.dart';
 import 'setelan_ibadah_lanjutan.dart';
+import '../../core/theme/app_tema.dart';
 
 /// Layar Ramadan (FR-91).
 class RamadanScreen extends ConsumerStatefulWidget {
@@ -175,7 +177,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
         children: <Widget>[
           KartuBagian(
             judul: 'Hitungan hari',
-            ikon: Icons.nightlight_outlined,
+            ikon: PhosphorIconsDuotone.moonStars,
             isi: _memuat
                 ? const Text('Menghitung...')
                 : Column(
@@ -223,7 +225,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                           const Expanded(child: Text('Acuan Hijriah')),
                           SizedBox(
                             width: 190,
-                            child: DropdownButtonFormField<AcuanHijriah>(
+                            child: DropdownButtonFormField<AcuanHijriah>(style: AppTema.gayaIsiIsian, 
                               isExpanded: true,
                               key: const Key('acuan_hijriah'),
                               initialValue: _acuan,
@@ -247,7 +249,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                             onPressed: _koreksi <= -koreksiHijriahMaksimal
                                 ? null
                                 : () => _ubahKoreksi(-1),
-                            icon: const Icon(Icons.remove),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minus),
                           ),
                           Text('${_koreksi > 0 ? '+' : ''}$_koreksi'),
                           IconButton(
@@ -255,7 +257,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                             onPressed: _koreksi >= koreksiHijriahMaksimal
                                 ? null
                                 : () => _ubahKoreksi(1),
-                            icon: const Icon(Icons.add),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                           ),
                         ],
                       ),
@@ -265,7 +267,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
           ),
           KartuBagian(
             judul: 'Imsak & iftar hari ini',
-            ikon: Icons.wb_twilight_outlined,
+            ikon: PhosphorIconsDuotone.sunHorizon,
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -284,13 +286,13 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                     IconButton(
                       key: const Key('imsak_kurang'),
                       onPressed: () => _ubahImsak(-1),
-                      icon: const Icon(Icons.remove),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minus),
                     ),
                     Text('$_imsakMenit menit'),
                     IconButton(
                       key: const Key('imsak_tambah'),
                       onPressed: () => _ubahImsak(1),
-                      icon: const Icon(Icons.add),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     ),
                   ],
                 ),
@@ -313,7 +315,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
           ),
           KartuBagian(
             judul: 'Pengingat sahur & iftar',
-            ikon: Icons.notifications_none_outlined,
+            ikon: PhosphorIconsDuotone.bellSimple,
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -342,7 +344,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
           ),
           KartuBagian(
             judul: 'Ringkasan puasa bulan ini',
-            ikon: Icons.event_available_outlined,
+            ikon: PhosphorIconsDuotone.calendarCheck,
             isi: ringkas.kosong
                 ? const BarisKosong(
                     keterangan: 'Catat lewat layar Puasa.')

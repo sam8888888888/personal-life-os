@@ -13,6 +13,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/waktu.dart';
@@ -263,14 +264,14 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                     FilledButton.icon(
                       key: const Key('hitung_dzikir'),
                       onPressed: _hitung,
-                      icon: const Icon(Icons.add),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                       label: const Text('Hitung'),
                     ),
                     const SizedBox(width: 12),
                     OutlinedButton.icon(
                       key: const Key('ulang_dzikir'),
                       onPressed: _ulang,
-                      icon: const Icon(Icons.refresh),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
                       label: const Text('Ulang'),
                     ),
                   ],
@@ -282,13 +283,13 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                     IconButton(
                       key: const Key('target_kurang'),
                       onPressed: () => _simpanTarget(_target - 1),
-                      icon: const Icon(Icons.remove),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minus),
                     ),
                     Text('$_target'),
                     IconButton(
                       key: const Key('target_tambah'),
                       onPressed: () => _simpanTarget(_target + 1),
-                      icon: const Icon(Icons.add),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
                     ),
                   ],
                 ),
@@ -314,7 +315,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                                 ListTile(
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
-                                  leading: const Icon(Icons.radio_button_checked),
+                                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.record),
                                   title: Text(
                                       '${JenisDzikir.dariDb(b.jenis).label} · ${b.nama}'),
                                   subtitle: Text('Tercatat ${b.tercatat} dari '
@@ -322,7 +323,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                                   trailing: IconButton(
                                     key: Key('hapus_dzikir_${b.id}'),
                                     onPressed: () => _hapus(b),
-                                    icon: const Icon(Icons.delete_outline),
+                                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                                     tooltip: 'Hapus catatan',
                                   ),
                                 ),

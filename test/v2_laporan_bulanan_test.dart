@@ -477,7 +477,7 @@ void main() {
     });
 
     test('catatan kaki & pengingat asal angka tersedia sebagai teks tetap', () {
-      expect(catatanKakiLaporan, contains('Personal Life OS'));
+      expect(catatanKakiLaporan, contains('SAM Life OS'));
       expect(pengingatAsalAngka, contains('catatan yang Anda isi sendiri'));
     });
   });

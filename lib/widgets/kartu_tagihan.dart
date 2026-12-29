@@ -3,10 +3,12 @@ library;
 
 import '../core/utils/waktu.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../core/utils/tanggal_utils.dart';
 import '../core/utils/uang_utils.dart';
 import '../data/database/database.dart';
+import '../core/theme/app_tema.dart';
 
 class KartuTagihan extends StatelessWidget {
   const KartuTagihan({
@@ -47,8 +49,8 @@ class KartuTagihan extends StatelessWidget {
               CircleAvatar(
                 radius: 22,
                 backgroundColor: skema.primaryContainer,
-                child: Icon(
-                  tagihan.lunas ? Icons.check_circle : _ikon(frekuensi: tagihan.frekuensi),
+                child: PhosphorDuotoneIcon(
+                  tagihan.lunas ? PhosphorIconsDuotone.checkCircle : _ikon(frekuensi: tagihan.frekuensi),
                   color: skema.onPrimaryContainer,
                 ),
               ),
@@ -57,8 +59,7 @@ class KartuTagihan extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(judul,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                    Text(judul, style: AppTema.judul(ukuran: 15.5)),
                     const SizedBox(height: 2),
                     Text(
                       fmtTanggalId(tagihan.jatuhTempo) +
@@ -91,26 +92,26 @@ class KartuTagihan extends StatelessWidget {
                 children: [
                   Text(tagihan.jumlahSen == null ? '—' : fmtRpDariSen(tagihan.jumlahSen!),
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                      style: AppTema.judul(ukuran: 16)),
                   const SizedBox(height: 6),
                   if (onTandaiLunas != null && !tagihan.lunas)
                     IconButton(
                       tooltip: 'Tandai sudah dibayar',
                       onPressed: onTandaiLunas,
-                      icon: const Icon(Icons.task_alt, color: Color(0xFF2E7D32)),
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle, color: Color(0xFF2E7D32)),
                     ),
                   if (onUndoLunas != null && tagihan.lunas)
                     IconButton(
                       tooltip: 'Batalkan status lunas',
                       onPressed: onUndoLunas,
-                      icon: Icon(Icons.undo, color: skema.onSurfaceVariant),
+                      icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowCounterClockwise, color: skema.onSurfaceVariant),
                     ),
                   if (onDuplikat != null)
                     IconButton(
                       key: Key('duplikat_tagihan_${tagihan.id}'),
                       tooltip: 'Duplikat tagihan',
                       onPressed: onDuplikat,
-                      icon: Icon(Icons.copy_outlined, color: skema.onSurfaceVariant),
+                      icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.copy, color: skema.onSurfaceVariant),
                     ),
                 ],
                 ),
@@ -131,17 +132,17 @@ class KartuTagihan extends StatelessWidget {
     return (fmtTanggalPendek(tagihan.jatuhTempo), skema.onSurfaceVariant);
   }
 
-  IconData _ikon({required String frekuensi}) {
+  PhosphorDuotoneIconData _ikon({required String frekuensi}) {
     switch (frekuensi) {
       case 'mingguan':
       case 'dua_mingguan':
-        return Icons.event_repeat;
+        return PhosphorIconsDuotone.repeat;
       case 'tahunan':
-        return Icons.event_available;
+        return PhosphorIconsDuotone.calendarCheck;
       case 'sekali':
-        return Icons.looks_one;
+        return PhosphorIconsDuotone.numberOne;
       default:
-        return Icons.receipt_long;
+        return PhosphorIconsDuotone.receipt;
     }
   }
 }

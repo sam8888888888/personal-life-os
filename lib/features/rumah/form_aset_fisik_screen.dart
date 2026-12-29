@@ -2,12 +2,15 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/rumah/aset_fisik.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import 'rumah_providers.dart';
+import '../../core/theme/app_tema.dart';
+import '../../core/utils/waktu.dart';
 
 class FormAsetFisikScreen extends ConsumerStatefulWidget {
   const FormAsetFisikScreen({super.key, this.id});
@@ -79,7 +82,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
     final awal = garansi ? _garansiSampai : _tanggalBeli;
     final hasil = await showDatePicker(
       context: context,
-      initialDate: awal ?? DateTime.now(),
+      initialDate: awal ?? waktuSekarang(),
       firstDate: DateTime(1970),
       lastDate: DateTime(2100),
     );
@@ -146,7 +149,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<JenisAsetFisik>(
+          DropdownButtonFormField<JenisAsetFisik>(style: AppTema.gayaIsiIsian, 
             key: const Key('form_aset_jenis'),
             initialValue: _jenis,
             decoration: const InputDecoration(labelText: 'Jenis'),
@@ -221,7 +224,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
           FilledButton.icon(
             key: const Key('form_aset_simpan'),
             onPressed: _simpan,
-            icon: const Icon(Icons.save_outlined),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
             label: const Text('Simpan'),
           ),
         ],

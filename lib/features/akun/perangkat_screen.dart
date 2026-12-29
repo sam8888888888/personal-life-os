@@ -16,6 +16,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/akun_providers.dart';
@@ -254,7 +255,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
           IconButton(
             key: const Key('perangkat_muat_ulang'),
             onPressed: _memuat ? null : _muat,
-            icon: const Icon(Icons.refresh),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
             tooltip: 'Muat ulang',
           ),
         ],
@@ -278,7 +279,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
               Card(
                 child: ListTile(
                   key: const Key('perangkat_galat'),
-                  leading: const Icon(Icons.error_outline),
+                  leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.warningCircle),
                   title: const Text('Gagal membaca daftar perangkat'),
                   subtitle: Text(_galat!),
                 ),
@@ -287,7 +288,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
               const Card(
                 child: ListTile(
                   key: Key('perangkat_kosong'),
-                  leading: Icon(Icons.devices_other),
+                  leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.devices),
                   title: Text('Belum ada perangkat lain'),
                   subtitle: Text(
                     'Perangkat ini belum tercatat di server. Coba "Periksa '
@@ -314,8 +315,8 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
         key: Key('perangkat_$uid'),
-        leading: Icon(
-          milikSaya ? Icons.phone_iphone : Icons.devices_other,
+        leading: PhosphorDuotoneIcon(
+          milikSaya ? PhosphorIconsDuotone.deviceMobile : PhosphorIconsDuotone.devices,
           color: dicabut ? Theme.of(context).colorScheme.outline : null,
         ),
         title: Text(nama),

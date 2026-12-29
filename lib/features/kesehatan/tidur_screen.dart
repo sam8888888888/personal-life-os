@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audit/audit_log.dart';
@@ -205,7 +206,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
               children: [
                 KartuBagian(
                   judul: 'Catat tidur',
-                  ikon: Icons.bedtime_outlined,
+                  ikon: PhosphorIconsDuotone.moon,
                   anak: [
                     Text(
                       'Satu catatan per malam. Tanggal = hari bangun.',
@@ -338,7 +339,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                 ),
                 KartuBagian(
                   judul: 'Rata-rata durasi',
-                  ikon: Icons.insights_outlined,
+                  ikon: PhosphorIconsDuotone.chartLineUp,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaCatatan)
                       const TeksBelumAdaData()
@@ -367,7 +368,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                 ),
                 KartuBagian(
                   judul: 'Riwayat 7 hari',
-                  ikon: Icons.history_outlined,
+                  ikon: PhosphorIconsDuotone.clockCounterClockwise,
                   anak: [
                     if (_riwayat.isEmpty)
                       const TeksBelumAdaData()
@@ -388,7 +389,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                           ),
                           trailing: IconButton(
                             key: Key('hapus_tidur_${t.id}'),
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             tooltip: 'Hapus catatan',
                             onPressed: () => _hapus(t),
                           ),

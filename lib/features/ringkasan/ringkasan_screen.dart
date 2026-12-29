@@ -4,6 +4,7 @@ library;
 
 import '../../core/utils/waktu.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,6 +13,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/theme/editorial.dart';
 import '../../widgets/kartu_tagihan.dart';
+import '../../core/theme/app_tema.dart';
 
 class RingkasanScreen extends ConsumerWidget {
   const RingkasanScreen({super.key});
@@ -57,8 +59,7 @@ class RingkasanScreen extends ConsumerWidget {
                     Expanded(
                       child: Text('Ringkasan bulan ${fmtBulanId(sekarang)}',
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontSize: 15, fontWeight: FontWeight.w600)),
+                          style: AppTema.judul(ukuran: 18)),
                     ),
                     const SizedBox(width: 8),
                     Text('$jumlahBaris tagihan',
@@ -87,11 +88,10 @@ class RingkasanScreen extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Text('Terdekat 30 hari',
                           overflow: TextOverflow.ellipsis,
-                          style:
-                              TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                          style: AppTema.judul(ukuran: 18)),
                     ),
                     TextButton(
                       onPressed: () => context.go('/tagihan'),
@@ -125,24 +125,22 @@ class RingkasanScreen extends ConsumerWidget {
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: positif ? skema.primaryContainer : skema.errorContainer,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: skema.outlineVariant),
+        color: positif ? AppTema.zamrud : const Color(0xFF9F1239),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(positif ? 'Uang tersisa bulan ini' : 'Uang bulan ini kurang',
-              style: tema.textTheme.labelMedium
-                  ?.copyWith(color: diDepan.withValues(alpha: 0.85))),
+              style: AppTema.isi(
+                ukuran: 10.5,
+                tebal: FontWeight.w700,
+                warna: AppTema.emasDiZamrud,
+              ).copyWith(letterSpacing: 1.2)),
           const SizedBox(height: 8),
           Text(
             fmtRp(sisa / 100),
-            style: tema.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: diDepan,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
+            style: AppTema.judul(ukuran: 39, warna: Colors.white),
           ),
           const SizedBox(height: 10),
           Text(
@@ -185,7 +183,7 @@ class RingkasanScreen extends ConsumerWidget {
               child: Text(nilai,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.right,
-                  style: TextStyle(fontWeight: FontWeight.w600, color: warna)),
+                  style: AppTema.judul(ukuran: 16, warna: warna ?? AppTema.tinta)),
             ),
           ],
         ),
@@ -195,7 +193,7 @@ class RingkasanScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Icon(Icons.receipt_long, size: 48, color: Theme.of(context).colorScheme.outline),
+            PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt, size: 48, color: Theme.of(context).colorScheme.outline),
             const SizedBox(height: 8),
             const Text('Belum ada tagihan tercatat.'),
             const SizedBox(height: 4),
@@ -207,7 +205,7 @@ class RingkasanScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: () => context.push('/tambah'),
-              icon: const Icon(Icons.add),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
               label: const Text('Tambah tagihan'),
             ),
             if (belumAdaApaPun) ...[
@@ -220,7 +218,7 @@ class RingkasanScreen extends ConsumerWidget {
                         SnackBar(content: Text('$n tagihan contoh ditambahkan')));
                   }
                 },
-                icon: const Icon(Icons.playlist_add),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.playlist),
                 label: const Text('Isi dari template (contoh)'),
               ),
             ],

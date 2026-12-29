@@ -7,7 +7,7 @@
 /// Hal yang perlu diketahui pembaca kode:
 /// * Layar ini punya Scaffold + AppBar sendiri, bukan dibungkus HalamanJudul.
 /// * Waktu dibaca lewat `jamSekarang` (bawaan `waktuSekarang()`), tidak pernah
-///   memanggil `DateTime.now()` langsung — supaya bisa diuji.
+///   memanggil `waktuSekarang()` langsung — supaya bisa diuji.
 /// * Folder penyimpanan bisa disuntik lewat [folderLaporan]; bawaannya folder
 ///   dokumen aplikasi (`path_provider`). Uji widget memakai folder sementara.
 /// * Nama berkas: `plo_laporan_YYYYMM.pdf` dan `plo_laporan_YYYYMM.csv`.
@@ -22,6 +22,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -280,7 +281,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             Card(
               key: const Key('pesan_galat'),
               child: ListTile(
-                leading: const Icon(Icons.inbox_outlined),
+                leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                 title: Text(galat!),
                 subtitle: const Text('Belum ada yang bisa ditampilkan sekarang.'),
               ),
@@ -314,7 +315,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
               IconButton(
                 key: const Key('bulan_sebelum'),
                 tooltip: 'Bulan sebelumnya',
-                icon: const Icon(Icons.chevron_left),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
                 onPressed: () => geserBulan(-1),
               ),
               Expanded(
@@ -328,7 +329,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
               IconButton(
                 key: const Key('bulan_berikut'),
                 tooltip: 'Bulan berikutnya',
-                icon: const Icon(Icons.chevron_right),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onPressed: () => geserBulan(1),
               ),
             ],
@@ -403,7 +404,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
   Widget _kartuKosong() => const Card(
         key: Key('laporan_kosong'),
         child: ListTile(
-          leading: Icon(Icons.inbox_outlined),
+          leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
           title: Text('Belum ada catatan transaksi pada bulan ini.'),
           subtitle: Text(
             'Tombol unduh tetap bisa dipakai. Berkas yang dibuat akan berisi '
@@ -540,7 +541,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             child: FilledButton.icon(
               key: const Key('unduh_pdf'),
               onPressed: () => unduhPdf(),
-              icon: const Icon(Icons.picture_as_pdf_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.filePdf),
               label: const Text('Unduh PDF'),
             ),
           ),
@@ -549,7 +550,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             child: OutlinedButton.icon(
               key: const Key('unduh_csv'),
               onPressed: () => unduhCsv(),
-              icon: const Icon(Icons.table_chart_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.table),
               label: const Text('Unduh CSV'),
             ),
           ),
@@ -563,7 +564,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             child: OutlinedButton.icon(
               key: const Key('bagikan_pdf'),
               onPressed: () => bagikanPdf(),
-              icon: const Icon(Icons.share_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.shareNetwork),
               label: const Text('Bagikan PDF'),
             ),
           ),
@@ -572,7 +573,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             child: OutlinedButton.icon(
               key: const Key('bagikan_csv'),
               onPressed: () => bagikanCsv(),
-              icon: const Icon(Icons.ios_share_outlined),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.export),
               label: const Text('Bagikan CSV'),
             ),
           ),
