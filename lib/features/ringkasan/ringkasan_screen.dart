@@ -14,6 +14,7 @@ import '../../core/utils/uang_utils.dart';
 import '../../core/theme/editorial.dart';
 import '../../widgets/kartu_tagihan.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class RingkasanScreen extends ConsumerWidget {
   const RingkasanScreen({super.key});
@@ -89,13 +90,13 @@ class RingkasanScreen extends ConsumerWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text('Terdekat 30 hari',
+                      child: Text(tr('Terdekat 30 hari'),
                           overflow: TextOverflow.ellipsis,
                           style: AppTema.judul(ukuran: 18)),
                     ),
                     TextButton(
                       onPressed: () => context.go('/tagihan'),
-                      child: const Text('Lihat semua'),
+                      child: const Text(tr('Lihat semua')),
                     ),
                   ],
                 ),
@@ -195,7 +196,7 @@ class RingkasanScreen extends ConsumerWidget {
           children: [
             PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt, size: 48, color: Theme.of(context).colorScheme.outline),
             const SizedBox(height: 8),
-            const Text('Belum ada tagihan tercatat.'),
+            const Text(tr('Belum ada tagihan tercatat.')),
             const SizedBox(height: 4),
             Text(
               'Tambah tagihan pertama Anda dalam 30 detik (UC-1).',
@@ -206,7 +207,7 @@ class RingkasanScreen extends ConsumerWidget {
             FilledButton.icon(
               onPressed: () => context.push('/tambah'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-              label: const Text('Tambah tagihan'),
+              label: const Text(tr('Tambah tagihan')),
             ),
             if (belumAdaApaPun) ...[
               const SizedBox(height: 8),
@@ -219,7 +220,7 @@ class RingkasanScreen extends ConsumerWidget {
                   }
                 },
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.playlist),
-                label: const Text('Isi dari template (contoh)'),
+                label: const Text(tr('Isi dari template (contoh)')),
               ),
             ],
           ],
@@ -235,7 +236,7 @@ class RingkasanScreen extends ConsumerWidget {
         .tandaiLunas(id, periodeYangDibayar: periode);
     if (context.mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Ditandai sudah dibayar')));
+          .showSnackBar(const SnackBar(content: Text(tr('Ditandai sudah dibayar'))));
     }
   }
 }

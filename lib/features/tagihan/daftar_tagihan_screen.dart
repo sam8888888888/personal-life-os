@@ -17,6 +17,7 @@ import '../../data/database/database.dart';
 import '../../widgets/kartu_tagihan.dart';
 import 'ikon_warna_kategori.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 import '../../core/utils/waktu.dart';
 
 enum FilterTagihan { semua, belumDibayar, sudahDibayar, nonaktif }
@@ -120,7 +121,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                       decoration: const InputDecoration(
                         isDense: true,
                         prefixIcon: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlass, size: 20),
-                        hintText: 'Cari nama tagihan atau catatan',
+                        hintText: tr('Cari nama tagihan atau catatan'),
                         border: OutlineInputBorder(),
                       ),
                       onChanged: (v) => setState(() => _cari = v),
@@ -130,10 +131,10 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                   DropdownButton<DateTime?>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_bulan_tagihan'),
                     value: _bulan,
-                    hint: const Text('Semua bulan'),
+                    hint: const Text(tr('Semua bulan')),
                     items: <DropdownMenuItem<DateTime?>>[
                       const DropdownMenuItem<DateTime?>(
-                          value: null, child: Text('Semua bulan')),
+                          value: null, child: Text(tr('Semua bulan'))),
                       for (final b in pilihanBulan(acuan: _kini))
                         DropdownMenuItem<DateTime?>(
                             value: b, child: Text(fmtBulanTahun(b))),
@@ -156,7 +157,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                   // FR-07: status "Terlambat" memakai saringan tersendiri.
                 FilterChip(
                   key: const Key('chip_terlambat'),
-                  label: const Text('Terlambat'),
+                  label: const Text(tr('Terlambat')),
                   selected: _terlambatSaja,
                   onSelected: (v) => setState(() => _terlambatSaja = v),
                 ),
@@ -192,7 +193,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
                               size: 48,
                               color: Theme.of(context).colorScheme.outline),
                           const SizedBox(height: 8),
-                          const Text('Tidak ada tagihan di filter ini.'),
+                          const Text(tr('Tidak ada tagihan di filter ini.')),
                         ],
                       ),
                     )
@@ -247,7 +248,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
         children: [
           _chipKategori(
             kunci: 'kategori_semua',
-            label: 'Semua kategori',
+            label: tr('Semua kategori'),
             ikon: PhosphorIconsDuotone.squaresFour,
             warna: Theme.of(context).colorScheme.primary,
             dipilih: dipilih == null,
@@ -264,7 +265,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
             ),
           _chipKategori(
             kunci: 'kategori_tanpa',
-            label: 'Tanpa kategori',
+            label: tr('Tanpa kategori'),
             ikon: PhosphorIconsDuotone.tagSimple,
             warna: Theme.of(context).colorScheme.outline,
             dipilih: dipilih == saringTanpaKategori,
@@ -333,7 +334,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
       SnackBar(
         content: Text('Tagihan disalin: ${t.nama} (salinan)'),
         action: SnackBarAction(
-          label: 'Ubah salinan',
+          label: tr('Ubah salinan'),
           onPressed: () => context.push('/ubah/$idBaru'),
         ),
       ),
@@ -362,7 +363,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text('Lunas untuk periode $berikut. Periode berikutnya sudah dibuat.'),
       action: SnackBarAction(
-        label: 'Batalkan',
+        label: tr('Batalkan'),
         onPressed: () => ref.read(tagihanRepoProvider).undoLunas(id),
       ),
     ));
@@ -380,7 +381,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
     );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Status lunas dibatalkan.')));
+          const SnackBar(content: Text(tr('Status lunas dibatalkan.'))));
     }
   }
 }

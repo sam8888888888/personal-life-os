@@ -13,6 +13,7 @@ import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:flutter/material.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/utils/bahasa.dart';
 
 import '../../../core/providers/app_providers.dart';
 import '../../../core/utils/tanggal_utils.dart';
@@ -138,16 +139,16 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Hapus transaksi ini?'),
+        title: const Text(tr('Hapus transaksi ini?')),
         content: Text('$namaKategori · ${fmtRpDariSen(t.jumlahSen)}\n'
             'Transaksi yang dihapus tidak bisa dikembalikan.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.of(c).pop(false),
-              child: const Text('Batal')),
+              child: const Text(tr('Batal'))),
           FilledButton(
               onPressed: () => Navigator.of(c).pop(true),
-              child: const Text('Hapus')),
+              child: const Text(tr('Hapus'))),
         ],
       ),
     );
@@ -155,7 +156,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
     await ref.read(arusKasRepoProvider).hapus(t.id);
     if (!mounted) return false;
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Transaksi dihapus.')));
+        .showSnackBar(const SnackBar(content: Text(tr('Transaksi dihapus.'))));
     return false;
   }
 
@@ -173,13 +174,13 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Arus Kas'),
+        title: const Text(tr('Arus Kas')),
         actions: [
           TextButton.icon(
             key: const Key('pilih_kategori'),
             onPressed: _bukaKelolaKategori,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.squaresFour),
-            label: const Text('Kategori'),
+            label: const Text(tr('Kategori')),
           ),
         ],
       ),
@@ -187,7 +188,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
         key: const Key('tambah_transaksi'),
         onPressed: () => _bukaForm(),
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Transaksi'),
+        label: const Text(tr('Transaksi')),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
@@ -210,7 +211,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
         children: [
           IconButton(
             key: const Key('bulan_sebelumnya'),
-            tooltip: 'Bulan sebelumnya',
+            tooltip: tr('Bulan sebelumnya'),
             onPressed: () => _geserBulan(-1),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
           ),
@@ -222,7 +223,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
           ),
           IconButton(
             key: const Key('bulan_berikutnya'),
-            tooltip: 'Bulan berikutnya',
+            tooltip: tr('Bulan berikutnya'),
             onPressed: () => _geserBulan(1),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           ),
@@ -259,7 +260,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
                 tema.colorScheme.primary,
                 tebal: true),
             const SizedBox(height: 6),
-            Text('Angka dihitung dari transaksi bulan ini saja.',
+            Text(tr('Angka dihitung dari transaksi bulan ini saja.'),
                 style: tema.textTheme.bodySmall),
           ],
         ),
@@ -340,7 +341,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
               PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt,
                   size: 40, color: tema.colorScheme.outline),
               const SizedBox(height: 8),
-              const Text('Belum ada transaksi di bulan ini.'),
+              const Text(tr('Belum ada transaksi di bulan ini.')),
               const SizedBox(height: 4),
               Text('Tekan tombol "Transaksi" untuk mencatat pemasukan '
                   'atau pengeluaran.'),

@@ -26,6 +26,7 @@ import '../../../data/repository/kategori_transaksi_repository.dart';
 import '../../../data/repository/transaksi_repository.dart';
 import 'warna_ikon_kategori.dart';
 import '../../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kategori aktif (belum disembunyikan) untuk pilihan di form.
 final kategoriFormProvider =
@@ -184,7 +185,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : _tidakDitemukan
-              ? const Center(child: Text('Transaksi tidak ditemukan.'))
+              ? const Center(child: Text(tr('Transaksi tidak ditemukan.')))
               : _form(pilihan),
     );
   }
@@ -200,12 +201,12 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                 segments: const [
                   ButtonSegment<JenisArus>(
                     value: JenisArus.pengeluaran,
-                    label: Text('Pengeluaran'),
+                    label: Text(tr('Pengeluaran')),
                     icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowUpRight),
                   ),
                   ButtonSegment<JenisArus>(
                     value: JenisArus.pemasukan,
-                    label: Text('Pemasukan'),
+                    label: Text(tr('Pemasukan')),
                     icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowDownLeft),
                   ),
                 ],
@@ -224,8 +225,8 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                 controller: _nominal,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
-                  labelText: 'Nominal (Rp) *',
-                  hintText: '150000 atau 150rb',
+                  labelText: tr('Nominal (Rp) *'),
+                  hintText: tr('150000 atau 150rb'),
                 ),
                 validator: (v) {
                   final teks = v?.trim() ?? '';
@@ -241,7 +242,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
               const SizedBox(height: 12),
               InputDecorator(
                 decoration: InputDecoration(
-                  labelText: 'Kategori *',
+                  labelText: tr('Kategori *'),
                   errorText: _galatKategori,
                 ),
                 child: DropdownButtonHideUnderline(
@@ -251,7 +252,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                     value: pilihan.any((k) => k.id == _kategoriId)
                         ? _kategoriId
                         : null,
-                    hint: const Text('Pilih kategori'),
+                    hint: const Text(tr('Pilih kategori')),
                     items: [
                       for (final k in pilihan)
                         DropdownMenuItem<int?>(
@@ -278,7 +279,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                 key: const Key('pilih_tanggal'),
                 onTap: _pilihTanggal,
                 child: InputDecorator(
-                  decoration: const InputDecoration(labelText: 'Tanggal *'),
+                  decoration: const InputDecoration(labelText: tr('Tanggal *')),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -294,8 +295,8 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
                 controller: _catatan,
                 maxLines: 2,
                 decoration: const InputDecoration(
-                  labelText: 'Catatan (opsional)',
-                  hintText: 'Contoh: makan siang bersama keluarga',
+                  labelText: tr('Catatan (opsional)'),
+                  hintText: tr('Contoh: makan siang bersama keluarga'),
                 ),
               ),
               const SizedBox(height: 20),

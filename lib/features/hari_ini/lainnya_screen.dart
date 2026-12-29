@@ -15,6 +15,7 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import '../../core/peta_fitur/data_peta_fitur.dart';
 import '../../core/providers/akun_providers.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 import '../../core/theme/editorial.dart';
 import '../../core/versi.dart';
 import 'lainnya_data.dart';
@@ -39,7 +40,7 @@ class LainnyaScreen extends ConsumerWidget {
             ).copyWith(letterSpacing: 1.8),
           ),
           const SizedBox(height: 4),
-          Text('Lainnya', style: AppTema.judul(ukuran: 32)),
+          Text(tr('Lainnya'), style: AppTema.judul(ukuran: 32)),
         ],
       ),
     );
@@ -140,8 +141,8 @@ class LainnyaKategoriScreen extends ConsumerWidget {
     final KategoriLainnya? k = kategoriLainnyaDari(nama);
     if (k == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Lainnya')),
-        body: const Center(child: Text('Kategori tidak ditemukan')),
+        appBar: AppBar(title: const Text(tr('Lainnya'))),
+        body: const Center(child: Text(tr('Kategori tidak ditemukan'))),
       );
     }
 

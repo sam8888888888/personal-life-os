@@ -12,6 +12,7 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/audit/audit_log.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 import '../../core/theme/editorial.dart';
 import '../../core/hari_ini/hari_berat.dart';
 import '../../core/hari_ini/model_hari_ini.dart';
@@ -134,7 +135,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Penundaan belum bisa disimpan sekarang.')));
+          content: Text(tr('Penundaan belum bisa disimpan sekarang.'))));
     }
   }
 
@@ -284,7 +285,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
         key: const Key('tombol_catat'),
         onPressed: () => _lembarCatat(context),
         icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Catat'),
+        label: const Text(tr('Catat')),
       ),
       body: ListView(
         padding: EdgeInsets.zero,
@@ -298,7 +299,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
             ikonSamar: PhosphorIconsDuotone.sunHorizon,
             tombolKanan: _TombolBulat(
               ikon: PhosphorIconsDuotone.sunHorizon,
-              tooltip: 'Ringkasan pagi',
+              tooltip: tr('Ringkasan pagi'),
               onTap: () => context.push('/briefing'),
             ),
             anak: _KartuKepala(
@@ -351,7 +352,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                     final rute = p.rute;
                     if (rute == null) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Modul ini menyusul.')),
+                        const SnackBar(content: Text(tr('Modul ini menyusul.'))),
                       );
                       return;
                     }
@@ -382,7 +383,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 if (!_sudahBacaSholat && widget.ambilJumlahSholatTercatat != null)
                   const Padding(
                     padding: EdgeInsets.only(top: 8),
-                    child: Text('Membaca catatan sholat…'),
+                    child: Text(tr('Membaca catatan sholat…')),
                   ),
                 const SizedBox(height: 112),
               ],

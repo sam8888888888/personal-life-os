@@ -9,6 +9,7 @@ import '../core/utils/tanggal_utils.dart';
 import '../core/utils/uang_utils.dart';
 import '../data/database/database.dart';
 import '../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class KartuTagihan extends StatelessWidget {
   const KartuTagihan({
@@ -96,20 +97,20 @@ class KartuTagihan extends StatelessWidget {
                   const SizedBox(height: 6),
                   if (onTandaiLunas != null && !tagihan.lunas)
                     IconButton(
-                      tooltip: 'Tandai sudah dibayar',
+                      tooltip: tr('Tandai sudah dibayar'),
                       onPressed: onTandaiLunas,
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle, color: Color(0xFF2E7D32)),
                     ),
                   if (onUndoLunas != null && tagihan.lunas)
                     IconButton(
-                      tooltip: 'Batalkan status lunas',
+                      tooltip: tr('Batalkan status lunas'),
                       onPressed: onUndoLunas,
                       icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowCounterClockwise, color: skema.onSurfaceVariant),
                     ),
                   if (onDuplikat != null)
                     IconButton(
                       key: Key('duplikat_tagihan_${tagihan.id}'),
-                      tooltip: 'Duplikat tagihan',
+                      tooltip: tr('Duplikat tagihan'),
                       onPressed: onDuplikat,
                       icon: PhosphorDuotoneIcon(PhosphorIconsDuotone.copy, color: skema.onSurfaceVariant),
                     ),
