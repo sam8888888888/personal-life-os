@@ -100,12 +100,11 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
                     ),
                   ),
                 if (_anggota.isEmpty)
-                  const Card(
+                  Card(
                     child: Padding(
                       padding: EdgeInsets.all(16),
                       child: Text(
-                          'Belum ada anggota keluarga. Tambahkan dulu di menu '
-                          'Keluarga, lalu kembali ke sini untuk mengatur akses.'),
+                          tr('Belum ada anggota keluarga. Tambahkan dulu di menu Keluarga, lalu kembali ke sini untuk mengatur akses.')),
                     ),
                   )
                 else
@@ -199,13 +198,12 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text('Cabut semua akses ${a.nama}?'),
-        content: const Text(
-            'Semua modul akan dimatikan untuk anggota ini. Data tidak dihapus, '
-            'hanya tidak lagi dibagikan.'),
+        content: Text(
+            tr('Semua modul akan dimatikan untuk anggota ini. Data tidak dihapus, hanya tidak lagi dibagikan.')),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(c, false),
-              child: const Text('Batal')),
+              child: Text(tr('Batal'))),
           FilledButton(
               onPressed: () => Navigator.pop(c, true),
               child: Text(tr('Cabut'))),
@@ -232,8 +230,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Sudah disalin ke papan klip. Kirim berkas ini ke '
-                    'perangkat anggota lewat jalur yang Anda percaya.'),
+                Text(tr('Sudah disalin ke papan klip. Kirim berkas ini ke perangkat anggota lewat jalur yang Anda percaya.')),
                 const SizedBox(height: 8),
                 SelectableText(isi, style: const TextStyle(fontSize: 12)),
               ],
@@ -241,7 +238,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
           ),
           actions: [
             FilledButton(
-                onPressed: () => Navigator.pop(c), child: const Text('Tutup')),
+                onPressed: () => Navigator.pop(c), child: Text(tr('Tutup'))),
           ],
         ),
       );

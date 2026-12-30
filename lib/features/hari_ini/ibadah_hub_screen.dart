@@ -119,14 +119,14 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                   kotak: <Widget>[
                     KotakPintas(
                       kunci: const Key('buka_quran'),
-                      judul: 'Quran',
+                      judul: tr('Quran'),
                       ikon: PhosphorIconsDuotone.bookOpen,
                       warna: WarnaMenu.hijau,
                       onTap: () => context.push('/ibadah/quran'),
                     ),
                     KotakPintas(
                       kunci: const Key('buka_zakat'),
-                      judul: 'Zakat & sedekah',
+                      judul: tr('Zakat & sedekah'),
                       ikon: PhosphorIconsDuotone.handHeart,
                       warna: WarnaMenu.oranye,
                       onTap: () => context.push('/ibadah/zakat'),
@@ -139,7 +139,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       onTap: () => context.push('/ibadah/kiblat'),
                     ),
                     KotakPintas(
-                      judul: 'Kalender Hijriah',
+                      judul: tr('Kalender Hijriah'),
                       ikon: PhosphorIconsDuotone.moonStars,
                       warna: WarnaMenu.biru,
                       onTap: () => context.push('/ibadah/kalender-hijriah'),
@@ -157,9 +157,9 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                   child: Column(
                     children: <Widget>[
                       BarisMenu(
-                        judul: 'Jadwal sholat',
+                        judul: tr('Jadwal sholat'),
                         keterangan:
-                            '48 kota · metode Kemenag/MWL · koreksi menit',
+                            tr('48 kota · metode Kemenag/MWL · koreksi menit'),
                         ikon: PhosphorIconsDuotone.clock,
                         warna: WarnaMenu.teal,
                         latarKartu: false,
@@ -176,7 +176,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       BarisMenu(
                         judul: tr('Riwayat & konsistensi'),
                         keterangan:
-                            'Rekap 7/30 hari, memakai kata "tercatat"',
+                            tr('Rekap 7/30 hari, memakai kata "tercatat"'),
                         ikon: PhosphorIconsDuotone.chartBar,
                         warna: WarnaMenu.biru,
                         latarKartu: false,
@@ -186,7 +186,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                         kunci: const Key('buka_pengingat_ibadah'),
                         judul: tr('Ringkasan pagi & pengingat sholat'),
                         keterangan:
-                            'Satu ringkasan sehari · pengingat 5 waktu',
+                            tr('Satu ringkasan sehari · pengingat 5 waktu'),
                         ikon: PhosphorIconsDuotone.bellRinging,
                         warna: WarnaMenu.oranye,
                         latarKartu: false,
@@ -194,9 +194,9 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_ramadan'),
-                        judul: 'Ramadan',
+                        judul: tr('Ramadan'),
                         keterangan:
-                            'Imsak, iftar, hitungan hari · menurut hitungan aplikasi',
+                            tr('Imsak, iftar, hitungan hari · menurut hitungan aplikasi'),
                         ikon: PhosphorIconsDuotone.moon,
                         warna: WarnaMenu.ungu,
                         latarKartu: false,
@@ -204,9 +204,9 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_puasa'),
-                        judul: 'Puasa',
+                        judul: tr('Puasa'),
                         keterangan:
-                            'Ramadan, Senin-Kamis, Ayyamul Bidh, qadha · tanpa penilaian',
+                            tr('Ramadan, Senin-Kamis, Ayyamul Bidh, qadha · tanpa penilaian'),
                         ikon: PhosphorIconsDuotone.calendarCheck,
                         warna: WarnaMenu.pink,
                         latarKartu: false,
@@ -214,9 +214,9 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_hifz'),
-                        judul: 'Hafalan (hifz)',
+                        judul: tr('Hafalan (hifz)'),
                         keterangan:
-                            'Per juz/surah · baru, murajaah, perlu diulang',
+                            tr('Per juz/surah · baru, murajaah, perlu diulang'),
                         ikon: PhosphorIconsDuotone.brain,
                         warna: WarnaMenu.nila,
                         latarKartu: false,
@@ -224,7 +224,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                       ),
                       BarisMenu(
                         kunci: const Key('buka_rencana_ibadah'),
-                        judul: 'Rencana Haji & Umrah',
+                        judul: tr('Rencana Haji & Umrah'),
                         keterangan: tr('Target dana + daftar persiapan dokumen'),
                         ikon: PhosphorIconsDuotone.airplaneTilt,
                         warna: WarnaMenu.emas,
@@ -235,7 +235,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                         kunci: const Key('buka_dzikir'),
                         judul: tr('Dzikir & doa'),
                         keterangan:
-                            'Penghitung per sesi · target diatur sendiri',
+                            tr('Penghitung per sesi · target diatur sendiri'),
                         ikon: PhosphorIconsDuotone.sparkle,
                         warna: WarnaMenu.teal,
                         latarKartu: false,
@@ -245,7 +245,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                         kunci: const Key('buka_muhasabah'),
                         judul: tr('Muhasabah malam'),
                         keterangan:
-                            'Enam daftar refleksi + tulisan bebas · tanpa penilaian',
+                            tr('Enam daftar refleksi + tulisan bebas · tanpa penilaian'),
                         ikon: PhosphorIconsDuotone.moonStars,
                         warna: WarnaMenu.grafit,
                         latarKartu: false,
@@ -257,10 +257,7 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  'Waktu sholat dihitung dari koordinat kota, bukan jadwal resmi '
-                  'Kementerian Agama. Awal bulan Hijriah bisa berbeda dari penetapan '
-                  'pemerintah; karena itu tersedia pilihan acuan dan koreksi hari. '
-                  'Seluruh catatan ibadah disimpan di perangkat Anda.',
+                  tr('Waktu sholat dihitung dari koordinat kota, bukan jadwal resmi Kementerian Agama. Awal bulan Hijriah bisa berbeda dari penetapan pemerintah; karena itu tersedia pilihan acuan dan koreksi hari. Seluruh catatan ibadah disimpan di perangkat Anda.'),
                   style: AppTema.isi(ukuran: 11.5, warna: AppTema.tintaRedup),
                 ),
                 const SizedBox(height: 112),

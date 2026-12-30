@@ -10,6 +10,7 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
+import '../utils/bahasa.dart';
 
 /// Jenis profil — hanya penanda untuk tampilan, bukan pembatas fitur.
 enum JenisProfil {
@@ -65,8 +66,8 @@ class DaftarProfil {
   final String aktif;
 
   /// Daftar bawaan (satu profil pribadi) — dipakai sebelum berkas dibaca.
-  static const DaftarProfil bawaan = DaftarProfil(
-    daftar: [Profil(id: idProfilPribadi, nama: 'Pribadi', jenis: JenisProfil.pribadi)],
+  static DaftarProfil bawaan = DaftarProfil(
+    daftar: [Profil(id: idProfilPribadi, nama: tr('Pribadi'), jenis: JenisProfil.pribadi)],
     aktif: idProfilPribadi,
   );
 

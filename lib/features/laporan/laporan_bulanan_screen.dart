@@ -211,7 +211,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
       if (pdf) {
         isi = await bangunPdfLaporanBulanan(
           r,
-          judul: 'Laporan Bulanan',
+          judul: tr('Laporan Bulanan'),
           catatan: 'Laporan disusun pada ${fmtTanggalAman(sekarang)} '
               'pukul ${fmtJam(sekarang)}.',
         ).timeout(batasTunggu);
@@ -315,7 +315,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
             children: [
               IconButton(
                 key: const Key('bulan_sebelum'),
-                tooltip: 'Bulan sebelumnya',
+                tooltip: tr('Bulan sebelumnya'),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
                 onPressed: () => geserBulan(-1),
               ),
@@ -329,7 +329,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
               ),
               IconButton(
                 key: const Key('bulan_berikut'),
-                tooltip: 'Bulan berikutnya',
+                tooltip: tr('Bulan berikutnya'),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onPressed: () => geserBulan(1),
               ),
@@ -408,8 +408,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
           leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
           title: Text(tr('Belum ada catatan transaksi pada bulan ini.')),
           subtitle: Text(
-            'Tombol unduh tetap bisa dipakai. Berkas yang dibuat akan berisi '
-            'ringkasan dengan angka nol dan keterangan bahwa belum ada catatan.',
+            tr('Tombol unduh tetap bisa dipakai. Berkas yang dibuat akan berisi ringkasan dengan angka nol dan keterangan bahwa belum ada catatan.'),
           ),
         ),
       );
@@ -502,7 +501,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 8),
-                  Text('Pengeluaran',
+                  Text(tr('Pengeluaran'),
                       style: Theme.of(context).textTheme.labelLarge),
                   for (final k in pengeluaran) _barisKategori(k),
                 ],
@@ -512,7 +511,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 8),
-                  Text('Pemasukan',
+                  Text(tr('Pemasukan'),
                       style: Theme.of(context).textTheme.labelLarge),
                   for (final k in pemasukan) _barisKategori(k),
                 ],

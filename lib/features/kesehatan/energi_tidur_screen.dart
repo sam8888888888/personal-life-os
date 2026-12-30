@@ -123,12 +123,12 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(konteks).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('energi_simpan'),
             onPressed: () => Navigator.of(konteks).pop(true),
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
       ),
@@ -226,8 +226,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.moon),
                 title: Text(tr('Belum ada catatan tidur')),
-                subtitle: Text('Catat tidur dulu di menu Tidur, lalu isi energi '
-                    '& jam produktifnya di sini.'),
+                subtitle: Text(tr('Catat tidur dulu di menu Tidur, lalu isi energi & jam produktifnya di sini.')),
               ),
             ),
           for (final hari in _hari.reversed)

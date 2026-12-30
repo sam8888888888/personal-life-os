@@ -178,7 +178,7 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
                 controller: _catatan,
                 maxLines: 2,
                 decoration:
-                    const InputDecoration(labelText: 'Catatan (opsional)'),
+                    InputDecoration(labelText: tr('Catatan (opsional)')),
               ),
               const SizedBox(height: 20),
               FilledButton.icon(
@@ -269,17 +269,15 @@ class _FormKewajibanScreenState extends ConsumerState<FormKewajibanScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Hapus kewajiban ini?')),
-        content: Text('Kewajiban dan riwayat nilai bulanannya akan '
-            'dihapus. Untuk sekadar menyembunyikannya, pilih "Arsipkan" pada '
-            'daftar kewajiban.'),
+        content: Text(tr('Kewajiban dan riwayat nilai bulanannya akan dihapus. Untuk sekadar menyembunyikannya, pilih "Arsipkan" pada daftar kewajiban.')),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),

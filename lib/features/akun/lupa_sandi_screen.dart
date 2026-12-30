@@ -141,8 +141,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Pakai kode pulih yang Anda simpan saat mendaftar. '
-                    'Server hanya menyimpan sidik jarinya, bukan kodenya.',
+                    tr('Pakai kode pulih yang Anda simpan saat mendaftar. Server hanya menyimpan sidik jarinya, bukan kodenya.'),
                     style: AppTema.isi(ukuran: 13, warna: AppTema.tintaRedup),
                   ),
                 ),
@@ -186,7 +185,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
             TextFormField(
               key: const Key('lupa_kode'),
               controller: _kode,
-              decoration: const InputDecoration(labelText: 'Kode pulih'),
+              decoration: InputDecoration(labelText: tr('Kode pulih')),
               validator: (v) => (v == null || v.trim().length < 8)
                   ? 'Kode pulih minimal 8 karakter'
                   : null,
@@ -239,8 +238,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Semua perangkat lain akan dikeluarkan dan harus masuk ulang '
-              'dengan sandi baru.',
+              tr('Semua perangkat lain akan dikeluarkan dan harus masuk ulang dengan sandi baru.'),
               style: AppTema.isi(ukuran: 12, warna: AppTema.tintaRedup),
             ),
           ],

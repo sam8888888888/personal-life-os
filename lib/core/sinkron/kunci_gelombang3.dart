@@ -306,10 +306,9 @@ class KunciGelombang3 {
         (a['jenis'] == _jenisPerangkat || a['jenis'] == _jenisPerangkatLain));
     if (adaAmplopMilikSaya) {
       // Amplop ada tapi tidak bisa dibuka (kunci HP berubah / amplop rusak).
-      return const HasilKunci(
+      return HasilKunci(
         status: StatusKunci.perluKodePulih,
-        pesan: 'Amplop perangkat tidak bisa dibuka di HP ini. '
-            'Masukkan kode pulih untuk membuka data Anda.',
+        pesan: tr('Amplop perangkat tidak bisa dibuka di HP ini. Masukkan kode pulih untuk membuka data Anda.'),
       );
     }
 
@@ -355,8 +354,7 @@ class KunciGelombang3 {
       status: StatusKunci.siap,
       mdek: mdek,
       kodePulihBaru: kodePulih,
-      pesan: 'Catat kode pulih ini. Tanpa kode ini, data Anda tidak bisa '
-          'dibuka di HP lain.',
+      pesan: tr('Catat kode pulih ini. Tanpa kode ini, data Anda tidak bisa dibuka di HP lain.'),
     );
   }
 
@@ -372,10 +370,9 @@ class KunciGelombang3 {
       if (e.kode == 404) return null;
       rethrow;
     }
-    const perluKode = HasilKunci(
+    final perluKode = HasilKunci(
       status: StatusKunci.perluKodePulih,
-      pesan: 'Kunci data sudah diputar dari HP lain. Keluar lalu Masuk lagi, '
-          'kemudian masukkan kode pulih.',
+      pesan: tr('Kunci data sudah diputar dari HP lain. Keluar lalu Masuk lagi, kemudian masukkan kode pulih.'),
     );
     final tertinggi = _epochTertinggi(daftar);
     final tersimpan = await mdekTersimpan();

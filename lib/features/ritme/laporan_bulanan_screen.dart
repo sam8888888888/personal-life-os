@@ -137,7 +137,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
     }
     final l = _laporan;
     return Scaffold(
-      appBar: AppBar(title: const Text('Laporan bulanan')),
+      appBar: AppBar(title: Text(tr('Laporan bulanan'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
@@ -253,7 +253,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
               key: const Key('laporan_salin'),
               onPressed: salinTeks,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
-              label: const Text('Salin teks laporan'),
+              label: Text(tr('Salin teks laporan')),
             ),
             if (_pesan.isNotEmpty)
               Padding(

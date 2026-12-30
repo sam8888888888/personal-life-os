@@ -143,12 +143,12 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
           TextButton(
             key: const Key('batal_bersihkan'),
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_bersihkan'),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Bersihkan'),
+            child: Text(tr('Bersihkan')),
           ),
         ],
       ),
@@ -219,12 +219,10 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
               _tombolEkspor(),
               const SizedBox(height: 12),
               if (data.kosong)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 24),
                   child: Text(
-                    'Belum ada data catatan aktivitas. Catatan akan muncul '
-                    'sendiri saat Anda mengubah angka penting, misalnya '
-                    'menandai tagihan lunas.',
+                    tr('Belum ada data catatan aktivitas. Catatan akan muncul sendiri saat Anda mengubah angka penting, misalnya menandai tagihan lunas.'),
                   ),
                 )
               else
@@ -259,7 +257,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Ringkasan',
+              Text(tr('Ringkasan'),
                   style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
               Text('Menampilkan ${data.baris.length} dari ${data.jumlahCocok} '

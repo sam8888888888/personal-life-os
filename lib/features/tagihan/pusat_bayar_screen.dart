@@ -117,8 +117,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Misalnya: "sudah transfer 20 Sep, tunggu verifikasi". '
-                'Catatan hanya untuk Anda sendiri.'),
+            Text(tr('Misalnya: "sudah transfer 20 Sep, tunggu verifikasi". Catatan hanya untuk Anda sendiri.')),
             const SizedBox(height: 12),
             TextField(
               key: const Key('isi_catatan_konfirmasi'),
@@ -134,16 +133,16 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
           TextButton(
             key: const Key('hapus_catatan'),
             onPressed: () => Navigator.of(c).pop('__hapus__'),
-            child: const Text('Hapus catatan'),
+            child: Text(tr('Hapus catatan')),
           ),
           TextButton(
             onPressed: () => Navigator.of(c).pop(),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('simpan_catatan'),
             onPressed: () => Navigator.of(c).pop(teks.text),
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
       ),
@@ -185,10 +184,8 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
               children: [
                 Text(tr('Pusat Bayar'), style: tema.textTheme.titleMedium),
                 const SizedBox(height: 6),
-                const Text(
-                    'Siapkan pembayaran sebelum jatuh tempo: pilih aplikasi '
-                    'bayar, simpan nomor VA/QRIS (tinggal salin), dan tulis '
-                    'catatan konfirmasi.'),
+                Text(
+                    tr('Siapkan pembayaran sebelum jatuh tempo: pilih aplikasi bayar, simpan nomor VA/QRIS (tinggal salin), dan tulis catatan konfirmasi.')),
                 const SizedBox(height: 8),
                 Text('$siap dari ${_tagihan.length} tagihan sudah punya nomor.',
                     key: const Key('ringkasan_pusat_bayar'),
@@ -198,10 +195,10 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
           ),
         ),
         if (_tagihan.isEmpty)
-          const Card(
+          Card(
             child: Padding(
               padding: EdgeInsets.all(16),
-              child: Text('Belum ada tagihan aktif yang belum lunas.'),
+              child: Text(tr('Belum ada tagihan aktif yang belum lunas.')),
             ),
           ),
         for (final t in _tagihan) _kartu(t, tema),
@@ -283,7 +280,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
                   key: Key('salin_${t.id}'),
                   onPressed: () => _salin(t),
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy, size: 18),
-                  label: const Text('Salin nomor'),
+                  label: Text(tr('Salin nomor')),
                 ),
                 OutlinedButton.icon(
                   key: Key('catatan_${t.id}'),

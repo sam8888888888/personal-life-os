@@ -28,8 +28,8 @@ Future<List<BerkasCsv>> eksporSemuaCsv({
   final peta = {for (final k in kategori) k.id: k.nama};
   final riwayat = await repo.riwayatUntukEkspor();
   return tulisCsv(folder, [
-    (nama: 'tagihan.csv', isi: csvTagihan(tagihan, namaKategori: peta)),
-    (nama: 'riwayat_pembayaran.csv', isi: csvRiwayat(riwayat)),
+    (nama: tr('tagihan.csv'), isi: csvTagihan(tagihan, namaKategori: peta)),
+    (nama: tr('riwayat_pembayaran.csv'), isi: csvRiwayat(riwayat)),
   ]);
 }
 
@@ -88,10 +88,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
                   Text(tr('Bukti untuk spreadsheet'),
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
-                  Text('Dua berkas: daftar tagihan dan riwayat pembayaran. '
-                      'Pemisah kolom titik-koma (;) supaya rapi dibuka di Excel '
-                      'Indonesia; ada kolom bilangan bulat (sen) untuk dihitung '
-                      'dan kolom teks untuk dibaca.'),
+                  Text(tr('Dua berkas: daftar tagihan dan riwayat pembayaran. Pemisah kolom titik-koma (;) supaya rapi dibuka di Excel Indonesia; ada kolom bilangan bulat (sen) untuk dihitung dan kolom teks untuk dibaca.')),
                   const SizedBox(height: 12),
                   FilledButton.icon(
                     key: const Key('jalankan_ekspor_csv'),
@@ -130,9 +127,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            Text('Berkas tersimpan di folder aplikasi di HP ini. '
-                'Buka lewat aplikasi Files/My Files lalu pilih Excel atau '
-                'Google Sheets.'),
+            Text(tr('Berkas tersimpan di folder aplikasi di HP ini. Buka lewat aplikasi Files/My Files lalu pilih Excel atau Google Sheets.')),
           ],
         ],
       ),

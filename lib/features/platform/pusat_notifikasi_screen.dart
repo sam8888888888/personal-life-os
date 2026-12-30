@@ -266,11 +266,10 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
               ),
               const SizedBox(height: 8),
               if (data.kosong)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 24),
                   child: Text(
-                    'Belum ada data riwayat notifikasi. Baris akan muncul '
-                    'sendiri saat aplikasi mengirim pengingat.',
+                    tr('Belum ada data riwayat notifikasi. Baris akan muncul sendiri saat aplikasi mengirim pengingat.'),
                   ),
                 )
               else ...[
@@ -318,7 +317,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Ringkasan',
+              Text(tr('Ringkasan'),
                   style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
               Text('${data.belumDibaca} belum dibaca dari '
@@ -406,8 +405,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
             if (jumlah >= batasMaksimalTunda) ...[
               const SizedBox(height: 4),
               Text(
-                'Batas tunda sudah tercapai, jadi pengingat ini tampil '
-                '"mendesak" dan tidak bisa ditunda lagi.',
+                tr('Batas tunda sudah tercapai, jadi pengingat ini tampil "mendesak" dan tidak bisa ditunda lagi.'),
                 style: tema.textTheme.bodySmall,
               ),
             ],
@@ -425,13 +423,13 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
                   TextButton(
                     key: Key('selesai_${b.id}'),
                     onPressed: () => _ubahStatus(b.id, selesai: true),
-                    child: const Text('Tandai selesai'),
+                    child: Text(tr('Tandai selesai')),
                   ),
                 if (b.pengingatId != null && bolehDitundaLagi(jumlah))
                   TextButton(
                     key: Key('tunda_${b.id}'),
                     onPressed: () => _tunda(b, data),
-                    child: const Text('Tunda'),
+                    child: Text(tr('Tunda')),
                   ),
               ],
             ),

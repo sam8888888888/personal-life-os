@@ -51,14 +51,14 @@ class KategoriLainnya {
 
 final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
   KategoriLainnya(
-    nama: 'catat',
+    nama: tr('catat'),
     judul: tr('Catat & Cari'),
     kalimat: 'Tangkap dulu, temukan kapan saja',
     ikon: PhosphorIconsDuotone.magnifyingGlass,
     warna: WarnaMenu.ungu,
     butir: <ButirLainnya>[
       ButirLainnya(
-        judul: 'Cari',
+        judul: tr('Cari'),
         keterangan: tr('Semua catatan dan data'),
         ikon: PhosphorIconsDuotone.magnifyingGlass,
         warna: WarnaMenu.ungu,
@@ -66,7 +66,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/cari',
       ),
       ButirLainnya(
-        judul: 'Catat Cepat',
+        judul: tr('Catat Cepat'),
         keterangan: tr('Simpan dulu, rapikan nanti'),
         ikon: PhosphorIconsDuotone.lightning,
         warna: WarnaMenu.oranye,
@@ -74,7 +74,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/kotak-masuk',
       ),
       ButirLainnya(
-        judul: 'Ucapkan atau tulis',
+        judul: tr('Ucapkan atau tulis'),
         keterangan: tr('Satu kalimat jadi draf'),
         ikon: PhosphorIconsDuotone.microphone,
         warna: WarnaMenu.pink,
@@ -82,7 +82,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/suara',
       ),
       ButirLainnya(
-        judul: 'Catatan Harian',
+        judul: tr('Catatan Harian'),
         keterangan: tr('Cerita hari ini'),
         ikon: PhosphorIconsDuotone.notePencil,
         warna: WarnaMenu.biru,
@@ -100,14 +100,14 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
     ],
   ),
   KategoriLainnya(
-    nama: 'uang',
+    nama: tr('uang'),
     judul: tr('Uang & Rumah Tangga'),
     kalimat: 'Tagihan, aset, dan uang keluarga',
     ikon: PhosphorIconsDuotone.houseLine,
     warna: WarnaMenu.hijau,
     butir: <ButirLainnya>[
       ButirLainnya(
-        judul: 'Impor dari foto',
+        judul: tr('Impor dari foto'),
         keterangan: tr('Struk dan nota'),
         ikon: PhosphorIconsDuotone.camera,
         warna: WarnaMenu.ungu,
@@ -115,7 +115,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/tagihan/impor-foto',
       ),
       ButirLainnya(
-        judul: 'Aset & Rumah',
+        judul: tr('Aset & Rumah'),
         keterangan: tr('Barang berharga keluarga'),
         ikon: PhosphorIconsDuotone.houseLine,
         warna: WarnaMenu.hijau,
@@ -155,7 +155,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/laporan/dana-persiapan',
       ),
       ButirLainnya(
-        judul: 'Ramalan saldo',
+        judul: tr('Ramalan saldo'),
         keterangan: tr('Perkiraan 3–6 bulan'),
         ikon: PhosphorIconsDuotone.chartLineUp,
         warna: WarnaMenu.teal,
@@ -171,7 +171,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/tagihan/delegasi',
       ),
       ButirLainnya(
-        judul: 'Laporan bulanan',
+        judul: tr('Laporan bulanan'),
         keterangan: tr('Ringkasan satu bulan'),
         ikon: PhosphorIconsDuotone.fileText,
         warna: WarnaMenu.emas,
@@ -181,14 +181,14 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
     ],
   ),
   KategoriLainnya(
-    nama: 'waktu',
+    nama: tr('waktu'),
     judul: tr('Waktu & Agenda'),
     kalimat: 'Jadwal keluarga dan pengingat',
     ikon: PhosphorIconsDuotone.clock,
     warna: WarnaMenu.oranye,
     butir: <ButirLainnya>[
       ButirLainnya(
-        judul: 'Kalender keluarga',
+        judul: tr('Kalender keluarga'),
         keterangan: tr('Warna berbeda tiap anggota'),
         ikon: PhosphorIconsDuotone.calendarDots,
         warna: WarnaMenu.oranye,
@@ -214,14 +214,14 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
     ],
   ),
   KategoriLainnya(
-    nama: 'kesehatan',
-    judul: 'Kesehatan',
+    nama: tr('kesehatan'),
+    judul: tr('Kesehatan'),
     kalimat: 'Tubuh, obat, dan berkas medis',
     ikon: PhosphorIconsDuotone.heartbeat,
     warna: WarnaMenu.merah,
     butir: <ButirLainnya>[
       ButirLainnya(
-        judul: 'Kesehatan',
+        judul: tr('Kesehatan'),
         keterangan: tr('Angka terakhir Anda'),
         ikon: PhosphorIconsDuotone.heartbeat,
         warna: WarnaMenu.merah,
@@ -229,8 +229,8 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/kesehatan',
       ),
       ButirLainnya(
-        judul: 'Kartu darurat',
-        keterangan: 'Profil kesehatan',
+        judul: tr('Kartu darurat'),
+        keterangan: tr('Profil kesehatan'),
         ikon: PhosphorIconsDuotone.firstAidKit,
         warna: WarnaMenu.oranye,
         kunci: 'buka_profil_kesehatan',
@@ -245,7 +245,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/kesehatan/catatan-medis',
       ),
       ButirLainnya(
-        judul: 'Peringatan dini',
+        judul: tr('Peringatan dini'),
         keterangan: tr('Hal yang perlu diperhatikan'),
         ikon: PhosphorIconsDuotone.warning,
         warna: WarnaMenu.emas,
@@ -263,14 +263,14 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
     ],
   ),
   KategoriLainnya(
-    nama: 'tinjau',
+    nama: tr('tinjau'),
     judul: tr('Kelola & Tinjau'),
     kalimat: 'Lihat pola pekan, bulan, tahun',
     ikon: PhosphorIconsDuotone.chartBar,
     warna: WarnaMenu.biru,
     butir: <ButirLainnya>[
       ButirLainnya(
-        judul: 'Analitik pribadi',
+        judul: tr('Analitik pribadi'),
         keterangan: tr('Ringkasan 7, 30, 90 hari'),
         ikon: PhosphorIconsDuotone.chartBar,
         warna: WarnaMenu.biru,
@@ -278,7 +278,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/analitik',
       ),
       ButirLainnya(
-        judul: 'Tinjauan pekan',
+        judul: tr('Tinjauan pekan'),
         keterangan: tr('Yang membaik dan perlu perhatian'),
         ikon: PhosphorIconsDuotone.calendarCheck,
         warna: WarnaMenu.hijau,
@@ -286,7 +286,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/tinjauan-pekan',
       ),
       ButirLainnya(
-        judul: 'Tinjauan tahun',
+        judul: tr('Tinjauan tahun'),
         keterangan: tr('Kilas balik hidup Anda'),
         ikon: PhosphorIconsDuotone.confetti,
         warna: WarnaMenu.pink,
@@ -294,7 +294,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/tinjauan-tahun',
       ),
       ButirLainnya(
-        judul: 'Lini masa hidup',
+        judul: tr('Lini masa hidup'),
         keterangan: tr('Kejadian per bulan'),
         ikon: PhosphorIconsDuotone.path,
         warna: WarnaMenu.ungu,
@@ -302,7 +302,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/lini-masa',
       ),
       ButirLainnya(
-        judul: 'Temuan pintar',
+        judul: tr('Temuan pintar'),
         keterangan: tr('Yang menyimpang dari biasa'),
         ikon: PhosphorIconsDuotone.lightbulb,
         warna: WarnaMenu.emas,
@@ -320,7 +320,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
     ],
   ),
   KategoriLainnya(
-    nama: 'keluarga',
+    nama: tr('keluarga'),
     judul: tr('Keluarga & Dokumen'),
     kalimat: 'Orang tercinta, dokumen, perjalanan',
     ikon: PhosphorIconsDuotone.usersThree,
@@ -335,7 +335,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/keluarga',
       ),
       ButirLainnya(
-        judul: 'Orang & Kontak',
+        judul: tr('Orang & Kontak'),
         keterangan: tr('Jaga hubungan baik'),
         ikon: PhosphorIconsDuotone.addressBook,
         warna: WarnaMenu.biru,
@@ -351,7 +351,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/keluarga/sub-akses',
       ),
       ButirLainnya(
-        judul: 'Dokumen',
+        judul: tr('Dokumen'),
         keterangan: tr('Pantau masa berlaku'),
         ikon: PhosphorIconsDuotone.identificationCard,
         warna: WarnaMenu.teal,
@@ -369,14 +369,14 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
     ],
   ),
   KategoriLainnya(
-    nama: 'belajar',
+    nama: tr('belajar'),
     judul: tr('Belajar & Pikiran'),
     kalimat: 'Tumbuh sedikit demi sedikit',
     ikon: PhosphorIconsDuotone.bookOpen,
     warna: WarnaMenu.teal,
     butir: <ButirLainnya>[
       ButirLainnya(
-        judul: 'Pengetahuan',
+        judul: tr('Pengetahuan'),
         keterangan: tr('Semua alat berpikir'),
         ikon: PhosphorIconsDuotone.brain,
         warna: WarnaMenu.ungu,
@@ -400,7 +400,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/pengetahuan/keputusan',
       ),
       ButirLainnya(
-        judul: 'Pembelajaran',
+        judul: tr('Pembelajaran'),
         keterangan: tr('Sejauh mana kemajuan'),
         ikon: PhosphorIconsDuotone.graduationCap,
         warna: WarnaMenu.teal,
@@ -434,14 +434,14 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
     ],
   ),
   KategoriLainnya(
-    nama: 'aplikasi',
+    nama: tr('aplikasi'),
     judul: tr('Aplikasi & Data'),
     kalimat: 'Akun, cadangan, dan pengaturan',
     ikon: PhosphorIconsDuotone.shieldCheck,
     warna: WarnaMenu.nila,
     butir: <ButirLainnya>[
       ButirLainnya(
-        judul: 'Akun & Sinkron',
+        judul: tr('Akun & Sinkron'),
         keterangan: tr('Status masuk dan sinkron'),
         ikon: PhosphorIconsDuotone.userCircle,
         warna: WarnaMenu.biru,
@@ -457,7 +457,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/audit',
       ),
       ButirLainnya(
-        judul: 'Cadangan & Pemulihan',
+        judul: tr('Cadangan & Pemulihan'),
         keterangan: tr('Amankan data Anda'),
         ikon: PhosphorIconsDuotone.cloudArrowUp,
         warna: WarnaMenu.teal,
@@ -465,7 +465,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/cadangan',
       ),
       ButirLainnya(
-        judul: 'Pengaturan',
+        judul: tr('Pengaturan'),
         keterangan: tr('Pemasukan, ibadah, versi'),
         ikon: PhosphorIconsDuotone.gearSix,
         warna: WarnaMenu.grafit,
@@ -473,7 +473,7 @@ final List<KategoriLainnya> kategoriLainnya = <KategoriLainnya>[
         rute: '/pengaturan',
       ),
       ButirLainnya(
-        judul: 'Semua Fitur',
+        judul: tr('Semua Fitur'),
         keterangan: tr('Daftar lengkap'),
         ikon: PhosphorIconsDuotone.squaresFour,
         warna: WarnaMenu.ungu,

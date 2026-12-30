@@ -192,8 +192,7 @@ class _AmanSampaiGajianScreenState
                   Text('untuk ${h.jumlahButir} tagihan/langganan'),
                   if (h.saldoSen == null) ...[
                     const Divider(height: 24),
-                    Text('Isi saldo sekarang di atas untuk melihat '
-                        'sisa uang setelah tagihan dibayar.'),
+                    Text(tr('Isi saldo sekarang di atas untuk melihat sisa uang setelah tagihan dibayar.')),
                   ] else ...[
                     const Divider(height: 24),
                     Text(
@@ -250,10 +249,8 @@ class _AmanSampaiGajianScreenState
               ),
             ),
           const SizedBox(height: 12),
-          const Text(
-            'Perkiraan ini memakai tagihan aktif & langganan yang sedang '
-            'berjalan di HP ini. Kalau tanggal gajian jatuh pada tanggal 29–31 '
-            'dan bulan berjalan lebih pendek, aplikasi memakai hari terakhir bulan.',
+          Text(
+            tr('Perkiraan ini memakai tagihan aktif & langganan yang sedang berjalan di HP ini. Kalau tanggal gajian jatuh pada tanggal 29–31 dan bulan berjalan lebih pendek, aplikasi memakai hari terakhir bulan.'),
             style: TextStyle(fontSize: 12),
           ),
         ],

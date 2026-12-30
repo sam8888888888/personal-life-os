@@ -153,7 +153,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
           DropdownButtonFormField<JenisAsetFisik>(style: AppTema.gayaIsiIsian, 
             key: const Key('form_aset_jenis'),
             initialValue: _jenis,
-            decoration: const InputDecoration(labelText: 'Jenis'),
+            decoration: InputDecoration(labelText: tr('Jenis')),
             items: [
               for (final j in JenisAsetFisik.values)
                 DropdownMenuItem(value: j, child: Text(j.label)),
@@ -214,7 +214,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
             key: const Key('form_aset_catatan'),
             controller: _catatan,
             maxLines: 2,
-            decoration: const InputDecoration(labelText: 'Catatan (opsional)'),
+            decoration: InputDecoration(labelText: tr('Catatan (opsional)')),
           ),
           if (_galat != null) ...[
             const SizedBox(height: 12),
@@ -226,7 +226,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
             key: const Key('form_aset_simpan'),
             onPressed: _simpan,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-            label: const Text('Simpan'),
+            label: Text(tr('Simpan')),
           ),
         ],
       ),

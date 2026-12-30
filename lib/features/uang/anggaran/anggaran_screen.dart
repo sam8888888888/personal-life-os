@@ -116,7 +116,7 @@ List<BarisAnggaran> susunBarisAnggaran({
   final hasil = <BarisAnggaran>[
     BarisAnggaran(
       kategoriId: AnggaranRepository.kategoriTotal,
-      nama: 'Total bulan',
+      nama: tr('Total bulan'),
       anggaranId: petaAnggaran[AnggaranRepository.kategoriTotal]?.id,
       realisasi: dasar(AnggaranRepository.kategoriTotal, 'Total bulan',
           totalPengeluaranSen),
@@ -291,7 +291,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
         children: [
           IconButton(
             key: const Key('bulan_sebelum'),
-            tooltip: 'Bulan sebelumnya',
+            tooltip: tr('Bulan sebelumnya'),
             onPressed: () => _geserBulan(-1),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
           ),
@@ -304,7 +304,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
           ),
           IconButton(
             key: const Key('bulan_berikut'),
-            tooltip: 'Bulan berikutnya',
+            tooltip: tr('Bulan berikutnya'),
             onPressed: () => _geserBulan(1),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           ),
@@ -319,7 +319,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
       return Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
         child: Text(
-          'Belum ada baris anggaran yang menyentuh ambang peringatan bulan ini.',
+          tr('Belum ada baris anggaran yang menyentuh ambang peringatan bulan ini.'),
           style: tema.textTheme.bodyMedium,
         ),
       );

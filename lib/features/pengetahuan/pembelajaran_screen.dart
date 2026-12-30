@@ -87,19 +87,19 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
                   terpilih: status,
                   onPilih: (p) => setel(() => status = p),
                 ),
-                bidangTeks(pengendali: catatan, label: 'Catatan', baris: 2),
+                bidangTeks(pengendali: catatan, label: tr('Catatan'), baris: 2),
               ],
             ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Batal'),
+              child: Text(tr('Batal')),
             ),
             FilledButton(
               key: const Key('simpan_pembelajaran'),
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text('Simpan'),
+              child: Text(tr('Simpan')),
             ),
           ],
         ),
@@ -165,7 +165,7 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
                 const SizedBox(height: 8),
                 kartuRingkas('Menit per hari (14 hari)', [
                   if (_baris.isEmpty)
-                    const Text('Belum ada catatan.')
+                    Text(tr('Belum ada catatan.'))
                   else
                     SizedBox(
                       height: 90,

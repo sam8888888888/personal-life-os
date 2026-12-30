@@ -150,7 +150,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
         key: const Key('tombol_kebiasaan_baru'),
         onPressed: _bukaDialogBaru,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Tambah'),
+        label: Text(tr('Tambah')),
       ),
       body: _isiLayar(),
     );
@@ -185,10 +185,10 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
     }
 
     if (data.daftar.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Belum ada data', textAlign: TextAlign.center),
+          child: Text(tr('Belum ada data'), textAlign: TextAlign.center),
         ),
       );
     }
@@ -414,7 +414,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
           TextButton(
             key: const Key('batal_kebiasaan'),
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('simpan_kebiasaan'),
@@ -431,7 +431,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
                 (nama: nama, target: angka.clamp(1, 7)),
               );
             },
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
       ),

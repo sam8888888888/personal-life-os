@@ -110,10 +110,8 @@ class _ProyeksiArusKasScreenState
             ),
           ],
           const SizedBox(height: 8),
-          const Text(
-            'Perkiraan ini memakai tagihan yang masih aktif dan langganan yang '
-            'sedang berjalan. Tagihan yang sudah lunas tetap muncul pada jadwal '
-            'berikutnya sesuai frekuensinya (bulanan, tahunan, dan seterusnya).',
+          Text(
+            tr('Perkiraan ini memakai tagihan yang masih aktif dan langganan yang sedang berjalan. Tagihan yang sudah lunas tetap muncul pada jadwal berikutnya sesuai frekuensinya (bulanan, tahunan, dan seterusnya).'),
             style: TextStyle(fontSize: 12),
           ),
         ],

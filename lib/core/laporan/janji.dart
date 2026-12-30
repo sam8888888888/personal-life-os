@@ -9,6 +9,8 @@
 /// memakai kata "gagal" atau "lupa".
 library;
 
+import '../utils/bahasa.dart';
+
 /// Satu jenis janji kesehatan.
 class JenisJanji {
   const JenisJanji({required this.nilaiDb, required this.label, required this.ikon});
@@ -18,12 +20,12 @@ class JenisJanji {
   final String ikon;
 }
 
-const List<JenisJanji> jenisJanji = [
-  JenisJanji(nilaiDb: 'kontrol', label: 'Kontrol dokter', ikon: 'stetoskop'),
-  JenisJanji(nilaiDb: 'lab', label: 'Tes laboratorium', ikon: 'lab'),
-  JenisJanji(nilaiDb: 'vaksin', label: 'Vaksin/imunisasi', ikon: 'suntik'),
-  JenisJanji(nilaiDb: 'gigi', label: 'Dokter gigi', ikon: 'gigi'),
-  JenisJanji(nilaiDb: 'lain', label: 'Lain-lain', ikon: 'catatan'),
+List<JenisJanji> jenisJanji = [
+  JenisJanji(nilaiDb: 'kontrol', label: tr('Kontrol dokter'), ikon: 'stetoskop'),
+  JenisJanji(nilaiDb: 'lab', label: tr('Tes laboratorium'), ikon: 'lab'),
+  JenisJanji(nilaiDb: 'vaksin', label: tr('Vaksin/imunisasi'), ikon: 'suntik'),
+  JenisJanji(nilaiDb: 'gigi', label: tr('Dokter gigi'), ikon: 'gigi'),
+  JenisJanji(nilaiDb: 'lain', label: tr('Lain-lain'), ikon: 'catatan'),
 ];
 
 JenisJanji? jenisJanjiDari(String nilaiDb) {

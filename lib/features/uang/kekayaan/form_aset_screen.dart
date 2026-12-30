@@ -142,7 +142,7 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
                 key: const Key('catatan_aset'),
                 controller: _catatan,
                 maxLines: 2,
-                decoration: const InputDecoration(labelText: 'Catatan (opsional)'),
+                decoration: InputDecoration(labelText: tr('Catatan (opsional)')),
               ),
               const SizedBox(height: 20),
               FilledButton.icon(
@@ -220,17 +220,15 @@ class _FormAsetScreenState extends ConsumerState<FormAsetScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Hapus aset ini?')),
-        content: Text('Aset dan seluruh riwayat nilai bulanannya akan '
-            'dihapus. Untuk sekadar menyembunyikannya, pilih "Arsipkan" pada '
-            'daftar aset.'),
+        content: Text(tr('Aset dan seluruh riwayat nilai bulanannya akan dihapus. Untuk sekadar menyembunyikannya, pilih "Arsipkan" pada daftar aset.')),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),

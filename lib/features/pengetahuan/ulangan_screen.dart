@@ -82,12 +82,12 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('simpan_kartu'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
       ),
@@ -241,9 +241,8 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
                   kartuRingkas('Sesi terakhir', [
                     barisKunciNilai('Tepat', '$_tepat'),
                     barisKunciNilai('Belum tepat', '$_belumTepat'),
-                    const Text(
-                        'Kartu yang "belum tepat" kembali ke jarak terpendek '
-                        'dan akan muncul lagi besok.'),
+                    Text(
+                        tr('Kartu yang "belum tepat" kembali ke jarak terpendek dan akan muncul lagi besok.')),
                   ]),
                 kartuRingkas('Ringkasan kartu', [
                   barisKunciNilai('Jumlah kartu', '${ringkas.total}'),

@@ -89,9 +89,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
               title: Text(tr('Bukan diagnosis')),
-              subtitle: Text('Peringatan dihitung dari catatan aplikasi '
-                  'dibanding kebiasaan sendiri. Bukan hasil pemeriksaan dan '
-                  'bukan penilaian.'),
+              subtitle: Text(tr('Peringatan dihitung dari catatan aplikasi dibanding kebiasaan sendiri. Bukan hasil pemeriksaan dan bukan penilaian.')),
             ),
           ),
           if (_galat != null)
@@ -114,8 +112,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.checkCircle),
                 title: Text(tr('Belum ada yang perlu diperhatikan')),
-                subtitle: Text('Belum ada pola yang melewati ambang. Ini bukan '
-                    'berarti sehat atau tidak sehat — hanya belum ada polanya.'),
+                subtitle: Text(tr('Belum ada pola yang melewati ambang. Ini bukan berarti sehat atau tidak sehat — hanya belum ada polanya.')),
               ),
             ),
           for (final p in _daftar)
@@ -181,12 +178,12 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(c, false),
-                child: const Text('Batal'),
+                child: Text(tr('Batal')),
               ),
               FilledButton(
                 key: const Key('ambang_simpan'),
                 onPressed: () => Navigator.pop(c, true),
-                child: const Text('Simpan'),
+                child: Text(tr('Simpan')),
               ),
             ],
           );

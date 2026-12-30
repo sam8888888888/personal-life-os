@@ -88,7 +88,7 @@ class _KerjaScreenState extends ConsumerState<KerjaScreen> {
               children: <Widget>[
                 JudulBagian(tr('Agenda 7 hari ke depan')),
                 Text(
-                  'Sumber agenda saat ini: tagihan & dokumen Anda.',
+                  tr('Sumber agenda saat ini: tagihan & dokumen Anda.'),
                   style: AppTema.isi(ukuran: 11.5, warna: AppTema.tintaRedup),
                 ),
                 const SizedBox(height: 10),

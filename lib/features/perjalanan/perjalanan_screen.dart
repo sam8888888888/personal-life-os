@@ -79,7 +79,7 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
             TextField(
               key: const Key('prj_tujuan'),
               controller: tujuan,
-              decoration: const InputDecoration(labelText: 'Tujuan'),
+              decoration: InputDecoration(labelText: tr('Tujuan')),
             ),
             TextField(
               key: const Key('prj_mulai'),

@@ -62,10 +62,8 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
           Card(
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lightbulb),
-              title: Text('Temuan dari catatan Anda'),
-              subtitle: Text('Setiap temuan menyebut tabel & periode datanya. '
-                  'Temuan hanya muncul bila datanya cukup — yang belum cukup '
-                  'disebut alasannya di bawah.'),
+              title: Text(tr('Temuan dari catatan Anda')),
+              subtitle: Text(tr('Setiap temuan menyebut tabel & periode datanya. Temuan hanya muncul bila datanya cukup — yang belum cukup disebut alasannya di bawah.')),
             ),
           ),
           if (_galat != null)
@@ -73,7 +71,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
               key: const Key('temuan_galat'),
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.warningCircle),
-                title: const Text('Belum bisa dihitung'),
+                title: Text(tr('Belum bisa dihitung')),
                 subtitle: Text(_galat!),
               ),
             ),
@@ -83,8 +81,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.magnifyingGlassMinus),
                 title: Text(tr('Belum ada temuan yang menonjol')),
-                subtitle: Text('Catatan Anda belum menunjukkan hal yang perlu '
-                    'ditonjolkan. Tambah catatan, lalu buka lagi.'),
+                subtitle: Text(tr('Catatan Anda belum menunjukkan hal yang perlu ditonjolkan. Tambah catatan, lalu buka lagi.')),
               ),
             ),
           if (hasil != null)

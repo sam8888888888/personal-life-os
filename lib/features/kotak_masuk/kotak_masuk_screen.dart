@@ -273,12 +273,12 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
             ),
           ),
           if (!_memuat && _antrean.isEmpty)
-            const Card(
+            Card(
               margin: EdgeInsets.only(top: 12),
               child: Padding(
                 padding: EdgeInsets.all(16),
                 child: Text(
-                  'Kotak masuk kosong. Semua sudah disortir.',
+                  tr('Kotak masuk kosong. Semua sudah disortir.'),
                   key: Key('km_kosong'),
                 ),
               ),
@@ -310,7 +310,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
                         TextButton(
                           key: Key('km_arsip_${b.id}'),
                           onPressed: () => _arsipkan(b),
-                          child: const Text('Arsipkan'),
+                          child: Text(tr('Arsipkan')),
                         ),
                         TextButton(
                           key: Key('km_buang_${b.id}'),

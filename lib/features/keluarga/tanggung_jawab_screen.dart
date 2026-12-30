@@ -93,13 +93,13 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
               key: const Key('rumah_nama'),
               controller: nama,
               decoration: InputDecoration(
-                  labelText: 'Nama', hintText: tr('Contoh: SPP sekolah')),
+                  labelText: tr('Nama'), hintText: tr('Contoh: SPP sekolah')),
             ),
             TextField(
               key: const Key('rumah_jumlah'),
               controller: jumlah,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Jumlah (Rp)'),
+              decoration: InputDecoration(labelText: tr('Jumlah (Rp)')),
             ),
             TextField(
               key: const Key('rumah_jatuh_tempo'),
@@ -290,9 +290,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
                     value: _izin,
                     onChanged: _ubahIzin,
                     title: Text(tr('rumah.pengingatHalus')),
-                    subtitle: Text('Pengingat hanya dikirim kalau saklar ini '
-                        'menyala, maksimal sekali sehari, pada jam wajar '
-                        '08.00–21.00. Tidak ada pesan otomatis ke anggota lain.'),
+                    subtitle: Text(tr('Pengingat hanya dikirim kalau saklar ini menyala, maksimal sekali sehari, pada jam wajar 08.00–21.00. Tidak ada pesan otomatis ke anggota lain.')),
                   ),
                 ),
                 for (final b in _baris) _kartuItem(b),

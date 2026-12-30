@@ -87,14 +87,14 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
         acuan: _acuan, koreksiHari: _koreksi);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kalender Hijriah')),
+      appBar: AppBar(title: Text(tr('Kalender Hijriah'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: <Widget>[
           Row(
             children: <Widget>[
               IconButton(
-                tooltip: 'Bulan sebelumnya',
+                tooltip: tr('Bulan sebelumnya'),
                 onPressed: () => _geser(-1),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
               ),
@@ -106,7 +106,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
                 ),
               ),
               IconButton(
-                tooltip: 'Bulan berikutnya',
+                tooltip: tr('Bulan berikutnya'),
                 onPressed: () => _geser(1),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
               ),

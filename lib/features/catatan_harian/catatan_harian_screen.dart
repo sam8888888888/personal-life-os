@@ -191,7 +191,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                           maxLines: 6,
                           minLines: 3,
                           decoration: InputDecoration(
-                            labelText: 'Catatan hari ini',
+                            labelText: tr('Catatan hari ini'),
                             hintText: tr('Apa yang terjadi, apa yang dipikirkan.'),
                             border: OutlineInputBorder(),
                           ),
@@ -201,7 +201,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                           key: const Key('ch_simpan'),
                           onPressed: _simpan,
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                          label: const Text('Simpan catatan'),
+                          label: Text(tr('Simpan catatan')),
                         ),
                         if (_pesan != null) ...<Widget>[
                           const SizedBox(height: 8),
@@ -231,8 +231,7 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Ringkasan ini dibuat mesin dan disimpan terpisah — '
-                          'tidak pernah menimpa tulisan Anda.',
+                          tr('Ringkasan ini dibuat mesin dan disimpan terpisah — tidak pernah menimpa tulisan Anda.'),
                           style: tema.textTheme.bodySmall,
                         ),
                       ],
@@ -253,8 +252,8 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                             ref
                                 .read(repoCatatanHarianProvider)
                                 .sorotanRusak(_halaman!))
-                          const Text(
-                            'Sorotan otomatis hari ini tidak bisa dibaca.',
+                          Text(
+                            tr('Sorotan otomatis hari ini tidak bisa dibaca.'),
                             key: Key('ch_sorotan_rusak'),
                           ),
                         for (final String s in sorotanTeks)
@@ -312,8 +311,8 @@ class _CatatanHarianScreenState extends ConsumerState<CatatanHarianScreen> {
                             style: tema.textTheme.titleMedium),
                         const SizedBox(height: 4),
                         if (_rujukan.isEmpty)
-                          const Text(
-                            'Belum ada catatan lain yang menautkan ke halaman ini.',
+                          Text(
+                            tr('Belum ada catatan lain yang menautkan ke halaman ini.'),
                             key: Key('ch_rujukan_kosong'),
                           ),
                         for (final TautanData t in _rujukan)

@@ -159,16 +159,14 @@ class LayarKunciBermasalah extends StatelessWidget {
                 children: [
                   const PhosphorDuotoneIcon(PhosphorIconsDuotone.lockKey, size: 56),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Kunci aplikasi tidak bisa diperiksa',
+                  Text(
+                    tr('Kunci aplikasi tidak bisa diperiksa'),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Data tidak sedang disembunyikan dan tidak ada yang dihapus — '
-                    'aplikasi hanya menahan diri sampai keadaannya bisa dipastikan. '
-                    'Tekan Coba lagi; bila tetap tidak bisa, tutup lalu buka ulang aplikasi.',
+                  Text(
+                    tr('Data tidak sedang disembunyikan dan tidak ada yang dihapus — aplikasi hanya menahan diri sampai keadaannya bisa dipastikan. Tekan Coba lagi; bila tetap tidak bisa, tutup lalu buka ulang aplikasi.'),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
@@ -315,8 +313,8 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                 children: [
                   const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock, size: 56),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Aplikasi terkunci',
+                  Text(
+                    tr('Aplikasi terkunci'),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
                   ),
@@ -375,8 +373,8 @@ class _LayarKunciState extends ConsumerState<LayarKunci> {
                       maxLength: 12,
                       enabled: !_sibuk,
                       onSubmitted: (_) => _aturUlang(),
-                      decoration: const InputDecoration(
-                        labelText: 'Ulangi PIN baru',
+                      decoration: InputDecoration(
+                        labelText: tr('Ulangi PIN baru'),
                         border: OutlineInputBorder(),
                         counterText: '',
                       ),

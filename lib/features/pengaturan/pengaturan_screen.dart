@@ -57,7 +57,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('simpan_nama_panggilan'),
@@ -130,7 +130,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
           ],
         ),
         _Bagian(
-          judul: 'Mata uang',
+          judul: tr('Mata uang'),
           keterangan: tr(
               'Dipakai untuk semua angka uang di aplikasi. Bawaan: Rupiah (Rp).'),
           anak: <Widget>[
@@ -308,10 +308,9 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Hapus semua data?')),
-        content: Text('Seluruh tagihan, riwayat pembayaran, dan pemasukan '
-            'akan dihapus dari perangkat ini. Tindakan ini tidak bisa dibatalkan.'),
+        content: Text(tr('Seluruh tagihan, riwayat pembayaran, dan pemasukan akan dihapus dari perangkat ini. Tindakan ini tidak bisa dibatalkan.')),
         actions: [
-          TextButton(onPressed: () => c.pop(false), child: const Text('Batal')),
+          TextButton(onPressed: () => c.pop(false), child: Text(tr('Batal'))),
           FilledButton(onPressed: () => c.pop(true), child: Text(tr('Hapus semua'))),
         ],
       ),

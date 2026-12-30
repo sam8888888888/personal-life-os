@@ -89,8 +89,8 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
               ],
               if (b.rute == null) ...[
                 const SizedBox(height: 12),
-                const Text(
-                  'Layarnya belum ada — butir ini belum dikerjakan.',
+                Text(
+                  tr('Layarnya belum ada — butir ini belum dikerjakan.'),
                   style: TextStyle(fontStyle: FontStyle.italic),
                 ),
               ],

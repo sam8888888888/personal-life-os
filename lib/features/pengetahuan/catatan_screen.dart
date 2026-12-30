@@ -104,10 +104,10 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                bidangTeks(pengendali: judul, label: 'Judul'),
+                bidangTeks(pengendali: judul, label: tr('Judul')),
                 bidangTeks(pengendali: isi, label: tr('Isi catatan'), baris: 5),
                 pemilihChip(
-                  label: 'Kategori',
+                  label: tr('Kategori'),
                   pilihan: kategoriCatatan,
                   terpilih: kategori,
                   onPilih: (p) => setel(() => kategori = p),
@@ -123,12 +123,12 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Batal'),
+              child: Text(tr('Batal')),
             ),
             FilledButton(
               key: const Key('simpan_catatan'),
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text('Simpan'),
+              child: Text(tr('Simpan')),
             ),
           ],
         ),
@@ -305,13 +305,13 @@ class _CatatanScreenState extends ConsumerState<CatatanScreen> {
                           PopupMenuItem(
                               value: 'arsip',
                               child: Text(c.arsip ? 'Keluarkan dari arsip' : 'Arsipkan')),
-                          const PopupMenuItem(value: 'ubah', child: Text('Ubah')),
+                          PopupMenuItem(value: 'ubah', child: Text(tr('Ubah'))),
                           PopupMenuItem(
                             key: Key('menu_lampiran'),
                             value: 'lampiran',
                             child: Text(tr('Lampiran (foto/suara)')),
                           ),
-                          const PopupMenuItem(value: 'hapus', child: Text('Hapus')),
+                          PopupMenuItem(value: 'hapus', child: Text(tr('Hapus'))),
                         ],
                       ),
                     ),

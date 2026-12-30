@@ -28,6 +28,7 @@ import 'dart:math';
 import '../../data/repository/pengaturan_repository.dart';
 import '../platform/brankas_rahasia.dart';
 import 'pbkdf2.dart';
+import '../utils/bahasa.dart';
 
 // ---------------------------------------------------------------------------
 // Nama pengaturan (k-v) — satu tempat, dipakai layar & uji.
@@ -204,17 +205,15 @@ class KunciAplikasi {
       // menghapus baris `kunci_turunan` langsung membuka aplikasi).
       final sedangAktif = await repo.bacaSaklar(kunciKunciAktif);
       if (sedangAktif) {
-        return const HasilBukaKunci(
+        return HasilBukaKunci(
           berhasil: false,
           rusak: true,
-          pesan: 'Kunci aplikasi aktif, tetapi bahan kuncinya tidak bisa '
-              'dibaca di perangkat ini. Aplikasi tidak dibuka otomatis. '
-              'Atur ulang PIN untuk masuk kembali — data Anda tidak dihapus.',
+          pesan: tr('Kunci aplikasi aktif, tetapi bahan kuncinya tidak bisa dibaca di perangkat ini. Aplikasi tidak dibuka otomatis. Atur ulang PIN untuk masuk kembali — data Anda tidak dihapus.'),
         );
       }
-      return const HasilBukaKunci(
+      return HasilBukaKunci(
         berhasil: true,
-        pesan: 'Kunci belum dipasang.',
+        pesan: tr('Kunci belum dipasang.'),
       );
     }
     final iterasi =
@@ -226,7 +225,7 @@ class KunciAplikasi {
     if (_sama(turunanBenar, turunanCoba)) {
       await _pindahkanKeBrankas();
       await _bersihkanHitung();
-      return const HasilBukaKunci(berhasil: true, pesan: 'Terbuka.');
+      return HasilBukaKunci(berhasil: true, pesan: tr('Terbuka.'));
     }
 
     final gagal = (await repo.bacaAngka(kunciKunciGagal, 0)) + 1;

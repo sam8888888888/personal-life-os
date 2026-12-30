@@ -21,7 +21,7 @@ Future<Uint8List> bangunPdfKunjungan(
   DateTime? dicetak,
 }) async {
   final dokumen = pw.Document(
-    title: 'Ringkasan kunjungan',
+    title: tr('Ringkasan kunjungan'),
     author: 'SAM Life OS',
     creator: 'SAM Life OS',
   );
@@ -43,8 +43,7 @@ Future<Uint8List> bangunPdfKunjungan(
         ),
         pw.SizedBox(height: 6),
         pw.Text(
-          'Ringkasan ini dibuat aplikasi dari catatan pribadi, bukan hasil '
-          'pemeriksaan dan bukan diagnosis.',
+          tr('Ringkasan ini dibuat aplikasi dari catatan pribadi, bukan hasil pemeriksaan dan bukan diagnosis.'),
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
         ),
         pw.SizedBox(height: 14),
@@ -62,7 +61,7 @@ Future<Uint8List> bangunPdfKunjungan(
           ],
         ),
         pw.SizedBox(height: 16),
-        pw.Text('Keluhan yang pernah dicatat',
+        pw.Text(tr('Keluhan yang pernah dicatat'),
             style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 4),
         if (r.keluhan.isEmpty)
@@ -87,8 +86,7 @@ Future<Uint8List> bangunPdfKunjungan(
         pw.SizedBox(height: 18),
         pw.Divider(color: PdfColors.grey400),
         pw.Text(
-          'Sumber: catatan pribadi di SAM Life OS — bukan rekam medis '
-          'resmi, bukan diagnosis.',
+          tr('Sumber: catatan pribadi di SAM Life OS — bukan rekam medis resmi, bukan diagnosis.'),
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
         ),
       ],

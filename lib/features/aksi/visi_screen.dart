@@ -94,13 +94,13 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(null),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: kunciSimpan,
             onPressed: () => Navigator.of(c).pop(
                 [ctrlNama.text.trim(), ctrlKet.text.trim()]),
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
       ),
@@ -161,7 +161,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_hapus_visi'),
@@ -189,7 +189,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_hapus_area'),
@@ -269,15 +269,13 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: [
           Text(tr('Rantai rencana'), style: tema.textTheme.titleMedium),
-          Text('Visi → Area hidup → Tujuan → Proyek → Tugas. '
-              'Menghapus bagian atas tidak menghapus bagian bawah.'),
+          Text(tr('Visi → Area hidup → Tujuan → Proyek → Tugas. Menghapus bagian atas tidak menghapus bagian bawah.')),
           const SizedBox(height: 12),
           if (_visi.isEmpty && _areaTanpaVisi.isEmpty)
             Card(
               child: Padding(
                 padding: EdgeInsets.all(12),
-                child: Text('Belum ada visi. Tekan tombol "Visi" untuk mulai — '
-                    'satu kalimat pun cukup.'),
+                child: Text(tr('Belum ada visi. Tekan tombol "Visi" untuk mulai — satu kalimat pun cukup.')),
               ),
             ),
           for (final v in _visi) _kartuVisi(v),

@@ -291,7 +291,7 @@ class _KelolaKategoriTagihanScreenState
         actions: [
           TextButton(
               onPressed: () => Navigator.of(c).pop(false),
-              child: const Text('Batal')),
+              child: Text(tr('Batal'))),
           FilledButton(
             key: const Key('konfirmasi_hapus_kategori'),
             onPressed: () => Navigator.of(c).pop(true),
@@ -333,7 +333,7 @@ class _KelolaKategoriTagihanScreenState
         key: const Key('tambah_kategori_tagihan'),
         onPressed: _tambah,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Kategori'),
+        label: Text(tr('Kategori')),
       ),
       body: Column(
         children: [
@@ -345,7 +345,7 @@ class _KelolaKategoriTagihanScreenState
                 const Spacer(),
                 Flexible(
                   child: Text(
-                    'Ketuk baris untuk mengubah nama, ikon, atau warna.',
+                    tr('Ketuk baris untuk mengubah nama, ikon, atau warna.'),
                     textAlign: TextAlign.right,
                     style: tema.textTheme.bodySmall,
                   ),
@@ -359,12 +359,11 @@ class _KelolaKategoriTagihanScreenState
                 : !async.hasValue
                     ? const Center(child: CircularProgressIndicator())
                     : daftar.isEmpty
-                        ? const Center(
+                        ? Center(
                             child: Padding(
                               padding: EdgeInsets.all(24),
                               child: Text(
-                                'Belum ada kategori. Tambah kategori untuk '
-                                'mengelompokkan tagihan Anda.',
+                                tr('Belum ada kategori. Tambah kategori untuk mengelompokkan tagihan Anda.'),
                                 textAlign: TextAlign.center,
                               ),
                             ),
@@ -520,7 +519,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                 autofocus: true,
                 maxLength: RepoKategoriTagihan.namaMaks,
                 decoration: InputDecoration(
-                  labelText: 'Nama kategori *',
+                  labelText: tr('Nama kategori *'),
                   hintText: tr('Contoh: Listrik rumah'),
                 ),
                 validator: (v) {
@@ -534,7 +533,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                 },
               ),
               const SizedBox(height: 4),
-              const Text('Ikon', style: TextStyle(fontWeight: FontWeight.w600)),
+              Text(tr('Ikon'), style: TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               SizedBox(
                 height: 108,
@@ -589,11 +588,11 @@ class _DialogKategoriState extends State<_DialogKategori> {
       actions: [
         TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Batal')),
+            child: Text(tr('Batal'))),
         FilledButton(
           key: const Key('simpan_kategori_tagihan'),
           onPressed: _simpan,
-          child: const Text('Simpan'),
+          child: Text(tr('Simpan')),
         ),
       ],
     );

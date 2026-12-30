@@ -164,10 +164,10 @@ class FormPengeluaranTerencanaScreenState
               key: const Key('kategori_pengeluaran'),
               initialValue: kategori,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Kategori'),
+              decoration: InputDecoration(labelText: tr('Kategori')),
               items: [
-                const DropdownMenuItem(
-                    value: kategoriKosong, child: Text('Tanpa kategori')),
+                DropdownMenuItem(
+                    value: kategoriKosong, child: Text(tr('Tanpa kategori'))),
                 for (final k in kategoriDaftar.value ??
                     const <KategoriTransaksiData>[])
                   DropdownMenuItem(value: k.id, child: Text(k.nama)),
@@ -189,8 +189,7 @@ class FormPengeluaranTerencanaScreenState
               value: aktif,
               onChanged: (v) => setState(() => aktif = v),
               title: Text(tr('Ikut dihitung')),
-              subtitle: Text('Matikan bila rencana ini belum ingin '
-                  'dihitung dalam total persiapan.'),
+              subtitle: Text(tr('Matikan bila rencana ini belum ingin dihitung dalam total persiapan.')),
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -198,7 +197,7 @@ class FormPengeluaranTerencanaScreenState
               controller: catatan,
               maxLines: 2,
               decoration:
-                  const InputDecoration(labelText: 'Catatan (opsional)'),
+                  InputDecoration(labelText: tr('Catatan (opsional)')),
             ),
             const SizedBox(height: 20),
             FilledButton.icon(

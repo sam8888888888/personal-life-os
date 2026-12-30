@@ -172,14 +172,14 @@ class _AirScreenState extends ConsumerState<AirScreen> {
     final botolMl = _ukuranGelasMl * 2;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Air')),
+      appBar: AppBar(title: Text(tr('Air'))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
               children: [
                 KartuBagian(
-                  judul: 'Hari ini',
+                  judul: tr('Hari ini'),
                   ikon: PhosphorIconsDuotone.drop,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaCatatan)
@@ -327,8 +327,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
-                    'Angka ini hanya catatan Anda sendiri. Target bisa Anda ubah '
-                    'kapan saja.',
+                    tr('Angka ini hanya catatan Anda sendiri. Target bisa Anda ubah kapan saja.'),
                     style: tema.textTheme.bodySmall,
                   ),
                 ),

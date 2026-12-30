@@ -5,6 +5,8 @@
 /// untuk yang ada kode + uji dan sudah diverifikasi.
 library;
 
+import '../utils/bahasa.dart';
+
 enum StatusFitur { selesai, sebagian, belum }
 
 class ButirFitur {
@@ -34,24 +36,24 @@ class ButirFitur {
 }
 
 /// Seluruh butir PRD, urut per modul lalu per nomor fitur.
-const List<ButirFitur> petaFitur = <ButirFitur>[
+List<ButirFitur> petaFitur = <ButirFitur>[
   ButirFitur(
     id: 'FR-01',
- nama: 'Tambah tagihan: nama, jumlah, jatuh tempo (tanggal; opsi "setiap',
+ nama: tr('Tambah tagihan: nama, jumlah, jatuh tempo (tanggal; opsi "setiap'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
   ),
   ButirFitur(
     id: 'FR-02',
- nama: 'Template cepat tagihan Indonesia: Listrik PLN, Air PDAM, Internet/',
+ nama: tr('Template cepat tagihan Indonesia: Listrik PLN, Air PDAM, Internet/'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
   ),
   ButirFitur(
     id: 'FR-03',
- nama: 'Frekuensi: sekali, mingguan, 2-mingguan, bulanan, 2-bulanan',
+ nama: tr('Frekuensi: sekali, mingguan, 2-mingguan, bulanan, 2-bulanan'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -59,28 +61,28 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-04',
- nama: 'Tagihan berulang otomatis membuat entri periode berikutnya saat',
+ nama: tr('Tagihan berulang otomatis membuat entri periode berikutnya saat'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
   ),
   ButirFitur(
     id: 'FR-05',
- nama: 'Edit & hapus; penghapusan menanyakan konfirmasi & menawarkan',
+ nama: tr('Edit & hapus; penghapusan menanyakan konfirmasi & menawarkan'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
   ),
   ButirFitur(
     id: 'FR-06',
- nama: 'Status: Belum Bayar / Lunas (+tanggal bayar) / Terlambat',
+ nama: tr('Status: Belum Bayar / Lunas (+tanggal bayar) / Terlambat'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
   ),
   ButirFitur(
     id: 'FR-07',
- nama: 'Pencarian & filter (kategori, status, bulan)',
+ nama: tr('Pencarian & filter (kategori, status, bulan)'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -90,7 +92,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-08',
- nama: 'Kategori kustom + ikon & warna per kategori',
+ nama: tr('Kategori kustom + ikon & warna per kategori'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -99,7 +101,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-09',
- nama: 'Duplikasi cepat tagihan (salin sebagai template pribadi)',
+ nama: tr('Duplikasi cepat tagihan (salin sebagai template pribadi)'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -108,14 +110,14 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-10',
- nama: 'Lead time kustom per tagihan: H-7 / H-3 / H-1 / hari-H / kustom',
+ nama: tr('Lead time kustom per tagihan: H-7 / H-3 / H-1 / hari-H / kustom'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
   ),
   ButirFitur(
     id: 'FR-11',
- nama: 'Aksi dari notifikasi: "✓ Sudah bayar" (tanpa buka aplikasi)',
+ nama: tr('Aksi dari notifikasi: "✓ Sudah bayar" (tanpa buka aplikasi)'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -123,7 +125,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-12',
- nama: 'Anti-bising: maksimum N notifikasi per tagihan per siklus',
+ nama: tr('Anti-bising: maksimum N notifikasi per tagihan per siklus'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -131,14 +133,14 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-13',
- nama: 'Notifikasi terkirim walau aplikasi tertutup',
+ nama: tr('Notifikasi terkirim walau aplikasi tertutup'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
   ),
   ButirFitur(
     id: 'FR-14',
- nama: 'Kanal notifikasi: Tagihan (wajib), Terlambat (urgent), Ringkasan',
+ nama: tr('Kanal notifikasi: Tagihan (wajib), Terlambat (urgent), Ringkasan'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -146,14 +148,14 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-15',
- nama: 'Ringkasan mingguan (setiap Senin pagi): daftar tagihan 7 hari ke',
+ nama: tr('Ringkasan mingguan (setiap Senin pagi): daftar tagihan 7 hari ke'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
   ),
   ButirFitur(
     id: 'FR-16',
- nama: 'Notifikasi "tagihan terlambat" sekali per hari hingga dibayar',
+ nama: tr('Notifikasi "tagihan terlambat" sekali per hari hingga dibayar'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -161,7 +163,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-17',
- nama: 'Pengingat pintar berbasis pola: bila pengguna biasanya bayar',
+ nama: tr('Pengingat pintar berbasis pola: bila pengguna biasanya bayar'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -170,14 +172,14 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-18',
- nama: '4 tab utama: Ringkasan (hari ini/7 hari/menyusul + uang',
+ nama: tr('4 tab utama: Ringkasan (hari ini/7 hari/menyusul + uang'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
   ),
   ButirFitur(
     id: 'FR-19',
- nama: 'Kartu ringkasan: total tagihan bulan berjalan, total belum bayar',
+ nama: tr('Kartu ringkasan: total tagihan bulan berjalan, total belum bayar'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -185,7 +187,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-20',
- nama: 'Input pemasukan bulanan opsional untuk menghitung "uang tersisa"',
+ nama: tr('Input pemasukan bulanan opsional untuk menghitung "uang tersisa"'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -193,7 +195,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-21',
- nama: 'Mode gelap & terang, aksent warna, ukuran teks mengikuti sistem',
+ nama: tr('Mode gelap & terang, aksent warna, ukuran teks mengikuti sistem'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -203,7 +205,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-22',
- nama: 'Badge/angka tagihan hari ini di ikon launcher (bila API',
+ nama: tr('Badge/angka tagihan hari ini di ikon launcher (bila API'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -213,7 +215,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-23',
- nama: 'Semua data lokal (SQLite), tanpa akun, tanpa telemetri wajib',
+ nama: tr('Semua data lokal (SQLite), tanpa akun, tanpa telemetri wajib'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -222,7 +224,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-24',
- nama: 'Ekspor cadangan JSON + impor restore (termasuk migrasi antar HP)',
+ nama: tr('Ekspor cadangan JSON + impor restore (termasuk migrasi antar HP)'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -232,7 +234,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-25',
- nama: 'Ekspor CSV untuk dibuka di spreadsheet',
+ nama: tr('Ekspor CSV untuk dibuka di spreadsheet'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -242,7 +244,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-26',
- nama: 'Kunci aplikasi (PIN/pola/biometrik) untuk data sensitif',
+ nama: tr('Kunci aplikasi (PIN/pola/biometrik) untuk data sensitif'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -253,7 +255,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-27',
- nama: 'Sinkronisasi antar perangkat via file/cloud pilihan pengguna',
+ nama: tr('Sinkronisasi antar perangkat via file/cloud pilihan pengguna'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -261,7 +263,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-28',
- nama: 'Grafik sederhana beban tagihan per bulan (total & per kategori)',
+ nama: tr('Grafik sederhana beban tagihan per bulan (total & per kategori)'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -271,7 +273,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-29',
- nama: 'Riwayat pembayaran & statistik: rata-rata nominal, jumlah',
+ nama: tr('Riwayat pembayaran & statistik: rata-rata nominal, jumlah'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -280,7 +282,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-30',
- nama: 'Proyeksi arus kas 3 bulan ke depan (terinspirasi PocketSmith/',
+ nama: tr('Proyeksi arus kas 3 bulan ke depan (terinspirasi PocketSmith/'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -289,7 +291,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-31',
- nama: 'Widget layar utama: tagihan 7 hari ke depan + total; tap membuka detai',
+ nama: tr('Widget layar utama: tagihan 7 hari ke depan + total; tap membuka detai'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -300,7 +302,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-32',
- nama: 'Ringkasan harian pagi (toggle): tagihan hari ini & besok + total',
+ nama: tr('Ringkasan harian pagi (toggle): tagihan hari ini & besok + total'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -309,7 +311,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-33',
- nama: '"Uang aman sampai gajian": input tanggal gajian & saldo opsional → pro',
+ nama: tr('"Uang aman sampai gajian": input tanggal gajian & saldo opsional → pro'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -319,7 +321,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-34',
- nama: 'Kalkulator denda terhindarkan: estimasi denda/bunga yang dihindari tia',
+ nama: tr('Kalkulator denda terhindarkan: estimasi denda/bunga yang dihindari tia'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -329,7 +331,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-35',
- nama: 'Deteksi kenaikan tagihan: pembandingan nominal terhadap rata-rata 3 bu',
+ nama: tr('Deteksi kenaikan tagihan: pembandingan nominal terhadap rata-rata 3 bu'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -339,7 +341,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-36',
- nama: 'Skor Disiplin Tagihan lokal (0–100) + streak bebas denda + daftar capa',
+ nama: tr('Skor Disiplin Tagihan lokal (0–100) + streak bebas denda + daftar capa'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -349,7 +351,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-37',
- nama: 'Rekap Tahunan ala "Wrapped": statistik tahunan + kartu berbagi gambar ',
+ nama: tr('Rekap Tahunan ala "Wrapped": statistik tahunan + kartu berbagi gambar '),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -359,7 +361,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-38',
- nama: 'Impor tagihan dari foto/screenshot dengan OCR di perangkat',
+ nama: tr('Impor tagihan dari foto/screenshot dengan OCR di perangkat'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: 'F08',
     status: StatusFitur.selesai,
@@ -375,7 +377,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-39',
-    nama: 'Pemindai bank tanpa SMS: impor rekening (PDF/CSV) atau notifikasi bank',
+    nama: tr('Pemindai bank tanpa SMS: impor rekening (PDF/CSV) atau notifikasi bank'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.belum,
@@ -388,7 +390,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-40',
- nama: 'Pembelajaran pola tanggal bayar dari riwayat; usul penyesuaian penging',
+ nama: tr('Pembelajaran pola tanggal bayar dari riwayat; usul penyesuaian penging'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -398,7 +400,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-41',
- nama: 'Ekspor tagihan mendatang ke Google Kalender; opsi impor.ics',
+ nama: tr('Ekspor tagihan mendatang ke Google Kalender; opsi impor.ics'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -408,7 +410,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-42',
- nama: 'Pusat Bayar: preferensi aplikasi bayar per tagihan, salin nomor VA/QRI',
+ nama: tr('Pusat Bayar: preferensi aplikasi bayar per tagihan, salin nomor VA/QRI'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -418,7 +420,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-43',
- nama: 'Mode Rumah Tangga: kode undangan tanpa akun, tagihan bersama, notifika',
+ nama: tr('Mode Rumah Tangga: kode undangan tanpa akun, tagihan bersama, notifika'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -433,7 +435,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-44',
- nama: 'Multi-profil terpisah (pribadi/keluarga/usaha)',
+ nama: tr('Multi-profil terpisah (pribadi/keluarga/usaha)'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -444,7 +446,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-45',
- nama: 'Laporan bulanan PDF/Excel + tombol bagikan',
+ nama: tr('Laporan bulanan PDF/Excel + tombol bagikan'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -454,7 +456,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-46',
- nama: 'Deteksi langganan duplikat & tagihan yang berhenti muncul',
+ nama: tr('Deteksi langganan duplikat & tagihan yang berhenti muncul'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -464,7 +466,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-47',
- nama: 'Split Bill & Patungan',
+ nama: tr('Split Bill & Patungan'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -479,7 +481,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-48',
- nama: 'Dasbor Arus Kas & Dana Persiapan',
+ nama: tr('Dasbor Arus Kas & Dana Persiapan'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -496,7 +498,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-49',
- nama: 'Pengingat Multi-Kanal',
+ nama: tr('Pengingat Multi-Kanal'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -506,7 +508,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-50',
- nama: 'Perluas impor OCR ke struk belanja & nota manual',
+ nama: tr('Perluas impor OCR ke struk belanja & nota manual'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -520,7 +522,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-51',
- nama: 'Catatan Kas & Utang Informal (cash ledger):',
+ nama: tr('Catatan Kas & Utang Informal (cash ledger):'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -529,7 +531,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-52',
- nama: 'Multi-Mata Uang & Konversi: setiap tagihan memakai',
+ nama: tr('Multi-Mata Uang & Konversi: setiap tagihan memakai'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -538,7 +540,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-53',
- nama: 'Document Vault & Masa Berlaku: dokumen (STNK, pajak',
+ nama: tr('Document Vault & Masa Berlaku: dokumen (STNK, pajak'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -547,7 +549,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-54',
- nama: 'Modul Kesehatan (opsional): pengingat obat/suplemen',
+ nama: tr('Modul Kesehatan (opsional): pengingat obat/suplemen'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -562,7 +564,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-55',
- nama: 'Delegasi Cepat via WhatsApp',
+ nama: tr('Delegasi Cepat via WhatsApp'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -577,7 +579,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-56',
- nama: 'Sub-Akses Keluarga (opsional sinkron): berbagi',
+ nama: tr('Sub-Akses Keluarga (opsional sinkron): berbagi'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: '-',
     status: StatusFitur.selesai,
@@ -590,7 +592,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-57',
- nama: 'Perawatan berkala (F8 kandidat)',
+ nama: tr('Perawatan berkala (F8 kandidat)'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: 'F8',
     status: StatusFitur.selesai,
@@ -605,7 +607,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-58',
- nama: 'Voice & Parsing Cerdas (F8 kandidat, bertahap)',
+ nama: tr('Voice & Parsing Cerdas (F8 kandidat, bertahap)'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: 'F8',
     status: StatusFitur.selesai,
@@ -620,7 +622,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-59',
- nama: 'Auto-catat pengeluaran',
+ nama: tr('Auto-catat pengeluaran'),
     modul: '0 · Dasar & Tagihan (V1)',
     fase: 'F8',
     status: StatusFitur.sebagian,
@@ -635,7 +637,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-60',
- nama: 'Today (Life Command Center)',
+ nama: tr('Today (Life Command Center)'),
     modul: '1 · Today / Pusat Harian',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -643,7 +645,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-61',
- nama: 'Kartu Pilar Harian',
+ nama: tr('Kartu Pilar Harian'),
     modul: '1 · Today / Pusat Harian',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -651,7 +653,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-62',
- nama: 'Attention / Perhatian',
+ nama: tr('Attention / Perhatian'),
     modul: '1 · Today / Pusat Harian',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -659,7 +661,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-63',
- nama: 'Morning Briefing',
+ nama: tr('Morning Briefing'),
     modul: '1 · Today / Pusat Harian',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -668,7 +670,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-64',
- nama: 'Evening Review',
+ nama: tr('Evening Review'),
     modul: '1 · Today / Pusat Harian',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -677,7 +679,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-65',
- nama: 'Sinkron agenda Today ↔ Kalender',
+ nama: tr('Sinkron agenda Today ↔ Kalender'),
     modul: '1 · Today / Pusat Harian',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -686,7 +688,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-66',
- nama: 'Mode sorot "hari berat"',
+ nama: tr('Mode sorot "hari berat"'),
     modul: '1 · Today / Pusat Harian',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -695,7 +697,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-67',
- nama: 'Bahasa & format lokal',
+ nama: tr('Bahasa & format lokal'),
     modul: '1 · Today / Pusat Harian',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -704,7 +706,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-68',
- nama: 'Recurring & Subscription Manager',
+ nama: tr('Recurring & Subscription Manager'),
     modul: '2 · Uang (Money OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -713,7 +715,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-69',
- nama: 'Subscription Intelligence',
+ nama: tr('Subscription Intelligence'),
     modul: '2 · Uang (Money OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -722,7 +724,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-70',
- nama: 'Deteksi langganan duplikat / jarang dipakai / harga naik (memperluas F',
+ nama: tr('Deteksi langganan duplikat / jarang dipakai / harga naik (memperluas F'),
     modul: '2 · Uang (Money OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -731,7 +733,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-71',
- nama: 'Cashflow: pemasukan & pengeluaran berkategori',
+ nama: tr('Cashflow: pemasukan & pengeluaran berkategori'),
     modul: '2 · Uang (Money OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -741,7 +743,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-72',
- nama: 'Budget vs Actual per kategori',
+ nama: tr('Budget vs Actual per kategori'),
     modul: '2 · Uang (Money OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -751,7 +753,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-73',
- nama: 'Financial Calendar',
+ nama: tr('Financial Calendar'),
     modul: '2 · Uang (Money OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -761,7 +763,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-74',
- nama: 'Debt Manager',
+ nama: tr('Debt Manager'),
     modul: '2 · Uang (Money OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -770,7 +772,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-75',
- nama: 'Debt Strategy (Avalanche / Snowball)',
+ nama: tr('Debt Strategy (Avalanche / Snowball)'),
     modul: '2 · Uang (Money OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -779,7 +781,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-76',
- nama: 'Net Worth Tracker',
+ nama: tr('Net Worth Tracker'),
     modul: '2 · Uang (Money OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -789,7 +791,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-77',
- nama: 'Laporan Keuangan Bulanan',
+ nama: tr('Laporan Keuangan Bulanan'),
     modul: '2 · Uang (Money OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -798,7 +800,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-78',
- nama: 'Goal → Project → Task',
+ nama: tr('Goal → Project → Task'),
     modul: '3 · Aksi & Tujuan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -807,7 +809,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-79',
- nama: 'Task cepat (3 ketukan)',
+ nama: tr('Task cepat (3 ketukan)'),
     modul: '3 · Aksi & Tujuan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -816,7 +818,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-80',
- nama: 'Habit Engine',
+ nama: tr('Habit Engine'),
     modul: '3 · Aksi & Tujuan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -825,7 +827,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-81',
- nama: 'Habit Recovery Score',
+ nama: tr('Habit Recovery Score'),
     modul: '3 · Aksi & Tujuan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -834,7 +836,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-82',
- nama: 'Life Planning Engine',
+ nama: tr('Life Planning Engine'),
     modul: '3 · Aksi & Tujuan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -844,7 +846,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-83',
- nama: 'Life Maintenance Engine',
+ nama: tr('Life Maintenance Engine'),
     modul: '3 · Aksi & Tujuan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -853,7 +855,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-84',
- nama: 'Sleep & Energy OS',
+ nama: tr('Sleep & Energy OS'),
     modul: '3 · Aksi & Tujuan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -864,7 +866,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-85',
- nama: 'Progress & konsistensi tanpa skor moral',
+ nama: tr('Progress & konsistensi tanpa skor moral'),
     modul: '3 · Aksi & Tujuan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -873,7 +875,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-86',
- nama: 'Jadwal Sholat',
+ nama: tr('Jadwal Sholat'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -882,7 +884,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-87',
- nama: 'Adzan & Pengingat Sholat',
+ nama: tr('Adzan & Pengingat Sholat'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -891,7 +893,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-88',
- nama: 'Pelacakan Sholat 5 Waktu',
+ nama: tr('Pelacakan Sholat 5 Waktu'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -899,7 +901,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-89',
- nama: 'Riwayat & Konsistensi Sholat',
+ nama: tr('Riwayat & Konsistensi Sholat'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -909,7 +911,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-90',
- nama: 'Kalender Hijriah',
+ nama: tr('Kalender Hijriah'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V1.5',
     status: StatusFitur.selesai,
@@ -918,7 +920,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-91',
- nama: 'Ramadan Mode',
+ nama: tr('Ramadan Mode'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -927,7 +929,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-92',
- nama: 'Pelacakan Puasa',
+ nama: tr('Pelacakan Puasa'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -936,7 +938,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-93',
- nama: 'Pelacakan Quran',
+ nama: tr('Pelacakan Quran'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -945,7 +947,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-94',
- nama: 'Pelacakan Hafalan (Hifz)',
+ nama: tr('Pelacakan Hafalan (Hifz)'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -955,7 +957,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-95',
- nama: 'Dzikir & Doa',
+ nama: tr('Dzikir & Doa'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -964,7 +966,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-96',
- nama: 'Zakat & Sedekah',
+ nama: tr('Zakat & Sedekah'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -974,7 +976,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-97',
- nama: 'Rencana Haji & Umrah',
+ nama: tr('Rencana Haji & Umrah'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -985,7 +987,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-98',
- nama: 'Arah Kiblat & Masjid Terdekat',
+ nama: tr('Arah Kiblat & Masjid Terdekat'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -996,7 +998,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-99',
- nama: 'Islamic Morning Briefing (signature)',
+ nama: tr('Islamic Morning Briefing (signature)'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1005,7 +1007,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-100',
- nama: 'Islamic Evening Review & Muhasabah',
+ nama: tr('Islamic Evening Review & Muhasabah'),
     modul: '4 · Ibadah (Islamic OS)',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1014,7 +1016,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-101',
- nama: 'Health Dashboard (tren)',
+ nama: tr('Health Dashboard (tren)'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1023,7 +1025,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-102',
- nama: 'Pencatat Aktivitas',
+ nama: tr('Pencatat Aktivitas'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1032,7 +1034,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-103',
- nama: 'Pencatat Tidur',
+ nama: tr('Pencatat Tidur'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1041,7 +1043,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-104',
- nama: 'Berat & Ukuran Tubuh',
+ nama: tr('Berat & Ukuran Tubuh'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1051,7 +1053,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-105',
- nama: 'Jurnal Kesehatan (angka)',
+ nama: tr('Jurnal Kesehatan (angka)'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1061,7 +1063,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-106',
- nama: 'Manajer Obat & Vitamin',
+ nama: tr('Manajer Obat & Vitamin'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1070,7 +1072,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-107',
- nama: 'Perkiraan Obat Habis & Pengingat Beli',
+ nama: tr('Perkiraan Obat Habis & Pengingat Beli'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1080,7 +1082,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-108',
- nama: 'Brankas Catatan Medis',
+ nama: tr('Brankas Catatan Medis'),
     modul: '5 · Kesehatan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1090,7 +1092,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-109',
- nama: 'Janji Dokter di Kalender',
+ nama: tr('Janji Dokter di Kalender'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1100,7 +1102,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-110',
- nama: 'Catatan Makan Ringkas (quick log)',
+ nama: tr('Catatan Makan Ringkas (quick log)'),
     modul: '5 · Kesehatan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1110,7 +1112,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-111',
- nama: 'Pencatat Air',
+ nama: tr('Pencatat Air'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1119,7 +1121,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-112',
- nama: 'Jurnal Suasana Hati & Stres',
+ nama: tr('Jurnal Suasana Hati & Stres'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1129,7 +1131,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-113',
- nama: 'Mesin Temuan Kesehatan (insight)',
+ nama: tr('Mesin Temuan Kesehatan (insight)'),
     modul: '5 · Kesehatan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1139,7 +1141,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-114',
- nama: 'Peringatan Dini (watch)',
+ nama: tr('Peringatan Dini (watch)'),
     modul: '5 · Kesehatan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1149,7 +1151,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-115',
- nama: 'Mode Kunjungan Dokter',
+ nama: tr('Mode Kunjungan Dokter'),
     modul: '5 · Kesehatan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1159,7 +1161,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-116',
- nama: 'Laporan Kesehatan Bulanan',
+ nama: tr('Laporan Kesehatan Bulanan'),
     modul: '5 · Kesehatan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1169,7 +1171,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-117',
- nama: 'Profil Kesehatan & Kartu Darurat',
+ nama: tr('Profil Kesehatan & Kartu Darurat'),
     modul: '5 · Kesehatan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1179,7 +1181,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-118',
- nama: 'Catatan & Ide',
+ nama: tr('Catatan & Ide'),
     modul: '6 · Pengetahuan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1189,7 +1191,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-119',
- nama: 'Jurnal Keputusan (Decision OS)',
+ nama: tr('Jurnal Keputusan (Decision OS)'),
     modul: '6 · Pengetahuan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1199,7 +1201,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-120',
- nama: 'Pelacakan Pembelajaran',
+ nama: tr('Pelacakan Pembelajaran'),
     modul: '6 · Pengetahuan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1209,7 +1211,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-121',
- nama: 'Pengulangan Berkala (spaced repetition)',
+ nama: tr('Pengulangan Berkala (spaced repetition)'),
     modul: '6 · Pengetahuan',
     fase: 'V4',
     status: StatusFitur.selesai,
@@ -1219,7 +1221,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-122',
- nama: 'Pelacakan Buku & Bacaan',
+ nama: tr('Pelacakan Buku & Bacaan'),
     modul: '6 · Pengetahuan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1229,7 +1231,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-123',
- nama: 'Penghubung Pengetahuan',
+ nama: tr('Penghubung Pengetahuan'),
     modul: '6 · Pengetahuan',
     fase: 'V4',
     status: StatusFitur.selesai,
@@ -1239,7 +1241,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-124',
- nama: 'Daftar Aset',
+ nama: tr('Daftar Aset'),
     modul: '7 · Rumah & Aset',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1249,7 +1251,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-125',
- nama: 'Jadwal & Riwayat Perawatan Aset',
+ nama: tr('Jadwal & Riwayat Perawatan Aset'),
     modul: '7 · Rumah & Aset',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1259,7 +1261,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-126',
- nama: 'Garansi & Invoice',
+ nama: tr('Garansi & Invoice'),
     modul: '7 · Rumah & Aset',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1269,7 +1271,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-127',
- nama: 'Perkiraan Umur Pakai & Penggantian',
+ nama: tr('Perkiraan Umur Pakai & Penggantian'),
     modul: '7 · Rumah & Aset',
     fase: 'V4',
     status: StatusFitur.selesai,
@@ -1279,7 +1281,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-128',
- nama: 'Brankas Dokumen & Masa Berlaku',
+ nama: tr('Brankas Dokumen & Masa Berlaku'),
     modul: '8 · Dokumen',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1289,7 +1291,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-129',
- nama: 'Pengingat Perpanjangan Berlapis',
+ nama: tr('Pengingat Perpanjangan Berlapis'),
     modul: '8 · Dokumen',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1298,7 +1300,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-130',
- nama: 'Salin Cepat & Bagikan Terkendali',
+ nama: tr('Salin Cepat & Bagikan Terkendali'),
     modul: '8 · Dokumen',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1308,7 +1310,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-131',
- nama: 'Anggota Keluarga & Tanggung Jawab',
+ nama: tr('Anggota Keluarga & Tanggung Jawab'),
     modul: '9 · Keluarga',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1318,7 +1320,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-132',
- nama: 'Kalender Keluarga',
+ nama: tr('Kalender Keluarga'),
     modul: '9 · Keluarga',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1327,7 +1329,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-133',
- nama: 'Kas & Tanggung Jawab Rumah Tangga',
+ nama: tr('Kas & Tanggung Jawab Rumah Tangga'),
     modul: '9 · Keluarga',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1338,7 +1340,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-134',
- nama: 'Perencanaan Perjalanan',
+ nama: tr('Perencanaan Perjalanan'),
     modul: '10 · Perjalanan',
     fase: 'V4',
     status: StatusFitur.selesai,
@@ -1349,7 +1351,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-135',
- nama: 'Jurnal Perjalanan',
+ nama: tr('Jurnal Perjalanan'),
     modul: '10 · Perjalanan',
     fase: 'V4',
     status: StatusFitur.selesai,
@@ -1360,7 +1362,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-136',
- nama: 'Backup & Restore penuh',
+ nama: tr('Backup & Restore penuh'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1369,7 +1371,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-137',
- nama: 'Cadangan Otomatis + Rotasi + Cek Integritas',
+ nama: tr('Cadangan Otomatis + Rotasi + Cek Integritas'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1378,7 +1380,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-138',
- nama: 'Audit Log Pengguna',
+ nama: tr('Audit Log Pengguna'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1388,7 +1390,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-139',
- nama: 'Search Everything (signature)',
+ nama: tr('Search Everything (signature)'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1397,7 +1399,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-140',
- nama: 'Life Timeline (signature)',
+ nama: tr('Life Timeline (signature)'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1406,7 +1408,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-141',
- nama: 'Personal Analytics',
+ nama: tr('Personal Analytics'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1415,7 +1417,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-142',
- nama: 'Smart Insights',
+ nama: tr('Smart Insights'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1426,7 +1428,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-143',
- nama: 'Forecast',
+ nama: tr('Forecast'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V4',
     status: StatusFitur.selesai,
@@ -1437,7 +1439,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-144',
- nama: 'Weekly Life Review',
+ nama: tr('Weekly Life Review'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1446,7 +1448,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-145',
- nama: 'Monthly Life Report (signature)',
+ nama: tr('Monthly Life Report (signature)'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V3',
     status: StatusFitur.selesai,
@@ -1455,7 +1457,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-146',
- nama: 'Annual Life Review',
+ nama: tr('Annual Life Review'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V4',
     status: StatusFitur.selesai,
@@ -1466,7 +1468,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-147',
- nama: 'Notification Center',
+ nama: tr('Notification Center'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1475,7 +1477,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-148',
- nama: 'Snooze & Reschedule Engine',
+ nama: tr('Snooze & Reschedule Engine'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1484,7 +1486,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-149',
- nama: 'AI Copilot ber-konteks',
+ nama: tr('AI Copilot ber-konteks'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V4',
     status: StatusFitur.selesai,
@@ -1500,7 +1502,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-150',
- nama: 'Sinkron Antar Perangkat & Cloud',
+ nama: tr('Sinkron Antar Perangkat & Cloud'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V4',
     status: StatusFitur.selesai,
@@ -1510,7 +1512,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-151',
- nama: 'Widget & Akses Cepat Lanjutan',
+ nama: tr('Widget & Akses Cepat Lanjutan'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V2',
     status: StatusFitur.selesai,
@@ -1521,7 +1523,7 @@ const List<ButirFitur> petaFitur = <ButirFitur>[
   ),
   ButirFitur(
     id: 'FR-152',
- nama: 'Multi-bahasa & Multi-mata Uang',
+ nama: tr('Multi-bahasa & Multi-mata Uang'),
     modul: '11 · Platform & Kecerdasan',
     fase: 'V4',
     status: StatusFitur.selesai,

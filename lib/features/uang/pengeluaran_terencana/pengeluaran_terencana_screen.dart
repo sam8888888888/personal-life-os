@@ -137,12 +137,12 @@ class PengeluaranTerencanaScreenState
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_hapus_pengeluaran'),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),
@@ -228,13 +228,13 @@ class PengeluaranTerencanaScreenState
                     ),
                     ChoiceChip(
                       key: const Key('batas_7_hari'),
-                      label: const Text('7 hari'),
+                      label: Text(tr('7 hari')),
                       selected: hariSama(batas, sekarang.add(const Duration(days: 7))),
                       onSelected: (_) => geserBatas(7),
                     ),
                     ChoiceChip(
                       key: const Key('batas_30_hari'),
-                      label: const Text('30 hari'),
+                      label: Text(tr('30 hari')),
                       selected:
                           hariSama(batas, sekarang.add(const Duration(days: 30))),
                       onSelected: (_) => geserBatas(30),
@@ -242,7 +242,7 @@ class PengeluaranTerencanaScreenState
                     ActionChip(
                       key: const Key('pilih_batas'),
                       avatar: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
-                      label: const Text('Pilih tanggal'),
+                      label: Text(tr('Pilih tanggal')),
                       onPressed: pilihBatas,
                     ),
                   ],
@@ -262,9 +262,8 @@ class PengeluaranTerencanaScreenState
                     key: Key('kosong_pengeluaran'),
                     child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
-                      title: Text('Belum ada data'),
-                      subtitle: Text('Belum ada pengeluaran terencana '
-                          'yang dicatat.'),
+                      title: Text(tr('Belum ada data')),
+                      subtitle: Text(tr('Belum ada pengeluaran terencana yang dicatat.')),
                     ),
                   )
                 else
@@ -308,12 +307,12 @@ class PengeluaranTerencanaScreenState
           key: Key('menu_pengeluaran_${baris.id}'),
           onSelected: (v) => aksi(baris, v),
           itemBuilder: (c) => [
-            const PopupMenuItem(value: 'ubah', child: Text('Ubah')),
+            PopupMenuItem(value: 'ubah', child: Text(tr('Ubah'))),
             PopupMenuItem(
               value: sudah ? 'rencana' : 'sudah',
               child: Text(sudah ? 'Kembalikan ke rencana' : 'Tandai sudah terjadi'),
             ),
-            const PopupMenuItem(value: 'hapus', child: Text('Hapus')),
+            PopupMenuItem(value: 'hapus', child: Text(tr('Hapus'))),
           ],
         ),
       ),

@@ -284,8 +284,7 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
       isi = Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Data tagihan belum bisa dibaca di perangkat ini. '
-              'Coba buka lagi sebentar lagi.'),
+          child: Text(tr('Data tagihan belum bisa dibaca di perangkat ini. Coba buka lagi sebentar lagi.')),
         ),
       );
     } else if (!aTagihan.hasValue) {

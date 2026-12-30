@@ -198,8 +198,7 @@ class KartuAnalitikLangganan extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                    'Angka proyeksi memakai siklus yang tercatat; siklus '
-                    'mingguan dan tahunan tidak dibulatkan diam-diam.',
+                    tr('Angka proyeksi memakai siklus yang tercatat; siklus mingguan dan tahunan tidak dibulatkan diam-diam.'),
                     style: tema.textTheme.bodySmall,
                   ),
                 ),

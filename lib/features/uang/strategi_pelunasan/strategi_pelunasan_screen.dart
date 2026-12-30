@@ -196,9 +196,8 @@ class StrategiPelunasanScreenState
                     key: Key('kosong_kewajiban'),
                     child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
-                      title: Text('Belum ada data'),
-                      subtitle: Text('Belum ada kewajiban yang dicatat, jadi '
-                          'belum ada yang bisa disimulasikan.'),
+                      title: Text(tr('Belum ada data')),
+                      subtitle: Text(tr('Belum ada kewajiban yang dicatat, jadi belum ada yang bisa disimulasikan.')),
                     ),
                   ),
                 if (hasil == null)
@@ -207,8 +206,7 @@ class StrategiPelunasanScreenState
                     child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
                       title: Text(tr('Simulasi belum dihitung')),
-                      subtitle: Text('Isi setoran bulanan, lalu tekan '
-                          '"Hitung simulasi".'),
+                      subtitle: Text(tr('Isi setoran bulanan, lalu tekan "Hitung simulasi".')),
                     ),
                   )
                 else
@@ -218,11 +216,7 @@ class StrategiPelunasanScreenState
                   key: const Key('catatan_simulasi'),
                   child: Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Catatan: ini simulasi sederhana dengan angka '
-                        'yang Anda isi sendiri, bukan nasihat keuangan. '
-                        'Bunga dianggap tetap sepanjang waktu; biaya, denda, '
-                        'pemasukan baru, dan dana darurat belum dihitung. '
-                        'Hasil nyata bisa berbeda.'),
+                    child: Text(tr('Catatan: ini simulasi sederhana dengan angka yang Anda isi sendiri, bukan nasihat keuangan. Bunga dianggap tetap sepanjang waktu; biaya, denda, pemasukan baru, dan dana darurat belum dihitung. Hasil nyata bisa berbeda.')),
                   ),
                 ),
               ],

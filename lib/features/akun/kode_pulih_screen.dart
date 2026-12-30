@@ -56,7 +56,7 @@ class _KodePulihTampilScreenState extends State<KodePulihTampilScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Catat kode ini sekarang',
+                    tr('Catat kode ini sekarang'),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -64,10 +64,8 @@ class _KodePulihTampilScreenState extends State<KodePulihTampilScreen> {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'Kode ini satu-satunya jalan membuka data Anda kalau HP ini '
-                    'hilang. Server TIDAK menyimpan kodenya — kalau hilang, data '
-                    'tidak bisa dibuka lagi.',
+                  Text(
+                    tr('Kode ini satu-satunya jalan membuka data Anda kalau HP ini hilang. Server TIDAK menyimpan kodenya — kalau hilang, data tidak bisa dibuka lagi.'),
                   ),
                   const SizedBox(height: 16),
                   Container(
@@ -181,8 +179,8 @@ class _KodePulihMasukScreenState extends State<KodePulihMasukScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Buka data di HP ini',
+                  Text(
+                    tr('Buka data di HP ini'),
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 6),

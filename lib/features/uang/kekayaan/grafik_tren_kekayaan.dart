@@ -97,8 +97,7 @@ class GrafikTrenKekayaan extends StatelessWidget {
           const SizedBox(height: 8),
           if (tren.isEmpty)
             Text(
-              'Belum ada riwayat bulanan. Isi nilai bulan ini untuk memulai '
-              'pencatatan.',
+              tr('Belum ada riwayat bulanan. Isi nilai bulan ini untuk memulai pencatatan.'),
               style: tema.textTheme.bodySmall,
             )
           else

@@ -147,15 +147,14 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text('Hapus kategori "${k.nama}"?'),
-        content: Text('Kategori hanya bisa dihapus bila belum dipakai '
-            'transaksi atau anggaran. Bila sudah dipakai, sembunyikan saja.'),
+        content: Text(tr('Kategori hanya bisa dihapus bila belum dipakai transaksi atau anggaran. Bila sudah dipakai, sembunyikan saja.')),
         actions: [
           TextButton(
               onPressed: () => Navigator.of(c).pop(false),
-              child: const Text('Batal')),
+              child: Text(tr('Batal'))),
           FilledButton(
               onPressed: () => Navigator.of(c).pop(true),
-              child: const Text('Hapus')),
+              child: Text(tr('Hapus'))),
         ],
       ),
     );
@@ -191,21 +190,21 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
         key: const Key('tambah_kategori'),
         onPressed: _tambah,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Kategori'),
+        label: Text(tr('Kategori')),
       ),
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
             child: SegmentedButton<JenisArus>(
-              segments: const [
+              segments: [
                 ButtonSegment<JenisArus>(
                   value: JenisArus.pengeluaran,
-                  label: Text('Pengeluaran'),
+                  label: Text(tr('Pengeluaran')),
                 ),
                 ButtonSegment<JenisArus>(
                   value: JenisArus.pemasukan,
-                  label: Text('Pemasukan'),
+                  label: Text(tr('Pemasukan')),
                 ),
               ],
               selected: {_jenis},
@@ -220,7 +219,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
               alignment: Alignment.centerLeft,
               child: FilterChip(
                 key: const Key('tampilkan_arsip'),
-                label: const Text('Tampilkan arsip'),
+                label: Text(tr('Tampilkan arsip')),
                 tooltip: tr('Ikut menampilkan kategori yang disembunyikan'),
                 selected: _tampilkanArsip,
                 onSelected: (pilih) =>
@@ -236,7 +235,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
                 const Spacer(),
                 Flexible(
                   child: Text(
-                    'Ketuk baris untuk mengubah nama, ikon, atau warna.',
+                    tr('Ketuk baris untuk mengubah nama, ikon, atau warna.'),
                     textAlign: TextAlign.right,
                     style: tema.textTheme.bodySmall,
                   ),
@@ -295,7 +294,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
           if (!k.bawaanSistem)
             IconButton(
               key: ValueKey('hapus_kategori_${k.id}'),
-              tooltip: 'Hapus',
+              tooltip: tr('Hapus'),
               onPressed: () => _hapus(k),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             ),
@@ -409,7 +408,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text('Warna',
+              Text(tr('Warna'),
                   style: TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               Wrap(
@@ -444,11 +443,11 @@ class _DialogKategoriState extends State<_DialogKategori> {
       actions: [
         TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Batal')),
+            child: Text(tr('Batal'))),
         FilledButton(
           key: const Key('simpan_kategori'),
           onPressed: _simpan,
-          child: const Text('Simpan'),
+          child: Text(tr('Simpan')),
         ),
       ],
     );

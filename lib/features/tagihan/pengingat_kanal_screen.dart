@@ -168,15 +168,11 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
               children: [
                 Text(tr('Pengingat multi-kanal'), style: tema.textTheme.titleMedium),
                 const SizedBox(height: 6),
-                const Text(
-                    'Notifikasi aplikasi tetap kanal utama. Untuk meneruskan '
-                    'pengingat, pilih kanal & isi nomor tujuan, lalu tekan '
-                    'tombolnya: teks sudah siap kirim dan Anda masih bisa '
-                    'menyunting sebelum mengirim.'),
+                Text(
+                    tr('Notifikasi aplikasi tetap kanal utama. Untuk meneruskan pengingat, pilih kanal & isi nomor tujuan, lalu tekan tombolnya: teks sudah siap kirim dan Anda masih bisa menyunting sebelum mengirim.')),
                 const SizedBox(height: 6),
                 Text(
-                  'Catatan jujur: pengiriman otomatis tanpa menekan apa pun '
-                  '(WhatsApp Business API) belum ada — itu rencana v3.',
+                  tr('Catatan jujur: pengiriman otomatis tanpa menekan apa pun (WhatsApp Business API) belum ada — itu rencana v3.'),
                   style: tema.textTheme.bodySmall,
                 ),
               ],
@@ -184,10 +180,10 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
           ),
         ),
         if (_tagihan.isEmpty)
-          const Card(
+          Card(
             child: Padding(
               padding: EdgeInsets.all(16),
-              child: Text('Belum ada tagihan aktif yang belum lunas.'),
+              child: Text(tr('Belum ada tagihan aktif yang belum lunas.')),
             ),
           ),
         for (final t in _tagihan) _kartu(t, tema),
@@ -217,7 +213,7 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
             Text('Jatuh tempo ${fmtTanggalId(t.jatuhTempo)}',
                 style: tema.textTheme.bodySmall),
             const SizedBox(height: 10),
-            Text('Kanal pengingat', style: tema.textTheme.labelLarge),
+            Text(tr('Kanal pengingat'), style: tema.textTheme.labelLarge),
             Wrap(
               spacing: 8,
               children: [

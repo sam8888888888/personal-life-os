@@ -6,6 +6,7 @@
 library;
 
 import 'bahan_analitik.dart';
+import '../utils/bahasa.dart';
 
 /// Satu angka analitik beserta asalnya.
 class MetrikAnalitik {
@@ -59,14 +60,14 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.totalTagihanSen != 0 || b.tagihanLunas != 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Uang',
-      nama: 'Tagihan dibayar',
+      nama: tr('Tagihan dibayar'),
       nilai: '${b.tagihanLunas} tagihan',
       sumber: 'tabel riwayat_pembayaran, $label terakhir',
       angka: b.tagihanLunas,
     ));
     tambah(MetrikAnalitik(
       kelompok: 'Uang',
-      nama: 'Nilai tagihan dibayar',
+      nama: tr('Nilai tagihan dibayar'),
       nilai: '${b.totalBayarSen}',
       sumber: 'tabel riwayat_pembayaran (jumlah_sen), $label terakhir',
       angka: b.totalBayarSen,
@@ -76,14 +77,14 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.transaksiBaru > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Uang',
-      nama: 'Catatan transaksi',
+      nama: tr('Catatan transaksi'),
       nilai: '${b.transaksiBaru} catatan',
       sumber: 'tabel transaksi, $label terakhir',
       angka: b.transaksiBaru,
     ));
     tambah(MetrikAnalitik(
       kelompok: 'Uang',
-      nama: 'Arus kas',
+      nama: tr('Arus kas'),
       nilai: '${b.arusKasSen}',
       sumber: 'tabel transaksi: pemasukan − pengeluaran, $label terakhir',
       angka: b.arusKasSen,
@@ -93,14 +94,14 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.tugasSelesai > 0 || b.tugasBaru > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Tujuan & tugas',
-      nama: 'Tugas selesai',
+      nama: tr('Tugas selesai'),
       nilai: '${b.tugasSelesai} tugas',
       sumber: 'tabel tugas (selesai_pada), $label terakhir',
       angka: b.tugasSelesai,
     ));
     tambah(MetrikAnalitik(
       kelompok: 'Tujuan & tugas',
-      nama: 'Tugas baru',
+      nama: tr('Tugas baru'),
       nilai: '${b.tugasBaru} tugas',
       sumber: 'tabel tugas (dibuat_pada), $label terakhir',
       angka: b.tugasBaru,
@@ -109,7 +110,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.tugasTerbuka > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Tujuan & tugas',
-      nama: 'Tugas masih terbuka',
+      nama: tr('Tugas masih terbuka'),
       nilai: '${b.tugasTerbuka} tugas',
       sumber: 'tabel tugas (belum selesai), saat ini',
       angka: b.tugasTerbuka,
@@ -118,7 +119,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.tujuanSelesai > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Tujuan & tugas',
-      nama: 'Tujuan tercapai',
+      nama: tr('Tujuan tercapai'),
       nilai: '${b.tujuanSelesai} tujuan',
       sumber: 'tabel tujuan (selesai), $label terakhir',
       angka: b.tujuanSelesai,
@@ -127,14 +128,14 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.hariAktivitas > 0 || b.menitAktivitas > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Kesehatan',
-      nama: 'Hari beraktivitas',
+      nama: tr('Hari beraktivitas'),
       nilai: '${b.hariAktivitas} hari',
       sumber: 'tabel aktivitas (tanggal unik), $label terakhir',
       angka: b.hariAktivitas,
     ));
     tambah(MetrikAnalitik(
       kelompok: 'Kesehatan',
-      nama: 'Total menit aktivitas',
+      nama: tr('Total menit aktivitas'),
       nilai: '${b.menitAktivitas} menit',
       sumber: 'tabel aktivitas (durasi_menit), $label terakhir',
       angka: b.menitAktivitas,
@@ -144,7 +145,7 @@ List<MetrikAnalitik> susunAnalitik(
     final rata = b.tidurRataMenit;
     tambah(MetrikAnalitik(
       kelompok: 'Kesehatan',
-      nama: 'Rata-rata tidur',
+      nama: tr('Rata-rata tidur'),
       nilai: rata == null ? '-' : '${rata.round()} menit/malam',
       sumber: 'tabel tidur: menit ÷ malam tercatat, $label terakhir',
       angka: rata,
@@ -153,7 +154,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.ukuranTubuh > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Kesehatan',
-      nama: 'Catatan ukuran tubuh',
+      nama: tr('Catatan ukuran tubuh'),
       nilai: '${b.ukuranTubuh} ukuran',
       sumber: 'tabel ukuran_tubuh, $label terakhir',
       angka: b.ukuranTubuh,
@@ -162,7 +163,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.catatanMedis > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Kesehatan',
-      nama: 'Catatan medis masuk',
+      nama: tr('Catatan medis masuk'),
       nilai: '${b.catatanMedis} catatan',
       sumber: 'tabel catatan_medis, $label terakhir',
       angka: b.catatanMedis,
@@ -171,14 +172,14 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.catatanPengetahuan > 0 || b.keputusanBaru > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Pengetahuan',
-      nama: 'Catatan dibuat',
+      nama: tr('Catatan dibuat'),
       nilai: '${b.catatanPengetahuan} catatan',
       sumber: 'tabel catatan_pengetahuan, $label terakhir',
       angka: b.catatanPengetahuan,
     ));
     tambah(MetrikAnalitik(
       kelompok: 'Pengetahuan',
-      nama: 'Keputusan dicatat',
+      nama: tr('Keputusan dicatat'),
       nilai: '${b.keputusanBaru} keputusan',
       sumber: 'tabel keputusan, $label terakhir',
       angka: b.keputusanBaru,
@@ -187,7 +188,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.bacaanSelesai > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Pengetahuan',
-      nama: 'Bacaan selesai',
+      nama: tr('Bacaan selesai'),
       nilai: '${b.bacaanSelesai} bacaan',
       sumber: 'tabel bacaan (status selesai), $label terakhir',
       angka: b.bacaanSelesai,
@@ -196,7 +197,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.kartuDiulang > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Pengetahuan',
-      nama: 'Kartu ulangan dikerjakan',
+      nama: tr('Kartu ulangan dikerjakan'),
       nilai: '${b.kartuDiulang} kartu',
       sumber: 'tabel kartu_ulangan (terakhir_diulang), $label terakhir',
       angka: b.kartuDiulang,
@@ -205,7 +206,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.hafalanBaru > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Ibadah',
-      nama: 'Hafalan ditambah',
+      nama: tr('Hafalan ditambah'),
       nilai: '${b.hafalanBaru}',
       sumber: 'tabel hafalan, $label terakhir',
       angka: b.hafalanBaru,
@@ -214,7 +215,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.zakatSen > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Ibadah',
-      nama: 'Zakat & sedekah',
+      nama: tr('Zakat & sedekah'),
       nilai: '${b.zakatSen}',
       sumber: 'tabel zakat_sedekah (jumlah_sen), $label terakhir',
       angka: b.zakatSen,
@@ -224,7 +225,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.perawatanAset > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Rumah & aset',
-      nama: 'Perawatan aset',
+      nama: tr('Perawatan aset'),
       nilai: '${b.perawatanAset} kali',
       sumber: 'tabel riwayat_perawatan_aset, $label terakhir',
       angka: b.perawatanAset,
@@ -233,7 +234,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.kekayaanBersihSen != null) {
     tambah(MetrikAnalitik(
       kelompok: 'Rumah & aset',
-      nama: 'Kekayaan bersih',
+      nama: tr('Kekayaan bersih'),
       nilai: '${b.kekayaanBersihSen}',
       sumber: 'aset + kewajiban (nilai terakhir), saat ini',
       angka: b.kekayaanBersihSen,
@@ -243,7 +244,7 @@ List<MetrikAnalitik> susunAnalitik(
   if (b.langgananAktif > 0) {
     tambah(MetrikAnalitik(
       kelompok: 'Uang',
-      nama: 'Langganan aktif',
+      nama: tr('Langganan aktif'),
       nilai: '${b.langgananAktif} langganan',
       sumber: 'tabel langganan (aktif), saat ini',
       angka: b.langgananAktif,

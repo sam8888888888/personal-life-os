@@ -154,13 +154,13 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
                   FilledButton.icon(
                     onPressed: () => _simpanPengeluaran(d),
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                    label: const Text('Simpan pengeluaran'),
+                    label: Text(tr('Simpan pengeluaran')),
                   ),
                 if (drafSiapSimpan(d) && d.jenis == JenisDraf.tagihan)
                   FilledButton.icon(
                     onPressed: () => _simpanTagihan(d),
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.receipt),
-                    label: const Text('Simpan tagihan'),
+                    label: Text(tr('Simpan tagihan')),
                   ),
                 if (d.jenis == JenisDraf.dana)
                   OutlinedButton.icon(

@@ -194,12 +194,12 @@ class _LabScreenState extends ConsumerState<LabScreen> {
             ),
           ),
           if (!_memuat && _daftar.isEmpty)
-            const Card(
+            Card(
               margin: EdgeInsets.only(top: 12),
               child: Padding(
                 padding: EdgeInsets.all(16),
                 child: Text(
-                  'Belum ada hasil lab yang dicatat.',
+                  tr('Belum ada hasil lab yang dicatat.'),
                   key: Key('lab_kosong'),
                 ),
               ),
@@ -443,8 +443,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Rentang rujukan diisi dari lembar lab Anda. Kalau '
-                          'dikosongkan, aplikasi tidak menilai apa pun.',
+                          tr('Rentang rujukan diisi dari lembar lab Anda. Kalau dikosongkan, aplikasi tidak menilai apa pun.'),
                           style: tema.textTheme.bodySmall,
                         ),
                         const SizedBox(height: 8),
@@ -473,12 +472,12 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                   ),
                 ),
                 if (_analit.isEmpty)
-                  const Card(
+                  Card(
                     margin: EdgeInsets.only(top: 12),
                     child: Padding(
                       padding: EdgeInsets.all(16),
                       child: Text(
-                        'Belum ada analit di panel ini.',
+                        tr('Belum ada analit di panel ini.'),
                         key: Key('an_kosong'),
                       ),
                     ),
@@ -500,7 +499,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                           ),
                           if (a.bendera == 'tidak_dinilai')
                             Text(
-                              'Belum dinilai — rentang rujukan dari lab belum diisi.',
+                              tr('Belum dinilai — rentang rujukan dari lab belum diisi.'),
                               style: tema.textTheme.bodySmall,
                             )
                           else if (a.bendera != 'normal')
@@ -596,8 +595,7 @@ class _TrenAnalitScreenState extends ConsumerState<TrenAnalitScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Angka di atas apa adanya dari catatan Anda. Rentang '
-                          'rujukan tetap milik laboratorium, bukan aplikasi.',
+                          tr('Angka di atas apa adanya dari catatan Anda. Rentang rujukan tetap milik laboratorium, bukan aplikasi.'),
                           style: tema.textTheme.bodySmall,
                         ),
                       ],

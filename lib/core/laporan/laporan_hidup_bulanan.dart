@@ -121,17 +121,17 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
 }) {
   final keuangan = <BarisLaporan>[
     BarisLaporan(
-      label: 'Pemasukan tercatat',
+      label: tr('Pemasukan tercatat'),
       nilai: _rupiah(ini.pemasukanSen),
       sumber: 'tabel transaksi',
     ),
     BarisLaporan(
-      label: 'Pengeluaran tercatat',
+      label: tr('Pengeluaran tercatat'),
       nilai: _rupiah(ini.pengeluaranSen),
       sumber: 'tabel transaksi',
     ),
     BarisLaporan(
-      label: 'Arus kas bersih',
+      label: tr('Arus kas bersih'),
       nilai: _rupiah(ini.arusKasSen),
       sumber: 'transaksi: masuk − keluar',
     ),
@@ -139,17 +139,17 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
 
   final tagihan = <BarisLaporan>[
     BarisLaporan(
-      label: 'Tagihan dibayar',
+      label: tr('Tagihan dibayar'),
       nilai: '${ini.tagihanLunas} tagihan',
       sumber: 'tabel riwayat_pembayaran',
     ),
     BarisLaporan(
-      label: 'Nilai pembayaran',
+      label: tr('Nilai pembayaran'),
       nilai: _rupiah(ini.totalBayarSen),
       sumber: 'tabel riwayat_pembayaran',
     ),
     BarisLaporan(
-      label: 'Nilai tagihan baru',
+      label: tr('Nilai tagihan baru'),
       nilai: _rupiah(ini.totalTagihanSen),
       sumber: 'tabel tagihan',
     ),
@@ -157,22 +157,22 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
 
   final tujuanTugas = <BarisLaporan>[
     BarisLaporan(
-      label: 'Tujuan baru',
+      label: tr('Tujuan baru'),
       nilai: '${ini.tujuanBaru}',
       sumber: 'tabel tujuan',
     ),
     BarisLaporan(
-      label: 'Tujuan tercapai',
+      label: tr('Tujuan tercapai'),
       nilai: '${ini.tujuanSelesai}',
       sumber: 'tabel tujuan',
     ),
     BarisLaporan(
-      label: 'Tugas selesai',
+      label: tr('Tugas selesai'),
       nilai: '${ini.tugasSelesai}',
       sumber: 'tabel tugas',
     ),
     BarisLaporan(
-      label: 'Tugas masih terbuka',
+      label: tr('Tugas masih terbuka'),
       nilai: '${ini.tugasTerbuka}',
       sumber: 'tabel tugas',
     ),
@@ -180,17 +180,17 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
 
   final langganan = <BarisLaporan>[
     BarisLaporan(
-      label: 'Langganan aktif',
+      label: tr('Langganan aktif'),
       nilai: '${ini.langgananAktif}',
       sumber: 'tabel langganan',
     ),
     BarisLaporan(
-      label: 'Biaya langganan per bulan',
+      label: tr('Biaya langganan per bulan'),
       nilai: _rupiah(ini.biayaLanggananSen),
       sumber: 'tabel langganan (perkiraan biaya)',
     ),
     BarisLaporan(
-      label: 'Jatuh tempo terdekat',
+      label: tr('Jatuh tempo terdekat'),
       nilai: langgananDekat.isEmpty ? 'tidak ada' : langgananDekat.join(', '),
       sumber: 'tabel langganan (tanggal berikutnya)',
     ),
@@ -198,26 +198,26 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
 
   final kekayaan = <BarisLaporan>[
     BarisLaporan(
-      label: 'Total aset',
+      label: tr('Total aset'),
       nilai: ini.totalAsetSen == null ? 'belum ada data' : _rupiah(ini.totalAsetSen!),
       sumber: 'tabel aset & nilai_aset_bulanan',
     ),
     BarisLaporan(
-      label: 'Total kewajiban',
+      label: tr('Total kewajiban'),
       nilai: ini.totalKewajibanSen == null
           ? 'belum ada data'
           : _rupiah(ini.totalKewajibanSen!),
       sumber: 'tabel kewajiban & nilai_kewajiban_bulanan',
     ),
     BarisLaporan(
-      label: 'Kekayaan bersih',
+      label: tr('Kekayaan bersih'),
       nilai: ini.kekayaanBersihSen == null
           ? 'belum ada data'
           : _rupiah(ini.kekayaanBersihSen!),
       sumber: 'aset − kewajiban',
     ),
     BarisLaporan(
-      label: 'Aset terbesar',
+      label: tr('Aset terbesar'),
       nilai: asetTerbesar.isEmpty ? 'belum ada data' : asetTerbesar.join(', '),
       sumber: 'tabel aset (nilai terbesar)',
     ),
@@ -225,19 +225,19 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
 
   final kesehatan = <BarisLaporan>[
     BarisLaporan(
-      label: 'Hari beraktivitas',
+      label: tr('Hari beraktivitas'),
       nilai: '${ini.hariAktivitas} hari',
       sumber: 'tabel aktivitas',
     ),
     BarisLaporan(
-      label: 'Rata-rata tidur',
+      label: tr('Rata-rata tidur'),
       nilai: ini.tidurRataMenit == null
           ? 'belum ada catatan'
           : '${ini.tidurRataMenit!.round()} menit/malam',
       sumber: 'tabel tidur',
     ),
     BarisLaporan(
-      label: 'Catatan medis baru',
+      label: tr('Catatan medis baru'),
       nilai: '${ini.catatanMedis}',
       sumber: 'tabel catatan_medis',
     ),
@@ -245,12 +245,12 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
 
   final rumah = <BarisLaporan>[
     BarisLaporan(
-      label: 'Perawatan aset',
+      label: tr('Perawatan aset'),
       nilai: '${ini.perawatanAset} kali',
       sumber: 'tabel riwayat_perawatan_aset',
     ),
     BarisLaporan(
-      label: 'Biaya perawatan',
+      label: tr('Biaya perawatan'),
       nilai: _rupiah(ini.biayaPerawatanSen),
       sumber: 'tabel riwayat_perawatan_aset (biaya)',
     ),
@@ -286,61 +286,61 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
   }
 
   banding(
-      nama: 'Arus kas',
+      nama: tr('Arus kas'),
       kini: ini.arusKasSen,
       lalu: lalu.arusKasSen,
       arah: 1,
       uangSen: 1);
   banding(
-      nama: 'Pengeluaran',
+      nama: tr('Pengeluaran'),
       kini: ini.pengeluaranSen,
       lalu: lalu.pengeluaranSen,
       arah: -1,
       uangSen: 1);
   banding(
-      nama: 'Nilai tagihan dibayar',
+      nama: tr('Nilai tagihan dibayar'),
       kini: ini.totalBayarSen,
       lalu: lalu.totalBayarSen,
       arah: 1,
       uangSen: 1);
   banding(
-      nama: 'Tugas selesai',
+      nama: tr('Tugas selesai'),
       kini: ini.tugasSelesai,
       lalu: lalu.tugasSelesai,
       arah: 1);
   banding(
-      nama: 'Tugas masih terbuka',
+      nama: tr('Tugas masih terbuka'),
       kini: ini.tugasTerbuka,
       lalu: lalu.tugasTerbuka,
       arah: -1);
   banding(
-      nama: 'Hari beraktivitas',
+      nama: tr('Hari beraktivitas'),
       kini: ini.hariAktivitas,
       lalu: lalu.hariAktivitas,
       arah: 1);
   banding(
-      nama: 'Catatan pengetahuan',
+      nama: tr('Catatan pengetahuan'),
       kini: ini.catatanPengetahuan,
       lalu: lalu.catatanPengetahuan,
       arah: 1);
   banding(
-      nama: 'Kartu ulangan dikerjakan',
+      nama: tr('Kartu ulangan dikerjakan'),
       kini: ini.kartuDiulang,
       lalu: lalu.kartuDiulang,
       arah: 1);
   banding(
-      nama: 'Perawatan aset',
+      nama: tr('Perawatan aset'),
       kini: ini.perawatanAset,
       lalu: lalu.perawatanAset,
       arah: 1);
   banding(
-      nama: 'Jumlah catatan transaksi',
+      nama: tr('Jumlah catatan transaksi'),
       kini: ini.transaksiBaru,
       lalu: lalu.transaksiBaru,
       arah: 0);
   if (ini.kekayaanBersihSen != null && lalu.kekayaanBersihSen != null) {
     banding(
-      nama: 'Kekayaan bersih',
+      nama: tr('Kekayaan bersih'),
       kini: ini.kekayaanBersihSen!,
       lalu: lalu.kekayaanBersihSen!,
       arah: 1,
@@ -354,11 +354,11 @@ LaporanHidupBulanan susunLaporanHidupBulanan({
     sampai: ini.sampai,
     bagian: [
       BagianLaporan(judul: tr('Keuangan'), baris: keuangan),
-      BagianLaporan(judul: 'Tagihan', baris: tagihan),
+      BagianLaporan(judul: tr('Tagihan'), baris: tagihan),
       BagianLaporan(judul: tr('Tujuan & tugas'), baris: tujuanTugas),
-      BagianLaporan(judul: 'Langganan', baris: langganan),
+      BagianLaporan(judul: tr('Langganan'), baris: langganan),
       BagianLaporan(judul: tr('Kekayaan bersih'), baris: kekayaan),
-      BagianLaporan(judul: 'Kesehatan', baris: kesehatan),
+      BagianLaporan(judul: tr('Kesehatan'), baris: kesehatan),
       BagianLaporan(judul: tr('Rumah & aset'), baris: rumah),
     ],
     membaik: membaik,

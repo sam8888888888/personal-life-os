@@ -20,6 +20,7 @@ library;
 import 'package:drift/drift.dart';
 
 import '../../data/database/database.dart';
+import '../utils/bahasa.dart';
 
 /// Satu jalur sinkron: satu tabel + kolom uid + kaitan ke induknya.
 class JalurSinkron {
@@ -62,7 +63,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // Kategori tagihan ikut sinkron sejak v23 (27 Des 2026): kategori BAWAAN
   // ber-uid tetap (`kat_bawaan_...`) sehingga tidak berlipat ganda antar HP.
   JalurSinkron(
-    nama: 'kategori',
+    nama: tr('kategori'),
     tabel: db.kategori,
     kolomUid: db.kategori.uid,
     kolomKunci: db.kategori.id,
@@ -72,7 +73,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     saring: (r) => !('${r['uid'] ?? ''}'.startsWith('kat_bawaan_')),
   ),
   JalurSinkron(
-    nama: 'tagihan',
+    nama: tr('tagihan'),
     tabel: db.tagihan,
     kolomUid: db.tagihan.uid,
     kolomKunci: db.tagihan.id,
@@ -84,14 +85,14 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     },
   ),
   JalurSinkron(
-    nama: 'riwayat_pembayaran',
+    nama: tr('riwayat_pembayaran'),
     tabel: db.riwayatPembayaran,
     kolomUid: db.riwayatPembayaran.uid,
     kolomKunci: db.riwayatPembayaran.id,
     kaitan: <String, String>{'tagihan_id': 'tagihan'},
   ),
   JalurSinkron(
-    nama: 'kategori_transaksi',
+    nama: tr('kategori_transaksi'),
     tabel: db.kategoriTransaksi,
     kolomUid: db.kategoriTransaksi.uid,
     kolomKunci: db.kategoriTransaksi.id,
@@ -100,7 +101,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     saring: (r) => r['bawaan_sistem'] != 1 && r['bawaan_sistem'] != true,
   ),
   JalurSinkron(
-    nama: 'transaksi',
+    nama: tr('transaksi'),
     tabel: db.transaksi,
     kolomUid: db.transaksi.uid,
     kolomKunci: db.transaksi.id,
@@ -110,20 +111,20 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     },
   ),
   JalurSinkron(
-    nama: 'pemasukan_bulanan',
+    nama: tr('pemasukan_bulanan'),
     tabel: db.pemasukanBulanan,
     kolomUid: db.pemasukanBulanan.uid,
     kolomKunci: db.pemasukanBulanan.id,
   ),
   JalurSinkron(
-    nama: 'anggaran_bulanan',
+    nama: tr('anggaran_bulanan'),
     tabel: db.anggaranBulanan,
     kolomUid: db.anggaranBulanan.uid,
     kolomKunci: db.anggaranBulanan.id,
     kaitan: <String, String>{'kategori_id': 'kategori_transaksi'},
   ),
   JalurSinkron(
-    nama: 'langganan',
+    nama: tr('langganan'),
     tabel: db.langganan,
     kolomUid: db.langganan.uid,
     kolomKunci: db.langganan.id,
@@ -133,7 +134,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     },
   ),
   JalurSinkron(
-    nama: 'pengeluaran_terencana',
+    nama: tr('pengeluaran_terencana'),
     tabel: db.pengeluaranTerencana,
     kolomUid: db.pengeluaranTerencana.uid,
     kolomKunci: db.pengeluaranTerencana.id,
@@ -141,42 +142,42 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
 
   // ── kekayaan (aset & kewajiban) ───────────────────────────────────────
   JalurSinkron(
-    nama: 'aset',
+    nama: tr('aset'),
     tabel: db.aset,
     kolomUid: db.aset.uid,
     kolomKunci: db.aset.id,
     kolomDiubah: db.aset.diubahPada,
   ),
   JalurSinkron(
-    nama: 'nilai_aset_bulanan',
+    nama: tr('nilai_aset_bulanan'),
     tabel: db.nilaiAsetBulanan,
     kolomUid: db.nilaiAsetBulanan.uid,
     kolomKunci: db.nilaiAsetBulanan.id,
     kaitan: <String, String>{'aset_id': 'aset'},
   ),
   JalurSinkron(
-    nama: 'kewajiban',
+    nama: tr('kewajiban'),
     tabel: db.kewajiban,
     kolomUid: db.kewajiban.uid,
     kolomKunci: db.kewajiban.id,
     kolomDiubah: db.kewajiban.diubahPada,
   ),
   JalurSinkron(
-    nama: 'nilai_kewajiban_bulanan',
+    nama: tr('nilai_kewajiban_bulanan'),
     tabel: db.nilaiKewajibanBulanan,
     kolomUid: db.nilaiKewajibanBulanan.uid,
     kolomKunci: db.nilaiKewajibanBulanan.id,
     kaitan: <String, String>{'kewajiban_id': 'kewajiban'},
   ),
   JalurSinkron(
-    nama: 'pembayaran_kewajiban',
+    nama: tr('pembayaran_kewajiban'),
     tabel: db.pembayaranKewajiban,
     kolomUid: db.pembayaranKewajiban.uid,
     kolomKunci: db.pembayaranKewajiban.id,
     kaitan: <String, String>{'kewajiban_id': 'kewajiban'},
   ),
   JalurSinkron(
-    nama: 'kas_informal',
+    nama: tr('kas_informal'),
     tabel: db.kasInformal,
     kolomUid: db.kasInformal.uid,
     kolomKunci: db.kasInformal.id,
@@ -184,7 +185,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
 
   // ── rumah & aset nyata ────────────────────────────────────────────────
   JalurSinkron(
-    nama: 'perawatan',
+    nama: tr('perawatan'),
     tabel: db.perawatan,
     kolomUid: db.perawatan.uid,
     kolomKunci: db.perawatan.id,
@@ -195,7 +196,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
         r['template_kode'] == null || '${r['template_kode']}'.isEmpty,
   ),
   JalurSinkron(
-    nama: 'riwayat_perawatan_aset',
+    nama: tr('riwayat_perawatan_aset'),
     tabel: db.riwayatPerawatanAset,
     kolomUid: db.riwayatPerawatanAset.uid,
     kolomKunci: db.riwayatPerawatanAset.id,
@@ -208,34 +209,34 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
 
   // ── hidup: visi → area → tujuan → proyek → tugas ──────────────────────
   JalurSinkron(
-    nama: 'visi',
+    nama: tr('visi'),
     tabel: db.visi,
     kolomUid: db.visi.uid,
     kolomKunci: db.visi.id,
   ),
   JalurSinkron(
-    nama: 'area_hidup',
+    nama: tr('area_hidup'),
     tabel: db.areaHidup,
     kolomUid: db.areaHidup.uid,
     kolomKunci: db.areaHidup.id,
     kaitan: <String, String>{'visi_id': 'visi'},
   ),
   JalurSinkron(
-    nama: 'tujuan',
+    nama: tr('tujuan'),
     tabel: db.tujuan,
     kolomUid: db.tujuan.uid,
     kolomKunci: db.tujuan.id,
     kaitan: <String, String>{'area_id': 'area_hidup'},
   ),
   JalurSinkron(
-    nama: 'proyek',
+    nama: tr('proyek'),
     tabel: db.proyek,
     kolomUid: db.proyek.uid,
     kolomKunci: db.proyek.id,
     kaitan: <String, String>{'tujuan_id': 'tujuan'},
   ),
   JalurSinkron(
-    nama: 'tugas',
+    nama: tr('tugas'),
     tabel: db.tugas,
     kolomUid: db.tugas.uid,
     kolomKunci: db.tugas.id,
@@ -247,13 +248,13 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     },
   ),
   JalurSinkron(
-    nama: 'kebiasaan',
+    nama: tr('kebiasaan'),
     tabel: db.kebiasaan,
     kolomUid: db.kebiasaan.uid,
     kolomKunci: db.kebiasaan.id,
   ),
   JalurSinkron(
-    nama: 'log_kebiasaan',
+    nama: tr('log_kebiasaan'),
     tabel: db.logKebiasaan,
     kolomUid: db.logKebiasaan.uid,
     kolomKunci: db.logKebiasaan.id,
@@ -262,49 +263,49 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
 
   // ── kesehatan (mencatat, tidak menilai — PRD §7.4) ────────────────────
   JalurSinkron(
-    nama: 'ukuran_tubuh',
+    nama: tr('ukuran_tubuh'),
     tabel: db.ukuranTubuh,
     kolomUid: db.ukuranTubuh.uid,
     kolomKunci: db.ukuranTubuh.id,
   ),
   JalurSinkron(
-    nama: 'catatan_air',
+    nama: tr('catatan_air'),
     tabel: db.catatanAir,
     kolomUid: db.catatanAir.uid,
     kolomKunci: db.catatanAir.id,
   ),
   JalurSinkron(
-    nama: 'aktivitas',
+    nama: tr('aktivitas'),
     tabel: db.aktivitas,
     kolomUid: db.aktivitas.uid,
     kolomKunci: db.aktivitas.id,
   ),
   JalurSinkron(
-    nama: 'tidur',
+    nama: tr('tidur'),
     tabel: db.tidur,
     kolomUid: db.tidur.uid,
     kolomKunci: db.tidur.id,
   ),
   JalurSinkron(
-    nama: 'catatan_kesehatan',
+    nama: tr('catatan_kesehatan'),
     tabel: db.catatanKesehatan,
     kolomUid: db.catatanKesehatan.uid,
     kolomKunci: db.catatanKesehatan.id,
   ),
   JalurSinkron(
-    nama: 'janji_kesehatan',
+    nama: tr('janji_kesehatan'),
     tabel: db.janjiKesehatan,
     kolomUid: db.janjiKesehatan.uid,
     kolomKunci: db.janjiKesehatan.id,
   ),
   JalurSinkron(
-    nama: 'catatan_makan',
+    nama: tr('catatan_makan'),
     tabel: db.catatanMakan,
     kolomUid: db.catatanMakan.uid,
     kolomKunci: db.catatanMakan.id,
   ),
   JalurSinkron(
-    nama: 'suasana_hati',
+    nama: tr('suasana_hati'),
     tabel: db.suasanaHati,
     kolomUid: db.suasanaHati.uid,
     kolomKunci: db.suasanaHati.id,
@@ -312,21 +313,21 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // ── obat & jadwal minum (FR-106, FR-107, FR-150) ─────────────────────
   // Induk (obat) lebih dulu; jadwal & catatan minum mengikuti.
   JalurSinkron(
-    nama: 'obat',
+    nama: tr('obat'),
     tabel: db.obat,
     kolomUid: db.obat.uid,
     kolomKunci: db.obat.id,
     kolomDiubah: db.obat.diubahPada,
   ),
   JalurSinkron(
-    nama: 'jadwal_obat',
+    nama: tr('jadwal_obat'),
     tabel: db.jadwalObat,
     kolomUid: db.jadwalObat.uid,
     kolomKunci: db.jadwalObat.id,
     kaitan: <String, String>{'obat_id': 'obat'},
   ),
   JalurSinkron(
-    nama: 'minum_obat',
+    nama: tr('minum_obat'),
     tabel: db.minumObat,
     kolomUid: db.minumObat.uid,
     kolomKunci: db.minumObat.id,
@@ -335,7 +336,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
 
   // ── dokumen ───────────────────────────────────────────────────────────
   JalurSinkron(
-    nama: 'dokumen',
+    nama: tr('dokumen'),
     tabel: db.dokumen,
     kolomUid: db.dokumen.uid,
     kolomKunci: db.dokumen.id,
@@ -343,37 +344,37 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
 
   // ── pengetahuan (FR-118…FR-123) ───────────────────────────────────────
   JalurSinkron(
-    nama: 'catatan_pengetahuan',
+    nama: tr('catatan_pengetahuan'),
     tabel: db.catatanPengetahuan,
     kolomUid: db.catatanPengetahuan.uid,
     kolomKunci: db.catatanPengetahuan.id,
   ),
   JalurSinkron(
-    nama: 'keputusan',
+    nama: tr('keputusan'),
     tabel: db.keputusan,
     kolomUid: db.keputusan.uid,
     kolomKunci: db.keputusan.id,
   ),
   JalurSinkron(
-    nama: 'pembelajaran',
+    nama: tr('pembelajaran'),
     tabel: db.pembelajaran,
     kolomUid: db.pembelajaran.uid,
     kolomKunci: db.pembelajaran.id,
   ),
   JalurSinkron(
-    nama: 'kartu_ulangan',
+    nama: tr('kartu_ulangan'),
     tabel: db.kartuUlangan,
     kolomUid: db.kartuUlangan.uid,
     kolomKunci: db.kartuUlangan.id,
   ),
   JalurSinkron(
-    nama: 'bacaan',
+    nama: tr('bacaan'),
     tabel: db.bacaan,
     kolomUid: db.bacaan.uid,
     kolomKunci: db.bacaan.id,
   ),
   JalurSinkron(
-    nama: 'tautan_pengetahuan',
+    nama: tr('tautan_pengetahuan'),
     tabel: db.tautanPengetahuan,
     kolomUid: db.tautanPengetahuan.uid,
     kolomKunci: db.tautanPengetahuan.id,
@@ -384,7 +385,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // SASARAN tautan (`entitas_a`/`entitas_b`), jadi harus ada di HP penerima
   // sebelum tautannya turun.
   JalurSinkron(
-    nama: 'kotak_masuk',
+    nama: tr('kotak_masuk'),
     tabel: db.kotakMasuk,
     kolomUid: db.kotakMasuk.uid,
     kolomKunci: db.kotakMasuk.id,
@@ -392,14 +393,14 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
   ),
   JalurSinkron(
-    nama: 'catatan_harian',
+    nama: tr('catatan_harian'),
     tabel: db.catatanHarian,
     kolomUid: db.catatanHarian.uid,
     kolomKunci: db.catatanHarian.id,
     kolomDiubah: db.catatanHarian.diubahPada,
   ),
   JalurSinkron(
-    nama: 'sorotan',
+    nama: tr('sorotan'),
     tabel: db.sorotan,
     kolomUid: db.sorotan.uid,
     kolomKunci: db.sorotan.id,
@@ -408,7 +409,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // polimorfik (nama tabel + uid), jadi tidak ada satu kolom induk yang
   // bisa dipetakan. Karena itu tautan dikirim PALING AKHIR.
   JalurSinkron(
-    nama: 'tautan',
+    nama: tr('tautan'),
     tabel: db.tautan,
     kolomUid: db.tautan.uid,
     kolomKunci: db.tautan.id,
@@ -418,7 +419,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // Urutan penting: `hasil_lab` (induk) mendahului `analit_lab` (anak),
   // karena analit membawa `hasil_lab_id` yang menunjuk ke induknya.
   JalurSinkron(
-    nama: 'hasil_lab',
+    nama: tr('hasil_lab'),
     tabel: db.hasilLab,
     kolomUid: db.hasilLab.uid,
     kolomKunci: db.hasilLab.id,
@@ -426,14 +427,14 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
   ),
   JalurSinkron(
-    nama: 'analit_lab',
+    nama: tr('analit_lab'),
     tabel: db.analitLab,
     kolomUid: db.analitLab.uid,
     kolomKunci: db.analitLab.id,
     kaitan: <String, String>{'hasil_lab_id': 'hasil_lab'},
   ),
   JalurSinkron(
-    nama: 'gejala',
+    nama: tr('gejala'),
     tabel: db.gejala,
     kolomUid: db.gejala.uid,
     kolomKunci: db.gejala.id,
@@ -441,7 +442,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
   ),
   JalurSinkron(
-    nama: 'imunisasi',
+    nama: tr('imunisasi'),
     tabel: db.imunisasi,
     kolomUid: db.imunisasi.uid,
     kolomKunci: db.imunisasi.id,
@@ -449,7 +450,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
   ),
   JalurSinkron(
-    nama: 'tumbuh_kembang',
+    nama: tr('tumbuh_kembang'),
     tabel: db.tumbuhKembang,
     kolomUid: db.tumbuhKembang.uid,
     kolomKunci: db.tumbuhKembang.id,
@@ -460,7 +461,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // `orang` ikut sinkron supaya daftar kontak Anda sama di kedua HP; yang
   // TIDAK pernah dikirim ke AI mana pun adalah isi catatannya (aturan §4.10).
   JalurSinkron(
-    nama: 'orang',
+    nama: tr('orang'),
     tabel: db.orang,
     kolomUid: db.orang.uid,
     kolomKunci: db.orang.id,
@@ -468,7 +469,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: <String, String>{'anggota_id': 'anggota_keluarga'},
   ),
   JalurSinkron(
-    nama: 'temuan',
+    nama: tr('temuan'),
     tabel: db.temuan,
     kolomUid: db.temuan.uid,
     kolomKunci: db.temuan.id,
@@ -476,42 +477,42 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
 
   // ── ibadah ────────────────────────────────────────────────────────────
   JalurSinkron(
-    nama: 'hafalan',
+    nama: tr('hafalan'),
     tabel: db.hafalan,
     kolomUid: db.hafalan.uid,
     kolomKunci: db.hafalan.id,
   ),
   // Catatan ibadah harian (v23): puasa, tilawah, dzikir, muhasabah.
   JalurSinkron(
-    nama: 'log_puasa',
+    nama: tr('log_puasa'),
     tabel: db.logPuasa,
     kolomUid: db.logPuasa.uid,
     kolomKunci: db.logPuasa.id,
     kolomDiubah: db.logPuasa.dicatatPada,
   ),
   JalurSinkron(
-    nama: 'log_quran',
+    nama: tr('log_quran'),
     tabel: db.logQuran,
     kolomUid: db.logQuran.uid,
     kolomKunci: db.logQuran.id,
     kolomDiubah: db.logQuran.dicatatPada,
   ),
   JalurSinkron(
-    nama: 'log_dzikir',
+    nama: tr('log_dzikir'),
     tabel: db.logDzikir,
     kolomUid: db.logDzikir.uid,
     kolomKunci: db.logDzikir.id,
     kolomDiubah: db.logDzikir.dicatatPada,
   ),
   JalurSinkron(
-    nama: 'refleksi_muhasabah',
+    nama: tr('refleksi_muhasabah'),
     tabel: db.refleksiMuhasabah,
     kolomUid: db.refleksiMuhasabah.uid,
     kolomKunci: db.refleksiMuhasabah.id,
     kolomDiubah: db.refleksiMuhasabah.dicatatPada,
   ),
   JalurSinkron(
-    nama: 'zakat_sedekah',
+    nama: tr('zakat_sedekah'),
     tabel: db.zakatSedekah,
     kolomUid: db.zakatSedekah.uid,
     kolomKunci: db.zakatSedekah.id,
@@ -521,19 +522,19 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // Anggota keluarga lebih dulu supaya kaitan pemilik/penanggung jawab pada
   // tagihan & tugas bisa dipetakan ke uid anggota di HP penerima.
   JalurSinkron(
-    nama: 'anggota_keluarga',
+    nama: tr('anggota_keluarga'),
     tabel: db.anggotaKeluarga,
     kolomUid: db.anggotaKeluarga.uid,
     kolomKunci: db.anggotaKeluarga.id,
   ),
   JalurSinkron(
-    nama: 'profil_kesehatan',
+    nama: tr('profil_kesehatan'),
     tabel: db.profilKesehatan,
     kolomUid: db.profilKesehatan.uid,
     kolomKunci: db.profilKesehatan.id,
   ),
   JalurSinkron(
-    nama: 'catatan_medis',
+    nama: tr('catatan_medis'),
     tabel: db.catatanMedis,
     kolomUid: db.catatanMedis.uid,
     kolomKunci: db.catatanMedis.id,
@@ -541,13 +542,13 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
 
   // ── ritme hidup (batch 7) ─────────────────────────────────────────────
   JalurSinkron(
-    nama: 'tinjauan_mingguan',
+    nama: tr('tinjauan_mingguan'),
     tabel: db.tinjauanMingguan,
     kolomUid: db.tinjauanMingguan.uid,
     kolomKunci: db.tinjauanMingguan.id,
   ),
   JalurSinkron(
-    nama: 'arsip_laporan_bulanan',
+    nama: tr('arsip_laporan_bulanan'),
     tabel: db.arsipLaporanBulanan,
     kolomUid: db.arsipLaporanBulanan.uid,
     kolomKunci: db.arsipLaporanBulanan.id,
@@ -557,14 +558,14 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // Induk (rencana_ibadah) lebih dulu supaya butir persiapan bisa dipetakan
   // ke uid rencananya di HP penerima.
   JalurSinkron(
-    nama: 'rencana_ibadah',
+    nama: tr('rencana_ibadah'),
     tabel: db.rencanaIbadah,
     kolomUid: db.rencanaIbadah.uid,
     kolomKunci: db.rencanaIbadah.id,
     kolomDiubah: db.rencanaIbadah.diubahPada,
   ),
   JalurSinkron(
-    nama: 'persiapan_ibadah',
+    nama: tr('persiapan_ibadah'),
     tabel: db.persiapanIbadah,
     kolomUid: db.persiapanIbadah.uid,
     kolomKunci: db.persiapanIbadah.id,
@@ -575,21 +576,21 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // Induk (perjalanan) lebih dulu; item & jurnal memakai
   // `kaitan: {'perjalanan_uid': 'perjalanan'}`.
   JalurSinkron(
-    nama: 'perjalanan',
+    nama: tr('perjalanan'),
     tabel: db.perjalanan,
     kolomUid: db.perjalanan.uid,
     kolomKunci: db.perjalanan.id,
     kolomDiubah: db.perjalanan.diubahPada,
   ),
   JalurSinkron(
-    nama: 'item_perjalanan',
+    nama: tr('item_perjalanan'),
     tabel: db.itemPerjalanan,
     kolomUid: db.itemPerjalanan.uid,
     kolomKunci: db.itemPerjalanan.id,
     kaitan: {'perjalanan_uid': 'perjalanan'},
   ),
   JalurSinkron(
-    nama: 'catatan_perjalanan',
+    nama: tr('catatan_perjalanan'),
     tabel: db.catatanPerjalanan,
     kolomUid: db.catatanPerjalanan.uid,
     kolomKunci: db.catatanPerjalanan.id,
@@ -597,7 +598,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: {'perjalanan_uid': 'perjalanan'},
   ),
   JalurSinkron(
-    nama: 'tanggung_jawab_rumah',
+    nama: tr('tanggung_jawab_rumah'),
     tabel: db.tanggungJawabRumah,
     kolomUid: db.tanggungJawabRumah.uid,
     kolomKunci: db.tanggungJawabRumah.id,
@@ -607,14 +608,14 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // ── dana persiapan, obat, patungan, delegasi (batch 11) ───────────────
   // Induk lebih dulu; anak memakai `kaitan` ke induknya.
   JalurSinkron(
-    nama: 'dana_persiapan',
+    nama: tr('dana_persiapan'),
     tabel: db.danaPersiapan,
     kolomUid: db.danaPersiapan.uid,
     kolomKunci: db.danaPersiapan.id,
     kolomDiubah: db.danaPersiapan.diubahPada,
   ),
   JalurSinkron(
-    nama: 'setoran_dana',
+    nama: tr('setoran_dana'),
     tabel: db.setoranDana,
     kolomUid: db.setoranDana.uid,
     kolomKunci: db.setoranDana.id,
@@ -622,14 +623,14 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: {'dana_uid': 'dana_persiapan'},
   ),
   JalurSinkron(
-    nama: 'grup_patungan',
+    nama: tr('grup_patungan'),
     tabel: db.grupPatungan,
     kolomUid: db.grupPatungan.uid,
     kolomKunci: db.grupPatungan.id,
     kolomDiubah: db.grupPatungan.diubahPada,
   ),
   JalurSinkron(
-    nama: 'anggota_patungan',
+    nama: tr('anggota_patungan'),
     tabel: db.anggotaPatungan,
     kolomUid: db.anggotaPatungan.uid,
     kolomKunci: db.anggotaPatungan.id,
@@ -637,7 +638,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: {'grup_uid': 'grup_patungan'},
   ),
   JalurSinkron(
-    nama: 'belanja_patungan',
+    nama: tr('belanja_patungan'),
     tabel: db.belanjaPatungan,
     kolomUid: db.belanjaPatungan.uid,
     kolomKunci: db.belanjaPatungan.id,
@@ -645,7 +646,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: {'grup_uid': 'grup_patungan'},
   ),
   JalurSinkron(
-    nama: 'bagian_patungan',
+    nama: tr('bagian_patungan'),
     tabel: db.bagianPatungan,
     kolomUid: db.bagianPatungan.uid,
     kolomKunci: db.bagianPatungan.id,
@@ -653,7 +654,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: {'belanja_uid': 'belanja_patungan'},
   ),
   JalurSinkron(
-    nama: 'delegasi_pengingat',
+    nama: tr('delegasi_pengingat'),
     tabel: db.delegasiPengingat,
     kolomUid: db.delegasiPengingat.uid,
     kolomKunci: db.delegasiPengingat.id,
@@ -663,14 +664,14 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // ── rumah tangga, sub-akses keluarga, pemindai bank (batch 12) ────────
   // Induk lebih dulu; anak memakai `kaitan` ke induknya.
   JalurSinkron(
-    nama: 'rumah_tangga',
+    nama: tr('rumah_tangga'),
     tabel: db.rumahTangga,
     kolomUid: db.rumahTangga.uid,
     kolomKunci: db.rumahTangga.id,
     kolomDiubah: db.rumahTangga.diubahPada,
   ),
   JalurSinkron(
-    nama: 'tagihan_rumah_bersama',
+    nama: tr('tagihan_rumah_bersama'),
     tabel: db.tagihanRumahBersama,
     kolomUid: db.tagihanRumahBersama.uid,
     kolomKunci: db.tagihanRumahBersama.id,
@@ -678,7 +679,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: {'rumah_uid': 'rumah_tangga'},
   ),
   JalurSinkron(
-    nama: 'bagian_tagihan_rumah',
+    nama: tr('bagian_tagihan_rumah'),
     tabel: db.bagianTagihanRumah,
     kolomUid: db.bagianTagihanRumah.uid,
     kolomKunci: db.bagianTagihanRumah.id,
@@ -686,14 +687,14 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kaitan: {'tagihan_uid': 'tagihan_rumah_bersama'},
   ),
   JalurSinkron(
-    nama: 'izin_sub_akses_keluarga',
+    nama: tr('izin_sub_akses_keluarga'),
     tabel: db.izinSubAksesKeluarga,
     kolomUid: db.izinSubAksesKeluarga.uid,
     kolomKunci: db.izinSubAksesKeluarga.id,
     kolomDiubah: db.izinSubAksesKeluarga.diubahPada,
   ),
   JalurSinkron(
-    nama: 'pemindaian_bank',
+    nama: tr('pemindaian_bank'),
     tabel: db.pemindaianBank,
     kolomUid: db.pemindaianBank.uid,
     kolomKunci: db.pemindaianBank.id,
@@ -703,7 +704,7 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
   // Lampiran polimorfik diletakkan paling akhir setelah semua calon induk.
   // Berkasnya dipindahkan sebagai potongan tersandi, bukan path lokal.
   JalurSinkron(
-    nama: 'lampiran',
+    nama: tr('lampiran'),
     tabel: db.lampiran,
     kolomUid: db.lampiran.uid,
     kolomKunci: db.lampiran.id,

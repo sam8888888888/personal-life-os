@@ -160,8 +160,8 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                   TextField(
                     key: const Key('orang_nama'),
                     controller: _nama,
-                    decoration: const InputDecoration(
-                      labelText: 'Nama',
+                    decoration: InputDecoration(
+                      labelText: tr('Nama'),
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -216,7 +216,7 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                         key: const Key('orang_simpan'),
                         onPressed: _simpan,
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.floppyDisk),
-                        label: const Text('Simpan'),
+                        label: Text(tr('Simpan')),
                       ),
                     ],
                   ),
@@ -238,9 +238,8 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                   value: _saklarUltah,
                   onChanged: _ubahSaklarUltah,
                   title: Text(tr('Ingatkan ulang tahun orang')),
-                  subtitle: const Text(
-                      'Bawaan MATI. Menyalakan ini membuat aplikasi mengingatkan '
-                      'ulang tahun orang yang datanya Anda isi sendiri.'),
+                  subtitle: Text(
+                      tr('Bawaan MATI. Menyalakan ini membuat aplikasi mengingatkan ulang tahun orang yang datanya Anda isi sendiri.')),
                 ),
                 if (_saklarUltah)
                   Padding(
@@ -252,8 +251,8 @@ class _OrangScreenState extends ConsumerState<OrangScreen> {
                         final List<OrangData> d =
                             snap.data ?? const <OrangData>[];
                         if (d.isEmpty) {
-                          return const Text(
-                              'Tidak ada ulang tahun dalam 30 hari ke depan.');
+                          return Text(
+                              tr('Tidak ada ulang tahun dalam 30 hari ke depan.'));
                         }
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -447,10 +446,8 @@ class _OrangDetailScreenState extends ConsumerState<OrangDetailScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          const Text(
-                              'Catatan "terakhir dihubungi" hanya berubah kalau '
-                              'Anda menekan tombol di bawah — aplikasi tidak '
-                              'melacak siapa pun.'),
+                          Text(
+                              tr('Catatan "terakhir dihubungi" hanya berubah kalau Anda menekan tombol di bawah — aplikasi tidak melacak siapa pun.')),
                           const SizedBox(height: 8),
                           FilledButton.icon(
                             key: const Key('orang_tandai_dihubungi'),

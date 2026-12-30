@@ -5,6 +5,7 @@ library;
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import '../../core/utils/bahasa.dart';
 
 class PanduanMerek {
   const PanduanMerek({
@@ -21,8 +22,8 @@ class PanduanMerek {
 }
 
 /// Panduan umum bila merek tidak dikenali.
-const panduanUmum = PanduanMerek(
-  nama: 'Umum (Android)',
+PanduanMerek get panduanUmum => PanduanMerek(
+  nama: tr('Umum (Android)'),
   langkah: [
     'Buka Pengaturan HP → Aplikasi → SAM Life OS.',
     'Buka "Notifikasi" lalu izinkan semua kanal pengingat.',
@@ -32,9 +33,9 @@ const panduanUmum = PanduanMerek(
 );
 
 /// Panduan khusus merek yang dikenal sering mematikan aplikasi latar.
-const List<PanduanMerek> daftarPanduan = [
+List<PanduanMerek> daftarPanduan = [
   PanduanMerek(
-    nama: 'Xiaomi / Redmi / POCO (MIUI/HyperOS)',
+    nama: tr('Xiaomi / Redmi / POCO (MIUI/HyperOS)'),
     kunci: ['xiaomi', 'redmi', 'poco', 'mi'],
     langkah: [
       'Pengaturan → Aplikasi → Kelola aplikasi → SAM Life OS → Autostart: aktifkan.',
@@ -44,7 +45,7 @@ const List<PanduanMerek> daftarPanduan = [
     ],
   ),
   PanduanMerek(
-    nama: 'OPPO / Realme (ColorOS)',
+    nama: tr('OPPO / Realme (ColorOS)'),
     kunci: ['oppo', 'realme'],
     langkah: [
       'Pengaturan → Baterai → Penggunaan latar belakang: pilih "Izinkan".',
@@ -54,7 +55,7 @@ const List<PanduanMerek> daftarPanduan = [
     ],
   ),
   PanduanMerek(
-    nama: 'Vivo / iQOO (OriginOS/Funtouch)',
+    nama: tr('Vivo / iQOO (OriginOS/Funtouch)'),
     kunci: ['vivo', 'iqoo'],
     langkah: [
       'Pengaturan → Baterai → Konsumsi latar belakang tinggi: izinkan.',
@@ -63,7 +64,7 @@ const List<PanduanMerek> daftarPanduan = [
     ],
   ),
   PanduanMerek(
-    nama: 'Samsung (One UI)',
+    nama: tr('Samsung (One UI)'),
     kunci: ['samsung'],
     langkah: [
       'Pengaturan → Baterai & perawatan perangkat → Baterai → Batas penggunaan latar belakang → '
@@ -73,7 +74,7 @@ const List<PanduanMerek> daftarPanduan = [
     ],
   ),
   PanduanMerek(
-    nama: 'Huawei / Honor (EMUI/MagicOS)',
+    nama: tr('Huawei / Honor (EMUI/MagicOS)'),
     kunci: ['huawei', 'honor'],
     langkah: [
       'Pengaturan → Baterai → Peluncuran aplikasi → kelola manual: aktifkan Autostart, '
@@ -86,7 +87,7 @@ const List<PanduanMerek> daftarPanduan = [
     ],
   ),
   PanduanMerek(
-    nama: 'Asus / Nokia / Infinix / Tecno / Itel',
+    nama: tr('Asus / Nokia / Infinix / Tecno / Itel'),
     kunci: ['asus', 'nokia', 'infinix', 'tecno', 'itel'],
     langkah: [
       'Pengaturan → Baterai → Penghemat daya otomatis: matikan untuk SAM Life OS.',

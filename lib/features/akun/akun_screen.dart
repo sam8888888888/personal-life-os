@@ -58,7 +58,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                   autofocus: true,
                   obscureText: true,
                   decoration: InputDecoration(
-                    labelText: 'Frasa sandi',
+                    labelText: tr('Frasa sandi'),
                     errorText: pesan,
                   ),
                 ),
@@ -67,7 +67,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text('Batal'),
+                child: Text(tr('Batal')),
               ),
               FilledButton(
                 onPressed: () {
@@ -94,14 +94,13 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: Text(tr('Berkas lama tidak terenkripsi')),
-          content: const Text(
-            'Isi berkas ini bisa dibaca siapa pun yang mendapatkannya. '
-            'Lanjutkan impor hanya jika berkas memang milik Anda.',
+          content: Text(
+            tr('Isi berkas ini bisa dibaca siapa pun yang mendapatkannya. Lanjutkan impor hanya jika berkas memang milik Anda.'),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Batal'),
+              child: Text(tr('Batal')),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
@@ -267,9 +266,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('Akun dan SELURUH catatan di server akan dihapus '
-                'permanen. Data di HP ini ikut dikosongkan. Tindakan ini '
-                'tidak bisa dibatalkan.'),
+            Text(tr('Akun dan SELURUH catatan di server akan dihapus permanen. Data di HP ini ikut dikosongkan. Tindakan ini tidak bisa dibatalkan.')),
             const SizedBox(height: 12),
             TextField(
               key: const Key('hapus_akun_sandi'),
@@ -280,7 +277,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
           ],
         ),
         actions: <Widget>[
-          TextButton(onPressed: () => c.pop(false), child: const Text('Batal')),
+          TextButton(onPressed: () => c.pop(false), child: Text(tr('Batal'))),
           FilledButton(
             key: const Key('hapus_akun_yakin'),
             style: FilledButton.styleFrom(backgroundColor: const Color(0xFF9F1239)),
@@ -320,10 +317,9 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Keluar dari akun?')),
-        content: Text('Data di HP ini TIDAK dihapus. Hanya akunnya '
-            'dilepas dari perangkat ini.'),
+        content: Text(tr('Data di HP ini TIDAK dihapus. Hanya akunnya dilepas dari perangkat ini.')),
         actions: [
-          TextButton(onPressed: () => c.pop(false), child: const Text('Batal')),
+          TextButton(onPressed: () => c.pop(false), child: Text(tr('Batal'))),
           FilledButton(
               onPressed: () => c.pop(true), child: Text(tr('Keluar'))),
         ],
@@ -365,8 +361,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                           style: TextStyle(
                               fontSize: 16, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
-                      Text('Masuk pakai akun Anda supaya semua HP '
-                          'memakai data yang sama.'),
+                      Text(tr('Masuk pakai akun Anda supaya semua HP memakai data yang sama.')),
                       const SizedBox(height: 12),
                       FilledButton.icon(
                         key: const Key('buka_masuk'),
@@ -430,9 +425,8 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                       key: const Key('perangkat_screen'),
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.devices),
                       title: Text(tr('Perangkat & pencabutan')),
-                      subtitle: const Text(
-                          'Kalau ada HP hilang, cabut dari sini — kunci data '
-                          'diputar supaya HP itu tidak bisa membuka data lagi.'),
+                      subtitle: Text(
+                          tr('Kalau ada HP hilang, cabut dari sini — kunci data diputar supaya HP itu tidak bisa membuka data lagi.')),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (_) => const PerangkatScreen(),
@@ -482,11 +476,8 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                         style: TextStyle(
                             fontSize: 15, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 6),
-                    const Text(
-                      'Tanpa server: seluruh data diekspor ke satu berkas '
-                      'terenkripsi. Anda perlu memasukkan frasa sandi yang sama '
-                      'di HP tujuan; berkas lama yang polos hanya diimpor setelah '
-                      'peringatan dan persetujuan.',
+                    Text(
+                      tr('Tanpa server: seluruh data diekspor ke satu berkas terenkripsi. Anda perlu memasukkan frasa sandi yang sama di HP tujuan; berkas lama yang polos hanya diimpor setelah peringatan dan persetujuan.'),
                     ),
                     const SizedBox(height: 10),
                     Wrap(
@@ -508,23 +499,16 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      'Sinkron SELURUH MODUL sudah aktif dan diuji dua basis '
-                      'data (HP A & HP B): tagihan, riwayat pembayaran, kas & '
-                      'transaksi, aset & kewajiban, tujuan/tugas, kebiasaan, '
-                      'kesehatan (berat, air, tidur, makan, suasana hati), '
-                      'dokumen, pengetahuan, dan ibadah.',
+                    Text(
+                      tr('Sinkron SELURUH MODUL sudah aktif dan diuji dua basis data (HP A & HP B): tagihan, riwayat pembayaran, kas & transaksi, aset & kewajiban, tujuan/tugas, kebiasaan, kesehatan (berat, air, tidur, makan, suasana hati), dokumen, pengetahuan, dan ibadah.'),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Yang SENGAJA tidak ikut: kategori kas bawaan dan jadwal '
-                      'perawatan bawaan (sudah ada di tiap HP, kalau ikut akan '
-                      'berlipat ganda), serta catatan obat & minum obat.',
+                    Text(
+                      tr('Yang SENGAJA tidak ikut: kategori kas bawaan dan jadwal perawatan bawaan (sudah ada di tiap HP, kalau ikut akan berlipat ganda), serta catatan obat & minum obat.'),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Bentrok antar HP: versi terbaru menang, versi yang kalah '
-                      'TETAP DISIMPAN di server (tidak ada data yang hilang).',
+                    Text(
+                      tr('Bentrok antar HP: versi terbaru menang, versi yang kalah TETAP DISIMPAN di server (tidak ada data yang hilang).'),
                     ),
                   ],
                 ),

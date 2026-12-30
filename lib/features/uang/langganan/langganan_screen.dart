@@ -247,11 +247,10 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
         Text('${terfilter.length} dari ${semua.length} langganan tampil'),
         const SizedBox(height: 4),
         if (terfilter.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 32),
             child: Text(
-              'Belum ada langganan pada saringan ini. Tekan tombol "Langganan" '
-              'di kanan bawah untuk menambah.',
+              tr('Belum ada langganan pada saringan ini. Tekan tombol "Langganan" di kanan bawah untuk menambah.'),
               textAlign: TextAlign.center,
             ),
           )
@@ -305,7 +304,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
                 '${jmlSemua - jmlAktif - jmlPause} berhenti'),
             const SizedBox(height: 4),
             Text(
-              'Angka perkiraan: siklus mingguan dan tahunan dinormalkan ke bulan.',
+              tr('Angka perkiraan: siklus mingguan dan tahunan dinormalkan ke bulan.'),
               style: tema.textTheme.bodySmall,
             ),
           ],
@@ -476,7 +475,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
           TextButton(
             key: const Key('sesuaikan_batal'),
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('sesuaikan_simpan'),
@@ -616,8 +615,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
             child: Text(
-              'Pengingat langganan ini akan mengikuti tagihan yang dipilih, '
-              'termasuk saat di-pause.',
+              tr('Pengingat langganan ini akan mengikuti tagihan yang dipilih, termasuk saat di-pause.'),
               style: Theme.of(c).textTheme.bodySmall,
             ),
           ),
@@ -673,7 +671,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
           actions: [
             TextButton(
                 onPressed: () => Navigator.of(c).pop(false),
-                child: const Text('Batal')),
+                child: Text(tr('Batal'))),
             FilledButton(
                 onPressed: () => Navigator.of(c).pop(true), child: Text(labelYa)),
           ],

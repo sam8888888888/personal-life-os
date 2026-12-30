@@ -11,6 +11,7 @@
 library;
 
 import 'bahan_analitik.dart';
+import '../utils/bahasa.dart';
 
 /// Satu fakta pada sebuah pilar.
 class FaktaTahun {
@@ -87,76 +88,76 @@ TinjauanTahun susunTinjauanTahun({
   final menitTidurRata = bahan.tidurRataMenit;
 
   final keuangan = PilarTahun(
-    nama: 'Keuangan',
+    nama: tr('Keuangan'),
     ikon: 'uang',
     fakta: [
-      FaktaTahun(label: 'Uang keluar', nilai: '', satuanUangSen: bahan.pengeluaranSen),
-      FaktaTahun(label: 'Uang masuk', nilai: '', satuanUangSen: bahan.pemasukanSen),
+      FaktaTahun(label: tr('Uang keluar'), nilai: '', satuanUangSen: bahan.pengeluaranSen),
+      FaktaTahun(label: tr('Uang masuk'), nilai: '', satuanUangSen: bahan.pemasukanSen),
       FaktaTahun(
-          label: 'Selisih masuk − keluar',
+          label: tr('Selisih masuk − keluar'),
           nilai: '',
           satuanUangSen: bahan.arusKasSen),
-      FaktaTahun(label: 'Pengeluaran rata-rata per bulan', nilai: '', satuanUangSen: pengeluaranPerBulan),
-      FaktaTahun(label: 'Tagihan dibayar', nilai: '${bahan.tagihanLunas}'),
-      FaktaTahun(label: 'Transaksi tercatat', nilai: '${bahan.transaksiBaru}'),
+      FaktaTahun(label: tr('Pengeluaran rata-rata per bulan'), nilai: '', satuanUangSen: pengeluaranPerBulan),
+      FaktaTahun(label: tr('Tagihan dibayar'), nilai: '${bahan.tagihanLunas}'),
+      FaktaTahun(label: tr('Transaksi tercatat'), nilai: '${bahan.transaksiBaru}'),
     ],
   );
 
   final kesehatan = PilarTahun(
-    nama: 'Kesehatan',
+    nama: tr('Kesehatan'),
     ikon: 'kesehatan',
     fakta: [
-      FaktaTahun(label: 'Malam tidur tercatat', nilai: '${bahan.malamTidurTercatat}'),
+      FaktaTahun(label: tr('Malam tidur tercatat'), nilai: '${bahan.malamTidurTercatat}'),
       FaktaTahun(
-        label: 'Rata-rata tidur per malam',
+        label: tr('Rata-rata tidur per malam'),
         nilai: menitTidurRata == null
             ? '—'
             : '${(menitTidurRata / 60).toStringAsFixed(1)} jam',
       ),
-      FaktaTahun(label: 'Hari beraktivitas', nilai: '${bahan.hariAktivitas}'),
-      FaktaTahun(label: 'Total menit aktivitas', nilai: '${bahan.menitAktivitas}'),
-      FaktaTahun(label: 'Catatan medis', nilai: '${bahan.catatanMedis}'),
+      FaktaTahun(label: tr('Hari beraktivitas'), nilai: '${bahan.hariAktivitas}'),
+      FaktaTahun(label: tr('Total menit aktivitas'), nilai: '${bahan.menitAktivitas}'),
+      FaktaTahun(label: tr('Catatan medis'), nilai: '${bahan.catatanMedis}'),
     ],
   );
 
   final ibadah = PilarTahun(
-    nama: 'Ibadah',
+    nama: tr('Ibadah'),
     ikon: 'ibadah',
     fakta: [
-      FaktaTahun(label: 'Hafalan baru', nilai: '${bahan.hafalanBaru}'),
-      FaktaTahun(label: 'Zakat tersalurkan', nilai: '', satuanUangSen: bahan.zakatSen),
+      FaktaTahun(label: tr('Hafalan baru'), nilai: '${bahan.hafalanBaru}'),
+      FaktaTahun(label: tr('Zakat tersalurkan'), nilai: '', satuanUangSen: bahan.zakatSen),
     ],
   );
 
   final pengetahuan = PilarTahun(
-    nama: 'Pengetahuan',
+    nama: tr('Pengetahuan'),
     ikon: 'pengetahuan',
     fakta: [
-      FaktaTahun(label: 'Catatan dibuat', nilai: '${bahan.catatanPengetahuan}'),
-      FaktaTahun(label: 'Bacaan selesai', nilai: '${bahan.bacaanSelesai}'),
-      FaktaTahun(label: 'Menit belajar', nilai: '${bahan.pembelajaranMenit}'),
-      FaktaTahun(label: 'Kartu diulang', nilai: '${bahan.kartuDiulang}'),
+      FaktaTahun(label: tr('Catatan dibuat'), nilai: '${bahan.catatanPengetahuan}'),
+      FaktaTahun(label: tr('Bacaan selesai'), nilai: '${bahan.bacaanSelesai}'),
+      FaktaTahun(label: tr('Menit belajar'), nilai: '${bahan.pembelajaranMenit}'),
+      FaktaTahun(label: tr('Kartu diulang'), nilai: '${bahan.kartuDiulang}'),
     ],
   );
 
   final ritme = PilarTahun(
-    nama: 'Ritme & tujuan',
+    nama: tr('Ritme & tujuan'),
     ikon: 'ritme',
     fakta: [
-      FaktaTahun(label: 'Tujuan selesai', nilai: '${bahan.tujuanSelesai}'),
-      FaktaTahun(label: 'Tugas selesai', nilai: '${bahan.tugasSelesai}'),
-      FaktaTahun(label: 'Tugas masih terbuka', nilai: '${bahan.tugasTerbuka}'),
+      FaktaTahun(label: tr('Tujuan selesai'), nilai: '${bahan.tujuanSelesai}'),
+      FaktaTahun(label: tr('Tugas selesai'), nilai: '${bahan.tugasSelesai}'),
+      FaktaTahun(label: tr('Tugas masih terbuka'), nilai: '${bahan.tugasTerbuka}'),
     ],
   );
 
   final rumah = PilarTahun(
-    nama: 'Rumah & aset',
+    nama: tr('Rumah & aset'),
     ikon: 'rumah',
     fakta: [
-      FaktaTahun(label: 'Perawatan aset', nilai: '${bahan.perawatanAset}'),
-      FaktaTahun(label: 'Biaya perawatan', nilai: '', satuanUangSen: bahan.biayaPerawatanSen),
+      FaktaTahun(label: tr('Perawatan aset'), nilai: '${bahan.perawatanAset}'),
+      FaktaTahun(label: tr('Biaya perawatan'), nilai: '', satuanUangSen: bahan.biayaPerawatanSen),
       FaktaTahun(
-        label: 'Kekayaan bersih',
+        label: tr('Kekayaan bersih'),
         nilai: bahan.kekayaanBersihSen == null ? '—' : '',
         satuanUangSen: bahan.kekayaanBersihSen,
       ),

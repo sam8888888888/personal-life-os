@@ -95,8 +95,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.info),
                 title: Text(tr('Profil kesehatan belum diisi')),
-                subtitle: Text('Isi golongan darah, alergi, dan kontak '
-                    'darurat dulu supaya kartu ini berguna.'),
+                subtitle: Text(tr('Isi golongan darah, alergi, dan kontak darurat dulu supaya kartu ini berguna.')),
                 onTap: () => Navigator.of(context)
                     .pushNamed('/kesehatan/profil-kesehatan'),
               ),
@@ -145,8 +144,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
                 child: ListTile(
                   leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.lock),
                   title: Text(tr('Rincian disembunyikan')),
-                  subtitle: Text('Perangkat sedang terkunci. Buka kunci '
-                      'perangkat untuk melihat kondisi & obat penting.'),
+                  subtitle: Text(tr('Perangkat sedang terkunci. Buka kunci perangkat untuk melihat kondisi & obat penting.')),
                 ),
               ),
             const SizedBox(height: 10),
@@ -157,16 +155,14 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
                 await Clipboard.setData(ClipboardData(text: _teksKartu));
                 if (!mounted) return;
                 pengumum.showSnackBar(SnackBar(
-                    content: Text('Teks kartu disalin — bisa ditempel di '
-                        'catatan atau dikirim ke penolong.')));
+                    content: Text(tr('Teks kartu disalin — bisa ditempel di catatan atau dikirim ke penolong.'))));
               },
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.copy),
               label: Text(tr('Salin teks kartu')),
             ),
             const SizedBox(height: 8),
             Text(
-              'Kartu ini dibuka tanpa internet lewat pintasan aplikasi '
-              '"Kartu Darurat" (bisa tampil di atas layar kunci).',
+              tr('Kartu ini dibuka tanpa internet lewat pintasan aplikasi "Kartu Darurat" (bisa tampil di atas layar kunci).'),
               key: const Key('kartu_catatan_pintasan'),
               style: Theme.of(context).textTheme.bodySmall,
             ),

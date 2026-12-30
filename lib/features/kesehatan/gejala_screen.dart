@@ -163,8 +163,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                     label: Text('Mulai: ${fmtTanggalAman(_mulai)}'),
                   ),
                   const SizedBox(height: 8),
-                  Text('Seberapa mengganggu (1 ringan – 5 berat), '
-                      'menurut Anda sendiri:', style: tema.textTheme.bodySmall),
+                  Text(tr('Seberapa mengganggu (1 ringan – 5 berat), menurut Anda sendiri:'), style: tema.textTheme.bodySmall),
                   Wrap(
                     spacing: 8,
                     children: <Widget>[

@@ -14,6 +14,7 @@ import 'package:drift/drift.dart';
 import '../../core/perjalanan/jurnal_perjalanan.dart';
 import '../database/database.dart';
 import 'bantuan_kueri.dart';
+import '../../core/utils/bahasa.dart';
 
 class JurnalPerjalananRepository {
   JurnalPerjalananRepository(this.db, {DateTime Function()? jamSekarang})
@@ -166,7 +167,7 @@ class JurnalPerjalananRepository {
     return db.into(db.kategoriTransaksi).insert(
           KategoriTransaksiCompanion.insert(
             kode: kodeKategoriPerjalanan,
-            nama: 'Perjalanan',
+            nama: tr('Perjalanan'),
             jenis: const Value('pengeluaran'),
             ikon: const Value('flight'),
             warna: const Value('#2D9CDB'),

@@ -153,9 +153,8 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                     error: (Object e, StackTrace s) =>
                         Text('Daftar anggota gagal dimuat: $e'),
                     data: (List<AnggotaKeluargaData> daftar) => daftar.isEmpty
-                        ? const Text(
-                            'Belum ada anggota keluarga. Tambahkan dulu di menu '
-                            'Keluarga.',
+                        ? Text(
+                            tr('Belum ada anggota keluarga. Tambahkan dulu di menu Keluarga.'),
                             key: Key('imun_tanpa_anggota'),
                           )
                         : DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
@@ -436,9 +435,8 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                     error: (Object e, StackTrace s) =>
                         Text('Daftar anggota gagal dimuat: $e'),
                     data: (List<AnggotaKeluargaData> daftar) => daftar.isEmpty
-                        ? const Text(
-                            'Belum ada anggota keluarga. Tambahkan dulu di menu '
-                            'Keluarga.',
+                        ? Text(
+                            tr('Belum ada anggota keluarga. Tambahkan dulu di menu Keluarga.'),
                             key: Key('tk_tanpa_anggota'),
                           )
                         : DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 

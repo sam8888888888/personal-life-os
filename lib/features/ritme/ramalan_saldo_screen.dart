@@ -67,8 +67,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
             child: ListTile(
               leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trendUp),
               title: Text('Mulai dari ${fmtRpDariSen(r?.saldoAwalSen ?? 0)}'),
-              subtitle: Text('Perkiraan, bukan janji: angkanya bergerak '
-                  'sesuai catatan Anda.'),
+              subtitle: Text(tr('Perkiraan, bukan janji: angkanya bergerak sesuai catatan Anda.')),
             ),
           ),
           Wrap(

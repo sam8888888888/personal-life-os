@@ -119,12 +119,12 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Batal'),
+              child: Text(tr('Batal')),
             ),
             FilledButton(
               key: const Key('simpan_keputusan'),
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text('Simpan'),
+              child: Text(tr('Simpan')),
             ),
           ],
         ),
@@ -176,7 +176,7 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('simpan_hasil_keputusan'),
@@ -313,9 +313,9 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                           if (p == 'hapus') _hapus(k);
                         },
                         itemBuilder: (_) => [
-                          const PopupMenuItem(value: 'ubah', child: Text('Ubah')),
+                          PopupMenuItem(value: 'ubah', child: Text(tr('Ubah'))),
                           PopupMenuItem(value: 'hasil', child: Text(tr('Tulis hasil'))),
-                          const PopupMenuItem(value: 'hapus', child: Text('Hapus')),
+                          PopupMenuItem(value: 'hapus', child: Text(tr('Hapus'))),
                         ],
                       ),
                     ),

@@ -6,6 +6,8 @@
 /// sebagai ambang umum, bukan vonis.
 library;
 
+import '../utils/bahasa.dart';
+
 /// Satu baris angka kesehatan (dipakai bersama FR-104 & FR-105).
 class BarisUkur {
   const BarisUkur({
@@ -158,10 +160,10 @@ class JenisCatatan {
 }
 
 /// Jenis jurnal angka yang didukung FR-105.
-const List<JenisCatatan> jenisCatatanKesehatan = [
+List<JenisCatatan> jenisCatatanKesehatan = [
   JenisCatatan(
     nilaiDb: 'tekanan_darah',
-    label: 'Tekanan darah',
+    label: tr('Tekanan darah'),
     satuanBawaan: 'mmHg',
     berpasangan: true,
     labelKedua: 'Diastolik',
@@ -169,37 +171,37 @@ const List<JenisCatatan> jenisCatatanKesehatan = [
   ),
   JenisCatatan(
     nilaiDb: 'detak_jantung',
-    label: 'Detak jantung',
+    label: tr('Detak jantung'),
     satuanBawaan: 'bpm',
     saranSatuan: ['bpm'],
   ),
   JenisCatatan(
     nilaiDb: 'gula_darah',
-    label: 'Gula darah',
+    label: tr('Gula darah'),
     satuanBawaan: 'mg/dL',
     saranSatuan: ['mg/dL', 'mmol/L'],
   ),
   JenisCatatan(
     nilaiDb: 'suhu',
-    label: 'Suhu tubuh',
+    label: tr('Suhu tubuh'),
     satuanBawaan: '°C',
     saranSatuan: ['°C'],
   ),
   JenisCatatan(
     nilaiDb: 'saturasi',
-    label: 'Saturasi oksigen',
+    label: tr('Saturasi oksigen'),
     satuanBawaan: '%',
     saranSatuan: ['%'],
   ),
   JenisCatatan(
     nilaiDb: 'kolesterol',
-    label: 'Kolesterol',
+    label: tr('Kolesterol'),
     satuanBawaan: 'mg/dL',
     saranSatuan: ['mg/dL', 'mmol/L'],
   ),
   JenisCatatan(
     nilaiDb: 'lab',
-    label: 'Hasil lab lain',
+    label: tr('Hasil lab lain'),
     satuanBawaan: '',
     saranSatuan: [],
   ),
@@ -232,11 +234,11 @@ class JenisUkuran {
   final String labelLain;
 }
 
-const List<JenisUkuran> jenisUkuranTubuh = [
-  JenisUkuran(nilaiDb: 'berat', label: 'Berat badan', satuan: 'kg'),
-  JenisUkuran(nilaiDb: 'lingkar_perut', label: 'Lingkar perut', satuan: 'cm'),
-  JenisUkuran(nilaiDb: 'lemak_tubuh', label: 'Lemak tubuh', satuan: '%'),
-  JenisUkuran(nilaiDb: 'massa_otot', label: 'Massa otot', satuan: 'kg'),
+List<JenisUkuran> jenisUkuranTubuh = [
+  JenisUkuran(nilaiDb: 'berat', label: tr('Berat badan'), satuan: 'kg'),
+  JenisUkuran(nilaiDb: 'lingkar_perut', label: tr('Lingkar perut'), satuan: 'cm'),
+  JenisUkuran(nilaiDb: 'lemak_tubuh', label: tr('Lemak tubuh'), satuan: '%'),
+  JenisUkuran(nilaiDb: 'massa_otot', label: tr('Massa otot'), satuan: 'kg'),
   JenisUkuran(
-      nilaiDb: 'detak_istirahat', label: 'Detak jantung istirahat', satuan: 'bpm'),
+      nilaiDb: 'detak_istirahat', label: tr('Detak jantung istirahat'), satuan: 'bpm'),
 ];

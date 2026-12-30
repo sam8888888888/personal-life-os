@@ -93,7 +93,7 @@ class _JurnalPerjalananScreenState
               TextField(
                 key: const Key('jrn_judul'),
                 controller: judul,
-                decoration: const InputDecoration(labelText: 'Judul'),
+                decoration: InputDecoration(labelText: tr('Judul')),
               ),
               TextField(
                 key: const Key('jrn_tempat'),

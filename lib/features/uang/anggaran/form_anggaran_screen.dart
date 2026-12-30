@@ -145,11 +145,11 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
         actions: [
           TextButton(
               onPressed: () => Navigator.of(c).pop(false),
-              child: const Text('Batal')),
+              child: Text(tr('Batal'))),
           FilledButton(
               key: const Key('konfirmasi_hapus'),
               onPressed: () => Navigator.of(c).pop(true),
-              child: const Text('Hapus')),
+              child: Text(tr('Hapus'))),
         ],
       ),
     );
@@ -189,8 +189,8 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                     const SizedBox(height: 12),
                     if (widget.kategoriId != null)
                       InputDecorator(
-                        decoration: const InputDecoration(
-                            labelText: 'Kategori', border: OutlineInputBorder()),
+                        decoration: InputDecoration(
+                            labelText: tr('Kategori'), border: OutlineInputBorder()),
                         child: Text(_namaKategori(widget.kategoriId!)),
                       )
                     else
@@ -201,7 +201,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                         // kategori)") tetap muat di layar 420px.
                         isExpanded: true,
                         decoration: InputDecoration(
-                            labelText: 'Kategori *',
+                            labelText: tr('Kategori *'),
                             hintText: tr('Pilih kategori pengeluaran')),
                         // Kategori total (0) sengaja berdiri sendiri di paling
                         // atas dan diberi label jelas, bukan disamarkan sebagai

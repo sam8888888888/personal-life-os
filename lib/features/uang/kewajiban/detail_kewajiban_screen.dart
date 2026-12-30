@@ -136,12 +136,12 @@ class DetailKewajibanScreenState
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_hapus_pembayaran'),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),
@@ -162,18 +162,16 @@ class DetailKewajibanScreenState
       builder: (c) => AlertDialog(
         key: const Key('dialog_hapus_kewajiban'),
         title: Text('Hapus kewajiban "${r.kewajiban.nama}"?'),
-        content: Text('Catatan pembayarannya ikut terhapus. Bila hanya '
-            'ingin menyembunyikannya, pakai "Arsipkan" di layar Kekayaan '
-            'bersih.'),
+        content: Text(tr('Catatan pembayarannya ikut terhapus. Bila hanya ingin menyembunyikannya, pakai "Arsipkan" di layar Kekayaan bersih.')),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_hapus_kewajiban'),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),
@@ -239,10 +237,9 @@ class DetailKewajibanScreenState
                       key: Key('kosong_riwayat'),
                       child: ListTile(
                         leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
-                        title: Text('Belum ada data'),
+                        title: Text(tr('Belum ada data')),
                         subtitle:
-                            Text('Belum ada pembayaran tercatat untuk '
-                                'kewajiban ini.'),
+                            Text(tr('Belum ada pembayaran tercatat untuk kewajiban ini.')),
                       ),
                     )
                   else

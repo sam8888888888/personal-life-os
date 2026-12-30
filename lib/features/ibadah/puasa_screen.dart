@@ -204,7 +204,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                   controller: _catatan,
                   maxLines: 2,
                   decoration: InputDecoration(
-                    labelText: 'Catatan (opsional)',
+                    labelText: tr('Catatan (opsional)'),
                     hintText: tr('Misalnya: sahur di rumah'),
                   ),
                 ),

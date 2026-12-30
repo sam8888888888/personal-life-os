@@ -75,12 +75,12 @@ Future<bool> konfirmasiHapus(BuildContext c, String apa) async {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
-          child: const Text('Batal'),
+          child: Text(tr('Batal')),
         ),
         FilledButton(
           key: const Key('konfirmasi_hapus'),
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: const Text('Hapus'),
+          child: Text(tr('Hapus')),
         ),
       ],
     ),

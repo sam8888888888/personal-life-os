@@ -198,7 +198,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
             if (_mode == JenisOcr.tagihan)
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Jatuh tempo'),
+                title: Text(tr('Jatuh tempo')),
                 subtitle: Text(_jatuhTempo == null
                     ? 'Belum diisi'
                     : '${_jatuhTempo!.day}/${_jatuhTempo!.month}/'

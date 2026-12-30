@@ -108,12 +108,12 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('simpan_makan'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
         ),
@@ -183,7 +183,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Hari ini',
+                  judul: tr('Hari ini'),
                   ikon: PhosphorIconsDuotone.calendarBlank,
                   anak: [
                     if (ringkas.jumlahCatatan == 0)

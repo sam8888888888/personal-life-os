@@ -125,7 +125,7 @@ class _KalenderKeluargaScreenState
                 key: const Key('kalender_sebelum'),
                 onPressed: () => _geserBulan(-1),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
-                tooltip: 'Bulan sebelumnya',
+                tooltip: tr('Bulan sebelumnya'),
               ),
               Expanded(
                 child: Text(
@@ -139,7 +139,7 @@ class _KalenderKeluargaScreenState
                 key: const Key('kalender_sesudah'),
                 onPressed: () => _geserBulan(1),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
-                tooltip: 'Bulan berikutnya',
+                tooltip: tr('Bulan berikutnya'),
               ),
             ],
           ),
@@ -206,8 +206,7 @@ class _KalenderKeluargaScreenState
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarCheck),
                 title: Text(tr('Belum ada agenda bulan ini')),
-                subtitle: Text('Tagihan, tugas, janji, jadwal perawatan, dan '
-                    'ulang tahun anggota akan muncul di sini.'),
+                subtitle: Text(tr('Tagihan, tugas, janji, jadwal perawatan, dan ulang tahun anggota akan muncul di sini.')),
               ),
             ),
           for (final h in _hari)

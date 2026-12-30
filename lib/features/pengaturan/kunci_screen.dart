@@ -127,7 +127,7 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
     final bukaPerangkat = ref.watch(bukaPerangkatProvider).value ?? false;
     final tenggang = ref.watch(tenggangKunciProvider).value ?? kunciTenggangBawaan;
     return Scaffold(
-      appBar: AppBar(title: const Text('Kunci aplikasi')),
+      appBar: AppBar(title: Text(tr('Kunci aplikasi'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -139,11 +139,8 @@ class _KunciScreenState extends ConsumerState<KunciScreen> {
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Yang perlu Anda tahu: kunci ini menahan tampilan aplikasi. '
-            'Basis data di perangkat tidak disandikan — pada HP yang di-root, '
-            'berkasnya masih bisa dibaca. Kunci ini mencegah orang lain '
-            'membuka aplikasi Anda, bukan menggantikan enkripsi HP.',
+          Text(
+            tr('Yang perlu Anda tahu: kunci ini menahan tampilan aplikasi. Basis data di perangkat tidak disandikan — pada HP yang di-root, berkasnya masih bisa dibaca. Kunci ini mencegah orang lain membuka aplikasi Anda, bukan menggantikan enkripsi HP.'),
             style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
           ),
           const Divider(height: 32),

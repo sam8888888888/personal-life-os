@@ -125,8 +125,8 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
                     child: ListTile(
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
                       title: Text(galat!),
-                      subtitle: const Text(
-                          'Data kewajiban belum bisa dibaca sekarang.'),
+                      subtitle: Text(
+                          tr('Data kewajiban belum bisa dibaca sekarang.')),
                     ),
                   ),
                 Card(
@@ -160,7 +160,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
                   key: const Key('tambah_kewajiban'),
                   onPressed: bukaFormTambah,
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                  label: const Text('Tambah kewajiban'),
+                  label: Text(tr('Tambah kewajiban')),
                 ),
                 if (daftar.isEmpty) ...[
                   const SizedBox(height: 16),
@@ -168,7 +168,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
                     key: const Key('kosong_kewajiban'),
                     child: ListTile(
                       leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.tray),
-                      title: Text('Belum ada data'),
+                      title: Text(tr('Belum ada data')),
                       subtitle: Text(tr('Belum ada kewajiban yang dicatat.')),
                     ),
                   ),
@@ -210,7 +210,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
             )),
             if (k.minimumBayarSen != null)
               Text('Minimum bayar ${fmtRpDariSen(k.minimumBayarSen!)}'),
-            if (r.lunas) const Text('Sudah tuntas'),
+            if (r.lunas) Text(tr('Sudah tuntas')),
           ],
         ),
         trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),

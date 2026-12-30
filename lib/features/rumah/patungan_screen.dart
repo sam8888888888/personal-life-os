@@ -146,7 +146,7 @@ class _PatunganScreenState extends ConsumerState<PatunganScreen> {
           TextField(
             key: const Key('grup_catatan'),
             controller: catatan,
-            decoration: const InputDecoration(labelText: 'Catatan (opsional)'),
+            decoration: InputDecoration(labelText: tr('Catatan (opsional)')),
           ),
         ]),
         actions: [
@@ -256,8 +256,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                   ),
                 ]),
                 if (_anggota.isEmpty)
-                  Text('Belum ada anggota. Tambahkan dulu sebelum '
-                      'mencatat belanja.'),
+                  Text(tr('Belum ada anggota. Tambahkan dulu sebelum mencatat belanja.')),
                 for (final a in _anggota)
                   ListTile(
                     key: Key('anggota_${a.id}'),
@@ -364,14 +363,12 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                         if (!dibuka) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                                content: Text('Tidak ada aplikasi yang bisa '
-                                    'membuka tautan WhatsApp — ringkasannya '
-                                    'bisa disalin.')),
+                                content: Text(tr('Tidak ada aplikasi yang bisa membuka tautan WhatsApp — ringkasannya bisa disalin.'))),
                           );
                         }
                       },
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.shareNetwork),
-                      label: const Text('Bagikan'),
+                      label: Text(tr('Bagikan')),
                     ),
                   ]),
                 ],
@@ -388,7 +385,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
     final lanjut = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Tambah anggota'),
+        title: Text(tr('Tambah anggota')),
         content: TextField(
           key: const Key('anggota_nama'),
           controller: nama,
@@ -455,8 +452,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
             const SizedBox(height: 4),
             Align(
               alignment: Alignment.centerLeft,
-              child: Text('Bagian dibagi sama rata ke semua anggota '
-                  '(sisa pembulatan dibebankan berurutan).',
+              child: Text(tr('Bagian dibagi sama rata ke semua anggota (sisa pembulatan dibebankan berurutan).'),
                   style: TextStyle(fontSize: 12)),
             ),
           ]),

@@ -143,7 +143,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(false),
-                child: const Text('Batal'),
+                child: Text(tr('Batal')),
               ),
               FilledButton(
                 key: const Key('simpan_tautan'),
@@ -174,7 +174,7 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
                   }
                   if (ctx.mounted) Navigator.of(ctx).pop(true);
                 },
-                child: const Text('Simpan'),
+                child: Text(tr('Simpan')),
               ),
             ],
           );

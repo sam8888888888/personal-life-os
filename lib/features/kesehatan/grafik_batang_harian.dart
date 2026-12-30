@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_tema.dart';
 import '../../data/repository/kesehatan_repository.dart';
 import 'label_hari.dart';
+import '../../core/utils/bahasa.dart';
 
 class GrafikBatangHarian extends StatelessWidget {
   const GrafikBatangHarian({
@@ -32,7 +33,7 @@ class GrafikBatangHarian extends StatelessWidget {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     if (batang.isEmpty) {
-      return const Text('Belum ada data');
+      return Text(tr('Belum ada data'));
     }
     final maks = batang.fold<int>(0, (s, b) => b.nilai > s ? b.nilai : s);
     final color = warna ?? AppTema.seed;

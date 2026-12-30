@@ -260,7 +260,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
             key: const Key('setor_jumlah'),
             controller: teks,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(labelText: 'Jumlah (Rp)'),
+            decoration: InputDecoration(labelText: tr('Jumlah (Rp)')),
           ),
           const SizedBox(height: 8),
           ValueListenableBuilder<DateTime>(
@@ -386,7 +386,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
             TextField(
               key: const Key('dana_catatan'),
               controller: catatan,
-              decoration: const InputDecoration(labelText: 'Catatan (opsional)'),
+              decoration: InputDecoration(labelText: tr('Catatan (opsional)')),
             ),
           ]),
         ),

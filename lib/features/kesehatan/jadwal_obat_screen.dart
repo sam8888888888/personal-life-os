@@ -130,9 +130,7 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Pengingat ini pilihan: tidak ada alarm sebelum Anda '
-                  'menyalakan izinnya. Aplikasi tidak mengirim pesan apa pun ke '
-                  'luar perangkat.',
+                  tr('Pengingat ini pilihan: tidak ada alarm sebelum Anda menyalakan izinnya. Aplikasi tidak mengirim pesan apa pun ke luar perangkat.'),
                   style: t.textTheme.bodySmall,
                 ),
               ],
@@ -195,8 +193,7 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
-                  'Tambahkan jam minum di modul obat supaya pengingat bisa '
-                  'dihitung.',
+                  tr('Tambahkan jam minum di modul obat supaya pengingat bisa dihitung.'),
                   style: t.textTheme.bodySmall,
                 ),
               ),
@@ -270,7 +267,7 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
             OutlinedButton(
               key: Key('tunda_$kunci'),
               onPressed: () => _tandai(s, StatusMinum.ditunda),
-              child: const Text('Tunda'),
+              child: Text(tr('Tunda')),
             ),
             OutlinedButton(
               key: Key('lewat_$kunci'),

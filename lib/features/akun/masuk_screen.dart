@@ -208,7 +208,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
                 ),
                 alignment: Alignment.center,
                 child: Text(
-                  'SAM',
+                  tr('SAM'),
                   style: AppTema.judul(
                     ukuran: 20,
                     warna: AppTema.emasDiZamrud,
@@ -218,13 +218,13 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
             ),
             const SizedBox(height: 20),
             Text(
-              'Hidup tertata, hati tenang.',
+              tr('Hidup tertata, hati tenang.'),
               textAlign: TextAlign.center,
               style: AppTema.judul(ukuran: 32, warna: Colors.white),
             ),
             const SizedBox(height: 8),
             Text(
-              'Uang, kerja, keluarga, dan kesehatan — satu tempat yang aman.',
+              tr('Uang, kerja, keluarga, dan kesehatan — satu tempat yang aman.'),
               textAlign: TextAlign.center,
               style: AppTema.isi(
                 ukuran: 13,
@@ -242,8 +242,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Satu akun untuk semua HP. Data tetap tersimpan di HP — akun ini '
-              'yang menyatukannya.',
+              tr('Satu akun untuk semua HP. Data tetap tersimpan di HP — akun ini yang menyatukannya.'),
               style: AppTema.isi(
                 ukuran: 12.5,
                 warna: Colors.white.withValues(alpha: 0.8),
@@ -369,7 +368,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
                           ),
                         ),
                 child: Text(
-                  'Lupa sandi?',
+                  tr('Lupa sandi?'),
                   style: AppTema.isi(
                     ukuran: 13,
                     tebal: FontWeight.w600,
@@ -389,8 +388,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
             ),
             const SizedBox(height: 10),
             Text(
-              'Isi catatan disandikan di HP sebelum dikirim. Kunci tidak ikut '
-              'tersimpan di server.',
+              tr('Isi catatan disandikan di HP sebelum dikirim. Kunci tidak ikut tersimpan di server.'),
               textAlign: TextAlign.center,
               style: AppTema.isi(
                 ukuran: 11,

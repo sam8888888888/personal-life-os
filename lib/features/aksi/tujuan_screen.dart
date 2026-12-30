@@ -121,15 +121,14 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Hapus tujuan "${t.nama}"?'),
-        content: const Text(
-          'Proyek dan tugas di bawah tujuan ini tetap tersimpan. Tautannya '
-          'menjadi tanpa tujuan, sehingga pekerjaan Anda tidak hilang.',
+        content: Text(
+          tr('Proyek dan tugas di bawah tujuan ini tetap tersimpan. Tautannya menjadi tanpa tujuan, sehingga pekerjaan Anda tidak hilang.'),
         ),
         actions: <Widget>[
           TextButton(
             key: const Key('batal_hapus_tujuan'),
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_hapus_tujuan'),
@@ -172,10 +171,10 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
               children: <Widget>[
                 if (_tujuan.isEmpty)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 24),
                     child: Text(
-                      'Belum ada data',
+                      tr('Belum ada data'),
                       key: Key('tujuan_kosong'),
                       textAlign: TextAlign.center,
                     ),
@@ -261,12 +260,12 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
               TextButton(
                 key: Key('ubah_status_${t.id}'),
                 onPressed: () => _dialogStatus(t),
-                child: const Text('Ubah status'),
+                child: Text(tr('Ubah status')),
               ),
               TextButton(
                 key: Key('hapus_tujuan_${t.id}'),
                 onPressed: () => _konfirmasiHapus(t),
-                child: const Text('Hapus'),
+                child: Text(tr('Hapus')),
               ),
             ],
           ),
@@ -382,7 +381,7 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
                   child: TextField(
                     key: const Key('form_satuan_tujuan'),
                     controller: _kendaliSatuan,
-                    decoration: const InputDecoration(labelText: 'Satuan'),
+                    decoration: InputDecoration(labelText: tr('Satuan')),
                   ),
                 ),
               ],
@@ -427,12 +426,12 @@ class _StateDialogTujuan extends ConsumerState<_DialogTujuan> {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Batal'),
+          child: Text(tr('Batal')),
         ),
         FilledButton(
           key: const Key('simpan_tujuan'),
           onPressed: _simpan,
-          child: const Text('Simpan'),
+          child: Text(tr('Simpan')),
         ),
       ],
     );

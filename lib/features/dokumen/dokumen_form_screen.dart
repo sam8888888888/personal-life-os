@@ -120,7 +120,7 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             key: const Key('form_dokumen_jenis'),
             initialValue: jenis,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Jenis'),
+            decoration: InputDecoration(labelText: tr('Jenis')),
             items: [
               for (final e in labelJenisDokumen.entries)
                 DropdownMenuItem<String>(value: e.key, child: Text(e.value)),
@@ -219,7 +219,7 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             maxLines: 3,
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
-              labelText: 'Catatan (opsional)',
+              labelText: tr('Catatan (opsional)'),
               hintText: tr('Contoh: disimpan di lemari berkas'),
             ),
           ),
@@ -242,7 +242,7 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
                   key: const Key('batal_dokumen'),
                   onPressed:
                       menyimpan ? null : () => Navigator.of(context).pop(),
-                  child: const Text('Batal'),
+                  child: Text(tr('Batal')),
                 ),
               ),
               const SizedBox(width: 12),
@@ -250,7 +250,7 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
                 child: FilledButton(
                   key: const Key('simpan_dokumen'),
                   onPressed: menyimpan ? null : _simpan,
-                  child: const Text('Simpan'),
+                  child: Text(tr('Simpan')),
                 ),
               ),
             ],
@@ -275,13 +275,13 @@ class _DokumenFormScreenState extends ConsumerState<DokumenFormScreen> {
             keyboardType: TextInputType.datetime,
             decoration: InputDecoration(
               labelText: label,
-              hintText: 'dd/mm/yyyy',
+              hintText: tr('dd/mm/yyyy'),
             ),
           ),
         ),
         IconButton(
           key: Key(kunciTombol),
-          tooltip: 'Pilih tanggal',
+          tooltip: tr('Pilih tanggal'),
           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
           onPressed: () => _pilihTanggal(kendali),
         ),

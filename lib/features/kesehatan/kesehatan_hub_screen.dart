@@ -109,8 +109,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(12),
                       child: Text(
-                        'Catatan belum bisa dibaca dari penyimpanan. '
-                        'Silakan buka kembali halaman ini.',
+                        tr('Catatan belum bisa dibaca dari penyimpanan. Silakan buka kembali halaman ini.'),
                         style: tema.textTheme.bodyMedium,
                       ),
                     ),
@@ -199,7 +198,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_aktivitas',
                         ikon: PhosphorIconsDuotone.personSimpleRun,
-                        judul: 'Aktivitas',
+                        judul: tr('Aktivitas'),
                         keterangan: tr('Catat jenis, durasi & intensitas'),
                         tujuan: '/kesehatan/aktivitas',
                       ),
@@ -207,7 +206,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_tidur',
                         ikon: PhosphorIconsDuotone.moon,
-                        judul: 'Tidur',
+                        judul: tr('Tidur'),
                         keterangan: tr('Jam tidur, jam bangun & kualitas'),
                         tujuan: '/kesehatan/tidur',
                       ),
@@ -215,7 +214,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_energi',
                         ikon: PhosphorIconsDuotone.lightning,
-                        judul: 'Energi & jam produktif',
+                        judul: tr('Energi & jam produktif'),
                         keterangan: tr(
                             'Energi & fokus 1–5 harian, plus jam produktif pribadi setelah 14 hari'),
                         tujuan: '/kesehatan/energi',
@@ -224,7 +223,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_ukuran_tubuh',
                         ikon: PhosphorIconsDuotone.scales,
-                        judul: 'Berat & ukuran tubuh',
+                        judul: tr('Berat & ukuran tubuh'),
                         keterangan: tr('IMT, lingkar perut, lemak & target'),
                         tujuan: '/kesehatan/ukuran-tubuh',
                       ),
@@ -234,16 +233,16 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                         ikon: PhosphorIconsDuotone.heartbeat,
                         judul: tr('Jurnal kesehatan (angka)'),
                         keterangan:
-                            'Tekanan darah, gula darah, suhu & tren 30 hari',
+                            tr('Tekanan darah, gula darah, suhu & tren 30 hari'),
                         tujuan: '/kesehatan/jurnal-angka',
                       ),
                       const Divider(height: 1),
                       _pintu(
                         kunci: 'buka_janji_dokter',
                         ikon: PhosphorIconsDuotone.calendarCheck,
-                        judul: 'Janji dokter & kontrol',
+                        judul: tr('Janji dokter & kontrol'),
                         keterangan:
-                            'Janji, tes lab & pengingat 7 hari/1 hari/2 jam',
+                            tr('Janji, tes lab & pengingat 7 hari/1 hari/2 jam'),
                         tujuan: '/kesehatan/janji',
                       ),
                       const Divider(height: 1),
@@ -259,7 +258,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_obat',
                         ikon: PhosphorIconsDuotone.pill,
-                        judul: 'Obat & vitamin',
+                        judul: tr('Obat & vitamin'),
                         keterangan: tr('Jadwal minum & penanda minum'),
                         tujuan: '/kesehatan/obat',
                       ),
@@ -275,7 +274,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_makan',
                         ikon: PhosphorIconsDuotone.forkKnife,
-                        judul: 'Catatan makan',
+                        judul: tr('Catatan makan'),
                         keterangan: tr('Catat cepat, daftar sederhana'),
                         tujuan: '/kesehatan/makan',
                       ),
@@ -283,7 +282,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_suasana',
                         ikon: PhosphorIconsDuotone.smiley,
-                        judul: 'Suasana hati & stres',
+                        judul: tr('Suasana hati & stres'),
                         keterangan: tr('Suasana hati, energi & stres 1–5'),
                         tujuan: '/kesehatan/suasana',
                       ),
@@ -291,7 +290,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_temuan',
                         ikon: PhosphorIconsDuotone.chartLineUp,
-                        judul: 'Temuan dari catatan Anda',
+                        judul: tr('Temuan dari catatan Anda'),
                         keterangan: tr('Pola dari angka yang Anda catat sendiri'),
                         tujuan: '/kesehatan/temuan',
                       ),
@@ -299,7 +298,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_laporan_bulanan',
                         ikon: PhosphorIconsDuotone.fileText,
-                        judul: 'Laporan bulanan',
+                        judul: tr('Laporan bulanan'),
                         keterangan: tr('Perubahan berat, tidur, air & suasana'),
                         tujuan: '/kesehatan/laporan-bulanan',
                       ),
@@ -307,16 +306,16 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_catatan_medis',
                         ikon: PhosphorIconsDuotone.firstAidKit,
-                        judul: 'Brankas catatan medis',
+                        judul: tr('Brankas catatan medis'),
                         keterangan:
-                            'Hasil lab, resep, imunisasi & tagihan medis',
+                            tr('Hasil lab, resep, imunisasi & tagihan medis'),
                         tujuan: '/kesehatan/catatan-medis',
                       ),
                       const Divider(height: 1),
                       _pintu(
                         kunci: 'buka_peringatan_dini',
                         ikon: PhosphorIconsDuotone.bellRinging,
-                        judul: 'Peringatan dini',
+                        judul: tr('Peringatan dini'),
                         keterangan: tr('Pola yang melewati ambang sendiri'),
                         tujuan: '/kesehatan/peringatan-dini',
                       ),
@@ -324,7 +323,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_kunjungan',
                         ikon: PhosphorIconsDuotone.fileText,
-                        judul: 'Mode kunjungan dokter',
+                        judul: tr('Mode kunjungan dokter'),
                         keterangan: tr('Ringkasan 30 hari, 1 halaman PDF'),
                         tujuan: '/kesehatan/kunjungan',
                       ),
@@ -349,7 +348,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       _pintu(
                         kunci: 'buka_imunisasi',
                         ikon: PhosphorIconsDuotone.syringe,
-                        judul: 'Imunisasi',
+                        judul: tr('Imunisasi'),
                         keterangan: tr('Rekaman vaksin per anggota keluarga'),
                         tujuan: '/kesehatan/imunisasi',
                       ),
@@ -376,8 +375,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
-                    'Halaman ini hanya menampilkan angka yang Anda catat '
-                    'sendiri beserta perubahannya.',
+                    tr('Halaman ini hanya menampilkan angka yang Anda catat sendiri beserta perubahannya.'),
                     style: tema.textTheme.bodySmall,
                   ),
                 ),

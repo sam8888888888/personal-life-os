@@ -10,6 +10,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'laporan_hidup_bulanan.dart';
+import '../utils/bahasa.dart';
 
 /// Bangun PDF laporan bulanan.
 Future<Uint8List> bangunPdfLaporanHidup(
@@ -45,8 +46,7 @@ Future<Uint8List> bangunPdfLaporanHidup(
         ),
         pw.SizedBox(height: 6),
         pw.Text(
-          'Seluruh angka dihitung dari catatan pribadi di aplikasi, bukan '
-          'perkiraan dan bukan nasihat keuangan.',
+          tr('Seluruh angka dihitung dari catatan pribadi di aplikasi, bukan perkiraan dan bukan nasihat keuangan.'),
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
         ),
         pw.SizedBox(height: 14),
@@ -88,7 +88,7 @@ pw.Widget _bagianDaftar(String judul, List<String> isi) => pw.Column(
         pw.SizedBox(height: 4),
         for (final x in isi) pw.Bullet(text: x, style: const pw.TextStyle(fontSize: 10)),
         if (isi.isEmpty)
-          pw.Text('belum ada yang bisa dibandingkan',
+          pw.Text(tr('belum ada yang bisa dibandingkan'),
               style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
         pw.SizedBox(height: 12),
       ],

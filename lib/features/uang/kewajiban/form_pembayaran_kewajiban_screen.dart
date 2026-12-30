@@ -174,7 +174,7 @@ class FormPembayaranKewajibanScreenState
               controller: catatan,
               maxLines: 2,
               decoration:
-                  const InputDecoration(labelText: 'Catatan (opsional)'),
+                  InputDecoration(labelText: tr('Catatan (opsional)')),
             ),
             const SizedBox(height: 20),
             FilledButton.icon(

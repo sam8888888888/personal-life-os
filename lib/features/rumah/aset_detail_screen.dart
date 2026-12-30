@@ -71,7 +71,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
     final a = _aset;
     if (a == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Aset')),
+        appBar: AppBar(title: Text(tr('Aset'))),
         body: Padding(
           padding: const EdgeInsets.all(24),
           child: Text(_galat ?? 'Aset tidak bisa dibuka.'),
@@ -268,7 +268,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
               '${r.transaksiId == null ? '' : ' · tertaut pengeluaran'}'),
           trailing: IconButton(
             key: Key('riwayat_hapus_${r.id}'),
-            tooltip: 'Hapus catatan',
+            tooltip: tr('Hapus catatan'),
             onPressed: () async {
               await ref.read(repoRumahProvider).hapusRiwayat(r.id);
               await _muat();
@@ -314,11 +314,11 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Batal')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('Batal'))),
           FilledButton(
             key: const Key('jadwal_simpan'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
       ),
@@ -367,11 +367,11 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Batal')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('Batal'))),
           FilledButton(
             key: const Key('riwayat_simpan'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
       ),

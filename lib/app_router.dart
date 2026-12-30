@@ -767,7 +767,7 @@ class KerangkaNavigasi extends StatelessWidget {
     (path: '/uang', label: tr('Uang'), ikon: PhosphorIconsDuotone.wallet, warna: Color(0xFF047857)),
     (path: '/kerja', label: tr('Kerja'), ikon: PhosphorIconsDuotone.briefcase, warna: Color(0xFF1D4ED8)),
     (path: '/ibadah', label: tr('Ibadah'), ikon: PhosphorIconsDuotone.mosque, warna: Color(0xFF6D28D9)),
-    (path: '/lainnya', label: 'Lainnya', ikon: PhosphorIconsDuotone.squaresFour, warna: Color(0xFFBE185D)),
+    (path: '/lainnya', label: tr('Lainnya'), ikon: PhosphorIconsDuotone.squaresFour, warna: Color(0xFFBE185D)),
   ];
 
   /// FR-152 — label tab mengikuti bahasa yang dipilih di Pengaturan.
@@ -828,7 +828,7 @@ class KerangkaNavigasi extends StatelessWidget {
                 side: const BorderSide(color: AppTema.emasDiZamrud, width: 1.5),
               ),
               icon: const IkonDuo(PhosphorIconsDuotone.plus, ukuran: 20),
-              label: const Text('Tagihan'),
+              label: Text(tr('Tagihan')),
             )
           : null,
       // Menu bawah (panduan §5): latar putih, garis atas, garis emas 3 dp di tab aktif.

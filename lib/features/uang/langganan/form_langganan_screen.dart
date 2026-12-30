@@ -170,8 +170,8 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                       value: _perpanjang,
                       onChanged: (v) => setState(() => _perpanjang = v),
                       title: Text(tr('Perpanjang otomatis')),
-                      subtitle: const Text(
-                          'Siklus berikutnya dibuat tanpa perlu dicatat ulang.'),
+                      subtitle: Text(
+                          tr('Siklus berikutnya dibuat tanpa perlu dicatat ulang.')),
                     ),
                     const SizedBox(height: 4),
                     _pilihanKategori(),
@@ -181,12 +181,11 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
                       controller: _catatan,
                       maxLines: 2,
                       decoration:
-                          const InputDecoration(labelText: 'Catatan (opsional)'),
+                          InputDecoration(labelText: tr('Catatan (opsional)')),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Nominal disimpan sebagai perkiraan biaya per siklus; '
-                      'total per bulan dihitung otomatis dari siklus ini.',
+                      tr('Nominal disimpan sebagai perkiraan biaya per siklus; total per bulan dihitung otomatis dari siklus ini.'),
                       style: tema.textTheme.bodySmall,
                     ),
                     const SizedBox(height: 20),
@@ -227,7 +226,7 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
         initialValue: _kategoriId,
         decoration: InputDecoration(labelText: tr('Kategori (opsional)')),
         items: [
-          const DropdownMenuItem(value: null, child: Text('Tanpa kategori')),
+          DropdownMenuItem(value: null, child: Text(tr('Tanpa kategori'))),
           ...daftar.map(
               (k) => DropdownMenuItem(value: k.id, child: Text(k.nama))),
         ],

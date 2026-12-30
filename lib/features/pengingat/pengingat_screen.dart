@@ -86,8 +86,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 const SizedBox(height: 4),
                 Text(
-                  'Disusun ulang otomatis setiap aplikasi dibuka dan tiap 6 jam '
-                  'lewat pekerja latar.',
+                  tr('Disusun ulang otomatis setiap aplikasi dibuka dan tiap 6 jam lewat pekerja latar.'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 8),
@@ -95,8 +94,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                   data: (daftar) => daftar.isEmpty
                       ? Padding(
                           padding: EdgeInsets.symmetric(vertical: 12),
-                          child: Text('Belum ada pengingat. Tambahkan tagihan dulu, '
-                              'lalu buka layar ini lagi.'),
+                          child: Text(tr('Belum ada pengingat. Tambahkan tagihan dulu, lalu buka layar ini lagi.')),
                         )
                       : Column(
                           children: [
@@ -187,8 +185,8 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
           key: const Key('buka_pusat_notifikasi'),
           leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.bellSimple),
           title: Text(tr('Pusat notifikasi')),
-          subtitle: const Text(
-              'Riwayat pengingat: tandai dibaca, tandai selesai, atau tunda.'),
+          subtitle: Text(
+              tr('Riwayat pengingat: tandai dibaca, tandai selesai, atau tunda.')),
           trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           onTap: () => context.push('/notifikasi'),
         ),
@@ -311,8 +309,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                     ),
                   const SizedBox(height: 8),
                   Text(
-                    'Catatan jujur: beberapa merek tetap membatasi aplikasi latar. '
-                    'Karena itu jadwal pengingat juga disegarkan saat aplikasi dibuka.',
+                    tr('Catatan jujur: beberapa merek tetap membatasi aplikasi latar. Karena itu jadwal pengingat juga disegarkan saat aplikasi dibuka.'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -337,8 +334,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               // jangan menampilkan waktu yang tidak benar-benar diketahui.
               if (_tertunda.any((t) => t.waktu == null))
                 Text(
-                  'Catatan: sistem Android tidak menyediakan waktu pasti untuk '
-                  'jadwal tertunda; angka di atas adalah jumlah yang benar-benar terpasang.',
+                  tr('Catatan: sistem Android tidak menyediakan waktu pasti untuk jadwal tertunda; angka di atas adalah jumlah yang benar-benar terpasang.'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               // PB-09: hasil sinkronisasi terakhir, termasuk kegagalan.

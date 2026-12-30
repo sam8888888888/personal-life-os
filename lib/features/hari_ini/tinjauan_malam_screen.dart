@@ -251,8 +251,8 @@ class _TinjauanMalamScreenState extends ConsumerState<TinjauanMalamScreen> {
                           key: const Key('catatan_refleksi'),
                           controller: _catatan,
                           maxLines: 3,
-                          decoration: const InputDecoration(
-                            labelText: 'Catatan (opsional)',
+                          decoration: InputDecoration(
+                            labelText: tr('Catatan (opsional)'),
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -262,7 +262,7 @@ class _TinjauanMalamScreenState extends ConsumerState<TinjauanMalamScreen> {
                           child: FilledButton(
                             key: const Key('simpan_refleksi'),
                             onPressed: _memuatCatatan ? null : _simpanCatatan,
-                            child: const Text('Simpan catatan'),
+                            child: Text(tr('Simpan catatan')),
                           ),
                         ),
                       ],
@@ -277,8 +277,7 @@ class _TinjauanMalamScreenState extends ConsumerState<TinjauanMalamScreen> {
                     value: aktif,
                     onChanged: _ubahSaklar,
                     title: Text(tr('Tampilkan tinjauan malam')),
-                    subtitle: Text('Muncul di layar Hari Ini setelah '
-                        'pukul 17.00. Mematikan tidak menghapus catatan.'),
+                    subtitle: Text(tr('Muncul di layar Hari Ini setelah pukul 17.00. Mematikan tidak menghapus catatan.')),
                   ),
                 ),
                 if (_sudahUbahSaklar)

@@ -319,7 +319,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           TextButton(
             key: const Key('batal_sandi'),
             onPressed: () => Navigator.of(c).pop(),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('pakai_sandi'),
@@ -362,7 +362,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           TextButton(
             key: const Key('batal_impor'),
             onPressed: () => Navigator.of(c).pop(),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_impor'),
@@ -450,10 +450,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     return [
       Text(tr('Cadangan data'), style: tema.textTheme.titleMedium),
       const SizedBox(height: 6),
-      Text('Cadangan berisi seluruh data aplikasi dalam satu berkas '
-          'di folder dokumen: tagihan, riwayat pembayaran, transaksi, '
-          'anggaran, langganan, aset, kewajiban, dan pengaturan. Berkas itu '
-          'bisa Anda salin ke HP baru.'),
+      Text(tr('Cadangan berisi seluruh data aplikasi dalam satu berkas di folder dokumen: tagihan, riwayat pembayaran, transaksi, anggaran, langganan, aset, kewajiban, dan pengaturan. Berkas itu bisa Anda salin ke HP baru.')),
       const SizedBox(height: 12),
       TextField(
         key: const Key('sandi_cadangan'),
@@ -468,18 +465,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         ),
       ),
       const SizedBox(height: 8),
-      const Text(
-        'Cadangan selalu ditulis TERENKRIPSI. Tanpa frasa sandi, berkas hanya '
-        'bisa dibuka di HP ini (kuncinya disimpan di keamanan perangkat). '
-        'Isi frasa sandi kalau berkasnya mau dipindah ke HP lain.',
+      Text(
+        tr('Cadangan selalu ditulis TERENKRIPSI. Tanpa frasa sandi, berkas hanya bisa dibuka di HP ini (kuncinya disimpan di keamanan perangkat). Isi frasa sandi kalau berkasnya mau dipindah ke HP lain.'),
         key: Key('catatan_sandi_cadangan'),
         style: TextStyle(fontSize: 12),
       ),
       const SizedBox(height: 6),
-      const Text(
-        'Cadangan otomatis Android (Google Drive) DIMATIKAN: data Anda tidak '
-        'diunggah ke mana pun tanpa sepengetahuan Anda. Gunakan berkas cadangan '
-        'dari layar ini bila ingin menyimpan salinan di luar HP.',
+      Text(
+        tr('Cadangan otomatis Android (Google Drive) DIMATIKAN: data Anda tidak diunggah ke mana pun tanpa sepengetahuan Anda. Gunakan berkas cadangan dari layar ini bila ingin menyimpan salinan di luar HP.'),
         key: Key('catatan_cadangan_android'),
         style: TextStyle(fontSize: 12),
       ),
@@ -540,8 +533,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                           key: Key('jumlah_baris_${e.key}')),
                     )),
                 const SizedBox(height: 4),
-                Text('Folder: dokumen aplikasi (lihat keterangan di '
-                    'bawah).'),
+                Text(tr('Folder: dokumen aplikasi (lihat keterangan di bawah).')),
               ],
             ),
           ),
@@ -566,15 +558,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     return [
       Text(tr('Cadangan otomatis'), style: tema.textTheme.titleMedium),
       const SizedBox(height: 6),
-      const Text(
-          'Bila dinyalakan, Android menjadwalkan pemeriksaan melalui WorkManager '
-          'sekali sehari. Cadangan baru dibuat bila jeda pilihan sudah lewat. '
-          'Hanya tiga berkas otomatis terbaru yang disimpan; berkas cadangan '
-          'buatan Anda sendiri tidak pernah dihapus.'),
+      Text(
+          tr('Bila dinyalakan, Android menjadwalkan pemeriksaan melalui WorkManager sekali sehari. Cadangan baru dibuat bila jeda pilihan sudah lewat. Hanya tiga berkas otomatis terbaru yang disimpan; berkas cadangan buatan Anda sendiri tidak pernah dihapus.')),
       const SizedBox(height: 4),
-      const Text(
-          'Android dapat menunda waktu pekerjaan sesuai kondisi sistem. '
-          'Aplikasi juga memeriksa saat dibuka sebagai jalur cadangan.'),
+      Text(
+          tr('Android dapat menunda waktu pekerjaan sesuai kondisi sistem. Aplikasi juga memeriksa saat dibuka sebagai jalur cadangan.')),
       SwitchListTile(
         key: const Key('saklar_cadangan_otomatis'),
         contentPadding: EdgeInsets.zero,
@@ -689,15 +677,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     return [
       Text(tr('Pulihkan dari cadangan'), style: tema.textTheme.titleMedium),
       const SizedBox(height: 6),
-      Text('Ketuk satu berkas untuk melihat isinya (tanggal, versi '
-          'skema, dan jumlah baris per tabel) sebelum ada data yang diubah.'),
+      Text(tr('Ketuk satu berkas untuk melihat isinya (tanggal, versi skema, dan jumlah baris per tabel) sebelum ada data yang diubah.')),
       const SizedBox(height: 8),
       if (_berkas.isEmpty)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Text(
-            'Belum ada berkas cadangan di folder dokumen aplikasi. Tekan '
-            '"Buat cadangan sekarang" untuk membuat berkas pertama Anda.',
+            tr('Belum ada berkas cadangan di folder dokumen aplikasi. Tekan "Buat cadangan sekarang" untuk membuat berkas pertama Anda.'),
             key: const Key('cadangan_kosong'),
             style: tema.textTheme.bodyMedium,
           ),

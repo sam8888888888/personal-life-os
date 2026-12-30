@@ -95,32 +95,32 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
               padding: const EdgeInsets.all(12),
               children: [
                 KartuBagian(
-                  judul: 'Catatan & ide',
+                  judul: tr('Catatan & ide'),
                   ikon: PhosphorIconsDuotone.note,
                   anak: [Text('${catatan?.total ?? 0} catatan · '
                       '${catatan?.jumlahDisematkan ?? 0} disematkan · '
                       '${catatan?.jumlahDiarsipkan ?? 0} diarsipkan')],
                 ),
                 KartuBagian(
-                  judul: 'Jurnal keputusan',
+                  judul: tr('Jurnal keputusan'),
                   ikon: PhosphorIconsDuotone.treeStructure,
                   anak: [Text('${keputusan?.total ?? 0} keputusan · '
                       '${keputusan?.menungguTinjauan ?? 0} siap ditinjau')],
                 ),
                 KartuBagian(
-                  judul: 'Kartu ulangan',
+                  judul: tr('Kartu ulangan'),
                   ikon: PhosphorIconsDuotone.swatches,
                   anak: [Text('${ulangan?.total ?? 0} kartu · '
                       '${ulangan?.jatuhTempo ?? 0} siap diulang hari ini')],
                 ),
                 KartuBagian(
-                  judul: 'Buku & bacaan',
+                  judul: tr('Buku & bacaan'),
                   ikon: PhosphorIconsDuotone.bookOpen,
                   anak: [Text('${bacaan?.sedangDibaca.length ?? 0} sedang dibaca · '
                       '${bacaan?.selesaiTahunIni ?? 0} selesai tahun ini')],
                 ),
                 KartuBagian(
-                  judul: 'Pembelajaran',
+                  judul: tr('Pembelajaran'),
                   ikon: PhosphorIconsDuotone.graduationCap,
                   anak: [
                     Text('${belajar?.menitRentang ?? 0} menit 7 hari terakhir · '
@@ -129,7 +129,7 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
                   ],
                 ),
                 KartuBagian(
-                  judul: 'Penghubung pengetahuan',
+                  judul: tr('Penghubung pengetahuan'),
                   ikon: PhosphorIconsDuotone.shareNetwork,
                   anak: [Text('$_jumlahTautan tautan antar butir')],
                 ),

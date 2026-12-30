@@ -183,7 +183,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 kunci: 'catat_tagihan',
                 ikon: PhosphorIconsDuotone.receipt,
                 warna: WarnaMenu.hijau,
-                judul: 'Tagihan',
+                judul: tr('Tagihan'),
                 keterangan: tr('Jatuh tempo, nominal, pengingat'),
                 buka: () => context.push('/tambah'),
               ),
@@ -191,7 +191,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 kunci: 'catat_pengeluaran',
                 ikon: PhosphorIconsDuotone.wallet,
                 warna: WarnaMenu.oranye,
-                judul: 'Pengeluaran',
+                judul: tr('Pengeluaran'),
                 keterangan: tr('Catat uang keluar / masuk'),
                 buka: () async => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -202,7 +202,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 kunci: 'catat_tugas',
                 ikon: PhosphorIconsDuotone.listChecks,
                 warna: WarnaMenu.biru,
-                judul: 'Tugas',
+                judul: tr('Tugas'),
                 keterangan: tr('Tugas harian & tenggatnya'),
                 buka: () => context.push('/aksi/tugas'),
               ),
@@ -210,7 +210,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 kunci: 'catat_catatan',
                 ikon: PhosphorIconsDuotone.note,
                 warna: WarnaMenu.ungu,
-                judul: 'Catatan',
+                judul: tr('Catatan'),
                 keterangan: tr('Catatan harian bebas'),
                 buka: () => context.push('/catatan-harian'),
               ),
@@ -315,9 +315,9 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
               children: <Widget>[
                 if (_sekarang.hour < 12) ...<Widget>[
                   BarisMenu(
-                    judul: 'Ringkasan pagi',
+                    judul: tr('Ringkasan pagi'),
                     keterangan:
-                        'Agenda, tagihan 7 hari, dan waktu sholat berikutnya',
+                        tr('Agenda, tagihan 7 hari, dan waktu sholat berikutnya'),
                     ikon: PhosphorIconsDuotone.sunHorizon,
                     warna: WarnaMenu.oranye,
                     onTap: () => context.push('/briefing'),
@@ -335,9 +335,9 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                 if (_sekarang.hour >= 17 && tinjauanAktif) ...<Widget>[
                   BarisMenu(
                     kunci: const Key('kartu_tinjauan_malam'),
-                    judul: 'Tinjauan malam',
+                    judul: tr('Tinjauan malam'),
                     keterangan:
-                        'Apa yang selesai, apa yang belum, dan satu pertanyaan',
+                        tr('Apa yang selesai, apa yang belum, dan satu pertanyaan'),
                     ikon: PhosphorIconsDuotone.moonStars,
                     warna: WarnaMenu.nila,
                     onTap: _bukaTinjauanMalam,
@@ -458,7 +458,7 @@ class _KartuKepala extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text(
-                    'HARI INI',
+                    tr('HARI INI'),
                     style: AppTema.isi(
                       ukuran: 10.5,
                       tebal: FontWeight.w700,

@@ -127,10 +127,10 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
     final daftar = semua;
     if (daftar == null) {
       if (memuat) return const Center(child: CircularProgressIndicator());
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Belum ada data', textAlign: TextAlign.center),
+          child: Text(tr('Belum ada data'), textAlign: TextAlign.center),
         ),
       );
     }
@@ -181,9 +181,9 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
             Text(tr('Semua dokumen'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (daftar.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
-              child: Text('Belum ada data', textAlign: TextAlign.center),
+              child: Text(tr('Belum ada data'), textAlign: TextAlign.center),
             ),
           ...sisanya.map(kartuBaris),
         ],
@@ -285,7 +285,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(c, false),
-                child: const Text('Batal'),
+                child: Text(tr('Batal')),
               ),
               FilledButton(
                 key: const Key('konfirmasi_bagikan'),
@@ -444,11 +444,11 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),
@@ -552,7 +552,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                 ),
                 IconButton(
                   key: Key('ubah_dokumen_${d.id}'),
-                  tooltip: 'Ubah',
+                  tooltip: tr('Ubah'),
                   visualDensity: VisualDensity.compact,
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple, size: 20),
                   onPressed: () => bukaForm(d),
@@ -568,7 +568,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                 ),
                 IconButton(
                   key: Key('hapus_dokumen_${d.id}'),
-                  tooltip: 'Hapus',
+                  tooltip: tr('Hapus'),
                   visualDensity: VisualDensity.compact,
                   icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash, size: 20),
                   onPressed: () => hapus(d),
@@ -704,12 +704,12 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
           TextButton(
             key: const Key('batal_hapus'),
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('hapus_hapus'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),
@@ -812,7 +812,7 @@ class _StateDialogPerpanjang extends State<DialogPerpanjang> {
             controller: kendali,
             decoration: InputDecoration(
               labelText: tr('Berlaku sampai'),
-              hintText: 'dd/mm/yyyy',
+              hintText: tr('dd/mm/yyyy'),
             ),
           ),
           if (pesanGalat.isNotEmpty)
@@ -828,7 +828,7 @@ class _StateDialogPerpanjang extends State<DialogPerpanjang> {
         TextButton(
           key: const Key('batal_perpanjang'),
           onPressed: () => Navigator.of(context).pop(batalPerpanjang),
-          child: const Text('Batal'),
+          child: Text(tr('Batal')),
         ),
         FilledButton(
           key: const Key('simpan_perpanjang'),
@@ -886,7 +886,7 @@ class _StateDialogEkspor extends State<DialogEkspor> {
         TextButton(
           key: const Key('tutup_ekspor'),
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Tutup'),
+          child: Text(tr('Tutup')),
         ),
       ],
     );

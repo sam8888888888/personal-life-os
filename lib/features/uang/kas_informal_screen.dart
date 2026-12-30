@@ -184,8 +184,8 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                           key: const Key('isi_jumlah_kas'),
                           controller: _jumlah,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Jumlah (Rp)',
+                          decoration: InputDecoration(
+                            labelText: tr('Jumlah (Rp)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -200,8 +200,8 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                         child: TextField(
                           key: const Key('isi_catatan_kas'),
                           controller: _catatan,
-                          decoration: const InputDecoration(
-                            labelText: 'Catatan (boleh kosong)',
+                          decoration: InputDecoration(
+                            labelText: tr('Catatan (boleh kosong)'),
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -223,7 +223,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                     key: const Key('simpan_kas'),
                     onPressed: _simpan,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-                    label: const Text('Simpan catatan'),
+                    label: Text(tr('Simpan catatan')),
                   ),
                   if (_pesan != null) ...[
                     const SizedBox(height: 8),
@@ -241,7 +241,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Ringkasan', style: tema.textTheme.titleSmall),
+                  Text(tr('Ringkasan'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 6),
                   Text(kalimatKas(ringkas), key: const Key('kalimat_kas')),
                   const SizedBox(height: 8),
@@ -284,10 +284,10 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
           Text(tr('Semua catatan'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (_daftar.isEmpty)
-            const Card(
+            Card(
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Belum ada catatan.'),
+                child: Text(tr('Belum ada catatan.')),
               ),
             )
           else
@@ -323,7 +323,7 @@ class _KasInformalScreenState extends ConsumerState<KasInformalScreen> {
                           ),
                           IconButton(
                             key: Key('hapus_kas_${d.id}'),
-                            tooltip: 'Hapus',
+                            tooltip: tr('Hapus'),
                             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             onPressed: () => _hapus(d),
                           ),

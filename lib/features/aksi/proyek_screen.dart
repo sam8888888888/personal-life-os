@@ -81,15 +81,14 @@ class _StateProyek extends ConsumerState<ProyekScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Hapus proyek "${p.nama}"?'),
-        content: const Text(
-          'Tugas di bawah proyek ini tetap tersimpan. Tautannya menjadi tanpa '
-          'proyek, sehingga pekerjaan Anda tidak hilang.',
+        content: Text(
+          tr('Tugas di bawah proyek ini tetap tersimpan. Tautannya menjadi tanpa proyek, sehingga pekerjaan Anda tidak hilang.'),
         ),
         actions: <Widget>[
           TextButton(
             key: const Key('batal_hapus_proyek'),
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_hapus_proyek'),
@@ -135,10 +134,10 @@ class _StateProyek extends ConsumerState<ProyekScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
               children: <Widget>[
                 if (_proyek.isEmpty)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 24),
                     child: Text(
-                      'Belum ada data',
+                      tr('Belum ada data'),
                       key: Key('proyek_kosong'),
                       textAlign: TextAlign.center,
                     ),
@@ -196,7 +195,7 @@ class _StateProyek extends ConsumerState<ProyekScreen> {
               TextButton(
                 key: Key('hapus_proyek_${p.id}'),
                 onPressed: () => _konfirmasiHapus(p),
-                child: const Text('Hapus'),
+                child: Text(tr('Hapus')),
               ),
             ],
           ),
@@ -293,12 +292,12 @@ class _StateDialogProyek extends ConsumerState<_DialogProyek> {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Batal'),
+          child: Text(tr('Batal')),
         ),
         FilledButton(
           key: const Key('simpan_proyek'),
           onPressed: _simpan,
-          child: const Text('Simpan'),
+          child: Text(tr('Simpan')),
         ),
       ],
     );

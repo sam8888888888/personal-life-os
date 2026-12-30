@@ -116,10 +116,8 @@ class _TemuanKesehatanScreenState extends ConsumerState<TemuanKesehatanScreen> {
                         'sendiri (120 hari terakhir untuk berat & tekanan darah, '
                         '30 hari untuk tidur & air, 60 hari untuk suasana hati).'),
                     const SizedBox(height: 4),
-                    const Text(
-                      'Ini BUKAN diagnosis dan bukan nasihat medis. Angka '
-                      'pendukung selalu ditampilkan supaya Anda bisa memeriksa '
-                      'sendiri, dan keputusan tetap di tangan Anda.',
+                    Text(
+                      tr('Ini BUKAN diagnosis dan bukan nasihat medis. Angka pendukung selalu ditampilkan supaya Anda bisa memeriksa sendiri, dan keputusan tetap di tangan Anda.'),
                     ),
                   ],
                 ),

@@ -121,8 +121,7 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
                           key: const Key('total_rekap'),
                         ),
                         const SizedBox(height: 6),
-                        Text('Catatan pribadi Anda — hanya rekap apa yang '
-                            'Anda tandai, bukan penilaian ibadah.'),
+                        Text(tr('Catatan pribadi Anda — hanya rekap apa yang Anda tandai, bukan penilaian ibadah.')),
                       ],
                     ),
                   ),
@@ -166,9 +165,8 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Belum tercatat bukan berarti tidak dikerjakan — hanya berarti '
-                  'tidak ditandai di aplikasi.',
+                Text(
+                  tr('Belum tercatat bukan berarti tidak dikerjakan — hanya berarti tidak ditandai di aplikasi.'),
                 ),
               ],
             ),

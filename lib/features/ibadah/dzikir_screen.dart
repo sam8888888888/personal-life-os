@@ -307,9 +307,9 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                 : _galat
                     ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : _hariIni.isEmpty
-                        ? const BarisKosong(
+                        ? BarisKosong(
                             keterangan:
-                                'Tekan tombol Hitung untuk mencatat sesi Anda.')
+                                tr('Tekan tombol Hitung untuk mencatat sesi Anda.'))
                         : Column(
                             children: <Widget>[
                               for (final LogDzikirData b in _hariIni)

@@ -172,10 +172,8 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
                     style: tema.textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Rumus: berat (kg) ÷ tinggi (m)². Ambang yang dipakai adalah '
-                    'ambang umum (Kemenkes RI, Asia-Pasifik) — sebutan ini bukan '
-                    'diagnosis.',
+                  Text(
+                    tr('Rumus: berat (kg) ÷ tinggi (m)². Ambang yang dipakai adalah ambang umum (Kemenkes RI, Asia-Pasifik) — sebutan ini bukan diagnosis.'),
                     style: TextStyle(fontSize: 12),
                   ),
                 ],
@@ -231,7 +229,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
                         child: FilledButton.tonal(
                           key: const Key('simpan_pengaturan_ukuran'),
                           onPressed: _simpanPengaturan,
-                          child: const Text('Simpan'),
+                          child: Text(tr('Simpan')),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -324,7 +322,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
                   child: FilledButton.tonal(
                     key: Key('simpan_${j.nilaiDb}'),
                     onPressed: () => _simpan(j.nilaiDb),
-                    child: const Text('Catat'),
+                    child: Text(tr('Catat')),
                   ),
                 ),
               ],

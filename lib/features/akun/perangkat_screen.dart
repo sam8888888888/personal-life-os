@@ -174,12 +174,12 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('perangkat_dialog_cabut_ya'),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Cabut'),
+            child: Text(tr('Cabut')),
           ),
         ],
       ),
@@ -203,7 +203,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(c).pop(),
-              child: const Text('Tutup'),
+              child: Text(tr('Tutup')),
             ),
           ],
         ),
@@ -240,7 +240,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(),
-            child: const Text('Selesai'),
+            child: Text(tr('Selesai')),
           ),
         ],
       ),
@@ -251,13 +251,13 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Perangkat & pencabutan'),
+        title: Text(tr('Perangkat & pencabutan')),
         actions: [
           IconButton(
             key: const Key('perangkat_muat_ulang'),
             onPressed: _memuat ? null : _muat,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.arrowsClockwise),
-            tooltip: 'Muat ulang',
+            tooltip: tr('Muat ulang'),
           ),
         ],
       ),
@@ -266,9 +266,8 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text(
-              'Semua HP yang memakai akun ini. Kalau satu HP hilang, cabut dari '
-              'HP yang masih ada — HP itu tidak bisa membuka data lagi.',
+            Text(
+              tr('Semua HP yang memakai akun ini. Kalau satu HP hilang, cabut dari HP yang masih ada — HP itu tidak bisa membuka data lagi.'),
             ),
             const SizedBox(height: 12),
             if (_memuat)
@@ -292,8 +291,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
                   leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.devices),
                   title: Text(tr('Belum ada perangkat lain')),
                   subtitle: Text(
-                    'Perangkat ini belum tercatat di server. Coba "Periksa '
-                    'server akun" / "Sinkron sekarang" di layar Akun.',
+                    tr('Perangkat ini belum tercatat di server. Coba "Periksa server akun" / "Sinkron sekarang" di layar Akun.'),
                   ),
                 ),
               )
@@ -340,7 +338,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
                 : TextButton(
                     key: Key('perangkat_cabut_$uid'),
                     onPressed: () => _tanyaCabut(p),
-                    child: const Text('Cabut'),
+                    child: Text(tr('Cabut')),
                   ),
       ),
     );

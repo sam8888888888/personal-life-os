@@ -32,7 +32,7 @@ class LainnyaScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            'SAM LIFE OS',
+            tr('SAM LIFE OS'),
             style: AppTema.isi(
               ukuran: 11,
               tebal: FontWeight.w700,
@@ -67,7 +67,7 @@ class LainnyaScreen extends ConsumerWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Cari catatan dan data',
+                    tr('Cari catatan dan data'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTema.isi(ukuran: 13, warna: AppTema.tintaRedup),

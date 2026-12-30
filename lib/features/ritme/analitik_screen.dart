@@ -76,8 +76,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
             child: ListTile(
               leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
               title: Text('Ringkasan ${labelRentang(_hari)} terakhir'),
-              subtitle: Text('Semua angka dihitung dari catatan aplikasi. '
-                  'Setiap kartu menyebut tabel asalnya.'),
+              subtitle: Text(tr('Semua angka dihitung dari catatan aplikasi. Setiap kartu menyebut tabel asalnya.')),
             ),
           ),
           Wrap(

@@ -150,18 +150,15 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
               children: [
                 Text(tr('Multi-mata uang'), style: tema.textTheme.titleMedium),
                 const SizedBox(height: 6),
-                const Text(
-                    'Setiap tagihan boleh memakai mata uangnya sendiri. Total '
-                    'di bawah dikonversi ke Rupiah memakai kurs yang Anda isi '
-                    'sendiri.'),
+                Text(
+                    tr('Setiap tagihan boleh memakai mata uangnya sendiri. Total di bawah dikonversi ke Rupiah memakai kurs yang Anda isi sendiri.')),
                 const SizedBox(height: 8),
                 Text('Total tagihan aktif: ${fmtMataUang(totalRupiah, 'IDR')}',
                     key: const Key('total_rupiah'),
                     style: tema.textTheme.titleSmall),
                 if (adaTanpaKurs)
                   Text(
-                    'Sebagian mata uang belum punya kurs, jadi belum ikut '
-                    'dihitung ke total di atas.',
+                    tr('Sebagian mata uang belum punya kurs, jadi belum ikut dihitung ke total di atas.'),
                     key: const Key('catatan_kurs_kurang'),
                     style: tema.textTheme.bodySmall,
                   ),
@@ -208,8 +205,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
         Text(tr('Mata uang tiap tagihan'), style: tema.textTheme.titleMedium),
         const SizedBox(height: 4),
         Text(
-          'Nominal tagihan selalu diartikan dalam mata uang yang dipilih di '
-          'bawah ini.',
+          tr('Nominal tagihan selalu diartikan dalam mata uang yang dipilih di bawah ini.'),
           style: tema.textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
@@ -244,10 +240,8 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
         const SizedBox(height: 16),
         Text(tr('Kurs (diisi sendiri)'), style: tema.textTheme.titleMedium),
         const SizedBox(height: 4),
-        const Text(
-          'Aplikasi tidak mengambil kurs dari internet dan tidak mengklaim '
-          'tahu kurs hari ini. Isi kurs terakhir yang Anda ketahui beserta '
-          'sumbernya.',
+        Text(
+          tr('Aplikasi tidak mengambil kurs dari internet dan tidak mengklaim tahu kurs hari ini. Isi kurs terakhir yang Anda ketahui beserta sumbernya.'),
           style: TextStyle(fontSize: 12),
         ),
         const SizedBox(height: 8),

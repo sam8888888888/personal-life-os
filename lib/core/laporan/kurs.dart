@@ -15,6 +15,7 @@ import 'dart:convert';
 import 'package:intl/intl.dart';
 
 import '../../data/repository/pengaturan_repository.dart';
+import '../utils/bahasa.dart';
 
 /// Kunci penyimpanan kurs di tabel pengaturan.
 const String kunciKurs = 'kurs_manual';
@@ -41,28 +42,28 @@ class InfoMataUang {
 }
 
 /// Mata uang yang didukung FR-52/FR-152.
-const List<InfoMataUang> mataUangDidukung = [
+List<InfoMataUang> mataUangDidukung = [
   InfoMataUang(
       kode: 'IDR',
       simbol: 'Rp ',
       locale: 'id_ID',
       desimal: 0,
-      nama: 'Rupiah',
+      nama: tr('Rupiah'),
       utama: true),
   InfoMataUang(
       kode: 'MYR',
       simbol: 'RM ',
       locale: 'ms_MY',
       desimal: 2,
-      nama: 'Ringgit Malaysia'),
+      nama: tr('Ringgit Malaysia')),
   InfoMataUang(
-      kode: 'THB', simbol: '฿', locale: 'th_TH', desimal: 2, nama: 'Baht Thailand'),
+      kode: 'THB', simbol: '฿', locale: 'th_TH', desimal: 2, nama: tr('Baht Thailand')),
   InfoMataUang(
-      kode: 'VND', simbol: '₫', locale: 'vi_VN', desimal: 0, nama: 'Dong Vietnam'),
+      kode: 'VND', simbol: '₫', locale: 'vi_VN', desimal: 0, nama: tr('Dong Vietnam')),
   InfoMataUang(
-      kode: 'PHP', simbol: '₱', locale: 'fil_PH', desimal: 2, nama: 'Peso Filipina'),
+      kode: 'PHP', simbol: '₱', locale: 'fil_PH', desimal: 2, nama: tr('Peso Filipina')),
   InfoMataUang(
-      kode: 'USD', simbol: r'$', locale: 'en_US', desimal: 2, nama: 'Dolar AS'),
+      kode: 'USD', simbol: r'$', locale: 'en_US', desimal: 2, nama: tr('Dolar AS')),
 ];
 
 /// Cari info mata uang; kode tak dikenal → null (dipanggil dengan hati-hati,

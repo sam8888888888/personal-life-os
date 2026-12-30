@@ -13,6 +13,7 @@ import 'layanan_notifikasi.dart';
 import 'model_pengingat.dart';
 import 'perencana_pengingat.dart';
 import 'penyinkron_pengingat.dart';
+import '../utils/bahasa.dart';
 
 class HasilAksi {
   const HasilAksi({
@@ -49,7 +50,7 @@ Future<HasilAksi> tanganiAksiPengingat(
 
   // "Buka aplikasi" tidak pernah menyentuh data, seburuk apa pun payload-nya.
   if (aksi == AksiNotifikasi.buka) {
-    final h = HasilAksi(berhasil: true, pesan: 'Membuka aplikasi');
+    final h = HasilAksi(berhasil: true, pesan: tr('Membuka aplikasi'));
     await catatJejak({'jenis': 'aksi', 'hasil': h.pesan});
     return h;
   }
@@ -57,7 +58,7 @@ Future<HasilAksi> tanganiAksiPengingat(
   final p = PayloadPengingat.urai(payloadTeks);
   if (p == null) {
     final h = HasilAksi(
-        berhasil: false, pesan: 'Payload notifikasi tidak dikenal', aksi: aksi);
+        berhasil: false, pesan: tr('Payload notifikasi tidak dikenal'), aksi: aksi);
     await catatJejak({'jenis': 'aksi', 'hasil': h.pesan, 'payload': payloadTeks});
     return h;
   }
@@ -84,8 +85,7 @@ Future<HasilAksi> tanganiAksiPengingat(
         if (p.periode == null) {
           final h = HasilAksi(
             berhasil: false,
-            pesan: 'Tidak ada tanggal periode pada notifikasi ini. '
-                'Buka aplikasi untuk menandai lunas.',
+            pesan: tr('Tidak ada tanggal periode pada notifikasi ini. Buka aplikasi untuk menandai lunas.'),
             tagihanId: p.tagihanId,
             aksi: aksi,
           );
@@ -174,7 +174,7 @@ Future<HasilAksi> tanganiAksiPengingat(
         return h;
 
       case AksiNotifikasi.buka:
-        return const HasilAksi(berhasil: true, pesan: 'Membuka aplikasi');
+        return HasilAksi(berhasil: true, pesan: tr('Membuka aplikasi'));
     }
   } catch (e) {
     final h = HasilAksi(

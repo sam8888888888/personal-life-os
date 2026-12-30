@@ -104,23 +104,22 @@ class _IkonLayarUtamaScreenState
             value: lencana,
             onChanged: _simpanLencana,
             title: Text(tr('Lencana angka di ikon aplikasi')),
-            subtitle: Text('Menampilkan jumlah tagihan yang jatuh tempo '
-                'hari ini atau sudah lewat.'),
+            subtitle: Text(tr('Menampilkan jumlah tagihan yang jatuh tempo hari ini atau sudah lewat.')),
           ),
           SwitchListTile(
             key: const Key('saklar_widget'),
             value: widgetNyala,
             onChanged: _simpanWidget,
             title: Text(tr('Widget layar utama')),
-            subtitle: const Text(
-                'Menampilkan tagihan 7 hari ke depan + totalnya.'),
+            subtitle: Text(
+                tr('Menampilkan tagihan 7 hari ke depan + totalnya.')),
           ),
           const Divider(height: 32),
           Text(tr('Pratinjau isi widget'),
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          const Text(
-            'Ini persis isi yang dikirim ke widget di layar utama HP Anda.',
+          Text(
+            tr('Ini persis isi yang dikirim ke widget di layar utama HP Anda.'),
             style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
           ),
           const SizedBox(height: 12),
@@ -211,18 +210,13 @@ class _IkonLayarUtamaScreenState
               '2. Pilih "Widget" → cari "SAM Life OS".\n'
               '3. Tarik widget "Tagihan 7 hari" ke layar utama.'),
           const SizedBox(height: 6),
-          const Text(
-            'Dari widget: menekan baris tagihan membuka daftar tagihan, dan '
-            'tombol "Tandai lunas" langsung menandai tagihan terdekat sebagai '
-            'lunas tanpa membuka formulir. Tersinkron dengan aplikasi karena '
-            'keduanya menulis ke basis data yang sama.',
+          Text(
+            tr('Dari widget: menekan baris tagihan membuka daftar tagihan, dan tombol "Tandai lunas" langsung menandai tagihan terdekat sebagai lunas tanpa membuka formulir. Tersinkron dengan aplikasi karena keduanya menulis ke basis data yang sama.'),
             style: TextStyle(fontSize: 12),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Catatan jujur: lencana angka bergantung pada peluncur (launcher) '
-            'HP masing-masing. Sebagian HP menampilkannya, sebagian tidak — '
-            'aplikasi tidak bisa memaksa.',
+          Text(
+            tr('Catatan jujur: lencana angka bergantung pada peluncur (launcher) HP masing-masing. Sebagian HP menampilkannya, sebagian tidak — aplikasi tidak bisa memaksa.'),
             style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
           ),
           if (_pesan != null) ...[

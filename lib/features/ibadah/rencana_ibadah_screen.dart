@@ -125,8 +125,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                       labelText: tr('Target berangkat (YYYY-MM-DD)')),
                 ),
                 const SizedBox(height: 8),
-                Text('Aplikasi tidak menyarankan produk keuangan apa pun — '
-                    'target & setoran diisi Anda sendiri.',
+                Text(tr('Aplikasi tidak menyarankan produk keuangan apa pun — target & setoran diisi Anda sendiri.'),
                     style: TextStyle(fontSize: 12)),
               ],
             ),
@@ -134,12 +133,12 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(konteks).pop(false),
-              child: const Text('Batal'),
+              child: Text(tr('Batal')),
             ),
             FilledButton(
               key: const Key('ibadah_simpan'),
               onPressed: () => Navigator.of(konteks).pop(true),
-              child: const Text('Simpan'),
+              child: Text(tr('Simpan')),
             ),
           ],
         ),
@@ -193,7 +192,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(konteks).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('ibadah_setoran_simpan'),
@@ -231,7 +230,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(konteks).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('ibadah_butir_simpan'),
@@ -260,17 +259,16 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
       context: context,
       builder: (konteks) => AlertDialog(
         title: Text('Hapus ${r.nama}?'),
-        content: Text('Rencana beserta daftar persiapannya dihapus. '
-            'Catatan lain (tagihan, tabungan) tidak ikut terhapus.'),
+        content: Text(tr('Rencana beserta daftar persiapannya dihapus. Catatan lain (tagihan, tabungan) tidak ikut terhapus.')),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(konteks).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('ibadah_hapus_ya'),
             onPressed: () => Navigator.of(konteks).pop(true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),
@@ -305,9 +303,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
             child: ListTile(
               leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.mosque),
               title: Text(tr('Target dana & persiapan')),
-              subtitle: Text('Aplikasi hanya menghitung: persen tercapai, sisa, '
-                  'dan perkiraan sisihan per bulan. Tidak ada saran produk '
-                  'keuangan, dan tidak ada nomor dokumen yang disimpan.'),
+              subtitle: Text(tr('Aplikasi hanya menghitung: persen tercapai, sisa, dan perkiraan sisihan per bulan. Tidak ada saran produk keuangan, dan tidak ada nomor dokumen yang disimpan.')),
             ),
           ),
           if (_galat != null)

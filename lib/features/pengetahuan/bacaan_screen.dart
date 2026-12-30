@@ -87,11 +87,11 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                bidangTeks(pengendali: judul, label: 'Judul'),
+                bidangTeks(pengendali: judul, label: tr('Judul')),
                 bidangTeks(pengendali: penulis, label: tr('Penulis (boleh kosong)')),
                 pemilihChip(
                   kunci: 'jenis_bacaan',
-                  label: 'Jenis',
+                  label: tr('Jenis'),
                   pilihan: jenisBacaan,
                   terpilih: jenis,
                   onPilih: (p) => setel(() => jenis = p),
@@ -124,12 +124,12 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Batal'),
+              child: Text(tr('Batal')),
             ),
             FilledButton(
               key: const Key('simpan_bacaan'),
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text('Simpan'),
+              child: Text(tr('Simpan')),
             ),
           ],
         ),
@@ -264,12 +264,12 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
                               OutlinedButton(
                                 key: Key('ubah_bacaan_${b.id}'),
                                 onPressed: () => _form(ada: b),
-                                child: const Text('Ubah'),
+                                child: Text(tr('Ubah')),
                               ),
                               OutlinedButton(
                                 key: Key('hapus_bacaan_${b.id}'),
                                 onPressed: () => _hapus(b),
-                                child: const Text('Hapus'),
+                                child: Text(tr('Hapus')),
                               ),
                               if ((b.nilai ?? 0) > 0) lencana('penilaian ${b.nilai}/5'),
                               if (b.jumlahTautan > 0)

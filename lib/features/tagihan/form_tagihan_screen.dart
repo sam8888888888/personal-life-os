@@ -261,14 +261,14 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
               key: ValueKey('pilih_kategori_$nilaiKategori'),
               initialValue: nilaiKategori,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Kategori'),
+              decoration: InputDecoration(labelText: tr('Kategori')),
               items: [
-                const DropdownMenuItem(
+                DropdownMenuItem(
                     value: null,
                     child: Row(children: [
                       PhosphorDuotoneIcon(PhosphorIconsDuotone.tagSimple, size: 18),
                       SizedBox(width: 8),
-                      Text('Tanpa kategori'),
+                      Text(tr('Tanpa kategori')),
                     ])),
                 ...kategori.map((k) => DropdownMenuItem(
                       value: k.id,
@@ -342,7 +342,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           InkWell(
             onTap: _pilihJam,
             child: InputDecorator(
-              decoration: const InputDecoration(labelText: 'Jam pengingat'),
+              decoration: InputDecoration(labelText: tr('Jam pengingat')),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -368,7 +368,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
           const SizedBox(height: 12),
           TextFormField(
             controller: _catatan,
-            decoration: const InputDecoration(labelText: 'Catatan (opsional)'),
+            decoration: InputDecoration(labelText: tr('Catatan (opsional)')),
             maxLines: 2,
           ),
           const SizedBox(height: 12),
@@ -376,7 +376,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
             controller: _tautan,
             decoration: InputDecoration(
                 labelText: tr('Tautan pembayaran (opsional)'),
-                hintText: 'https://...'),
+                hintText: tr('https://...')),
           ),
           const SizedBox(height: 20),
           FilledButton.icon(
@@ -508,10 +508,9 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
         }
         if (diubah == 0) {
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                 content: Text(
-                    'Perubahan tidak diterapkan: tagihan tidak ditemukan '
-                    '(mungkin sudah dihapus).')));
+                    tr('Perubahan tidak diterapkan: tagihan tidak ditemukan (mungkin sudah dihapus).'))));
           }
           return;
         }
@@ -557,12 +556,11 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Hapus tagihan?')),
-        content: const Text(
-            'Tagihan dan seluruh riwayat pembayarannya akan dihapus permanen. '
-            'Untuk sekadar menghentikan pengingat, gunakan "Nonaktifkan" pada daftar.'),
+        content: Text(
+            tr('Tagihan dan seluruh riwayat pembayarannya akan dihapus permanen. Untuk sekadar menghentikan pengingat, gunakan "Nonaktifkan" pada daftar.')),
         actions: [
-          TextButton(onPressed: () => c.pop(false), child: const Text('Batal')),
-          FilledButton(onPressed: () => c.pop(true), child: const Text('Hapus')),
+          TextButton(onPressed: () => c.pop(false), child: Text(tr('Batal'))),
+          FilledButton(onPressed: () => c.pop(true), child: Text(tr('Hapus'))),
         ],
       ),
     );

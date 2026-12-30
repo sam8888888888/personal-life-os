@@ -68,8 +68,7 @@ class _SkorDisiplinScreenState extends ConsumerState<SkorDisiplinScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (!h.adaRiwayat) ...[
-                    Text('Belum ada riwayat pembayaran. Setelah Anda '
-                        'menandai tagihan lunas, skornya mulai terhitung.'),
+                    Text(tr('Belum ada riwayat pembayaran. Setelah Anda menandai tagihan lunas, skornya mulai terhitung.')),
                   ] else ...[
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -123,14 +122,12 @@ class _SkorDisiplinScreenState extends ConsumerState<SkorDisiplinScreen> {
               ),
             ),
           const SizedBox(height: 12),
-          const Card(
+          Card(
             margin: EdgeInsets.zero,
             child: Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                'Catatan penting: ini skor lokal di HP Anda sendiri, dihitung '
-                'dari catatan pembayaran tagihan Anda. Ini BUKAN skor kredit '
-                '(SLIK/BI checking) dan tidak dikirim ke bank atau pihak mana pun.',
+                tr('Catatan penting: ini skor lokal di HP Anda sendiri, dihitung dari catatan pembayaran tagihan Anda. Ini BUKAN skor kredit (SLIK/BI checking) dan tidak dikirim ke bank atau pihak mana pun.'),
                 key: Key('skor_disclaimer'),
                 style: TextStyle(fontSize: 12),
               ),

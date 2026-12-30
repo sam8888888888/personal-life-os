@@ -111,11 +111,10 @@ class _PencarianScreenState extends ConsumerState<PencarianScreen> {
             ),
           Expanded(child: _isi(context, hasil)),
           const Divider(height: 1),
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: Text(
-              'Pencarian memeriksa nama & catatan yang Anda tulis sendiri. '
-              'Isi berkas (foto/PDF) tidak dibaca.',
+              tr('Pencarian memeriksa nama & catatan yang Anda tulis sendiri. Isi berkas (foto/PDF) tidak dibaca.'),
               key: Key('catatan_pencarian'),
               style: TextStyle(fontSize: 12),
             ),

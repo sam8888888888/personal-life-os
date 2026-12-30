@@ -108,12 +108,8 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
                       style:
                           TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
-                  const Text(
-                      'Berkas .ics berisi tagihan mendatang (satu acara tiap '
-                      'jatuh tempo, tagihan berulang diperluas). Bukanya di '
-                      'Google Kalender → Setelan → Impor, atau ketuk berkasnya '
-                      'di HP lalu pilih Kalender. Setiap acara sudah memuat '
-                      'pengingat sesuai lead hari tagihan.'),
+                  Text(
+                      tr('Berkas .ics berisi tagihan mendatang (satu acara tiap jatuh tempo, tagihan berulang diperluas). Bukanya di Google Kalender → Setelan → Impor, atau ketuk berkasnya di HP lalu pilih Kalender. Setiap acara sudah memuat pengingat sesuai lead hari tagihan.')),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<int>(style: AppTema.gayaIsiIsian, 
                     key: const Key('pilih_rentang_bulan'),

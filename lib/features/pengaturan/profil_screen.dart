@@ -73,16 +73,13 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'Setiap profil punya data SENDIRI: tagihan, uang, dokumen, dan '
-            'kesehatan tidak bercampur. Berguna untuk memisahkan urusan '
-            'pribadi, keluarga, dan usaha di satu HP.',
+          Text(
+            tr('Setiap profil punya data SENDIRI: tagihan, uang, dokumen, dan kesehatan tidak bercampur. Berguna untuk memisahkan urusan pribadi, keluarga, dan usaha di satu HP.'),
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Profil "Pribadi" adalah data Anda yang sekarang — tidak ada data '
-            'yang dipindahkan atau dihapus oleh fitur ini.',
+          Text(
+            tr('Profil "Pribadi" adalah data Anda yang sekarang — tidak ada data yang dipindahkan atau dihapus oleh fitur ini.'),
             style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
           ),
           const Divider(height: 32),
@@ -156,10 +153,8 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
             label: Text(tr('Tambah profil')),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Profil baru mulai kosong (kategori bawaan disiapkan otomatis). '
-            'Profil "Pribadi" tidak bisa dihapus, dan profil yang sedang '
-            'dipakai harus dipindah dulu sebelum dihapus.',
+          Text(
+            tr('Profil baru mulai kosong (kategori bawaan disiapkan otomatis). Profil "Pribadi" tidak bisa dihapus, dan profil yang sedang dipakai harus dipindah dulu sebelum dihapus.'),
             style: TextStyle(fontSize: 12),
           ),
           if (_pesan != null) ...[

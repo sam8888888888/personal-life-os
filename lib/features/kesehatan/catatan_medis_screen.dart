@@ -103,7 +103,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
               children: [
                 ChoiceChip(
                   key: const Key('medis_semua'),
-                  label: const Text('Semua'),
+                  label: Text(tr('Semua')),
                   selected: _jenis == null,
                   onSelected: (_) {
                     setState(() => _jenis = null);
@@ -136,8 +136,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
               child: ListTile(
                 leading: PhosphorDuotoneIcon(PhosphorIconsDuotone.folderOpen),
                 title: Text(tr('Belum ada catatan')),
-                subtitle: Text('Simpan hasil lab, resep, atau catatan dokter — '
-                    'semuanya bisa dicari dengan kata.'),
+                subtitle: Text(tr('Simpan hasil lab, resep, atau catatan dokter — semuanya bisa dicari dengan kata.')),
               ),
             ),
           for (final c in _daftar) _kartu(c),
@@ -180,7 +179,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                         key: Key('medis_lampir_${c.id}'),
                         onPressed: () => _lampirkan(c),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.paperclip),
-                        label: const Text('Lampirkan berkas'),
+                        label: Text(tr('Lampirkan berkas')),
                       ),
                       const SizedBox(width: 8),
                       TextButton(
@@ -344,7 +343,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                 TextField(
                   key: const Key('form_medis_judul'),
                   controller: judul,
-                  decoration: const InputDecoration(labelText: 'Judul'),
+                  decoration: InputDecoration(labelText: tr('Judul')),
                 ),
                 TextField(
                   key: const Key('form_medis_hasil'),
@@ -398,12 +397,12 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(c, false),
-              child: const Text('Batal'),
+              child: Text(tr('Batal')),
             ),
             FilledButton(
               key: const Key('form_medis_simpan'),
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Simpan'),
+              child: Text(tr('Simpan')),
             ),
           ],
         ),

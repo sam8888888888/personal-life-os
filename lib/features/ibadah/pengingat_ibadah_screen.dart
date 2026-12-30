@@ -172,11 +172,10 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
               children: <Widget>[
                 if (_takTerbaca)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(bottom: 12),
                     child: Text(
-                      'Setelan tersimpan belum bisa dibaca, jadi layar ini '
-                      'menampilkan bawaan. Perubahan tetap bisa disimpan.',
+                      tr('Setelan tersimpan belum bisa dibaca, jadi layar ini menampilkan bawaan. Perubahan tetap bisa disimpan.'),
                     ),
                   ),
                 _bagianRingkasanPagi(),
@@ -194,15 +193,14 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
-            child: Text('Ringkasan pagi',
+            child: Text(tr('Ringkasan pagi'),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: Text('Satu notifikasi sehari: jumlah tagihan 7 hari ke depan '
-                'dan ajakan membuka aplikasi.'),
+            child: Text(tr('Satu notifikasi sehari: jumlah tagihan 7 hari ke depan dan ajakan membuka aplikasi.')),
           ),
           SwitchListTile(
             key: const Key('saklar_briefing'),
@@ -238,8 +236,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Text('Bila jam ini sudah lewat hari ini, ringkasan pertama '
-                  'dikirim besok pada jam yang sama.'),
+              child: Text(tr('Bila jam ini sudah lewat hari ini, ringkasan pertama dikirim besok pada jam yang sama.')),
             ),
           ],
         ],
@@ -261,8 +258,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: Text('Satu pengingat per waktu per hari — paling banyak 5 '
-                'sehari. Tidak ada pengingat berulang.'),
+            child: Text(tr('Satu pengingat per waktu per hari — paling banyak 5 sehari. Tidak ada pengingat berulang.')),
           ),
           SwitchListTile(
             key: const Key('saklar_sholat'),

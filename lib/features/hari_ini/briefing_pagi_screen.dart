@@ -105,7 +105,7 @@ class _BriefingPagiScreenState extends ConsumerState<BriefingPagiScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ringkasan pagi'),
+        title: Text(tr('Ringkasan pagi')),
         actions: [
           if (!widget.daring)
             Padding(
@@ -182,7 +182,7 @@ class _BriefingPagiScreenState extends ConsumerState<BriefingPagiScreen> {
                       context.go('/today');
                     }
                   },
-                  child: const Text('Tutup'),
+                  child: Text(tr('Tutup')),
                 ),
               ),
             ],

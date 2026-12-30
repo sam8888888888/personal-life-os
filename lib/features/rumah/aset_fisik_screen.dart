@@ -67,7 +67,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
           if (tersimpan == true) _muatUlang();
         },
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Tambah aset'),
+        label: Text(tr('Tambah aset')),
       ),
       body: FutureBuilder<List<AsetData>>(
         future: _future,
@@ -100,11 +100,10 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
                 ),
               ),
               if (daftar.isEmpty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 32, horizontal: 8),
                   child: Text(
-                    'Belum ada aset tercatat. Tombol "Tambah aset" mengisi nama, '
-                    'tanggal beli, harga, nomor seri, garansi, dan masa pakai.',
+                    tr('Belum ada aset tercatat. Tombol "Tambah aset" mengisi nama, tanggal beli, harga, nomor seri, garansi, dan masa pakai.'),
                   ),
                 ),
               for (final a in daftar) _barisAset(context, a, sekarang),

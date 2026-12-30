@@ -215,7 +215,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
               children: [
                 KartuBagian(
-                  judul: 'Hari ini',
+                  judul: tr('Hari ini'),
                   ikon: PhosphorIconsDuotone.calendarBlank,
                   anak: [
                     if (ringkasan == null || !ringkasan.adaJadwal)
@@ -349,8 +349,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Dosis disimpan apa adanya dari kemasan. Aplikasi tidak '
-                      'menghitung dan tidak menyarankan dosis.',
+                      tr('Dosis disimpan apa adanya dari kemasan. Aplikasi tidak menghitung dan tidak menyarankan dosis.'),
                       key: const Key('catatan_dosis'),
                       style: tema.textTheme.bodySmall,
                     ),
@@ -470,12 +469,12 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(konteks).pop(),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('simpan_sisa_obat'),
             onPressed: () => Navigator.of(konteks).pop(kendali.text.trim()),
-            child: const Text('Simpan'),
+            child: Text(tr('Simpan')),
           ),
         ],
       ),

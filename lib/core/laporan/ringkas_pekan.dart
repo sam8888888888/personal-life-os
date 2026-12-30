@@ -9,6 +9,7 @@
 library;
 
 import '../analitik/bahan_analitik.dart';
+import '../utils/bahasa.dart';
 
 /// Satu pilar pada tinjauan pekan.
 class PilarPekan {
@@ -113,7 +114,7 @@ RingkasPekan susunRingkasPekan({
   }
 
   banding(
-    nama: 'Tagihan dibayar',
+    nama: tr('Tagihan dibayar'),
     kini: ini.tagihanLunas,
     lalu: lalu.tagihanLunas,
     naikItuBaik: true,
@@ -121,7 +122,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: uangPerlu,
   );
   banding(
-    nama: 'Arus kas',
+    nama: tr('Arus kas'),
     kini: ini.arusKasSen,
     lalu: lalu.arusKasSen,
     naikItuBaik: true,
@@ -129,7 +130,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: uangPerlu,
   );
   banding(
-    nama: 'Pengeluaran',
+    nama: tr('Pengeluaran'),
     kini: ini.pengeluaranSen,
     lalu: lalu.pengeluaranSen,
     naikItuBaik: false,
@@ -137,7 +138,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: uangPerlu,
   );
   banding(
-    nama: 'Hari beraktivitas',
+    nama: tr('Hari beraktivitas'),
     kini: ini.hariAktivitas,
     lalu: lalu.hariAktivitas,
     naikItuBaik: true,
@@ -145,7 +146,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: kesPerlu,
   );
   banding(
-    nama: 'Menit aktivitas',
+    nama: tr('Menit aktivitas'),
     kini: ini.menitAktivitas,
     lalu: lalu.menitAktivitas,
     naikItuBaik: true,
@@ -156,7 +157,7 @@ RingkasPekan susunRingkasPekan({
   final tidurKini = ini.tidurRataMenit ?? 0;
   final tidurLalu = lalu.tidurRataMenit ?? 0;
   banding(
-    nama: 'Rata-rata tidur (menit)',
+    nama: tr('Rata-rata tidur (menit)'),
     kini: tidurKini.round(),
     lalu: tidurLalu.round(),
     naikItuBaik: true,
@@ -165,7 +166,7 @@ RingkasPekan susunRingkasPekan({
     ambangPersen: 5,
   );
   banding(
-    nama: 'Tugas selesai',
+    nama: tr('Tugas selesai'),
     kini: ini.tugasSelesai,
     lalu: lalu.tugasSelesai,
     naikItuBaik: true,
@@ -173,7 +174,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: tugasPerlu,
   );
   banding(
-    nama: 'Tugas masih terbuka',
+    nama: tr('Tugas masih terbuka'),
     kini: ini.tugasTerbuka,
     lalu: lalu.tugasTerbuka,
     naikItuBaik: false,
@@ -181,7 +182,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: tugasPerlu,
   );
   banding(
-    nama: 'Catatan pengetahuan',
+    nama: tr('Catatan pengetahuan'),
     kini: ini.catatanPengetahuan,
     lalu: lalu.catatanPengetahuan,
     naikItuBaik: true,
@@ -189,7 +190,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: pengPerlu,
   );
   banding(
-    nama: 'Kartu ulangan dikerjakan',
+    nama: tr('Kartu ulangan dikerjakan'),
     kini: ini.kartuDiulang,
     lalu: lalu.kartuDiulang,
     naikItuBaik: true,
@@ -197,7 +198,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: pengPerlu,
   );
   banding(
-    nama: 'Hafalan ditambah',
+    nama: tr('Hafalan ditambah'),
     kini: ini.hafalanBaru,
     lalu: lalu.hafalanBaru,
     naikItuBaik: true,
@@ -205,7 +206,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: ibadahPerlu,
   );
   banding(
-    nama: 'Zakat & sedekah',
+    nama: tr('Zakat & sedekah'),
     kini: ini.zakatSen,
     lalu: lalu.zakatSen,
     naikItuBaik: true,
@@ -213,7 +214,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: ibadahPerlu,
   );
   banding(
-    nama: 'Perawatan aset',
+    nama: tr('Perawatan aset'),
     kini: ini.perawatanAset,
     lalu: lalu.perawatanAset,
     naikItuBaik: true,
@@ -221,7 +222,7 @@ RingkasPekan susunRingkasPekan({
     kePerlu: rumahPerlu,
   );
   banding(
-    nama: 'Dokumen mendekati kedaluwarsa',
+    nama: tr('Dokumen mendekati kedaluwarsa'),
     kini: ini.dokumenKedaluwarsa,
     lalu: lalu.dokumenKedaluwarsa,
     naikItuBaik: false,

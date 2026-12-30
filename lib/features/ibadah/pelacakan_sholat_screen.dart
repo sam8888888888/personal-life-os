@@ -321,16 +321,14 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
             children: <Widget>[
               Text(tr('Catatan'), style: tema.textTheme.titleSmall),
               const SizedBox(height: 4),
-              const Text(
-                'Catatan ini hanya untuk Anda sendiri. Aplikasi tidak memberi '
-                'penilaian.',
+              Text(
+                tr('Catatan ini hanya untuk Anda sendiri. Aplikasi tidak memberi penilaian.'),
               ),
               const SizedBox(height: 8),
               Text(tr('Perhitungan waktu, bukan jadwal resmi.')),
               const SizedBox(height: 8),
-              const Text(
-                'Semua dihitung di perangkat, jadi layar ini tetap bisa dibuka '
-                'tanpa internet.',
+              Text(
+                tr('Semua dihitung di perangkat, jadi layar ini tetap bisa dibuka tanpa internet.'),
               ),
               const SizedBox(height: 8),
               Text(jadwal.penandaSumber, style: tema.textTheme.bodySmall),

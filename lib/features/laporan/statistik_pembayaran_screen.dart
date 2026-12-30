@@ -99,7 +99,7 @@ class _StatistikPembayaranScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Ringkasan', style: gayaJudul),
+            Text(tr('Ringkasan'), style: gayaJudul),
             const SizedBox(height: 8),
             Text(
               fmtRpDariSen(_stat.totalSen),

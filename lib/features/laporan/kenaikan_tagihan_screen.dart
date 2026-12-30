@@ -91,8 +91,7 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
               margin: EdgeInsets.zero,
               child: Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Catatan: perbandingan butuh minimal 4 kali '
-                    'pembayaran untuk tagihan yang sama.'),
+                child: Text(tr('Catatan: perbandingan butuh minimal 4 kali pembayaran untuk tagihan yang sama.')),
               ),
             )
           else

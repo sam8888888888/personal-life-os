@@ -165,8 +165,8 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'PERSONAL LIFE OS',
+                  Text(
+                    tr('PERSONAL LIFE OS'),
                     style: TextStyle(
                         color: Colors.white70, fontSize: 11, letterSpacing: 2),
                   ),
@@ -232,11 +232,10 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
                     Text('Tagihan terbesar: ${rekap.tagihanTerbesar} '
                         '(${rupiahRingkas(rekap.perTagihanSen[rekap.tagihanTerbesar] ?? 0)})'),
                   if (rekap.kosong)
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(top: 6),
                       child: Text(
-                          'Belum ada pembayaran tercatat di tahun ini — '
-                          'catat pembayaran dulu, rekapnya muncul sendiri.'),
+                          tr('Belum ada pembayaran tercatat di tahun ini — catat pembayaran dulu, rekapnya muncul sendiri.')),
                     ),
                 ],
               ),

@@ -184,15 +184,15 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
     final setuju = await showDialog<bool>(
       context: context,
       builder: (k) => AlertDialog(
-        title: const Text('Hapus lampiran?'),
+        title: Text(tr('Hapus lampiran?')),
         content: Text('${LampiranRepository.labelJenis(baris.jenis)} ini akan '
             'dihapus dari HP (tidak bisa dikembalikan).'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(k, false), child: const Text('Batal')),
+          TextButton(onPressed: () => Navigator.pop(k, false), child: Text(tr('Batal'))),
           FilledButton(
             key: const Key('konfirmasi_hapus_lampiran'),
             onPressed: () => Navigator.pop(k, true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),
@@ -216,11 +216,10 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Lampiran', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+          Text(tr('Lampiran'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          const Text(
-            'Foto & rekaman suara tersimpan di HP ini. Saat sinkron dengan akun '
-            'yang sama, isi lampiran dienkripsi sebelum dikirim.',
+          Text(
+            tr('Foto & rekaman suara tersimpan di HP ini. Saat sinkron dengan akun yang sama, isi lampiran dienkripsi sebelum dikirim.'),
             style: TextStyle(fontSize: 12),
           ),
           const SizedBox(height: 10),
@@ -304,7 +303,7 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
                             key: Key('hapus_lampiran_${baris.id}'),
                             onPressed: () => _hapus(baris),
                             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                            label: const Text('Hapus'),
+                            label: Text(tr('Hapus')),
                           ),
                         ],
                       ),

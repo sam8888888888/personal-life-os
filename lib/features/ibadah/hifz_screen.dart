@@ -255,7 +255,7 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Ringkasan', style: tema.textTheme.titleSmall),
+                  Text(tr('Ringkasan'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 6),
                   Text(kalimatRingkasHafalan(ringkas),
                       key: const Key('kalimat_ringkas_hafalan')),
@@ -342,7 +342,7 @@ class _HifzScreenState extends ConsumerState<HifzScreen> {
           ),
           IconButton(
             key: Key('hapus_hafalan_${h.id}'),
-            tooltip: 'Hapus',
+            tooltip: tr('Hapus'),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
             onPressed: () => _hapus(h),
           ),

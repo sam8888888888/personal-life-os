@@ -9,6 +9,7 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/theme/app_tema.dart';
 import '../../core/theme/editorial.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kartu bagian dengan judul + ikon kecil.
 class KartuBagian extends StatelessWidget {
@@ -60,7 +61,7 @@ class TeksBelumAdaData extends StatelessWidget {
   const TeksBelumAdaData({super.key});
 
   @override
-  Widget build(BuildContext context) => const Text('Belum ada data');
+  Widget build(BuildContext context) => Text(tr('Belum ada data'));
 }
 
 /// Tombol kecil pilihan cepat (mis. jenis aktivitas atau kualitas tidur).

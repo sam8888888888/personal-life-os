@@ -155,7 +155,7 @@ class _KalenderKeuanganScreenState
         children: [
           IconButton(
             key: const Key('bulan_sebelum'),
-            tooltip: 'Bulan sebelumnya',
+            tooltip: tr('Bulan sebelumnya'),
             onPressed: () => _ubahBulan(-1),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
           ),
@@ -176,7 +176,7 @@ class _KalenderKeuanganScreenState
           ),
           IconButton(
             key: const Key('bulan_berikut'),
-            tooltip: 'Bulan berikutnya',
+            tooltip: tr('Bulan berikutnya'),
             onPressed: () => _ubahBulan(1),
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
           ),
@@ -394,7 +394,7 @@ class _KalenderKeuanganScreenState
             const SizedBox.shrink()
           else if (daftar.isEmpty)
             Text(
-              'Belum ada peristiwa pada tanggal ini.',
+              tr('Belum ada peristiwa pada tanggal ini.'),
               key: const Key('kosong_hari'),
               style: TextStyle(fontSize: 12.5, color: skema.onSurfaceVariant),
             )
@@ -464,7 +464,7 @@ class _KalenderKeuanganScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Keterangan jenis',
+            tr('Keterangan jenis'),
             style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,

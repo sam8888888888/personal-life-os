@@ -76,7 +76,7 @@ class RingkasanScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
                   child: Text(
-                    'Termasuk pembayaran yang sudah dicatat pada periode ini.',
+                    tr('Termasuk pembayaran yang sudah dicatat pada periode ini.'),
                     style: TextStyle(
                         fontSize: 12, color: skema.onSurfaceVariant),
                   ),
@@ -199,7 +199,7 @@ class RingkasanScreen extends ConsumerWidget {
             Text(tr('Belum ada tagihan tercatat.')),
             const SizedBox(height: 4),
             Text(
-              'Tambah tagihan pertama Anda dalam 30 detik (UC-1).',
+              tr('Tambah tagihan pertama Anda dalam 30 detik (UC-1).'),
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),

@@ -167,15 +167,12 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
             Text(tr('Rumah tangga & tagihan bersama'),
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 6),
-            const Text(
-              'Satu rumah tangga punya kode undangan — anggota bisa ikut tanpa '
-              'membuat akun. Tagihan bersama dibagi ke anggota, dan aplikasi '
-              'mencatat siapa yang sudah menyerahkan bagiannya.',
+            Text(
+              tr('Satu rumah tangga punya kode undangan — anggota bisa ikut tanpa membuat akun. Tagihan bersama dibagi ke anggota, dan aplikasi mencatat siapa yang sudah menyerahkan bagiannya.'),
             ),
             const SizedBox(height: 6),
-            const Text(
-              'Aplikasi TIDAK mengirim pesan sendiri: pengingat hanya '
-              'disiapkan, lalu Anda yang mengirim lewat WhatsApp/SMS.',
+            Text(
+              tr('Aplikasi TIDAK mengirim pesan sendiri: pengingat hanya disiapkan, lalu Anda yang mengirim lewat WhatsApp/SMS.'),
               style: TextStyle(fontStyle: FontStyle.italic),
             ),
           ],
@@ -439,10 +436,10 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(c), child: const Text('Batal')),
+              onPressed: () => Navigator.pop(c), child: Text(tr('Batal'))),
           FilledButton(
               onPressed: () => Navigator.pop(c, kontrol.text),
-              child: const Text('Simpan')),
+              child: Text(tr('Simpan'))),
         ],
       ),
     );
@@ -515,19 +512,18 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                     }),
                   ),
                 if (_namaKeluarga.isEmpty)
-                  const Text(
-                      'Belum ada anggota keluarga. Tambahkan dulu di menu '
-                      'Keluarga, atau buat tagihan lalu isi bagian manual.'),
+                  Text(
+                      tr('Belum ada anggota keluarga. Tambahkan dulu di menu Keluarga, atau buat tagihan lalu isi bagian manual.')),
               ],
             ),
           ),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(c, false),
-                child: const Text('Batal')),
+                child: Text(tr('Batal'))),
             FilledButton(
                 onPressed: () => Navigator.pop(c, true),
-                child: const Text('Simpan')),
+                child: Text(tr('Simpan'))),
           ],
         ),
       ),
@@ -568,10 +564,10 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(c, false),
-              child: const Text('Batal')),
+              child: Text(tr('Batal'))),
           FilledButton(
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Hapus')),
+              child: Text(tr('Hapus'))),
         ],
       ),
     );

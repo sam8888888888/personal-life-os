@@ -92,9 +92,8 @@ class _DendaTerhindarkanScreenState
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Isi salah satu atau keduanya. Kalau keduanya diisi, dipakai '
-                'yang lebih besar (denda minimum seperti di bank).',
+              Text(
+                tr('Isi salah satu atau keduanya. Kalau keduanya diisi, dipakai yang lebih besar (denda minimum seperti di bank).'),
                 style: TextStyle(fontSize: 12),
               ),
               const SizedBox(height: 12),
@@ -127,7 +126,7 @@ class _DendaTerhindarkanScreenState
           actions: [
             TextButton(
               onPressed: () => Navigator.of(konteks).pop(false),
-              child: const Text('Batal'),
+              child: Text(tr('Batal')),
             ),
             FilledButton(
               key: const Key('simpan_denda'),
@@ -139,7 +138,7 @@ class _DendaTerhindarkanScreenState
                 }
                 Navigator.of(konteks).pop(true);
               },
-              child: const Text('Simpan'),
+              child: Text(tr('Simpan')),
             ),
           ],
         ),
@@ -230,9 +229,8 @@ class _DendaTerhindarkanScreenState
                   Text(tr('Atur denda per tagihan'),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Angka di atas hanya menghitung tagihan yang sudah punya '
-                    'aturan denda. Tagihan lain ditampilkan "belum diatur".',
+                  Text(
+                    tr('Angka di atas hanya menghitung tagihan yang sudah punya aturan denda. Tagihan lain ditampilkan "belum diatur".'),
                     style: TextStyle(fontSize: 12),
                   ),
                   const SizedBox(height: 8),
@@ -256,9 +254,8 @@ class _DendaTerhindarkanScreenState
             ),
           ),
           const SizedBox(height: 12),
-          const Text(
-            'Perkiraan ini alat bantu hitung, bukan tagihan resmi. Besaran denda '
-            'yang sebenarnya mengikuti perjanjian dengan bank/penyedia layanan.',
+          Text(
+            tr('Perkiraan ini alat bantu hitung, bukan tagihan resmi. Besaran denda yang sebenarnya mengikuti perjanjian dengan bank/penyedia layanan.'),
             style: TextStyle(fontSize: 12),
           ),
         ],

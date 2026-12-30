@@ -107,7 +107,7 @@ class _StateTugasCepat extends State<_DialogTugasCepat> {
             children: <Widget>[
               ChoiceChip(
                 key: const Key('cepat_hari_ini'),
-                label: const Text('Hari ini'),
+                label: Text(tr('Hari ini')),
                 selected: _tanggal == _PilihanTanggal.hariIni,
                 onSelected: (_) =>
                     setState(() => _tanggal = _PilihanTanggal.hariIni),
@@ -140,12 +140,12 @@ class _StateTugasCepat extends State<_DialogTugasCepat> {
       actions: <Widget>[
         TextButton(
           onPressed: _menyimpan ? null : () => Navigator.of(context).pop(),
-          child: const Text('Batal'),
+          child: Text(tr('Batal')),
         ),
         FilledButton(
           key: const Key('simpan_tugas_cepat'),
           onPressed: _menyimpan ? null : _simpan,
-          child: const Text('Simpan'),
+          child: Text(tr('Simpan')),
         ),
       ],
     );

@@ -8,6 +8,7 @@
 library;
 
 import '../../data/database/database.dart';
+import '../utils/bahasa.dart';
 
 /// Nisab zakat maal menurut acuan emas (gram).
 const int gramNisabEmas = 85;
@@ -177,12 +178,12 @@ RingkasSedekah ringkasSedekah(List<ZakatSedekahData> daftar, DateTime sekarang) 
 }
 
 /// Jenis catatan zakat/sedekah (urutan tampil).
-const List<({String nilaiDb, String label})> jenisZakatSedekah = [
-  (nilaiDb: 'zakat_maal', label: 'Zakat maal'),
-  (nilaiDb: 'zakat_fitrah', label: 'Zakat fitrah'),
-  (nilaiDb: 'infaq', label: 'Infaq'),
-  (nilaiDb: 'sedekah', label: 'Sedekah'),
-  (nilaiDb: 'wakaf', label: 'Wakaf'),
+List<({String nilaiDb, String label})> get jenisZakatSedekah => [
+  (nilaiDb: 'zakat_maal', label: tr('Zakat maal')),
+  (nilaiDb: 'zakat_fitrah', label: tr('Zakat fitrah')),
+  (nilaiDb: 'infaq', label: tr('Infaq')),
+  (nilaiDb: 'sedekah', label: tr('Sedekah')),
+  (nilaiDb: 'wakaf', label: tr('Wakaf')),
 ];
 
 String labelJenisZakat(String nilaiDb) {

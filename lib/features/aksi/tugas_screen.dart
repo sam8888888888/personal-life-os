@@ -169,10 +169,10 @@ class _StateTugas extends ConsumerState<TugasScreen> {
                       style: Theme.of(context).textTheme.titleSmall),
                   const SizedBox(height: 8),
                   if (_cepatHariIni.isEmpty)
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(bottom: 8),
                       child: Text(
-                        'Belum ada data',
+                        tr('Belum ada data'),
                         key: Key('tugas_cepat_kosong'),
                       ),
                     )
@@ -189,21 +189,21 @@ class _StateTugas extends ConsumerState<TugasScreen> {
                   children: <Widget>[
                     ChoiceChip(
                       key: const Key('filter_belum_selesai'),
-                      label: const Text('Belum selesai'),
+                      label: Text(tr('Belum selesai')),
                       selected: _filter == FilterTugas.belumSelesai,
                       onSelected: (_) =>
                           setState(() => _filter = FilterTugas.belumSelesai),
                     ),
                     ChoiceChip(
                       key: const Key('filter_semua'),
-                      label: const Text('Semua'),
+                      label: Text(tr('Semua')),
                       selected: _filter == FilterTugas.semua,
                       onSelected: (_) =>
                           setState(() => _filter = FilterTugas.semua),
                     ),
                     ChoiceChip(
                       key: const Key('filter_selesai'),
-                      label: const Text('Selesai'),
+                      label: Text(tr('Selesai')),
                       selected: _filter == FilterTugas.selesai,
                       onSelected: (_) =>
                           setState(() => _filter = FilterTugas.selesai),
@@ -346,7 +346,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
             TextField(
               key: const Key('form_catatan_tugas'),
               controller: _kendaliCatatan,
-              decoration: const InputDecoration(labelText: 'Catatan (opsional)'),
+              decoration: InputDecoration(labelText: tr('Catatan (opsional)')),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -372,7 +372,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
               key: const Key('form_prioritas_tugas'),
               isExpanded: true,
               initialValue: _prioritas,
-              decoration: const InputDecoration(labelText: 'Prioritas'),
+              decoration: InputDecoration(labelText: tr('Prioritas')),
               items: <DropdownMenuItem<String>>[
                 for (final p in AksiRepository.prioritasTugas)
                   DropdownMenuItem<String>(
@@ -387,7 +387,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
               key: const Key('form_frekuensi_tugas'),
               isExpanded: true,
               initialValue: _frekuensi,
-              decoration: const InputDecoration(labelText: 'Pengulangan'),
+              decoration: InputDecoration(labelText: tr('Pengulangan')),
               items: <DropdownMenuItem<String>>[
                 for (final f in _pilihanFrekuensi)
                   DropdownMenuItem<String>(value: f, child: Text(f)),
@@ -407,12 +407,12 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Batal'),
+          child: Text(tr('Batal')),
         ),
         FilledButton(
           key: const Key('simpan_tugas'),
           onPressed: _simpan,
-          child: const Text('Simpan'),
+          child: Text(tr('Simpan')),
         ),
       ],
     );

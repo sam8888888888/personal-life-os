@@ -210,7 +210,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                   ikon: PhosphorIconsDuotone.moon,
                   anak: [
                     Text(
-                      'Satu catatan per malam. Tanggal = hari bangun.',
+                      tr('Satu catatan per malam. Tanggal = hari bangun.'),
                       style: tema.textTheme.bodySmall,
                     ),
                     const SizedBox(height: 8),
@@ -243,8 +243,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Text(
-                          'Sudah ada catatan untuk tanggal ini. Menyimpan akan '
-                          'memperbarui catatan malam itu.',
+                          tr('Sudah ada catatan untuk tanggal ini. Menyimpan akan memperbarui catatan malam itu.'),
                           key: const Key('info_sudah_ada'),
                           style: tema.textTheme.bodySmall,
                         ),
@@ -361,7 +360,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Rata-rata hanya memakai malam yang sudah dicatat.',
+                        tr('Rata-rata hanya memakai malam yang sudah dicatat.'),
                         style: tema.textTheme.bodySmall,
                       ),
                     ],

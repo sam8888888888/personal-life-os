@@ -329,7 +329,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                           ),
                           IconButton(
                             key: Key('hapus_janji_${j.id}'),
-                            tooltip: 'Hapus',
+                            tooltip: tr('Hapus'),
                             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                             onPressed: () => _hapus(j),
                           ),

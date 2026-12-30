@@ -129,10 +129,10 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
       return ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         physics: const AlwaysScrollableScrollPhysics(),
-        children: const [
+        children: [
           Padding(
             padding: EdgeInsets.symmetric(vertical: 48),
-            child: Text('Belum ada data', textAlign: TextAlign.center),
+            child: Text(tr('Belum ada data'), textAlign: TextAlign.center),
           ),
         ],
       );
@@ -152,9 +152,9 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           if (_adaMasalah)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: 8),
-              child: Text('Daftar ini mungkin belum yang terbaru.'),
+              child: Text(tr('Daftar ini mungkin belum yang terbaru.')),
             ),
           if (_sorotan.isNotEmpty) ...[
             Text(tr('Jatuh tempo dalam 30 hari'),
@@ -352,7 +352,7 @@ class _StateDialogPerawatanBaru extends State<_DialogPerawatanBaru> {
               key: const Key('perawatan_kategori'),
               initialValue: _kategori,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Kategori'),
+              decoration: InputDecoration(labelText: tr('Kategori')),
               items: [
                 for (final e in labelKategoriPerawatan.entries)
                   DropdownMenuItem<String>(value: e.key, child: Text(e.value)),
@@ -386,12 +386,12 @@ class _StateDialogPerawatanBaru extends State<_DialogPerawatanBaru> {
         TextButton(
           key: const Key('batal_perawatan'),
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Batal'),
+          child: Text(tr('Batal')),
         ),
         FilledButton(
           key: const Key('simpan_perawatan'),
           onPressed: _simpan,
-          child: const Text('Simpan'),
+          child: Text(tr('Simpan')),
         ),
       ],
     );

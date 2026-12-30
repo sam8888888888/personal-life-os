@@ -253,12 +253,12 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Batal'),
+            child: Text(tr('Batal')),
           ),
           FilledButton(
             key: const Key('konfirmasi_hapus'),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Hapus'),
+            child: Text(tr('Hapus')),
           ),
         ],
       ),
@@ -419,7 +419,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
           children: [
             IconButton(
               key: const Key('bulan_sebelum'),
-              tooltip: 'Bulan sebelumnya',
+              tooltip: tr('Bulan sebelumnya'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretLeft),
               onPressed: () => _geserBulan(-1),
             ),
@@ -434,7 +434,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
             ),
             IconButton(
               key: const Key('bulan_berikut'),
-              tooltip: 'Bulan berikutnya',
+              tooltip: tr('Bulan berikutnya'),
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
               // Bulan depan belum terjadi: cukup sampai bulan berjalan.
               onPressed: _bulan.compareTo(_bulanSekarang) >= 0
@@ -505,10 +505,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
               style: tema.textTheme.titleSmall),
           const SizedBox(height: 4),
           Text(
-            'Angka bulan lampau disimpan apa adanya supaya grafik tren tidak '
-            'berubah retroaktif. Bila ada salah ketik, tekan ikon pensil pada '
-            'aset atau kewajiban: layar akan meminta alasan lebih dulu, dan '
-            'alasan itu ikut tercatat.',
+            tr('Angka bulan lampau disimpan apa adanya supaya grafik tren tidak berubah retroaktif. Bila ada salah ketik, tekan ikon pensil pada aset atau kewajiban: layar akan meminta alasan lebih dulu, dan alasan itu ikut tercatat.'),
             style: tema.textTheme.bodySmall,
           ),
         ],
@@ -790,13 +787,13 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
       onSelected: onPilih,
       itemBuilder: (c) => hapusSaja
-          ? const [
-              PopupMenuItem(value: 'hapus', child: Text('Hapus')),
+          ? [
+              PopupMenuItem(value: 'hapus', child: Text(tr('Hapus'))),
             ]
           : [
-              const PopupMenuItem(value: 'ubah', child: Text('Ubah')),
+              PopupMenuItem(value: 'ubah', child: Text(tr('Ubah'))),
               PopupMenuItem(value: 'arsip', child: Text(tr('Arsipkan'))),
-              PopupMenuItem(value: 'hapus', child: Text('Hapus')),
+              PopupMenuItem(value: 'hapus', child: Text(tr('Hapus'))),
             ],
     );
   }
@@ -928,12 +925,12 @@ class _DialogNilaiState extends State<_DialogNilai> {
         TextButton(
           key: const Key('batal_nilai'),
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Batal'),
+          child: Text(tr('Batal')),
         ),
         FilledButton(
           key: const Key('simpan_nilai'),
           onPressed: _kirim,
-          child: const Text('Simpan'),
+          child: Text(tr('Simpan')),
         ),
       ],
     );
@@ -996,8 +993,7 @@ class _DialogAlasanState extends State<_DialogAlasan> {
           Text('Nilai "${widget.nama}" untuk bulan itu disimpan tetap supaya '
               'grafik tren tidak berubah retroaktif.'),
           const SizedBox(height: 8),
-          Text('Bila angkanya salah ketik, tuliskan alasan di bawah. Alasan '
-              'ikut tersimpan sebagai jejak perubahan.'),
+          Text(tr('Bila angkanya salah ketik, tuliskan alasan di bawah. Alasan ikut tersimpan sebagai jejak perubahan.')),
           const SizedBox(height: 12),
           TextField(
             key: const Key('input_alasan'),

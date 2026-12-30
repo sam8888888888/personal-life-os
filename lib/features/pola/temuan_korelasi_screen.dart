@@ -193,14 +193,12 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                   ),
                 ),
                 if (_tampil.isEmpty)
-                  const Card(
+                  Card(
                     margin: EdgeInsets.only(top: 12),
                     child: Padding(
                       padding: EdgeInsets.all(16),
                       child: Text(
-                        'Belum ada pola yang bisa ditampilkan. Catat terus '
-                        '(tidur, suasana hati, air, aktivitas, keluhan) — '
-                        'pola muncul sendiri setelah datanya cukup.',
+                        tr('Belum ada pola yang bisa ditampilkan. Catat terus (tidur, suasana hati, air, aktivitas, keluhan) — pola muncul sendiri setelah datanya cukup.'),
                         key: Key('temuan_kosong'),
                       ),
                     ),
@@ -293,9 +291,8 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                         Text(tr('Pasangan yang belum bisa diuji'),
                             style: tema.textTheme.titleMedium),
                         const SizedBox(height: 4),
-                        const Text(
-                          'Ini jujur apa adanya: pasangan di bawah belum punya '
-                          'datanya, jadi tidak dihitung dengan tebakan.',
+                        Text(
+                          tr('Ini jujur apa adanya: pasangan di bawah belum punya datanya, jadi tidak dihitung dengan tebakan.'),
                         ),
                         const SizedBox(height: 8),
                         for (final PasanganBelumBisa p in pasanganBelumBisa)

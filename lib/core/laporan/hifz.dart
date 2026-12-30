@@ -9,6 +9,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../data/database/database.dart';
+import '../utils/bahasa.dart';
 
 /// Satu status hafalan beserta sebutannya.
 class StatusHafalan {
@@ -18,11 +19,11 @@ class StatusHafalan {
   final String label;
 }
 
-const List<StatusHafalan> statusHafalan = [
-  StatusHafalan(nilaiDb: 'baru', label: 'Baru dihafal'),
-  StatusHafalan(nilaiDb: 'murajaah', label: 'Sedang murajaah'),
-  StatusHafalan(nilaiDb: 'perlu_diulang', label: 'Perlu diulang'),
-  StatusHafalan(nilaiDb: 'kuat', label: 'Sudah kuat'),
+List<StatusHafalan> statusHafalan = [
+  StatusHafalan(nilaiDb: 'baru', label: tr('Baru dihafal')),
+  StatusHafalan(nilaiDb: 'murajaah', label: tr('Sedang murajaah')),
+  StatusHafalan(nilaiDb: 'perlu_diulang', label: tr('Perlu diulang')),
+  StatusHafalan(nilaiDb: 'kuat', label: tr('Sudah kuat')),
 ];
 
 String labelStatusHafalan(String nilaiDb) {

@@ -110,7 +110,7 @@ IsiTinjauanMalam susunTinjauanMalam({
   final ditandai = kebiasaan.where((k) => k.ditandai).toList();
   if (ditandai.isNotEmpty) {
     selesai.add(BarisTinjauan(
-      judul: 'Kebiasaan',
+      judul: tr('Kebiasaan'),
       keterangan: '${tr('Ditandai hari ini: ')}'
           '${ditandai.map((k) => k.nama).join(', ')}.',
       selesai: true,

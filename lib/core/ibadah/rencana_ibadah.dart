@@ -7,6 +7,7 @@ library;
 
 import '../utils/tanggal_utils.dart';
 import '../utils/uang_utils.dart';
+import '../utils/bahasa.dart';
 
 /// Jenis rencana.
 enum JenisRencanaIbadah {
@@ -156,13 +157,13 @@ ProgresRencana hitungProgresRencana(
 /// Aplikasi tidak mengklaim ini daftar resmi instansi mana pun — ini hanya
 /// titik awal supaya tidak mulai dari halaman kosong.
 List<ButirPersiapan> persiapanBawaan(JenisRencanaIbadah jenis) => [
-      const ButirPersiapan(nama: 'Paspor masih berlaku (minimal 8 bulan)'),
-      const ButirPersiapan(nama: 'Buku vaksin & suntik meningitis'),
-      const ButirPersiapan(nama: 'Kartu keluarga & akta kelahiran'),
-      const ButirPersiapan(nama: 'Buku nikah (bila berpasangan)'),
-      const ButirPersiapan(nama: 'Foto biometrik sesuai ketentuan'),
-      const ButirPersiapan(nama: 'Rekening tabungan dana ibadah'),
+      ButirPersiapan(nama: tr('Paspor masih berlaku (minimal 8 bulan)')),
+      ButirPersiapan(nama: tr('Buku vaksin & suntik meningitis')),
+      ButirPersiapan(nama: tr('Kartu keluarga & akta kelahiran')),
+      ButirPersiapan(nama: tr('Buku nikah (bila berpasangan)')),
+      ButirPersiapan(nama: tr('Foto biometrik sesuai ketentuan')),
+      ButirPersiapan(nama: tr('Rekening tabungan dana ibadah')),
       if (jenis == JenisRencanaIbadah.haji)
-        const ButirPersiapan(nama: 'Surat keterangan sehat'),
-      const ButirPersiapan(nama: 'Manasik / bimbingan (jadwal menyusul)'),
+        ButirPersiapan(nama: tr('Surat keterangan sehat')),
+      ButirPersiapan(nama: tr('Manasik / bimbingan (jadwal menyusul)')),
     ];

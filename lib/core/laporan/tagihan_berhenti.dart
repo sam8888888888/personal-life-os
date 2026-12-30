@@ -152,9 +152,7 @@ class PanelTagihanBerhenti extends StatelessWidget {
                 style: tema.textTheme.titleSmall),
             const SizedBox(height: 4),
             Text(
-              'Tagihan ini dulu berulang, tapi catatan pembayarannya sudah '
-              'lama tidak muncul. Kalau langganannya memang sudah berhenti, '
-              'pengingatnya bisa dimatikan — datanya tetap tersimpan.',
+              tr('Tagihan ini dulu berulang, tapi catatan pembayarannya sudah lama tidak muncul. Kalau langganannya memang sudah berhenti, pengingatnya bisa dimatikan — datanya tetap tersimpan.'),
               style: tema.textTheme.bodySmall,
             ),
             const SizedBox(height: 8),

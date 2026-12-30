@@ -8,6 +8,7 @@
 library;
 
 import 'titik_data.dart';
+import '../utils/bahasa.dart';
 
 /// Satu baris ringkasan siap tampil/cetak.
 class BarisKunjungan {
@@ -83,7 +84,7 @@ class RingkasanKunjungan {
   /// Baris siap tampil. [tanpaData] untuk nilai yang belum ada catatan.
   List<BarisKunjungan> get baris => [
         BarisKunjungan(
-          label: 'Berat badan',
+          label: tr('Berat badan'),
           nilai: beratAkhirGram == null
               ? tanpaData
               : '${_kg(beratAwalGram!)} → ${_kg(beratAkhirGram!)} kg'
@@ -93,7 +94,7 @@ class RingkasanKunjungan {
           catatan: '$jumlahUkuranBerat ukuran',
         ),
         BarisKunjungan(
-          label: 'Tekanan darah',
+          label: tr('Tekanan darah'),
           nilai: sistolikRata == null
               ? tanpaData
               : '${sistolikRata!.round()}/${diastolikRata!.round()} mmHg '
@@ -101,14 +102,14 @@ class RingkasanKunjungan {
           catatan: '$jumlahUkuranTekanan ukuran',
         ),
         BarisKunjungan(
-          label: 'Tidur',
+          label: tr('Tidur'),
           nilai: tidurRataMenit == null
               ? tanpaData
               : '${_jamMenit(tidurRataMenit!)} per malam (rata-rata)',
           catatan: '$jumlahMalamTidur malam tercatat',
         ),
         BarisKunjungan(
-          label: 'Aktivitas',
+          label: tr('Aktivitas'),
           nilai: jumlahCatatanAktivitas == 0
               ? tanpaData
               : '${totalMenitAktivitas.round()} menit total · '
@@ -116,7 +117,7 @@ class RingkasanKunjungan {
           catatan: '$jumlahCatatanAktivitas catatan',
         ),
         BarisKunjungan(
-          label: 'Suasana hati',
+          label: tr('Suasana hati'),
           nilai: suasanaRata == null
               ? tanpaData
               : '${suasanaRata!.toStringAsFixed(1)} dari 5 (rata-rata)',

@@ -378,10 +378,8 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                 children: <Widget>[
                   Text(tr('Catatan'), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Perhitungan, bukan jadwal resmi. Hasil dapat berbeda 0-2 menit '
-                    'dari jadwal Kementerian Agama. Semua dihitung di perangkat, '
-                    'jadi tetap jalan tanpa internet.',
+                  Text(
+                    tr('Perhitungan, bukan jadwal resmi. Hasil dapat berbeda 0-2 menit dari jadwal Kementerian Agama. Semua dihitung di perangkat, jadi tetap jalan tanpa internet.'),
                   ),
                   const SizedBox(height: 8),
                   Text(

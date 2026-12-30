@@ -116,7 +116,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                         controller: _nama,
                         textCapitalization: TextCapitalization.words,
                         decoration: InputDecoration(
-                          labelText: 'Nama panggilan',
+                          labelText: tr('Nama panggilan'),
                           hintText: tr('Mis. Budi'),
                         ),
                       ),
@@ -137,7 +137,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Bisa diubah kapan saja di Pengaturan → Ibadah.',
+                        tr('Bisa diubah kapan saja di Pengaturan → Ibadah.'),
                         style: tema.textTheme.bodySmall,
                       ),
                     ],
@@ -153,7 +153,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                         onPressed: () => context.push('/tambah'),
                         icon: const PhosphorDuotoneIcon(
                             PhosphorIconsDuotone.plus),
-                        label: const Text('Tambah tagihan'),
+                        label: Text(tr('Tambah tagihan')),
                       ),
                     ],
                   ),

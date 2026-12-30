@@ -108,12 +108,12 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Batal'),
+              child: Text(tr('Batal')),
             ),
             FilledButton(
               key: const Key('simpan_suasana'),
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text('Simpan'),
+              child: Text(tr('Simpan')),
             ),
           ],
         ),
@@ -158,7 +158,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
         key: const Key('tambah_suasana'),
         onPressed: _catat,
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
-        label: const Text('Catat'),
+        label: Text(tr('Catat')),
       ),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
@@ -166,7 +166,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
               padding: const EdgeInsets.all(12),
               children: [
                 KartuBagian(
-                  judul: 'Ringkasan',
+                  judul: tr('Ringkasan'),
                   ikon: PhosphorIconsDuotone.chartLineUp,
                   anak: [
                     if (r.jumlahCatatan == 0)
@@ -233,9 +233,8 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                           ],
                         ),
                       ),
-                      const Text(
-                        'Skala 1–5 yang Anda pilih sendiri (makin tinggi makin '
-                        'ringan). Kolom kosong = hari tanpa catatan.',
+                      Text(
+                        tr('Skala 1–5 yang Anda pilih sendiri (makin tinggi makin ringan). Kolom kosong = hari tanpa catatan.'),
                       ),
                     ],
                   ),

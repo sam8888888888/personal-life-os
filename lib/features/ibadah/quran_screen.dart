@@ -257,8 +257,8 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   key: const Key('catatan_quran'),
                   controller: _catatan,
                   maxLines: 2,
-                  decoration: const InputDecoration(
-                      labelText: 'Catatan (opsional)'),
+                  decoration: InputDecoration(
+                      labelText: tr('Catatan (opsional)')),
                 ),
                 const SizedBox(height: 8),
                 FilledButton(
@@ -343,9 +343,9 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                 : _galat
                     ? Text(tr('Catatan belum bisa dibaca saat ini'))
                     : _baris.isEmpty
-                        ? const BarisKosong(
+                        ? BarisKosong(
                             keterangan:
-                                'Catat aktivitas Quran lewat kartu di atas.')
+                                tr('Catat aktivitas Quran lewat kartu di atas.'))
                         : GrafikBatang(
                             nilai: <DateTime, double>{
                               for (final DateTime t in _tanggalRentang(hariIni, 7))

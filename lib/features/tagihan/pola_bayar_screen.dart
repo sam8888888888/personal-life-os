@@ -121,18 +121,15 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
             value: _saklar,
             onChanged: _ubahSaklar,
             title: Text(tr('Pengingat menyesuaikan pola')),
-            subtitle: const Text(
-                'Bila menyala, satu pengingat tambahan dipasang pada hari yang '
-                'biasanya dipakai membayar.'),
+            subtitle: Text(
+                tr('Bila menyala, satu pengingat tambahan dipasang pada hari yang biasanya dipakai membayar.')),
           ),
         ),
         const SizedBox(height: 12),
         Text(tr('Pola bayar yang terbaca'), style: tema.textTheme.titleMedium),
         const SizedBox(height: 4),
         Text(
-          'Dibaca dari riwayat pembayaran di perangkat ini. Aplikasi tidak '
-          'mengubah jadwal pengingat tanpa sepengetahuan Anda — usul di bawah '
-          'hanya berlaku bila ditekan "Terapkan".',
+          tr('Dibaca dari riwayat pembayaran di perangkat ini. Aplikasi tidak mengubah jadwal pengingat tanpa sepengetahuan Anda — usul di bawah hanya berlaku bila ditekan "Terapkan".'),
           style: tema.textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
@@ -140,8 +137,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
           Card(
             child: Padding(
               padding: EdgeInsets.all(16),
-              child: Text('Belum ada riwayat pembayaran. Pola mulai terbaca '
-                  'setelah 3 kali pembayaran.'),
+              child: Text(tr('Belum ada riwayat pembayaran. Pola mulai terbaca setelah 3 kali pembayaran.')),
             ),
           )
         else

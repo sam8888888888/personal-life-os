@@ -142,8 +142,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                         Text(tr('Tugas cepat'), style: tema.textTheme.titleSmall),
                         const SizedBox(height: 4),
                         Text(
-                          'Simpan tugas singkat tanpa memilih proyek: '
-                          'tekan tombol, tulis, lalu Simpan.',
+                          tr('Simpan tugas singkat tanpa memilih proyek: tekan tombol, tulis, lalu Simpan.'),
                           style: tema.textTheme.bodySmall,
                         ),
                         const SizedBox(height: 12),
@@ -158,7 +157,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text('Rencana', style: tema.textTheme.titleSmall),
+                Text(tr('Rencana'), style: tema.textTheme.titleSmall),
                 const SizedBox(height: 8),
                 Card(
                   margin: EdgeInsets.zero,
@@ -167,7 +166,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                       ListTile(
                         key: const Key('buka_tujuan'),
                         leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
-                        title: const Text('Tujuan'),
+                        title: Text(tr('Tujuan')),
                         subtitle: Text(
                           '${_angka(_tujuanAktif, (n) => '$n tujuan aktif')} · '
                           '${_angka(_proyek, (n) => '$n proyek')}',
@@ -210,7 +209,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                       ListTile(
                         key: const Key('buka_kebiasaan'),
                         leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.repeat),
-                        title: const Text('Kebiasaan'),
+                        title: Text(tr('Kebiasaan')),
                         subtitle: Text(
                           _angka(
                             _kebiasaanDipromosikan,
@@ -230,8 +229,8 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                         key: const Key('buka_visi'),
                         leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
                         title: Text(tr('Visi & Area hidup')),
-                        subtitle: const Text(
-                            'Rantai: Visi → Area → Tujuan → Proyek → Tugas'),
+                        subtitle: Text(
+                            tr('Rantai: Visi → Area → Tujuan → Proyek → Tugas')),
                         trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                         onTap: () => bukaLayarAksi(
                           context,
@@ -243,7 +242,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                       ListTile(
                         key: const Key('buka_perawatan'),
                         leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wrench),
-                        title: const Text('Perawatan berkala'),
+                        title: Text(tr('Perawatan berkala')),
                         subtitle: Text(
                           _angka(
                             _perawatanDekat,
