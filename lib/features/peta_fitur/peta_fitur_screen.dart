@@ -72,19 +72,19 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_label[b.status]!,
+              Text(tr(_label[b.status]!),
                   style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: _warna(c, b.status))),
               const SizedBox(height: 8),
-              Text(b.nama, style: const TextStyle(fontSize: 16)),
+              Text(tr(b.nama), style: const TextStyle(fontSize: 16)),
               if (b.rincian.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(b.rincian),
+                Text(tr(b.rincian)),
               ],
               if (b.catatan.isNotEmpty) ...[
                 const SizedBox(height: 12),
-                Text('Catatan: ${b.catatan}',
+                Text('${tr('Catatan:')} ${tr(b.catatan)}',
                     style: const TextStyle(fontStyle: FontStyle.italic)),
               ],
               if (b.rute == null) ...[
@@ -132,7 +132,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('$jumlah dari $total butir sudah selesai',
+                    Text('$jumlah / $total ${tr("butir sudah selesai")}',
                         key: const Key('peta_ringkas'),
                         style: const TextStyle(
                             fontSize: 16, fontWeight: FontWeight.w700)),
@@ -174,14 +174,14 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
               children: [
                 FilterChip(
                   key: const Key('peta_saring_semua'),
-                  label: const Text('Semua'),
+                  label: Text(tr('Semua')),
                   selected: _saring == null,
                   onSelected: (_) => setState(() => _saring = null),
                 ),
                 for (final s in StatusFitur.values)
                   FilterChip(
                     key: Key('peta_saring_${s.name}'),
-                    label: Text(_label[s] ?? s.name),
+                    label: Text(tr(_label[s] ?? s.name)),
                     selected: _saring == s,
                     onSelected: (_) => setState(() => _saring = s),
                   ),
@@ -206,7 +206,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
                           Padding(
                             padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
                             child: Text(
-                              '$mod  ($selesai/${butir.length} selesai)',
+                              '${tr(mod)}  ($selesai/${butir.length} ${tr('selesai')})',
                               style: const TextStyle(
                                   fontWeight: FontWeight.w700, fontSize: 13),
                             ),
@@ -221,11 +221,11 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
                                     key: Key('peta_${butir[j].id}'),
                                     leading: PhosphorDuotoneIcon(_ikon[butir[j].status]!,
                                         color: _warna(c, butir[j].status)),
-                                    title: Text(butir[j].nama),
+                                    title: Text(tr(butir[j].nama)),
                                     subtitle: Text(
                                       butir[j].catatan.isNotEmpty
-                                          ? butir[j].catatan
-                                          : _label[butir[j].status]!,
+                                          ? tr(butir[j].catatan)
+                                          : tr(_label[butir[j].status]!),
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -253,7 +253,7 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
         children: [
           PhosphorDuotoneIcon(_ikon[s]!, size: 16, color: _warna(c, s)),
           const SizedBox(width: 6),
-          Text('${_label[s]} $n'),
+          Text('${tr(_label[s]!)} $n'),
         ],
       );
 }

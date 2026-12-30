@@ -2126,6 +2126,11 @@ const Map<String, List<String>> _kamus = {
   'Kunci aplikasi dengan PIN, pisahkan data per profil (pribadi/keluarga/usaha), dan atur lencana ikon serta widget layar utama.': ['Kunci aplikasi dengan PIN, pisahkan data per profil (pribadi/keluarga/usaha), dan atur lencana ikon serta widget layar utama.', 'Kunci aplikasi dengan PIN, pisahkan data ikut profil (peribadi/keluarga/perniagaan), dan tetapkan lencana ikon serta widget skrin utama.', 'Lock the app with a PIN, separate data per profile (personal/family/business), and set icon badges and home screen widgets.'],
   'Waktu sholat dihitung dari kota yang Anda pilih — hasil perhitungan, bukan jadwal resmi Kementerian Agama.': ['Waktu sholat dihitung dari kota yang Anda pilih — hasil perhitungan, bukan jadwal resmi Kementerian Agama.', 'Waktu solat dikira daripada bandar yang anda pilih — hasil pengiraan, bukan jadual rasmi Kementerian Agama.', 'Prayer times are calculated from the city you choose — a calculated result, not the official Ministry of Religion timetable.'],
   'Catat satu tagihan supaya pengingat dan ringkasan uang langsung berisi. Boleh dilewati.': ['Catat satu tagihan supaya pengingat dan ringkasan uang langsung berisi. Boleh dilewati.', 'Catat satu bil supaya peringatan dan ringkasan wang langsung berisi. Boleh dilangkau.', 'Log one bill so reminders and the money summary have content. You can skip this.'],
+
+  // ── fase bahasa 8a: kunci pendukung layar Semua Fitur ──
+  'Catatan:': ['Catatan:', 'Catatan:', 'Note:'],
+  'butir sudah selesai': ['butir sudah selesai', 'butir sudah selesai', 'items done'],
+  'selesai': ['selesai', 'selesai', 'done'],
 };
 
 /// Terjemahkan [kunci] ke bahasa aktif. [nilai] mengisi `{nama}` di dalam teks.
