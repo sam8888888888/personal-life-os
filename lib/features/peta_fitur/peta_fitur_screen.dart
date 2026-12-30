@@ -132,7 +132,9 @@ class _PetaFiturScreenState extends State<PetaFiturScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('$jumlah / $total ${tr("butir sudah selesai")}',
+                    Text(
+                              tr('{jumlah} dari {total} butir sudah selesai',
+                                  {'jumlah': '$jumlah', 'total': '$total'}),
                         key: const Key('peta_ringkas'),
                         style: const TextStyle(
                             fontSize: 16, fontWeight: FontWeight.w700)),

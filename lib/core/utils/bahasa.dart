@@ -2397,6 +2397,12 @@ const Map<String, List<String>> _kamus = {
   'uji silang Today ↔ Kalender ↔ Kalender Keuangan lulus.': ['uji silang Today ↔ Kalender ↔ Kalender Keuangan lulus.', 'ujian silang Today ↔ Kalender ↔ Kalender Kewangan lulus.', 'cross test Today ↔ Kalender ↔ Kalender Keuangan passed.'],
   'v2 — perluas impor dari foto ke struk belanja & nota manual.': ['v2 — perluas impor dari foto ke struk belanja & nota manual.', 'v2 — luaskan import daripada foto kepada resit belanja & nota manual.', 'v2 — expand import from photos to shopping receipts & manual notes.'],
   'widget layar utama \'Tagihan 7 hari\' — judul (jumlah tagihan hari ini / 7 hari ke depan) + total + tiga tagihan terdekat dengan nominalnya; menekan baris membuka daftar tagihan; isi dikirim ulang setiap data tagihan berubah; bisa dinyalakan/dimatikan di Pengaturan -> Ikon & widget. Uji: penyusun isi + kanal.': ['widget layar utama \'Tagihan 7 hari\' — judul (jumlah tagihan hari ini / 7 hari ke depan) + total + tiga tagihan terdekat dengan nominalnya; menekan baris membuka daftar tagihan; isi dikirim ulang setiap data tagihan berubah; bisa dinyalakan/dimatikan di Pengaturan -> Ikon & widget. Uji: penyusun isi + kanal.', 'widget skrin utama \'Tagihan 7 hari\' — tajuk (jumlah bil hari ini / 7 hari ke depan) + jumlah + tiga bil terdekat dengan amaunnya; menekan baris membuka senarai bil; kandungan dihantar semula setiap kali data bil berubah; boleh dihidupkan/dimatikan di Tetapan -> Ikon & widget. Ujian: penyusun kandungan + kanal.', 'home screen widget \'Tagihan 7 hari\' — title (number of bills today / next 7 days) + total + three nearest bills with their amounts; tapping a row opens the bill list; content is re-sent every time the bill data changes; can be switched on/off in Settings -> Ikon & widget. Test: content composer + channel.'],
+  // ── fase bahasa 8c: kalimat ber-placeholder ──
+  '{jumlah} dari {total} butir sudah selesai': [
+    '{jumlah} dari {total} butir sudah selesai',
+    '{jumlah} daripada {total} butir sudah selesai',
+    '{jumlah} of {total} items done',
+  ],
 };
 
 /// Terjemahkan [kunci] ke bahasa aktif. [nilai] mengisi `{nama}` di dalam teks.
