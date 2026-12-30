@@ -206,8 +206,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
                           style: tema.textTheme.titleMedium),
                       const SizedBox(height: 4),
                       Text(
-                        'Sudah ditunda $jumlahSudah dari $batasMaksimalTunda kali. '
-                        '$catatanTundaTidakMengubahJatuhTempo',
+                        tr('Sudah ditunda {p1} dari {p2} kali. {p3}', {'p1': jumlahSudah.toString(), 'p2': batasMaksimalTunda.toString(), 'p3': catatanTundaTidakMengubahJatuhTempo.toString()}),
                         style: tema.textTheme.bodySmall,
                       ),
                     ],
@@ -218,9 +217,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
                     key: Key('pilihan_${p.name}'),
                     leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.alarm),
                     title: Text(p.label),
-                    subtitle: Text('Pengingat berikutnya '
-                        '${fmtTanggalAman(hitungWaktuTunda(p, _sekarang))} '
-                        '${fmtJam(hitungWaktuTunda(p, _sekarang))}'),
+                    subtitle: Text(tr('Pengingat berikutnya {p1} {p2}', {'p1': (fmtTanggalAman(hitungWaktuTunda(p, _sekarang))).toString(), 'p2': (fmtJam(hitungWaktuTunda(p, _sekarang))).toString()})),
                     onTap: () => Navigator.of(c).pop(p),
                   ),
                 const SizedBox(height: 8),
@@ -243,8 +240,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
           if (snap.hasError) {
             return Padding(
               padding: const EdgeInsets.all(16),
-              child: Text('Riwayat tidak bisa dibaca saat ini. '
-                  'Penyebab: ${snap.error}'),
+              child: Text(tr('Riwayat tidak bisa dibaca saat ini. Penyebab: {p1}', {'p1': snap.error.toString()})),
             );
           }
           final data = snap.data!;
@@ -320,12 +316,9 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
               Text(tr('Ringkasan'),
                   style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
-              Text('${data.belumDibaca} belum dibaca dari '
-                  '${data.kelompok.total} riwayat yang ditampilkan.'),
+              Text(tr('{p1} belum dibaca dari {p2} riwayat yang ditampilkan.', {'p1': data.belumDibaca.toString(), 'p2': data.kelompok.total.toString()})),
               Text(
-                'Tingkat: ${data.jumlahMendesak} mendesak · '
-                '${data.jumlahPenting} penting · '
-                '${data.kelompok.total - data.jumlahMendesak - data.jumlahPenting} biasa.',
+                tr('Tingkat: {p1} mendesak · {p2} penting · {p3} biasa.', {'p1': data.jumlahMendesak.toString(), 'p2': data.jumlahPenting.toString(), 'p3': (data.kelompok.total - data.jumlahMendesak - data.jumlahPenting).toString()}),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
@@ -397,9 +390,7 @@ class _PusatNotifikasiScreenState extends ConsumerState<PusatNotifikasiScreen> {
             Text(b.isi),
             const SizedBox(height: 4),
             Text(
-              '${fmtTanggalAman(b.waktu)} ${fmtJam(b.waktu)} · ${tingkat.label} '
-              '· kanal ${b.kanal} · ${status.label} · sumber ${b.sumber}'
-              '${jumlah > 0 ? ' · ditunda $jumlah kali' : ''}',
+              tr('{p1} {p2} · {p3} · kanal {p4} · {p5} · sumber {p6}{p7}', {'p1': (fmtTanggalAman(b.waktu)).toString(), 'p2': (fmtJam(b.waktu)).toString(), 'p3': tingkat.label.toString(), 'p4': b.kanal.toString(), 'p5': status.label.toString(), 'p6': b.sumber.toString(), 'p7': (jumlah > 0 ? ' · ditunda $jumlah kali' : '').toString()}),
               style: tema.textTheme.bodySmall,
             ),
             if (jumlah >= batasMaksimalTunda) ...[

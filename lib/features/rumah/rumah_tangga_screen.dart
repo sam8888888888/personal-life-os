@@ -134,7 +134,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                     color: Theme.of(context).colorScheme.errorContainer,
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text('Belum bisa dimuat: $_galat'),
+                      child: Text(tr('Belum bisa dimuat: {p1}', {'p1': _galat.toString()})),
                     ),
                   ),
                 _kartuPenjelasan(context),
@@ -214,7 +214,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                   ? PhosphorIconsDuotone.record
                   : PhosphorIconsDuotone.circle),
               title: Text(r.nama),
-              subtitle: Text('Kode undangan: ${r.kodeUndangan ?? '-'}'),
+              subtitle: Text(tr('Kode undangan: {p1}', {'p1': (r.kodeUndangan ?? '-').toString()})),
               trailing: IconButton(
                 tooltip: tr('Hapus rumah tangga'),
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
@@ -309,10 +309,9 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(t.judul, style: Theme.of(context).textTheme.titleMedium),
-            Text('Total ${fmtRpDariSen(t.totalSen)} · jatuh tempo '
-                '${t.jatuhTempo.day}/${t.jatuhTempo.month}/${t.jatuhTempo.year}'),
+            Text(tr('Total {p1} · jatuh tempo {p2}/{p3}/{p4}', {'p1': (fmtRpDariSen(t.totalSen)).toString(), 'p2': t.jatuhTempo.day.toString(), 'p3': t.jatuhTempo.month.toString(), 'p4': t.jatuhTempo.year.toString()})),
             if (total != t.totalSen)
-              Text('Jumlah bagian tercatat ${fmtRpDariSen(total)}',
+              Text(tr('Jumlah bagian tercatat {p1}', {'p1': (fmtRpDariSen(total)).toString()}),
                   style: const TextStyle(fontSize: 12)),
             const Divider(),
             if (ringkas.isEmpty)
@@ -559,7 +558,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
     final ya = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Hapus ${r.nama}?'),
+        title: Text(tr('Hapus {p1}?', {'p1': r.nama.toString()})),
         content: Text(tr('Tagihan bersama dan bagian anggotanya ikut terhapus.')),
         actions: [
           TextButton(

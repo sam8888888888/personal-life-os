@@ -260,7 +260,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (snap.hasError) {
-                  return Center(child: Text('Gagal memuat anggaran: ${snap.error}'));
+                  return Center(child: Text(tr('Gagal memuat anggaran: {p1}', {'p1': snap.error.toString()})));
                 }
                 final data = snap.data!;
                 if (data.baris.isEmpty) {
@@ -337,9 +337,7 @@ class _AnggaranScreenState extends ConsumerState<AnggaranScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '${data.jumlahPeringatan} baris anggaran sudah menyentuh '
-                  'ambang peringatan bulan ini. Angka Terpakai dan Selisih di '
-                  'bawah bisa jadi bahan menyesuaikan pengeluaran berikutnya.',
+                  tr('{p1} baris anggaran sudah menyentuh ambang peringatan bulan ini. Angka Terpakai dan Selisih di bawah bisa jadi bahan menyesuaikan pengeluaran berikutnya.', {'p1': data.jumlahPeringatan.toString()}),
                   style: tema.textTheme.bodyMedium,
                 ),
               ),

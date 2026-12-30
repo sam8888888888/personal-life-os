@@ -36,9 +36,7 @@ Future<Uint8List> bangunPdfKunjungan(
             style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 2),
         pw.Text(
-          'Catatan ${r.hari} hari: ${fmtTanggalPendekAman(r.dari)} – '
-          '${fmtTanggalPendekAman(r.sampai)} · '
-          'dicetak ${fmtTanggalPendekAman(waktu)}',
+          tr('Catatan {p1} hari: {p2} – {p3} · dicetak {p4}', {'p1': r.hari.toString(), 'p2': (fmtTanggalPendekAman(r.dari)).toString(), 'p3': (fmtTanggalPendekAman(r.sampai)).toString(), 'p4': (fmtTanggalPendekAman(waktu)).toString()}),
           style: const pw.TextStyle(fontSize: 11, color: PdfColors.grey700),
         ),
         pw.SizedBox(height: 6),

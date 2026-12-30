@@ -258,7 +258,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
           );
           return AlertDialog(
             key: const Key('dialog_bagikan_tersamar'),
-            title: Text('Bagikan ${d.nama}'),
+            title: Text(tr('Bagikan {p1}', {'p1': d.nama.toString()})),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -324,7 +324,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
       if (isi.berkasIkut && isi.jalurBerkas != null) {
         berhasilBerkas = await bagikanBerkas(
           jalur: isi.jalurBerkas!,
-          judul: 'Berkas asli ${d.nama}',
+          judul: tr('Berkas asli {p1}', {'p1': d.nama.toString()}),
           jenis: 'application/octet-stream',
         );
       }
@@ -485,20 +485,19 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
             ),
             const SizedBox(height: 4),
             if (d.nomor != null && d.nomor!.isNotEmpty)
-              Text('Nomor: ${d.nomor}'),
+              Text(tr('Nomor: {p1}', {'p1': d.nomor.toString()})),
             if (d.pemilik != null && d.pemilik!.isNotEmpty)
-              Text('Milik: ${d.pemilik}'),
-            if (d.terbit != null) Text('Terbit: ${teksTanggalIsian(d.terbit!)}'),
+              Text(tr('Milik: {p1}', {'p1': d.pemilik.toString()})),
+            if (d.terbit != null) Text(tr('Terbit: {p1}', {'p1': (teksTanggalIsian(d.terbit!)).toString()})),
             Text(kalimatTanggalBerlaku(d.berlakuSampai, sekarang),
                 style: tema.textTheme.bodySmall),
             if (d.diperpanjangPada != null)
               Text(
-                'Terakhir ditandai diperpanjang: '
-                '${teksTanggalIsian(d.diperpanjangPada!)}',
+                tr('Terakhir ditandai diperpanjang: {p1}', {'p1': (teksTanggalIsian(d.diperpanjangPada!)).toString()}),
                 style: tema.textTheme.bodySmall,
               ),
             if (d.berkasNama != null && d.berkasNama!.isNotEmpty)
-              Text('Catatan nama berkas: ${d.berkasNama}',
+              Text(tr('Catatan nama berkas: {p1}', {'p1': d.berkasNama.toString()}),
                   style: tema.textTheme.bodySmall),
             Row(
               children: [
@@ -599,7 +598,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.lock, size: 18),
                   title: Text(l.keterangan.isEmpty ? 'Lampiran' : l.keterangan),
                   subtitle: Text(
-                      '${LampiranRepository.ukuranRapi(l.ukuranByte)} · terenkripsi di HP ini'),
+                      tr('{p1} · terenkripsi di HP ini', {'p1': (LampiranRepository.ukuranRapi(l.ukuranByte)).toString()})),
                   trailing: Wrap(
                     children: [
                       IconButton(
@@ -698,8 +697,7 @@ class _DokumenScreenState extends ConsumerState<DokumenScreen> {
       builder: (ctx) => AlertDialog(
         key: const Key('konfirmasi_hapus'),
         title: Text(tr('Hapus dokumen?')),
-        content: Text('Dokumen "${d.nama}" dan lampiran terenkripsinya akan '
-            'dihapus dari HP ini. Berkas sumber di lokasi asal tidak disentuh.'),
+        content: Text(tr('Dokumen "{p1}" dan lampiran terenkripsinya akan dihapus dari HP ini. Berkas sumber di lokasi asal tidak disentuh.', {'p1': d.nama.toString()})),
         actions: [
           TextButton(
             key: const Key('batal_hapus'),
@@ -800,7 +798,7 @@ class _StateDialogPerpanjang extends State<DialogPerpanjang> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text('Perpanjang "${widget.dokumen.nama}"'),
+      title: Text(tr('Perpanjang "{p1}"', {'p1': widget.dokumen.nama.toString()})),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

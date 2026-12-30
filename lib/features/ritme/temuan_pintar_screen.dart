@@ -103,7 +103,7 @@ class _TemuanPintarScreenState extends ConsumerState<TemuanPintarScreen> {
                       const SizedBox(height: 4),
                       Text(t.rincian),
                       const SizedBox(height: 4),
-                      Text('dasar: ${t.dasar}',
+                      Text(tr('dasar: {p1}', {'p1': t.dasar.toString()}),
                           key: Key('temuan_dasar_${t.kode}'),
                           style: Theme.of(context).textTheme.bodySmall),
                     ],

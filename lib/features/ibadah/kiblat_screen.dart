@@ -146,7 +146,7 @@ class _KiblatScreenState extends ConsumerState<KiblatScreen> {
                       ),
                       const SizedBox(height: 12),
                       if (hasil.kompasSiap)
-                        Text('Arah hadap HP: ${_heading!.derajat.round()}°')
+                        Text(tr('Arah hadap HP: {p1}°', {'p1': (_heading!.derajat.round()).toString()}))
                       else
                         Text(
                           tr('kiblat.tanpaSensor'),

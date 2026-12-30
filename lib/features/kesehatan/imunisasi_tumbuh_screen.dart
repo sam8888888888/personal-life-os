@@ -151,7 +151,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                   anggota.when(
                     loading: () => const LinearProgressIndicator(),
                     error: (Object e, StackTrace s) =>
-                        Text('Daftar anggota gagal dimuat: $e'),
+                        Text(tr('Daftar anggota gagal dimuat: {p1}', {'p1': e.toString()})),
                     data: (List<AnggotaKeluargaData> daftar) => daftar.isEmpty
                         ? Text(
                             tr('Belum ada anggota keluarga. Tambahkan dulu di menu Keluarga.'),
@@ -222,7 +222,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
                           key: const Key('imun_tanggal'),
                           onPressed: () => _pilihTanggal(berikutnya: false),
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
-                          label: Text('Diberikan:\n${fmtTanggalAman(_tanggal)}'),
+                          label: Text(tr('Diberikan:\\n{p1}', {'p1': (fmtTanggalAman(_tanggal)).toString()})),
                         ),
                       ),
                     ],
@@ -278,7 +278,7 @@ class _ImunisasiScreenState extends ConsumerState<ImunisasiScreen> {
               margin: const EdgeInsets.only(top: 12),
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.syringe),
-                title: Text('${i.namaVaksin} · dosis ${i.dosisKe}'),
+                title: Text(tr('{p1} · dosis {p2}', {'p1': i.namaVaksin.toString(), 'p2': i.dosisKe.toString()})),
                 subtitle: Text(
                   '${fmtTanggalAman(i.tanggal)}'
                   '${i.berikutnyaPada == null ? '' : ' · berikutnya ${fmtTanggalAman(i.berikutnyaPada!)}'}',
@@ -433,7 +433,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                   anggota.when(
                     loading: () => const LinearProgressIndicator(),
                     error: (Object e, StackTrace s) =>
-                        Text('Daftar anggota gagal dimuat: $e'),
+                        Text(tr('Daftar anggota gagal dimuat: {p1}', {'p1': e.toString()})),
                     data: (List<AnggotaKeluargaData> daftar) => daftar.isEmpty
                         ? Text(
                             tr('Belum ada anggota keluarga. Tambahkan dulu di menu Keluarga.'),
@@ -464,7 +464,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                     key: const Key('tk_tanggal'),
                     onPressed: _pilihTanggal,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank),
-                    label: Text('Tanggal ukur: ${fmtTanggalAman(_tanggal)}'),
+                    label: Text(tr('Tanggal ukur: {p1}', {'p1': (fmtTanggalAman(_tanggal)).toString()})),
                   ),
                   const SizedBox(height: 8),
                   Row(
@@ -537,8 +537,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                         style: tema.textTheme.titleMedium),
                     const SizedBox(height: 4),
                     Text(
-                      '${fmtTanggalAman(terakhir.tanggal)} · umur '
-                      '${terakhir.umurBulan} bulan',
+                      tr('{p1} · umur {p2} bulan', {'p1': (fmtTanggalAman(terakhir.tanggal)).toString(), 'p2': terakhir.umurBulan.toString()}),
                       key: const Key('tk_terakhir_tanggal'),
                     ),
                     Text(
@@ -548,7 +547,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                       key: const Key('tk_terakhir_ukur'),
                     ),
                     if (imt != null)
-                      Text('Indeks massa tubuh: $imt (aritmetika sederhana)'),
+                      Text(tr('Indeks massa tubuh: {p1} (aritmetika sederhana)', {'p1': imt.toString()})),
                     const SizedBox(height: 6),
                     Text(
                       TumbuhKembangRepository.alasanPersentilKosong(
@@ -595,7 +594,7 @@ class _TumbuhKembangScreenState extends ConsumerState<TumbuhKembangScreen> {
                   '${t.tinggiCm == null ? '-' : '${t.tinggiCm} cm'}',
                 ),
                 subtitle: Text(
-                    '${fmtTanggalAman(t.tanggal)} · ${t.umurBulan} bulan'),
+                    tr('{p1} · {p2} bulan', {'p1': (fmtTanggalAman(t.tanggal)).toString(), 'p2': t.umurBulan.toString()})),
               ),
             ),
         ],

@@ -238,7 +238,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            'Tanggal: ${labelTanggalSedang(_tanggal)}',
+                            tr('Tanggal: {p1}', {'p1': (labelTanggalSedang(_tanggal)).toString()}),
                             key: const Key('label_tanggal_aktivitas'),
                           ),
                         ),
@@ -282,15 +282,15 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                       const TeksBelumAdaData()
                     else ...[
                       Text(
-                        '7 hari terakhir: ${ringkasan.menit7Hari} menit',
+                        tr('7 hari terakhir: {p1} menit', {'p1': ringkasan.menit7Hari.toString()}),
                         key: const Key('total_menit_7_hari'),
                       ),
                       Text(
-                        '30 hari terakhir: ${ringkasan.menit30Hari} menit',
+                        tr('30 hari terakhir: {p1} menit', {'p1': ringkasan.menit30Hari.toString()}),
                         key: const Key('total_menit_30_hari'),
                       ),
                       Text(
-                        'Hari ini: ${ringkasan.menitHariIni} menit',
+                        tr('Hari ini: {p1} menit', {'p1': ringkasan.menitHariIni.toString()}),
                         key: const Key('total_menit_hari_ini'),
                       ),
                       const SizedBox(height: 12),
@@ -317,10 +317,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                             key: Key('jenis_aktivitas_${a.id}'),
                           ),
                           subtitle: Text(
-                            '${a.durasiMenit} menit'
-                            '${a.jarakKm == null ? '' : ' · ${formatAngkaDesimal(a.jarakKm!)} km'}'
-                            ' · ${IntensitasAktivitas.dariDb(a.intensitas).label}'
-                            ' · ${labelTanggalSedang(a.tanggal)}',
+                            tr('{p1} menit{p2} · {p3} · {p4}', {'p1': a.durasiMenit.toString(), 'p2': (a.jarakKm == null ? '' : ' · ${formatAngkaDesimal(a.jarakKm!)} km').toString(), 'p3': (IntensitasAktivitas.dariDb(a.intensitas).label).toString(), 'p4': (labelTanggalSedang(a.tanggal)).toString()}),
                           ),
                           trailing: IconButton(
                             key: Key('hapus_aktivitas_${a.id}'),

@@ -654,8 +654,7 @@ class LayananCadangan {
         pathCadanganPengaman: pathAman,
         catatanMigrasi: lihat.catatanMigrasi,
         jumlahBaris: lihat.jumlahBaris,
-        pesan: 'Lampiran belum bisa dipulihkan, jadi data perangkat tidak '
-            'diubah. Penyebabnya: $e',
+        pesan: tr('Lampiran belum bisa dipulihkan, jadi data perangkat tidak diubah. Penyebabnya: {p1}', {'p1': e.toString()}),
       );
     }
 
@@ -691,8 +690,7 @@ class LayananCadangan {
         pathCadanganPengaman: pathAman,
         catatanMigrasi: lihat.catatanMigrasi,
         jumlahBaris: lihat.jumlahBaris,
-        pesan: 'Pemulihan dihentikan dan seluruh perubahan dibatalkan, jadi '
-            'data lama Anda tetap utuh. Penyebabnya: $e',
+        pesan: tr('Pemulihan dihentikan dan seluruh perubahan dibatalkan, jadi data lama Anda tetap utuh. Penyebabnya: {p1}', {'p1': e.toString()}),
       );
     }
 
@@ -716,10 +714,7 @@ class LayananCadangan {
         jumlahBaris: lihat.jumlahBaris,
         jumlahBarisTerbaca: terbaca,
         tabelTidakCocok: tidakCocok,
-        pesan: 'Data ditulis, tetapi pemeriksaan ulang menemukan jumlah baris '
-            'yang berbeda pada: ${tidakCocok.join('; ')}. Cadangan pengaman '
-            'tetap tersimpan, silakan hubungi pendamping sebelum memakai '
-            'data ini.',
+        pesan: tr('Data ditulis, tetapi pemeriksaan ulang menemukan jumlah baris yang berbeda pada: {p1}. Cadangan pengaman tetap tersimpan, silakan hubungi pendamping sebelum memakai data ini.', {'p1': (tidakCocok.join('; ')).toString()}),
       );
     }
 
@@ -731,9 +726,7 @@ class LayananCadangan {
       kolomDiabaikan: kolomDiabaikan,
       jumlahBaris: lihat.jumlahBaris,
       jumlahBarisTerbaca: terbaca,
-      pesan: 'Data dipulihkan dari ${lihat.namaBerkas} '
-          '(${lihat.totalBaris} baris pada ${lihat.jumlahBaris.length} tabel) '
-          'dan jumlah barisnya sudah diperiksa ulang.',
+      pesan: tr('Data dipulihkan dari {p1} ({p2} baris pada {p3} tabel) dan jumlah barisnya sudah diperiksa ulang.', {'p1': lihat.namaBerkas.toString(), 'p2': lihat.totalBaris.toString(), 'p3': lihat.jumlahBaris.length.toString()}),
     );
   }
 

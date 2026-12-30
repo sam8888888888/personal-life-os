@@ -209,7 +209,7 @@ class KewajibanScreenState extends ConsumerState<KewajibanScreen> {
               formatTanggal: fmtTanggalAman,
             )),
             if (k.minimumBayarSen != null)
-              Text('Minimum bayar ${fmtRpDariSen(k.minimumBayarSen!)}'),
+              Text(tr('Minimum bayar {p1}', {'p1': (fmtRpDariSen(k.minimumBayarSen!)).toString()})),
             if (r.lunas) Text(tr('Sudah tuntas')),
           ],
         ),

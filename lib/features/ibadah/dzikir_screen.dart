@@ -256,7 +256,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                   style: tema.textTheme.displaySmall
                       ?.copyWith(fontWeight: FontWeight.w600),
                 ),
-                Text('dari target $_target · sesi ${_jenis.label}',
+                Text(tr('dari target {p1} · sesi {p2}', {'p1': _target.toString(), 'p2': _jenis.label.toString()}),
                     style: tema.textTheme.bodyMedium),
                 const SizedBox(height: 12),
                 Row(
@@ -319,8 +319,7 @@ class _StateDzikir extends ConsumerState<DzikirScreen> {
                                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.record),
                                   title: Text(
                                       '${JenisDzikir.dariDb(b.jenis).label} · ${b.nama}'),
-                                  subtitle: Text('Tercatat ${b.tercatat} dari '
-                                      'target ${b.target}'),
+                                  subtitle: Text(tr('Tercatat {p1} dari target {p2}', {'p1': b.tercatat.toString(), 'p2': b.target.toString()})),
                                   trailing: IconButton(
                                     key: Key('hapus_dzikir_${b.id}'),
                                     onPressed: () => _hapus(b),

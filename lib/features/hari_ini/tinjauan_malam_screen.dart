@@ -223,13 +223,13 @@ class _TinjauanMalamScreenState extends ConsumerState<TinjauanMalamScreen> {
               children: [
                 const SizedBox(height: 12),
                 _Blok(
-                  judul: 'Yang selesai hari ini (${isi.jumlahSelesai})',
+                  judul: tr('Yang selesai hari ini ({p1})', {'p1': isi.jumlahSelesai.toString()}),
                   kosong: 'Belum ada yang tercatat selesai hari ini.',
                   baris: isi.selesai,
                 ),
                 const SizedBox(height: 12),
                 _Blok(
-                  judul: 'Yang belum (${isi.jumlahBelum})',
+                  judul: tr('Yang belum ({p1})', {'p1': isi.jumlahBelum.toString()}),
                   kosong: 'Tidak ada yang menggantung hari ini.',
                   baris: isi.belum,
                 ),

@@ -18,7 +18,7 @@ Future<Uint8List> bangunPdfLaporanHidup(
   DateTime? dicetak,
 }) async {
   final dokumen = pw.Document(
-    title: 'Laporan bulanan ${l.label}',
+    title: tr('Laporan bulanan {p1}', {'p1': l.label.toString()}),
     author: 'SAM Life OS',
     creator: 'SAM Life OS',
   );
@@ -31,17 +31,16 @@ Future<Uint8List> bangunPdfLaporanHidup(
       footer: (konteks) => pw.Align(
         alignment: pw.Alignment.centerRight,
         child: pw.Text(
-          'Halaman ${konteks.pageNumber} dari ${konteks.pagesCount}',
+          tr('Halaman {p1} dari {p2}', {'p1': konteks.pageNumber.toString(), 'p2': konteks.pagesCount.toString()}),
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
         ),
       ),
       build: (konteks) => <pw.Widget>[
-        pw.Text('Laporan bulanan — ${l.label}',
+        pw.Text(tr('Laporan bulanan — {p1}', {'p1': l.label.toString()}),
             style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 2),
         pw.Text(
-          'Periode ${_tgl(l.dari)} – ${_tgl(l.sampai)} · '
-          'dibuat ${_tgl(waktu)}',
+          tr('Periode {p1} – {p2} · dibuat {p3}', {'p1': (_tgl(l.dari)).toString(), 'p2': (_tgl(l.sampai)).toString(), 'p3': (_tgl(waktu)).toString()}),
           style: const pw.TextStyle(fontSize: 11, color: PdfColors.grey700),
         ),
         pw.SizedBox(height: 6),

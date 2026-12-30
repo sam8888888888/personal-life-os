@@ -176,9 +176,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               child: Text(
-                'Total biaya: ${fmtRpDariSen(_biaya!.totalSen)} · '
-                '${_biaya!.keterangan}'
-                '${_biaya!.rataPerTahunSen == null ? '' : ' · rata-rata ${fmtRpDariSen(_biaya!.rataPerTahunSen!)} per tahun'}',
+                tr('Total biaya: {p1} · {p2}{p3}', {'p1': (fmtRpDariSen(_biaya!.totalSen)).toString(), 'p2': (_biaya!.keterangan).toString(), 'p3': (_biaya!.rataPerTahunSen == null ? '' : ' · rata-rata ${fmtRpDariSen(_biaya!.rataPerTahunSen!)} per tahun').toString()}),
                 key: const Key('riwayat_total'),
               ),
             ),
@@ -336,7 +334,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Belum bisa disimpan: $e')));
+          .showSnackBar(SnackBar(content: Text(tr('Belum bisa disimpan: {p1}', {'p1': e.toString()}))));
     }
   }
 
@@ -389,7 +387,7 @@ class _AsetDetailScreenState extends ConsumerState<AsetDetailScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Belum bisa disimpan: $e')));
+          .showSnackBar(SnackBar(content: Text(tr('Belum bisa disimpan: {p1}', {'p1': e.toString()}))));
     }
   }
 }

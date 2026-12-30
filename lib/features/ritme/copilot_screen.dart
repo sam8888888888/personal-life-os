@@ -208,8 +208,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
                                 : (_riwayat[i].galat ?? 'Tidak ada jawaban.')),
                             const SizedBox(height: 4),
                             Text(
-                              'Data dikirim: '
-                              '${_riwayat[i].dataDikirim.isEmpty ? 'tidak ada' : _riwayat[i].dataDikirim.join(', ')}',
+                              tr('Data dikirim: {p1}', {'p1': (_riwayat[i].dataDikirim.isEmpty ? 'tidak ada' : _riwayat[i].dataDikirim.join(', ')).toString()}),
                               style: const TextStyle(fontSize: 12),
                             ),
                           ],
@@ -284,7 +283,7 @@ class _CopilotScreenState extends ConsumerState<CopilotScreen> {
               obscureText: true,
               decoration: InputDecoration(
                 labelText: tr('Kunci API (milik Anda sendiri)'),
-                hintText: 'tersimpan: ${k.kunciTersamar}',
+                hintText: tr('tersimpan: {p1}', {'p1': k.kunciTersamar.toString()}),
               ),
             ),
             const SizedBox(height: 8),

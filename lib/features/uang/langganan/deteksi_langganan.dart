@@ -163,7 +163,7 @@ class PanelPerhatianLangganan extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(tr('Perhatian langganan'), style: tema.textTheme.titleMedium),
-            Text('${temuan.length} hal yang mungkin perlu dilihat'),
+            Text(tr('{p1} hal yang mungkin perlu dilihat', {'p1': temuan.length.toString()})),
             const SizedBox(height: 6),
             for (final t in temuan)
               Padding(

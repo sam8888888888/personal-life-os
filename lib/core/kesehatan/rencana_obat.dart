@@ -7,6 +7,7 @@
 library;
 
 import 'dart:math' as math;
+import '../utils/bahasa.dart';
 
 /// Satu jam minum yang sudah diratakan dari `obat` + `jadwal_obat`.
 class JadwalRingkas {
@@ -128,7 +129,7 @@ int idPengingatObat(int idDasar, int obatId, int urutan) =>
           'sudah minum atau terlewat.'
       : '$dosis — waktunya pukul ${slot.jam}. Buka aplikasi untuk menandai '
           'sudah minum atau terlewat.';
-  return (judul: 'Waktunya minum ${slot.nama}', isi: isi);
+  return (judul: tr('Waktunya minum {p1}', {'p1': slot.nama.toString()}), isi: isi);
 }
 
 /// Ringkasan untuk layar: slot yang akan datang hari ini & berikutnya.

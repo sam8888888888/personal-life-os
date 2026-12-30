@@ -160,7 +160,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                     key: const Key('gejala_mulai'),
                     onPressed: _pilihMulai,
                     icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock),
-                    label: Text('Mulai: ${fmtTanggalAman(_mulai)}'),
+                    label: Text(tr('Mulai: {p1}', {'p1': (fmtTanggalAman(_mulai)).toString()})),
                   ),
                   const SizedBox(height: 8),
                   Text(tr('Seberapa mengganggu (1 ringan – 5 berat), menurut Anda sendiri:'), style: tema.textTheme.bodySmall),
@@ -232,8 +232,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                     ),
                   for (final FrekuensiGejala f in _frekuensi)
                     Text(
-                      '${f.nama}: ${f.jumlah}× (terakhir '
-                      '${fmtTanggalAman(f.terakhir)})',
+                      tr('{p1}: {p2}× (terakhir {p3})', {'p1': f.nama.toString(), 'p2': f.jumlah.toString(), 'p3': (fmtTanggalAman(f.terakhir)).toString()}),
                       key: Key('gejala_frek_${f.nama}'),
                     ),
                 ],

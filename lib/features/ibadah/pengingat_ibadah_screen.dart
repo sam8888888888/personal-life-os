@@ -286,14 +286,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
         child: Text(
-          'Perhitungan hari ini untuk ${_kota.nama}: '
-          '${_teksPratinjau(pratinjau)}. Ini perhitungan aplikasi, bukan jadwal '
-          'resmi, jadi bisa berbeda 1–2 menit dari jadwal masjid setempat. '
-          'Hari-hari berikutnya memakai hitungan hari ini, jadi bisa bergeser '
-          'beberapa menit. Kota & cara perhitungan dipakai bersama layar Jadwal '
-          'Sholat (satu pintu): diubah di salah satu, keduanya ikut berubah. '
-          'Notifikasi hanya berbunyi bila izin notifikasi untuk aplikasi ini '
-          'sudah diberikan di pengaturan HP.',
+          tr('Perhitungan hari ini untuk {p1}: {p2}. Ini perhitungan aplikasi, bukan jadwal resmi, jadi bisa berbeda 1–2 menit dari jadwal masjid setempat. Hari-hari berikutnya memakai hitungan hari ini, jadi bisa bergeser beberapa menit. Kota & cara perhitungan dipakai bersama layar Jadwal Sholat (satu pintu): diubah di salah satu, keduanya ikut berubah. Notifikasi hanya berbunyi bila izin notifikasi untuk aplikasi ini sudah diberikan di pengaturan HP.', {'p1': _kota.nama.toString(), 'p2': (_teksPratinjau(pratinjau)).toString()}),
           key: const Key('catatan_jadwal'),
         ),
       ),
@@ -314,7 +307,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            'Kota ${_kota.nama} · ${_metode.label} · Ashar $ashar · $koreksi',
+            tr('Kota {p1} · {p2} · Ashar {p3} · {p4}', {'p1': _kota.nama.toString(), 'p2': _metode.label.toString(), 'p3': ashar.toString(), 'p4': koreksi.toString()}),
             key: const Key('ringkasan_sumber_hitungan'),
           ),
           const SizedBox(height: 8),
@@ -385,7 +378,7 @@ class _PengingatIbadahScreenState extends ConsumerState<PengingatIbadahScreen> {
                   value: (_geser[w] ?? 0),
                   items: <DropdownMenuItem<int>>[
                     for (final int g in opsiGeser)
-                      DropdownMenuItem<int>(value: g, child: Text('$g menit')),
+                      DropdownMenuItem<int>(value: g, child: Text(tr('{p1} menit', {'p1': g.toString()}))),
                   ],
                   onChanged: (int? g) {
                     if (g == null) return;

@@ -227,7 +227,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
         SnackBar(
           key: const Key('hasil_unduh'),
           duration: const Duration(seconds: 8),
-          content: Text('Tersimpan: $namaBerkas (${_ukuranTeks(ukuran)})'),
+          content: Text(tr('Tersimpan: {p1} ({p2})', {'p1': namaBerkas.toString(), 'p2': (_ukuranTeks(ukuran)).toString()})),
         ),
       );
 
@@ -347,7 +347,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Ringkasan ${namaBulanTahunId(r.bulan)}',
+            Text(tr('Ringkasan {p1}', {'p1': (namaBulanTahunId(r.bulan)).toString()}),
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             _barisAngka(
@@ -422,10 +422,8 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
               Text(tr('Tagihan bulan ini'),
                   style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 6),
-              Text('${r.jumlahTagihan} tagihan, total '
-                  '${fmtRpDariSen(r.totalTagihanSen)}'),
-              Text('${r.jumlahTagihanLunas} sudah lunas, '
-                  '${r.jumlahTagihanBelumLunas} belum lunas'),
+              Text(tr('{p1} tagihan, total {p2}', {'p1': r.jumlahTagihan.toString(), 'p2': (fmtRpDariSen(r.totalTagihanSen)).toString()})),
+              Text(tr('{p1} sudah lunas, {p2} belum lunas', {'p1': r.jumlahTagihanLunas.toString(), 'p2': r.jumlahTagihanBelumLunas.toString()})),
               const SizedBox(height: 6),
               for (final t in r.tagihan)
                 Padding(
@@ -528,7 +526,7 @@ class LaporanBulananScreenState extends ConsumerState<LaporanBulananScreen> {
         child: Row(
           children: [
             Expanded(
-              child: Text('${k.nama} · ${k.jumlahTransaksi} transaksi'),
+              child: Text(tr('{p1} · {p2} transaksi', {'p1': k.nama.toString(), 'p2': k.jumlahTransaksi.toString()})),
             ),
             Text(fmtRpDariSen(k.jumlahSen)),
           ],

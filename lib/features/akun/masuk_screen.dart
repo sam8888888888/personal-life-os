@@ -149,7 +149,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
       ref.invalidate(namaPanggilanProvider);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Berhasil masuk sebagai ${sesi.email}.$catatan')),
+        SnackBar(content: Text(tr('Berhasil masuk sebagai {p1}.{p2}', {'p1': sesi.email.toString(), 'p2': catatan.toString()}))),
       );
       Navigator.of(context).pop();
     } on AkunGagal catch (e) {
@@ -379,7 +379,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
             ],
             const SizedBox(height: 6),
             Text(
-              'Server: $alamat',
+              tr('Server: {p1}', {'p1': alamat.toString()}),
               textAlign: TextAlign.center,
               style: AppTema.isi(
                 ukuran: 11.5,

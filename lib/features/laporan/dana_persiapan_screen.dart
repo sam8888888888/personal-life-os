@@ -111,8 +111,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
                           Text(dasbor.dasar,
                               style: const TextStyle(fontWeight: FontWeight.w700)),
                           const SizedBox(height: 4),
-                          Text('Alokasi per bulan: '
-                              '${fmtRpDariSen(dasbor.totalAlokasiBulananSen)}'),
+                          Text(tr('Alokasi per bulan: {p1}', {'p1': (fmtRpDariSen(dasbor.totalAlokasiBulananSen)).toString()})),
                           Text(dasbor.arusKasBersihSen == null
                               ? 'Arus kas bersih: belum bisa dihitung.'
                               : 'Arus kas bersih setelah alokasi: '
@@ -134,9 +133,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
                   Padding(
                     key: const Key('dana_kosong'),
                     padding: const EdgeInsets.all(12),
-                    child: Text('${tr('umum.belumAda')} Tekan "${tr('umum.tambah')}" '
-                        'untuk membuat dana persiapan pertama (pajak, sekolah, '
-                        'servis, tiket pulang).'),
+                    child: Text(tr('{p1} Tekan "{p2}" untuk membuat dana persiapan pertama (pajak, sekolah, servis, tiket pulang).', {'p1': (tr('umum.belumAda')).toString(), 'p2': (tr('umum.tambah')).toString()})),
                   ),
                 for (final b in _baris) _kartuDana(b),
                 if (dasbor != null && dasbor.belumBisa.isNotEmpty) ...[
@@ -266,7 +263,7 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
           ValueListenableBuilder<DateTime>(
             valueListenable: tanggal,
             builder: (_, t, _) => Row(children: [
-              Expanded(child: Text('Tanggal: ${t.day}/${t.month}/${t.year}')),
+              Expanded(child: Text(tr('Tanggal: {p1}/{p2}/{p3}', {'p1': t.day.toString(), 'p2': t.month.toString(), 'p3': t.year.toString()}))),
               TextButton(
                 key: const Key('setor_tanggal'),
                 onPressed: () async {

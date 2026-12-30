@@ -32,7 +32,7 @@ class RingkasanScreen extends ConsumerWidget {
       onRefresh: () async => ref.invalidate(tagihanAktifProvider),
       child: aktif.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Gagal memuat data: $e')),
+        error: (e, _) => Center(child: Text(tr('Gagal memuat data: {p1}', {'p1': e.toString()}))),
         data: (daftar) {
           final sekarang = waktuSekarang();
           final dataBulan = ringkas.value;
@@ -58,12 +58,12 @@ class RingkasanScreen extends ConsumerWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text('Ringkasan bulan ${fmtBulanId(sekarang)}',
+                      child: Text(tr('Ringkasan bulan {p1}', {'p1': (fmtBulanId(sekarang)).toString()}),
                           overflow: TextOverflow.ellipsis,
                           style: AppTema.judul(ukuran: 18)),
                     ),
                     const SizedBox(width: 8),
-                    Text('$jumlahBaris tagihan',
+                    Text(tr('{p1} tagihan', {'p1': jumlahBaris.toString()}),
                         style: TextStyle(color: skema.onSurfaceVariant)),
                   ],
                 ),
@@ -157,8 +157,7 @@ class RingkasanScreen extends ConsumerWidget {
             BilahProgres(belumBayar / masuk, warna: warnaBar, tinggi: 6),
             const SizedBox(height: 7),
             Text(
-              '${((belumBayar / masuk) * 100).round()}% pemasukan bulan ini '
-              'masih tersambung ke tagihan yang belum dibayar',
+              tr('{p1}% pemasukan bulan ini masih tersambung ke tagihan yang belum dibayar', {'p1': (((belumBayar / masuk) * 100).round()).toString()}),
               style: tema.textTheme.bodySmall?.copyWith(
                 color: diDepan.withValues(alpha: 0.82),
               ),
@@ -216,7 +215,7 @@ class RingkasanScreen extends ConsumerWidget {
                   final n = await ref.read(pengaturanRepoProvider).isiContohData();
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('$n tagihan contoh ditambahkan')));
+                        SnackBar(content: Text(tr('{p1} tagihan contoh ditambahkan', {'p1': n.toString()}))));
                   }
                 },
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.playlist),

@@ -98,7 +98,7 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                 bidangTeks(pengendali: harapan, label: tr('Harapan / hasil yang diinginkan'), baris: 2),
                 bidangTeks(pengendali: risiko, label: tr('Risiko yang disadari'), baris: 2),
                 bidangTeks(pengendali: biaya, label: tr('Biaya / ongkos'), baris: 1),
-                Text('Keyakinan saat memutuskan: ${keyakinan.round()} %'),
+                Text(tr('Keyakinan saat memutuskan: {p1} %', {'p1': (keyakinan.round()).toString()})),
                 Slider(
                   key: const Key('keyakinan_keputusan'),
                   value: keyakinan,
@@ -252,8 +252,7 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                                 style: const TextStyle(
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 4),
-                            Text('Jadwal tinjau '
-                                '${fmtTanggalPendekAman(k.tinjauPada!)}'),
+                            Text(tr('Jadwal tinjau {p1}', {'p1': (fmtTanggalPendekAman(k.tinjauPada!)).toString()})),
                             const SizedBox(height: 8),
                             // Tombol ditaruh di bawah teks (bukan sebagai
                             // trailing): di layar sempit tombol samping akan
@@ -291,15 +290,14 @@ class _KeputusanScreenState extends ConsumerState<KeputusanScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if ((k.dipilih ?? '').isNotEmpty)
-                            Text('Dipilih: ${k.dipilih}'),
-                          Text('Keyakinan ${k.keyakinan} % · '
-                              '${fmtTanggalPendekAman(k.diputuskanPada)}'),
+                            Text(tr('Dipilih: {p1}', {'p1': k.dipilih.toString()})),
+                          Text(tr('Keyakinan {p1} % · {p2}', {'p1': k.keyakinan.toString(), 'p2': (fmtTanggalPendekAman(k.diputuskanPada)).toString()})),
                           if ((k.risiko ?? '').isNotEmpty)
-                            Text('Risiko: ${k.risiko}'),
+                            Text(tr('Risiko: {p1}', {'p1': k.risiko.toString()})),
                           if ((k.biaya ?? '').isNotEmpty)
-                            Text('Biaya: ${k.biaya}'),
+                            Text(tr('Biaya: {p1}', {'p1': k.biaya.toString()})),
                           if ((k.hasil ?? '').isNotEmpty)
-                            Text('Hasil: ${k.hasil}'),
+                            Text(tr('Hasil: {p1}', {'p1': k.hasil.toString()})),
                           if (k.jumlahTautan > 0)
                             Wrap(children: [lencana('${k.jumlahTautan} tautan')]),
                         ],

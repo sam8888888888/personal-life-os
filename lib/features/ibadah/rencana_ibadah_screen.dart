@@ -182,7 +182,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
     final simpan = await showDialog<bool>(
       context: context,
       builder: (konteks) => AlertDialog(
-        title: Text('Setoran dana — ${r.nama}'),
+        title: Text(tr('Setoran dana — {p1}', {'p1': r.nama.toString()})),
         content: TextField(
           key: const Key('ibadah_setoran'),
           controller: jumlah,
@@ -221,7 +221,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
     final simpan = await showDialog<bool>(
       context: context,
       builder: (konteks) => AlertDialog(
-        title: Text('Persiapan baru — ${r.nama}'),
+        title: Text(tr('Persiapan baru — {p1}', {'p1': r.nama.toString()})),
         content: TextField(
           key: const Key('ibadah_butir_nama'),
           controller: nama,
@@ -258,7 +258,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
     final ya = await showDialog<bool>(
       context: context,
       builder: (konteks) => AlertDialog(
-        title: Text('Hapus ${r.nama}?'),
+        title: Text(tr('Hapus {p1}?', {'p1': r.nama.toString()})),
         content: Text(tr('Rencana beserta daftar persiapannya dihapus. Catatan lain (tagihan, tabungan) tidak ikut terhapus.')),
         actions: [
           TextButton(
@@ -359,8 +359,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
             Text(progres.ringkas, key: Key('ibadah_ringkas_$kunci')),
             if (progres.setoranPerBulanSen != null)
               Text(
-                'Perlu sekitar ${fmtRpDariSen(progres.setoranPerBulanSen!)} per bulan '
-                'selama ${progres.bulanTersisa} bulan (${progres.status}).',
+                tr('Perlu sekitar {p1} per bulan selama {p2} bulan ({p3}).', {'p1': (fmtRpDariSen(progres.setoranPerBulanSen!)).toString(), 'p2': progres.bulanTersisa.toString(), 'p3': progres.status.toString()}),
                 key: Key('ibadah_setoran_$kunci'),
               ),
             if (progres.peringatan != null)
@@ -372,13 +371,13 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                         color: Theme.of(context).colorScheme.error, fontSize: 12)),
               ),
             const SizedBox(height: 6),
-            Text('dasar: ${progres.dasar}',
+            Text(tr('dasar: {p1}', {'p1': progres.dasar.toString()}),
                 key: Key('ibadah_dasar_$kunci'),
                 style: Theme.of(context).textTheme.bodySmall),
             const Divider(height: 20),
             Row(
               children: [
-                Text('Persiapan ${r.persiapanSelesai}/${r.jumlahPersiapan}',
+                Text(tr('Persiapan {p1}/{p2}', {'p1': r.persiapanSelesai.toString(), 'p2': r.jumlahPersiapan.toString()}),
                     style: Theme.of(context).textTheme.titleSmall),
                 const Spacer(),
                 TextButton(
@@ -398,7 +397,7 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                 title: Text(r.persiapan[i].nama),
                 subtitle: r.persiapan[i].tanggalTarget == null
                     ? null
-                    : Text('target: ${fmtTanggalAman(r.persiapan[i].tanggalTarget!)}'),
+                    : Text(tr('target: {p1}', {'p1': (fmtTanggalAman(r.persiapan[i].tanggalTarget!)).toString()})),
                 onChanged: r.id == null
                     ? null
                     : (nilai) async {

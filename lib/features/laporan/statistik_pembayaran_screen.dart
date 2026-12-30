@@ -106,7 +106,7 @@ class _StatistikPembayaranScreenState
               key: const Key('stat_total'),
               style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
             ),
-            Text('total dibayar dari ${_stat.jumlahPembayaran} pembayaran'),
+            Text(tr('total dibayar dari {p1} pembayaran', {'p1': _stat.jumlahPembayaran.toString()})),
             const Divider(height: 24),
             _baris(context, 'Rata-rata per pembayaran',
                 fmtRpDariSen(_stat.rataRataSen), 'stat_rata'),
@@ -203,8 +203,7 @@ class _StatistikPembayaranScreenState
             ),
             const SizedBox(height: 8),
             Text(
-              'Bulan paling besar: '
-              '${_perBulan.isEmpty || tertinggi == 0 ? "belum ada" : "$_namaBulanTerbesar ${fmtRpDariSen(tertinggi)}"}',
+              tr('Bulan paling besar: {p1}', {'p1': (_perBulan.isEmpty || tertinggi == 0 ? "belum ada" : "$_namaBulanTerbesar ${fmtRpDariSen(tertinggi)}").toString()}),
               key: const Key('stat_bulan_terbesar'),
               style: const TextStyle(fontSize: 12),
             ),
@@ -238,8 +237,7 @@ class _StatistikPembayaranScreenState
                 key: Key('per_tagihan_${t.nama}'),
                 contentPadding: EdgeInsets.zero,
                 title: Text(t.nama),
-                subtitle: Text('${t.jumlahPembayaran}× dibayar · rata-rata '
-                    '${fmtRpDariSen(t.rataRataSen)} · ${t.tepatWaktu} tepat waktu'),
+                subtitle: Text(tr('{p1}× dibayar · rata-rata {p2} · {p3} tepat waktu', {'p1': t.jumlahPembayaran.toString(), 'p2': (fmtRpDariSen(t.rataRataSen)).toString(), 'p3': t.tepatWaktu.toString()})),
                 trailing: Text(fmtRpDariSen(t.totalSen),
                     style: const TextStyle(fontWeight: FontWeight.w600)),
               ),

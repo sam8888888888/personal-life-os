@@ -234,13 +234,13 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
                       ),
                       const SizedBox(width: 12),
                       if (berat != null)
-                        Text('Berat terakhir: ${fmtAngka(berat)} kg',
+                        Text(tr('Berat terakhir: {p1} kg', {'p1': (fmtAngka(berat)).toString()}),
                             key: const Key('berat_terakhir')),
                     ],
                   ),
                   if (progres != null) ...[
                     const SizedBox(height: 8),
-                    Text('Progres menuju target: ${progres.toStringAsFixed(0)}%',
+                    Text(tr('Progres menuju target: {p1}%', {'p1': (progres.toStringAsFixed(0)).toString()}),
                         key: const Key('progres_target')),
                     const SizedBox(height: 4),
                     LinearProgressIndicator(value: progres / 100),
@@ -330,9 +330,7 @@ class _UkuranTubuhScreenState extends ConsumerState<UkuranTubuhScreen> {
             if (ringkasJenis != null) ...[
               const SizedBox(height: 8),
               Text(
-                '30 hari: ${ringkasJenis.jumlah} catatan · rata-rata '
-                '${fmtAngka(ringkasJenis.rataRata)} · terakhir '
-                '${fmtAngka(ringkasJenis.terakhir)} (${labelArah(ringkasJenis.arah)})',
+                tr('30 hari: {p1} catatan · rata-rata {p2} · terakhir {p3} ({p4})', {'p1': ringkasJenis.jumlah.toString(), 'p2': (fmtAngka(ringkasJenis.rataRata)).toString(), 'p3': (fmtAngka(ringkasJenis.terakhir)).toString(), 'p4': (labelArah(ringkasJenis.arah)).toString()}),
                 key: Key('ringkas_${j.nilaiDb}'),
                 style: tema.textTheme.bodySmall,
               ),

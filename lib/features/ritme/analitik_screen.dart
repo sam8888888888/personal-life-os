@@ -75,7 +75,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
           Card(
             child: ListTile(
               leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
-              title: Text('Ringkasan ${labelRentang(_hari)} terakhir'),
+              title: Text(tr('Ringkasan {p1} terakhir', {'p1': (labelRentang(_hari)).toString()})),
               subtitle: Text(tr('Semua angka dihitung dari catatan aplikasi. Setiap kartu menyebut tabel asalnya.')),
             ),
           ),
@@ -106,8 +106,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp),
                 title: Text(tr('Belum ada angka pada rentang ini')),
-                subtitle: Text('Catat aktivitas, transaksi, atau tugas dulu — '
-                    'analitik mengikuti data yang ada (${labelRentang(_hari)}).'),
+                subtitle: Text(tr('Catat aktivitas, transaksi, atau tugas dulu — analitik mengikuti data yang ada ({p1}).', {'p1': (labelRentang(_hari)).toString()})),
               ),
             ),
           for (final nama in kelompok.keys) ...[
@@ -129,7 +128,7 @@ class _AnalitikScreenState extends ConsumerState<AnalitikScreen> {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   subtitle: Text(
-                    'sumber: ${m.sumber}',
+                    tr('sumber: {p1}', {'p1': m.sumber.toString()}),
                     key: Key(
                         'analitik_sumber_${m.nama.replaceAll(' ', '_')}'),
                   ),

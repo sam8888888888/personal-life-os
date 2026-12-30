@@ -192,8 +192,8 @@ class _PerawatanScreenState extends ConsumerState<PerawatanScreen> {
               ],
             ),
             const SizedBox(height: 4),
-            Text('Setiap ${p.intervalHari} hari'),
-            Text('Berikutnya: ${fmtTanggalId(p.berikutnya)}'),
+            Text(tr('Setiap {p1} hari', {'p1': p.intervalHari.toString()})),
+            Text(tr('Berikutnya: {p1}', {'p1': (fmtTanggalId(p.berikutnya)).toString()})),
             Text(kalimatJadwalPerawatan(p, _sekarang),
                 style: tema.textTheme.bodySmall),
             if (!p.aktif)

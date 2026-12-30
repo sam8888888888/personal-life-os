@@ -13,6 +13,7 @@ import '../../core/notifikasi/perencana_pengingat.dart';
 import '../../core/notifikasi/sumber_pengingat_tambahan.dart';
 import '../../core/perjalanan/perjalanan.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/bahasa.dart';
 
 typedef PembukaBasisPerjalanan = AppDatabase Function();
 
@@ -83,7 +84,7 @@ List<Pengingat> pengingatPerjalananUntuk(
         tagihanId: 0,
         waktu: waktu[i],
         kanal: KanalNotifikasi.ringkasan,
-        judul: 'Keberangkatan: ${p.nama}',
+        judul: tr('Keberangkatan: {p1}', {'p1': p.nama.toString()}),
         isi: beda <= 0
             ? 'Hari ini berangkat ke ${p.tujuan}. Cek tiket, dokumen, dan bawaan.'
             : 'H-$beda menuju ${p.tujuan}. Siapkan tiket, dokumen, dan bawaan.',

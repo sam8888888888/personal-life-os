@@ -292,7 +292,7 @@ class _FormLanggananScreenState extends ConsumerState<FormLanggananScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Tidak bisa menyimpan: $e')));
+          .showSnackBar(SnackBar(content: Text(tr('Tidak bisa menyimpan: {p1}', {'p1': e.toString()}))));
     }
   }
 }

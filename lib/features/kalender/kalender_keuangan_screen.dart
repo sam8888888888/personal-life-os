@@ -168,7 +168,7 @@ class _KalenderKeuanganScreenState
                   style: AppTema.judul(ukuran: 18),
                 ),
                 Text(
-                  '${ringkasan.jumlahPeristiwa} peristiwa · $kedua hari',
+                  tr('{p1} peristiwa · {p2} hari', {'p1': ringkasan.jumlahPeristiwa.toString(), 'p2': kedua.toString()}),
                   style: TextStyle(fontSize: 12, color: skema.onSurfaceVariant),
                 ),
               ],
@@ -360,8 +360,7 @@ class _KalenderKeuanganScreenState
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
       child: Text(
-        'Sumber yang belum terbaca bulan ini: ${nama.join(', ')}. '
-        'Tanggal dari sumber lain tetap ditampilkan.',
+        tr('Sumber yang belum terbaca bulan ini: {p1}. Tanggal dari sumber lain tetap ditampilkan.', {'p1': (nama.join(', ')).toString()}),
         key: const Key('sumber_dilewati'),
         style: TextStyle(fontSize: 11.5, color: skema.onSurfaceVariant),
       ),

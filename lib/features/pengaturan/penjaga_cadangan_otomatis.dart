@@ -16,6 +16,7 @@ import '../../core/backup/ekspor_impor.dart';
 import '../../core/providers/app_providers.dart';
 import '../ibadah/pengaturan_ibadah.dart';
 import 'cadangan_otomatis_layanan.dart';
+import '../../core/utils/bahasa.dart';
 
 class PenjagaCadanganOtomatis extends ConsumerStatefulWidget {
   const PenjagaCadanganOtomatis({
@@ -62,7 +63,7 @@ class PenjagaCadanganOtomatisState
       // Cadangan otomatis tidak boleh menjatuhkan aplikasi.
       if (!mounted) return;
       setState(() => hasil = HasilCadanganOtomatis(
-          berhasil: false, dijalankan: false, pesan: 'Cadangan otomatis dilewati: $e'));
+          berhasil: false, dijalankan: false, pesan: tr('Cadangan otomatis dilewati: {p1}', {'p1': e.toString()})));
     }
   }
 

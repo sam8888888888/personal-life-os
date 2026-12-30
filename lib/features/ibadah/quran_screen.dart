@@ -197,7 +197,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                       children: <Widget>[
                         const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
                         const SizedBox(width: 8),
-                        Text('Tanggal: ${teksTanggal(_tanggal)}'),
+                        Text(tr('Tanggal: {p1}', {'p1': (teksTanggal(_tanggal)).toString()})),
                         const Spacer(),
                         Text(tr('Ubah'),
                             style: tema.textTheme.bodySmall
@@ -322,12 +322,12 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                   Text(tr('Target harian belum diisi'))
                 else
                   BarisRingkasan(
-                      label: 'Tercatat hari ini (${_satuanTarget.label})',
+                      label: tr('Tercatat hari ini ({p1})', {'p1': _satuanTarget.label.toString()}),
                       nilai:
                           '${teksAngkaDesimal(totalHariIni)} dari ${teksAngkaDesimal(_targetHarian)}'),
                 if (_targetMingguan > 0)
                   BarisRingkasan(
-                      label: 'Tercatat 7 hari terakhir (${_satuanTarget.label})',
+                      label: tr('Tercatat 7 hari terakhir ({p1})', {'p1': _satuanTarget.label.toString()}),
                       nilai:
                           '${teksAngkaDesimal(total7)} dari ${teksAngkaDesimal(_targetMingguan)}'),
                 const CatatanJujur(
@@ -337,7 +337,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
             ),
           ),
           KartuBagian(
-            judul: '7 hari terakhir (${_satuanTarget.label})',
+            judul: tr('7 hari terakhir ({p1})', {'p1': _satuanTarget.label.toString()}),
             isi: _memuat
                 ? Text(tr('Membaca catatan...'))
                 : _galat
@@ -378,7 +378,7 @@ class _StateQuran extends ConsumerState<QuranScreen> {
                                   label: s.label,
                                   nilai: teksAngkaDesimal(perSatuan[s]!)),
                           const SizedBox(height: 8),
-                          Text('Menurut jenis (${_satuanTarget.label}):',
+                          Text(tr('Menurut jenis ({p1}):', {'p1': _satuanTarget.label.toString()}),
                               style: tema.textTheme.bodyMedium),
                           for (final JenisQuran j in JenisQuran.values)
                             BarisRingkasan(

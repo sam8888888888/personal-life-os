@@ -136,7 +136,7 @@ class _SuaraScreenState extends ConsumerState<SuaraScreen> {
             const SizedBox(height: 4),
             Text(d.kalimat),
             if (d.dikenali)
-              Text('Keyakinan ${d.tingkatKeyakinan}%',
+              Text(tr('Keyakinan {p1}%', {'p1': d.tingkatKeyakinan.toString()}),
                   style: const TextStyle(fontSize: 11, fontStyle: FontStyle.italic)),
             if (d.alasan.isNotEmpty) ...[
               const SizedBox(height: 6),

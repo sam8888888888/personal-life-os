@@ -269,7 +269,7 @@ class _StatePelacakanSholat extends State<PelacakanSholatScreen> {
             const SizedBox(height: 4),
             Text(_kota.labelLengkap, style: tema.textTheme.bodyMedium),
             Text(
-              'Zona ${_kota.zona.label} — ${_kota.zona.namaPanjang}',
+              tr('Zona {p1} — {p2}', {'p1': _kota.zona.label.toString(), 'p2': _kota.zona.namaPanjang.toString()}),
               style: tema.textTheme.bodySmall,
             ),
             const SizedBox(height: 4),
@@ -372,7 +372,7 @@ class _BarisPelacakan extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 2),
-                  Text('Jam $jam $zona', style: tema.textTheme.bodyMedium),
+                  Text(tr('Jam {p1} {p2}', {'p1': jam.toString(), 'p2': zona.toString()}), style: tema.textTheme.bodyMedium),
                 ],
               ),
             ),

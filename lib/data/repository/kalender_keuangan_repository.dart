@@ -47,6 +47,7 @@ import 'pembayaran_kewajiban_repository.dart';
 import 'pengeluaran_terencana_repository.dart';
 import 'tagihan_repository.dart';
 import 'transaksi_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Batas waktu satu pembacaan sumber (aturan waktu baca lapisan data).
 const Duration batasBacaKalender = Duration(seconds: 5);
@@ -122,7 +123,7 @@ class KalenderKeuanganRepository {
         }
         hasil.add(PeristiwaKeuangan(
           tanggal: tanggal,
-          judul: 'Tagihan: ${t.nama}',
+          judul: tr('Tagihan: {p1}', {'p1': t.nama.toString()}),
           nominalSen: -(t.jumlahSen ?? 0),
           jenis: JenisPeristiwa.tagihan,
           rujukan: 'tagihan:${t.id}',
@@ -146,7 +147,7 @@ class KalenderKeuanganRepository {
         )) {
           hasil.add(PeristiwaKeuangan(
             tanggal: tanggal,
-            judul: 'Langganan: ${l.nama}',
+            judul: tr('Langganan: {p1}', {'p1': l.nama.toString()}),
             nominalSen: -l.nominalSen,
             jenis: JenisPeristiwa.langganan,
             rujukan: 'langganan:${l.id}',
@@ -170,7 +171,7 @@ class KalenderKeuanganRepository {
         final nominal = k.minimumBayarSen ?? r.sisaSen;
         hasil.add(PeristiwaKeuangan(
           tanggal: tanggal,
-          judul: 'Angsuran: ${k.nama}',
+          judul: tr('Angsuran: {p1}', {'p1': k.nama.toString()}),
           nominalSen: -nominal,
           jenis: JenisPeristiwa.angsuran,
           rujukan: 'kewajiban:${k.id}',
@@ -190,7 +191,7 @@ class KalenderKeuanganRepository {
         }
         hasil.add(PeristiwaKeuangan(
           tanggal: tanggal,
-          judul: 'Rencana: ${p.nama}',
+          judul: tr('Rencana: {p1}', {'p1': p.nama.toString()}),
           nominalSen: -p.jumlahSen,
           jenis: JenisPeristiwa.pengeluaranTerencana,
           sudahTerjadi: p.sudahTerjadi,
@@ -213,7 +214,7 @@ class KalenderKeuanganRepository {
         }
         hasil.add(PeristiwaKeuangan(
           tanggal: tanggal,
-          judul: 'Dokumen: ${d.nama} berakhir',
+          judul: tr('Dokumen: {p1} berakhir', {'p1': d.nama.toString()}),
           nominalSen: 0,
           jenis: JenisPeristiwa.dokumen,
           sudahTerjadi: tanggal.isBefore(hariIni),

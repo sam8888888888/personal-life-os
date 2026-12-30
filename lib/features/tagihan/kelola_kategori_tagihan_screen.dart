@@ -259,7 +259,7 @@ class _KelolaKategoriTagihanScreenState
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Kategori tidak tersimpan: $e')));
+          .showSnackBar(SnackBar(content: Text(tr('Kategori tidak tersimpan: {p1}', {'p1': e.toString()}))));
     }
   }
 
@@ -281,7 +281,7 @@ class _KelolaKategoriTagihanScreenState
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Hapus kategori "${k.nama}"?'),
+        title: Text(tr('Hapus kategori "{p1}"?', {'p1': k.nama.toString()})),
         content: Text(dipakai == 0
             ? 'Kategori ini belum dipakai tagihan. Menghapus kategori tidak '
                 'menghapus tagihan apa pun.'
@@ -315,7 +315,7 @@ class _KelolaKategoriTagihanScreenState
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Kategori tidak tersimpan: $e')));
+          .showSnackBar(SnackBar(content: Text(tr('Kategori tidak tersimpan: {p1}', {'p1': e.toString()}))));
     }
   }
 
@@ -341,7 +341,7 @@ class _KelolaKategoriTagihanScreenState
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             child: Row(
               children: [
-                Text('${daftar.length} kategori'),
+                Text(tr('{p1} kategori', {'p1': daftar.length.toString()})),
                 const Spacer(),
                 Flexible(
                   child: Text(
@@ -355,7 +355,7 @@ class _KelolaKategoriTagihanScreenState
           ),
           Expanded(
             child: async.hasError
-                ? Center(child: Text('Kategori tidak bisa dibaca: ${async.error}'))
+                ? Center(child: Text(tr('Kategori tidak bisa dibaca: {p1}', {'p1': async.error.toString()})))
                 : !async.hasValue
                     ? const Center(child: CircularProgressIndicator())
                     : daftar.isEmpty

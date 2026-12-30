@@ -310,21 +310,16 @@ class _JurnalAngkaScreenState extends ConsumerState<JurnalAngkaScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('${_jenis.label} — 30 hari terakhir',
+                    Text(tr('{p1} — 30 hari terakhir', {'p1': _jenis.label.toString()}),
                         style: tema.textTheme.titleSmall),
                     const SizedBox(height: 6),
                     Text(
-                      '${r.jumlah} catatan · rata-rata ${r.rataRata.toStringAsFixed(1)} '
-                      '${_satuanPeta[_jenis.nilaiDb] ?? _jenis.satuanBawaan} · '
-                      'terendah ${r.terendah.toStringAsFixed(1)} · tertinggi '
-                      '${r.tertinggi.toStringAsFixed(1)}',
+                      tr('{p1} catatan · rata-rata {p2} {p3} · terendah {p4} · tertinggi {p5}', {'p1': r.jumlah.toString(), 'p2': (r.rataRata.toStringAsFixed(1)).toString(), 'p3': (_satuanPeta[_jenis.nilaiDb] ?? _jenis.satuanBawaan).toString(), 'p4': (r.terendah.toStringAsFixed(1)).toString(), 'p5': (r.tertinggi.toStringAsFixed(1)).toString()}),
                       key: const Key('angka_ringkas_30_hari'),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Terakhir ${r.terakhir.toStringAsFixed(1)}'
-                      '${r.nilaiKeduaTerakhir == null ? '' : '/${r.nilaiKeduaTerakhir!.toStringAsFixed(0)}'}'
-                      ' · ${labelArah(r.arah)}',
+                      tr('Terakhir {p1}{p2} · {p3}', {'p1': (r.terakhir.toStringAsFixed(1)).toString(), 'p2': (r.nilaiKeduaTerakhir == null ? '' : '/${r.nilaiKeduaTerakhir!.toStringAsFixed(0)}').toString(), 'p3': (labelArah(r.arah)).toString()}),
                       key: const Key('tren_terakhir'),
                     ),
                     const SizedBox(height: 6),

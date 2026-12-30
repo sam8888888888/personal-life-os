@@ -71,7 +71,7 @@ Future<bool> konfirmasiHapus(BuildContext c, String apa) async {
     context: c,
     builder: (ctx) => AlertDialog(
       title: Text(tr('Hapus?')),
-      content: Text('$apa akan dihapus dari perangkat ini.'),
+      content: Text(tr('{p1} akan dihapus dari perangkat ini.', {'p1': apa.toString()})),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),

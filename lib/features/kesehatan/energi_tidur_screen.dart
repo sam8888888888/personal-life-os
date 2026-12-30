@@ -70,7 +70,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
     final simpan = await showDialog<bool>(
       context: context,
       builder: (konteks) => AlertDialog(
-        title: Text('Energi ${_labelHari(hari.tanggal)}'),
+        title: Text(tr('Energi {p1}', {'p1': (_labelHari(hari.tanggal)).toString()})),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -200,12 +200,9 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
                     const SizedBox(height: 6),
                     Text(pola.pesan),
                     const SizedBox(height: 8),
-                    Text('Rata-rata tidur: '
-                        '${pola.rataMenitTidur == null ? '—' : '${(pola.rataMenitTidur! / 60).toStringAsFixed(1)} jam'}'),
-                    Text('Rata-rata energi: '
-                        '${pola.rataEnergi == null ? '—' : pola.rataEnergi!.toStringAsFixed(1)}/5'),
-                    Text('Rata-rata fokus: '
-                        '${pola.rataFokus == null ? '—' : pola.rataFokus!.toStringAsFixed(1)}/5'),
+                    Text(tr('Rata-rata tidur: {p1}', {'p1': (pola.rataMenitTidur == null ? '—' : '${(pola.rataMenitTidur! / 60).toStringAsFixed(1)} jam').toString()})),
+                    Text(tr('Rata-rata energi: {p1}/5', {'p1': (pola.rataEnergi == null ? '—' : pola.rataEnergi!.toStringAsFixed(1)).toString()})),
+                    Text(tr('Rata-rata fokus: {p1}/5', {'p1': (pola.rataFokus == null ? '—' : pola.rataFokus!.toStringAsFixed(1)).toString()})),
                     Text(
                       pola.jamProduktif == null
                           ? 'Jam produktif: belum bisa ditampilkan'
@@ -213,7 +210,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
                       key: const Key('energi_jam_produktif'),
                     ),
                     const SizedBox(height: 6),
-                    Text('dasar: ${pola.dasar}',
+                    Text(tr('dasar: {p1}', {'p1': pola.dasar.toString()}),
                         style: Theme.of(context).textTheme.bodySmall),
                   ],
                 ),
@@ -234,9 +231,7 @@ class _EnergiTidurScreenState extends ConsumerState<EnergiTidurScreen> {
               key: Key('energi_hari_${hari.tanggal.year}-${hari.tanggal.month}-${hari.tanggal.day}'),
               child: ListTile(
                 title: Text(_labelHari(hari.tanggal)),
-                subtitle: Text('Tidur ${(hari.menitTidur / 60).toStringAsFixed(1)} jam · '
-                    'energi ${hari.energi ?? '—'}/5 · fokus ${hari.fokus ?? '—'}/5 · '
-                    'jam produktif ${_jam(hari.jamProduktifMenit)}'),
+                subtitle: Text(tr('Tidur {p1} jam · energi {p2}/5 · fokus {p3}/5 · jam produktif {p4}', {'p1': ((hari.menitTidur / 60).toStringAsFixed(1)).toString(), 'p2': (hari.energi ?? '—').toString(), 'p3': (hari.fokus ?? '—').toString(), 'p4': (_jam(hari.jamProduktifMenit)).toString()})),
                 trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
                 onTap: () => _isi(hari),
               ),

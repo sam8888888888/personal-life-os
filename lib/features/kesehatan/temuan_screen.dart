@@ -112,9 +112,7 @@ class _TemuanKesehatanScreenState extends ConsumerState<TemuanKesehatanScreen> {
                   judul: tr('Cara membaca halaman ini'),
                   ikon: PhosphorIconsDuotone.info,
                   anak: [
-                    Text('Temuan dihitung dari $_titikData angka yang Anda catat '
-                        'sendiri (120 hari terakhir untuk berat & tekanan darah, '
-                        '30 hari untuk tidur & air, 60 hari untuk suasana hati).'),
+                    Text(tr('Temuan dihitung dari {p1} angka yang Anda catat sendiri (120 hari terakhir untuk berat & tekanan darah, 30 hari untuk tidur & air, 60 hari untuk suasana hati).', {'p1': _titikData.toString()})),
                     const SizedBox(height: 4),
                     Text(
                       tr('Ini BUKAN diagnosis dan bukan nasihat medis. Angka pendukung selalu ditampilkan supaya Anda bisa memeriksa sendiri, dan keputusan tetap di tangan Anda.'),

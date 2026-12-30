@@ -103,17 +103,14 @@ class _PatunganScreenState extends ConsumerState<PatunganScreen> {
                   Padding(
                     key: const Key('patungan_kosong'),
                     padding: const EdgeInsets.all(12),
-                    child: Text('${tr('umum.belumAda')} Tekan "${tr('umum.tambah')}" '
-                        'untuk membuat grup patungan (makan bersama, arisan, '
-                        'trip) lalu isi anggotanya.'),
+                    child: Text(tr('{p1} Tekan "{p2}" untuk membuat grup patungan (makan bersama, arisan, trip) lalu isi anggotanya.', {'p1': (tr('umum.belumAda')).toString(), 'p2': (tr('umum.tambah')).toString()})),
                   ),
                 for (final g in _grup)
                   Card(
                     key: Key('grup_${g.id}'),
                     child: ListTile(
                       title: Text(g.nama),
-                      subtitle: Text('Kode undangan: '
-                          '${(g.kodeUndangan ?? '').isEmpty ? '—' : g.kodeUndangan}'),
+                      subtitle: Text(tr('Kode undangan: {p1}', {'p1': ((g.kodeUndangan ?? '').isEmpty ? '—' : g.kodeUndangan).toString()})),
                       trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                       onTap: () async {
                         final nav = Navigator.of(context);
@@ -240,8 +237,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                     ),
                   ),
                 if (_kodeUndangan.isNotEmpty)
-                  Text('Kode undangan: $_kodeUndangan — berikan ke anggota lain '
-                      'saat data grup ini dibagikan.'),
+                  Text(tr('Kode undangan: {p1} — berikan ke anggota lain saat data grup ini dibagikan.', {'p1': _kodeUndangan.toString()})),
                 const SizedBox(height: 8),
                 Row(children: [
                   Expanded(
@@ -291,8 +287,7 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
                     key: Key('belanja_${b.id}'),
                     dense: true,
                     title: Text(b.judul),
-                    subtitle: Text('${fmtRpDariSen(b.totalSen)} · dibayar '
-                        '${b.pembayar} · ${b.tanggal.day}/${b.tanggal.month}'),
+                    subtitle: Text(tr('{p1} · dibayar {p2} · {p3}/{p4}', {'p1': (fmtRpDariSen(b.totalSen)).toString(), 'p2': b.pembayar.toString(), 'p3': b.tanggal.day.toString(), 'p4': b.tanggal.month.toString()})),
                     trailing: IconButton(
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
                       tooltip: tr('umum.hapus'),

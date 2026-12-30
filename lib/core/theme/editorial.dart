@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import 'app_tema.dart';
+import '../utils/bahasa.dart';
 
 /// Warna yang punya ARTI, seragam di seluruh aplikasi.
 ///
@@ -628,7 +629,7 @@ class KartuKategori extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               Text(
-                '$jumlah menu',
+                tr('{p1} menu', {'p1': jumlah.toString()}),
                 style: AppTema.isi(
                   ukuran: 11.5,
                   warna: Colors.white.withValues(alpha: 0.88),

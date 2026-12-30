@@ -165,11 +165,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
         key: const Key('perangkat_dialog_cabut'),
         title: Text(tr('Cabut perangkat ini?')),
         content: Text(
-          'Perangkat: $nama\n\n'
-          'Setelah dicabut: HP itu tidak bisa masuk lagi, dan kunci data '
-          'diputar supaya HP itu tidak bisa membuka data baru. '
-          'HP lain tetap bisa membuka data seperti biasa. '
-          'Pastikan semua HP sudah memakai aplikasi versi terbaru.',
+          tr('Perangkat: {p1}\\n\\nSetelah dicabut: HP itu tidak bisa masuk lagi, dan kunci data diputar supaya HP itu tidak bisa membuka data baru. HP lain tetap bisa membuka data seperti biasa. Pastikan semua HP sudah memakai aplikasi versi terbaru.', {'p1': nama.toString()}),
         ),
         actions: [
           TextButton(
@@ -235,7 +231,7 @@ class _PerangkatScreenState extends ConsumerState<PerangkatScreen> {
       context: context,
       builder: (c) => AlertDialog(
         key: const Key('perangkat_dialog_hasil'),
-        title: Text('${hasil.namaPerangkat} dicabut'),
+        title: Text(tr('{p1} dicabut', {'p1': hasil.namaPerangkat.toString()})),
         content: Text(baris.join('\n\n')),
         actions: [
           TextButton(

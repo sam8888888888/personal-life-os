@@ -135,7 +135,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
         children: <Widget>[
           KartuBagian(
-            judul: 'Refleksi ${teksTanggal(_tanggal)}',
+            judul: tr('Refleksi {p1}', {'p1': (teksTanggal(_tanggal)).toString()}),
             isi: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -148,7 +148,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
                       children: <Widget>[
                         const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
                         const SizedBox(width: 8),
-                        Text('Tanggal: ${teksTanggal(_tanggal)}'),
+                        Text(tr('Tanggal: {p1}', {'p1': (teksTanggal(_tanggal)).toString()})),
                         const Spacer(),
                         Text(tr('Ubah'),
                             style: tema.textTheme.bodySmall

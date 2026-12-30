@@ -154,10 +154,8 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Hapus visi "${v.nama}"?'),
-        content: Text('Visi ini dihapus, tetapi $jumlahArea area di bawahnya '
-            'tetap ada — hanya dilepas dari visi. Tujuan, proyek, dan tugas '
-            'tidak tersentuh.'),
+        title: Text(tr('Hapus visi "{p1}"?', {'p1': v.nama.toString()})),
+        content: Text(tr('Visi ini dihapus, tetapi {p1} area di bawahnya tetap ada — hanya dilepas dari visi. Tujuan, proyek, dan tugas tidak tersentuh.', {'p1': jumlahArea.toString()})),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
@@ -183,9 +181,8 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Hapus area "${a.nama}"?'),
-        content: Text('Area ini dihapus, tetapi $jumlahTujuan tujuan di '
-            'bawahnya tetap ada — hanya dilepas dari area.'),
+        title: Text(tr('Hapus area "{p1}"?', {'p1': a.nama.toString()})),
+        content: Text(tr('Area ini dihapus, tetapi {p1} tujuan di bawahnya tetap ada — hanya dilepas dari area.', {'p1': jumlahTujuan.toString()})),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
@@ -224,7 +221,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
           shrinkWrap: true,
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Rantai rencana — ${a.nama}',
+            Text(tr('Rantai rencana — {p1}', {'p1': a.nama.toString()}),
                 style: Theme.of(c).textTheme.titleMedium),
             const SizedBox(height: 8),
             if (baris.isEmpty)
@@ -353,7 +350,7 @@ class _VisiScreenState extends ConsumerState<VisiScreen> {
         dense: true,
         leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.squaresFour, size: 20),
         title: Text(a.nama),
-        subtitle: Text('${_tujuanPerArea[a.id] ?? 0} tujuan'),
+        subtitle: Text(tr('{p1} tujuan', {'p1': (_tujuanPerArea[a.id] ?? 0).toString()})),
         onTap: () => _bukaRantaiArea(a),
         trailing: IconButton(
           key: Key('hapus_area_${a.id}'),

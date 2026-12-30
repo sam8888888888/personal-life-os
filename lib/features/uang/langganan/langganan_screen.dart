@@ -213,7 +213,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
       children: [
         _kartuTotal(totalSen, jmlAktif, jmlPause, semua.length),
         const SizedBox(height: 2),
-        Text('Setara ${fmtRpDariSen(totalSen * 12)} per tahun',
+        Text(tr('Setara {p1} per tahun', {'p1': (fmtRpDariSen(totalSen * 12)).toString()}),
             key: const Key('total_tahunan')),
         const SizedBox(height: 8),
         FittedBox(
@@ -244,7 +244,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
           ),
         ),
         const SizedBox(height: 4),
-        Text('${terfilter.length} dari ${semua.length} langganan tampil'),
+        Text(tr('{p1} dari {p2} langganan tampil', {'p1': terfilter.length.toString(), 'p2': semua.length.toString()})),
         const SizedBox(height: 4),
         if (terfilter.isEmpty)
           Padding(
@@ -300,8 +300,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 6),
-            Text('$jmlAktif aktif · $jmlPause pause (tidak dihitung) · '
-                '${jmlSemua - jmlAktif - jmlPause} berhenti'),
+            Text(tr('{p1} aktif · {p2} pause (tidak dihitung) · {p3} berhenti', {'p1': jmlAktif.toString(), 'p2': jmlPause.toString(), 'p3': (jmlSemua - jmlAktif - jmlPause).toString()})),
             const SizedBox(height: 4),
             Text(
               tr('Angka perkiraan: siklus mingguan dan tahunan dinormalkan ke bulan.'),
@@ -349,9 +348,9 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
             const SizedBox(height: 4),
             Text('${fmtRpDariSen(l.nominalSen)} · ${labelSiklusLangganan(siklus)}'),
             if (normalSen != l.nominalSen)
-              Text('Setara ${fmtRpDariSen(normalSen)} per bulan',
+              Text(tr('Setara {p1} per bulan', {'p1': (fmtRpDariSen(normalSen)).toString()}),
                   style: tema.textTheme.bodySmall),
-            Text('Mulai ${fmtTanggalId(l.tanggalMulai)}'),
+            Text(tr('Mulai {p1}', {'p1': (fmtTanggalId(l.tanggalMulai)).toString()})),
             Text(berikut == null
                 ? 'Tidak ada jadwal lagi (sudah berhenti)'
                 : 'Berikutnya ${fmtTanggalId(berikut)}'),
@@ -468,9 +467,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Sesuaikan nominal langganan?')),
-        content: Text('"${l.nama}" diubah dari ${fmtRpDariSen(l.nominalSen)} '
-            'menjadi ${fmtRpDariSen(acuanSen)} (angka bukti terakhir). '
-            'Riwayat pembayaran tidak diubah.'),
+        content: Text(tr('"{p1}" diubah dari {p2} menjadi {p3} (angka bukti terakhir). Riwayat pembayaran tidak diubah.', {'p1': l.nama.toString(), 'p2': (fmtRpDariSen(l.nominalSen)).toString(), 'p3': (fmtRpDariSen(acuanSen)).toString()})),
         actions: [
           TextButton(
             key: const Key('sesuaikan_batal'),
@@ -501,7 +498,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
     final pilihan = await showDialog<PilihanPause>(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('Pause "${l.nama}" sampai kapan?'),
+        title: Text(tr('Pause "{p1}" sampai kapan?', {'p1': l.nama.toString()})),
         children: [
           _opsiPause(c, 'pause_1_minggu', 'Pause 1 minggu',
               _sekarang.add(const Duration(days: 7))),
@@ -570,8 +567,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
   Future<void> _berhentikan(LanggananData l) async {
     final yakin = await _konfirmasi(
       judul: tr('Tandai berhenti?'),
-      isi: '"${l.nama}" tidak lagi dihitung di total bulanan dan pengingatnya '
-          'dimatikan. Baris langganan dan riwayat pembayaran tetap tersimpan.',
+      isi: tr('"{p1}" tidak lagi dihitung di total bulanan dan pengingatnya dimatikan. Baris langganan dan riwayat pembayaran tetap tersimpan.', {'p1': l.nama.toString()}),
       labelYa: 'Berhenti',
     );
     if (yakin != true) return;
@@ -644,9 +640,7 @@ class _LanggananScreenState extends ConsumerState<LanggananScreen> {
   Future<void> _hapusDenganKonfirmasi(LanggananData l) async {
     final yakin = await _konfirmasi(
       judul: tr('Hapus baris langganan?'),
-      isi: '"${l.nama}" akan hilang dari daftar ini. Riwayat pembayaran '
-          'tagihannya tetap tersimpan. Untuk sekadar menghentikan pengingat, '
-          'pilih "Berhenti" atau "Pause".',
+      isi: tr('"{p1}" akan hilang dari daftar ini. Riwayat pembayaran tagihannya tetap tersimpan. Untuk sekadar menghentikan pengingat, pilih "Berhenti" atau "Pause".', {'p1': l.nama.toString()}),
       labelYa: 'Hapus',
     );
     if (yakin != true) return;

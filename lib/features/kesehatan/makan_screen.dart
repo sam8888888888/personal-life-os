@@ -66,7 +66,7 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setel) => AlertDialog(
-        title: Text('Catat ${labelMakan(jenis).toLowerCase()}'),
+        title: Text(tr('Catat {p1}', {'p1': (labelMakan(jenis).toLowerCase()).toString()})),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -193,10 +193,9 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
                         Text('${j.label}: '
                             '${j.tercatat ? j.isi.join(', ') : 'belum tercatat'}'),
                       const SizedBox(height: 6),
-                      Text('Jumlah catatan: ${ringkas.jumlahCatatan}'),
+                      Text(tr('Jumlah catatan: {p1}', {'p1': ringkas.jumlahCatatan.toString()})),
                       if (ringkas.jamPertama != null && ringkas.jamTerakhir != null)
-                        Text('Catatan pertama ${fmtJam(ringkas.jamPertama!)} · '
-                            'terakhir ${fmtJam(ringkas.jamTerakhir!)}'),
+                        Text(tr('Catatan pertama {p1} · terakhir {p2}', {'p1': (fmtJam(ringkas.jamPertama!)).toString(), 'p2': (fmtJam(ringkas.jamTerakhir!)).toString()})),
                     ],
                   ],
                 ),

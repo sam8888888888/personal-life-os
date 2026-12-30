@@ -466,7 +466,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                   margin: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-                    child: Text('Analit tercatat: ${_analit.length}',
+                    child: Text(tr('Analit tercatat: {p1}', {'p1': _analit.length.toString()}),
                         key: const Key('an_judul_daftar'),
                         style: tema.textTheme.titleMedium),
                   ),
@@ -504,8 +504,7 @@ class _LabDetailScreenState extends ConsumerState<LabDetailScreen> {
                             )
                           else if (a.bendera != 'normal')
                             Text(
-                              'Di luar rentang rujukan yang Anda catat '
-                              '(${a.bendera}).',
+                              tr('Di luar rentang rujukan yang Anda catat ({p1}).', {'p1': a.bendera.toString()}),
                               style: tema.textTheme.bodySmall,
                             ),
                           const SizedBox(height: 4),
@@ -569,7 +568,7 @@ class _TrenAnalitScreenState extends ConsumerState<TrenAnalitScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text('Tren ${widget.nama}')),
+      appBar: AppBar(title: Text(tr('Tren {p1}', {'p1': widget.nama.toString()}))),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(

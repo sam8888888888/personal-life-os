@@ -137,7 +137,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
                   if (_galat != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
-                      child: Text('Belum bisa dibaca: $_galat',
+                      child: Text(tr('Belum bisa dibaca: {p1}', {'p1': _galat.toString()}),
                           style: TextStyle(
                               fontSize: 12,
                               color: Theme.of(context).colorScheme.error)),
@@ -168,7 +168,7 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
             Text(d.jenis.label, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(d.kalimat),
-            Text('Keyakinan ${d.keyakinan}%',
+            Text(tr('Keyakinan {p1}%', {'p1': d.keyakinan.toString()}),
                 style: const TextStyle(
                     fontSize: 11, fontStyle: FontStyle.italic)),
             if (d.barisTerpakai.isNotEmpty) ...[
@@ -208,13 +208,13 @@ class _ImporOcrScreenState extends ConsumerState<ImporOcrScreen> {
               ),
             if (d.item.isNotEmpty) ...[
               const Divider(),
-              Text('${d.item.length} barang terbaca',
+              Text(tr('{p1} barang terbaca', {'p1': d.item.length.toString()}),
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
               for (final i in d.item.take(12))
                 Text('• ${i.nama} — ${fmtRpDariSen(i.hargaSen)}',
                     style: const TextStyle(fontSize: 12)),
               if (d.item.length > 12)
-                Text('… dan ${d.item.length - 12} barang lain',
+                Text(tr('… dan {p1} barang lain', {'p1': (d.item.length - 12).toString()}),
                     style: const TextStyle(fontSize: 12)),
             ],
             if (d.alasan.isNotEmpty) ...[

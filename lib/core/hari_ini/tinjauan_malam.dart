@@ -119,7 +119,7 @@ IsiTinjauanMalam susunTinjauanMalam({
   if (jumlahAirHariIni > 0) {
     selesai.add(BarisTinjauan(
       judul: tr('Catatan air'),
-      keterangan: '$jumlahAirHariIni catatan air hari ini.',
+      keterangan: tr('{p1} catatan air hari ini.', {'p1': jumlahAirHariIni.toString()}),
       selesai: true,
     ));
   }

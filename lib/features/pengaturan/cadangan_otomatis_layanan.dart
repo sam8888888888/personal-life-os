@@ -169,8 +169,7 @@ class LayananCadanganOtomatis {
 
       return HasilCadanganOtomatis(
         dijalankan: true,
-        pesan: 'Cadangan otomatis dibuat: ${hasil.namaBerkas} '
-            '(${hasil.totalBaris} baris).',
+        pesan: tr('Cadangan otomatis dibuat: {p1} ({p2} baris).', {'p1': hasil.namaBerkas.toString(), 'p2': hasil.totalBaris.toString()}),
         namaBerkas: hasil.namaBerkas,
         totalBaris: hasil.totalBaris,
         diputarKeluar: diputar,
@@ -180,13 +179,13 @@ class LayananCadanganOtomatis {
       return HasilCadanganOtomatis(
         berhasil: false,
         dijalankan: false,
-        pesan: 'Gagal: ${e.pesan}',
+        pesan: tr('Gagal: {p1}', {'p1': e.pesan.toString()}),
       );
     } catch (e) {
       return HasilCadanganOtomatis(
         berhasil: false,
         dijalankan: false,
-        pesan: 'Gagal menjalankan cadangan otomatis: $e',
+        pesan: tr('Gagal menjalankan cadangan otomatis: {p1}', {'p1': e.toString()}),
       );
     }
   }
@@ -233,8 +232,7 @@ class LayananCadanganOtomatis {
         waktu: _jam(),
         namaBerkas: nama ?? p.namaBerkas,
         utuh: true,
-        pesan: 'Berkas cadangan bisa dibaca. $total baris, '
-            'skema v${p.versiSkema}.',
+        pesan: tr('Berkas cadangan bisa dibaca. {p1} baris, skema v{p2}.', {'p1': total.toString(), 'p2': p.versiSkema.toString()}),
         totalBaris: total,
         versiSkema: p.versiSkema,
       );
@@ -245,7 +243,7 @@ class LayananCadanganOtomatis {
         waktu: _jam(),
         namaBerkas: namaBerkas,
         utuh: false,
-        pesan: 'Berkas cadangan tidak bisa dibaca: $e',
+        pesan: tr('Berkas cadangan tidak bisa dibaca: {p1}', {'p1': e.toString()}),
       );
       await _simpanPeriksa(gagal);
       return gagal;

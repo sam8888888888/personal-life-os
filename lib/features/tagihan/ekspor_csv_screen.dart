@@ -28,7 +28,7 @@ Future<List<BerkasCsv>> eksporSemuaCsv({
   final peta = {for (final k in kategori) k.id: k.nama};
   final riwayat = await repo.riwayatUntukEkspor();
   return tulisCsv(folder, [
-    (nama: tr('tagihan.csv'), isi: csvTagihan(tagihan, namaKategori: peta)),
+    (nama: 'tagihan.csv', isi: csvTagihan(tagihan, namaKategori: peta)),
     (nama: tr('riwayat_pembayaran.csv'), isi: csvRiwayat(riwayat)),
   ]);
 }
@@ -121,7 +121,7 @@ class _EksporCsvScreenState extends ConsumerState<EksporCsvScreen> {
                       key: Key('berkas_${b.nama}'),
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.file),
                       title: Text(b.nama),
-                      subtitle: Text('${b.baris} baris · ${b.jalur}'),
+                      subtitle: Text(tr('{p1} baris · {p2}', {'p1': b.baris.toString(), 'p2': b.jalur.toString()})),
                     ),
                 ],
               ),

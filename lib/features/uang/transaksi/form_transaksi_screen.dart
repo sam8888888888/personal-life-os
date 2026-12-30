@@ -167,7 +167,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
       if (!mounted) return;
       setState(() => _menyimpan = false);
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Transaksi tidak tersimpan: $e')));
+          SnackBar(content: Text(tr('Transaksi tidak tersimpan: {p1}', {'p1': e.toString()}))));
     }
   }
 
@@ -309,7 +309,7 @@ class _FormTransaksiScreenState extends ConsumerState<FormTransaksiScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Transaksi disimpan pada ${fmtTanggalId(_tanggal)}.',
+                tr('Transaksi disimpan pada {p1}.', {'p1': (fmtTanggalId(_tanggal)).toString()}),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],

@@ -73,7 +73,7 @@ Future<HasilAksi> tanganiAksiPengingat(
 
     if (t == null) {
       final h = HasilAksi(
-          berhasil: false, pesan: 'Tagihan #${p.tagihanId} tidak ditemukan', aksi: aksi);
+          berhasil: false, pesan: tr('Tagihan #{p1} tidak ditemukan', {'p1': p.tagihanId.toString()}), aksi: aksi);
       await catatJejak({'jenis': 'aksi', 'hasil': h.pesan, 'tagihanId': p.tagihanId});
       return h;
     }
@@ -100,8 +100,7 @@ Future<HasilAksi> tanganiAksiPengingat(
             selisihHari(t.jatuhTempo, periodeNotif) != 0) {
           final h = HasilAksi(
             berhasil: true,
-            pesan: '${t.nama} periode ${fmtTanggalAman(periodeNotif)} sudah dibayar; '
-                'periode aktif sekarang ${fmtTanggalAman(t.jatuhTempo)}',
+            pesan: tr('{p1} periode {p2} sudah dibayar; periode aktif sekarang {p3}', {'p1': t.nama.toString(), 'p2': (fmtTanggalAman(periodeNotif)).toString(), 'p3': (fmtTanggalAman(t.jatuhTempo)).toString()}),
             tagihanId: t.id,
             aksi: aksi,
           );
@@ -117,7 +116,7 @@ Future<HasilAksi> tanganiAksiPengingat(
           // Idempoten: jangan gandakan riwayat/rollover.
           final h = HasilAksi(
             berhasil: true,
-            pesan: '${t.nama} sudah bertanda lunas sebelumnya',
+            pesan: tr('{p1} sudah bertanda lunas sebelumnya', {'p1': t.nama.toString()}),
             tagihanId: t.id,
             aksi: aksi,
           );
@@ -158,15 +157,13 @@ Future<HasilAksi> tanganiAksiPengingat(
           // PB-02: pengingat tunda juga membawa periode, agar aksi "sudah bayar"
           // pada notifikasi tunda tidak menandai lunas periode yang salah.
           periode: t.jatuhTempo,
-          judul: 'Diingatkan lagi: ${t.nama}',
-          isi: 'Jatuh tempo ${fmtTanggalAman(t.jatuhTempo)}. '
-              '${(t.jumlahSen ?? 0) > 0 ? 'Jumlah ${fmtRpDariSen(t.jumlahSen!)}' : 'Tanpa nominal'}',
+          judul: tr('Diingatkan lagi: {p1}', {'p1': t.nama.toString()}),
+          isi: tr('Jatuh tempo {p1}. {p2}', {'p1': (fmtTanggalAman(t.jatuhTempo)).toString(), 'p2': ((t.jumlahSen ?? 0) > 0 ? 'Jumlah ${fmtRpDariSen(t.jumlahSen!)}' : 'Tanpa nominal').toString()}),
         );
         if (layanan != null) await layanan.jadwalkanSatu(p2);
         final h = HasilAksi(
           berhasil: true,
-          pesan: '${t.nama} diingatkan lagi pukul '
-              '${kapan.hour.toString().padLeft(2, '0')}:${kapan.minute.toString().padLeft(2, '0')}',
+          pesan: tr('{p1} diingatkan lagi pukul {p2}:{p3}', {'p1': t.nama.toString(), 'p2': (kapan.hour.toString().padLeft(2, '0')).toString(), 'p3': (kapan.minute.toString().padLeft(2, '0')).toString()}),
           tagihanId: t.id,
           aksi: aksi,
         );
@@ -178,7 +175,7 @@ Future<HasilAksi> tanganiAksiPengingat(
     }
   } catch (e) {
     final h = HasilAksi(
-        berhasil: false, pesan: 'Gagal memproses aksi: $e', aksi: aksi);
+        berhasil: false, pesan: tr('Gagal memproses aksi: {p1}', {'p1': e.toString()}), aksi: aksi);
     await catatJejak({'jenis': 'aksi', 'hasil': h.pesan, 'tagihanId': p.tagihanId});
     return h;
   } finally {

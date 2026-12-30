@@ -133,7 +133,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
     if (!mounted) return;
     setState(() => _templatePribadi = daftar);
     ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Template pribadi disimpan: $nama')));
+        SnackBar(content: Text(tr('Template pribadi disimpan: {p1}', {'p1': nama.toString()}))));
   }
 
   Future<void> _hapusTemplatePribadi(String nama) async {
@@ -525,7 +525,7 @@ class _FormTagihanScreenState extends ConsumerState<FormTagihanScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Gagal menyimpan: $e')));
+            .showSnackBar(SnackBar(content: Text(tr('Gagal menyimpan: {p1}', {'p1': e.toString()}))));
       }
     }
   }

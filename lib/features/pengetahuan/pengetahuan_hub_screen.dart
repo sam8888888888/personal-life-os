@@ -97,41 +97,34 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
                 KartuBagian(
                   judul: tr('Catatan & ide'),
                   ikon: PhosphorIconsDuotone.note,
-                  anak: [Text('${catatan?.total ?? 0} catatan · '
-                      '${catatan?.jumlahDisematkan ?? 0} disematkan · '
-                      '${catatan?.jumlahDiarsipkan ?? 0} diarsipkan')],
+                  anak: [Text(tr('{p1} catatan · {p2} disematkan · {p3} diarsipkan', {'p1': (catatan?.total ?? 0).toString(), 'p2': (catatan?.jumlahDisematkan ?? 0).toString(), 'p3': (catatan?.jumlahDiarsipkan ?? 0).toString()}))],
                 ),
                 KartuBagian(
                   judul: tr('Jurnal keputusan'),
                   ikon: PhosphorIconsDuotone.treeStructure,
-                  anak: [Text('${keputusan?.total ?? 0} keputusan · '
-                      '${keputusan?.menungguTinjauan ?? 0} siap ditinjau')],
+                  anak: [Text(tr('{p1} keputusan · {p2} siap ditinjau', {'p1': (keputusan?.total ?? 0).toString(), 'p2': (keputusan?.menungguTinjauan ?? 0).toString()}))],
                 ),
                 KartuBagian(
                   judul: tr('Kartu ulangan'),
                   ikon: PhosphorIconsDuotone.swatches,
-                  anak: [Text('${ulangan?.total ?? 0} kartu · '
-                      '${ulangan?.jatuhTempo ?? 0} siap diulang hari ini')],
+                  anak: [Text(tr('{p1} kartu · {p2} siap diulang hari ini', {'p1': (ulangan?.total ?? 0).toString(), 'p2': (ulangan?.jatuhTempo ?? 0).toString()}))],
                 ),
                 KartuBagian(
                   judul: tr('Buku & bacaan'),
                   ikon: PhosphorIconsDuotone.bookOpen,
-                  anak: [Text('${bacaan?.sedangDibaca.length ?? 0} sedang dibaca · '
-                      '${bacaan?.selesaiTahunIni ?? 0} selesai tahun ini')],
+                  anak: [Text(tr('{p1} sedang dibaca · {p2} selesai tahun ini', {'p1': (bacaan?.sedangDibaca.length ?? 0).toString(), 'p2': (bacaan?.selesaiTahunIni ?? 0).toString()}))],
                 ),
                 KartuBagian(
                   judul: tr('Pembelajaran'),
                   ikon: PhosphorIconsDuotone.graduationCap,
                   anak: [
-                    Text('${belajar?.menitRentang ?? 0} menit 7 hari terakhir · '
-                        'topik terbanyak: '
-                        '${belajar?.topikTeratas ?? 'belum ada'}'),
+                    Text(tr('{p1} menit 7 hari terakhir · topik terbanyak: {p2}', {'p1': (belajar?.menitRentang ?? 0).toString(), 'p2': (belajar?.topikTeratas ?? 'belum ada').toString()})),
                   ],
                 ),
                 KartuBagian(
                   judul: tr('Penghubung pengetahuan'),
                   ikon: PhosphorIconsDuotone.shareNetwork,
-                  anak: [Text('$_jumlahTautan tautan antar butir')],
+                  anak: [Text(tr('{p1} tautan antar butir', {'p1': _jumlahTautan.toString()}))],
                 ),
                 const SizedBox(height: 8),
                 _tombol(context, 'Catatan & ide',

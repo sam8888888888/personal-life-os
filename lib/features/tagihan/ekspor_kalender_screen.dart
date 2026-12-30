@@ -155,8 +155,7 @@ class _EksporKalenderScreenState extends ConsumerState<EksporKalenderScreen> {
                 key: const Key('berkas_ics'),
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.file),
                 title: Text(namaBerkasIcs),
-                subtitle: Text('${_hasil!.acara} acara · ${_hasil!.tagihan} '
-                    'tagihan\n${_hasil!.jalur}'),
+                subtitle: Text(tr('{p1} acara · {p2} tagihan\\n{p3}', {'p1': (_hasil!.acara).toString(), 'p2': (_hasil!.tagihan).toString(), 'p3': (_hasil!.jalur).toString()})),
                 isThreeLine: true,
               ),
             ),

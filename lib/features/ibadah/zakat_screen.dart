@@ -299,9 +299,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                   ],
                   const SizedBox(height: 8),
                   Text(
-                    'Bulan ini ${_rupiahDariSen(ringkas.totalBulanIniSen)} · '
-                    'tahun ini ${_rupiahDariSen(ringkas.totalTahunIniSen)} · '
-                    '${ringkas.jumlahCatatan} catatan',
+                    tr('Bulan ini {p1} · tahun ini {p2} · {p3} catatan', {'p1': (_rupiahDariSen(ringkas.totalBulanIniSen)).toString(), 'p2': (_rupiahDariSen(ringkas.totalTahunIniSen)).toString(), 'p3': ringkas.jumlahCatatan.toString()}),
                     key: const Key('ringkas_sedekah'),
                     style: tema.textTheme.bodySmall,
                   ),
@@ -414,8 +412,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                             : 'Haul sejak ${fmtTanggalId(_mulaiHaul!)}'),
                       ),
                       Text(
-                        'Nisab: ${_rupiahDariSen(hasil.nisabSen)} · '
-                        'harta bersih: ${_rupiahDariSen(hasil.hartaBersihSen)}',
+                        tr('Nisab: {p1} · harta bersih: {p2}', {'p1': (_rupiahDariSen(hasil.nisabSen)).toString(), 'p2': (_rupiahDariSen(hasil.hartaBersihSen)).toString()}),
                         key: const Key('nisab_zakat'),
                         style: tema.textTheme.bodySmall,
                       ),
@@ -467,8 +464,7 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Fitrah: ${fitrah.kgBeras.toStringAsFixed(1)} kg beras'
-                    '${fitrah.uangSen == null ? '' : ' · ${_rupiahDariSen(fitrah.uangSen!)}'}',
+                    tr('Fitrah: {p1} kg beras{p2}', {'p1': (fitrah.kgBeras.toStringAsFixed(1)).toString(), 'p2': (fitrah.uangSen == null ? '' : ' · ${_rupiahDariSen(fitrah.uangSen!)}').toString()}),
                     key: const Key('hasil_fitrah'),
                     style: tema.textTheme.bodyLarge,
                   ),

@@ -105,7 +105,7 @@ class _LupaSandiScreenState extends ConsumerState<LupaSandiScreen> {
       final messenger = ScaffoldMessenger.of(context);
       Navigator.of(context).pop(true);
       messenger.showSnackBar(
-        SnackBar(content: Text('Sandi baru tersimpan.$catatan')),
+        SnackBar(content: Text(tr('Sandi baru tersimpan.{p1}', {'p1': catatan.toString()}))),
       );
     } on AkunGagal catch (e) {
       if (mounted) setState(() => _galat = e.pesan);

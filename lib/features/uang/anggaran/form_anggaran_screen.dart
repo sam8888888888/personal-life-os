@@ -127,7 +127,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Gagal menyimpan: $e')));
+          .showSnackBar(SnackBar(content: Text(tr('Gagal menyimpan: {p1}', {'p1': e.toString()}))));
     }
   }
 
@@ -139,9 +139,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
       builder: (c) => AlertDialog(
         title: Text(tr('Hapus anggaran ini?')),
         content: Text(
-            'Baris anggaran ${_namaKategori(_kategoriId ?? 0)} pada bulan '
-            '${widget.periode} akan dihapus. Transaksi yang sudah tercatat '
-            'tetap utuh, dan anggaran bisa diisi lagi kapan saja.'),
+            tr('Baris anggaran {p1} pada bulan {p2} akan dihapus. Transaksi yang sudah tercatat tetap utuh, dan anggaran bisa diisi lagi kapan saja.', {'p1': (_namaKategori(_kategoriId ?? 0)).toString(), 'p2': widget.periode.toString()})),
         actions: [
           TextButton(
               onPressed: () => Navigator.of(c).pop(false),
@@ -184,7 +182,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('Bulan anggaran: ${widget.periode}',
+                    Text(tr('Bulan anggaran: {p1}', {'p1': widget.periode.toString()}),
                         style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 12),
                     if (widget.kategoriId != null)
@@ -237,8 +235,7 @@ class _FormAnggaranScreenState extends ConsumerState<FormAnggaranScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Anggaran berlaku untuk bulan ini saja '
-                      '(${widget.periode}). Bulan lain bisa diatur sendiri.',
+                      tr('Anggaran berlaku untuk bulan ini saja ({p1}). Bulan lain bisa diatur sendiri.', {'p1': widget.periode.toString()}),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(height: 20),

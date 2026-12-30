@@ -20,6 +20,7 @@ import '../model/enums.dart';
 import 'aset_repository.dart';
 import 'langganan_repository.dart';
 import '../../core/notifikasi/jejak.dart';
+import '../../core/utils/bahasa.dart';
 
 class HidupRepository {
   HidupRepository(this.db, {DateTime Function()? jamSekarang})
@@ -56,7 +57,7 @@ class HidupRepository {
     for (final t in tagihan) {
       hasil.add(AgendaKeluarga(
         tanggal: t.jatuhTempo,
-        judul: 'Tagihan ${t.nama}',
+        judul: tr('Tagihan {p1}', {'p1': t.nama.toString()}),
         modul: 'tagihan',
         keterangan: '${t.kodeMataUang} ${((t.jumlahSen ?? 0) / 100).round()}',
         anggotaId: t.pemilikId,

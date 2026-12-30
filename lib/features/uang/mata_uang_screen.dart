@@ -100,7 +100,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
     if (nilai == null || nilai <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         key: const Key('hasil_kurs'),
-        content: Text('Isi kurs ${m.kode} dengan angka lebih besar dari nol.'),
+        content: Text(tr('Isi kurs {p1} dengan angka lebih besar dari nol.', {'p1': m.kode.toString()})),
       ));
       return;
     }
@@ -115,7 +115,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       key: const Key('hasil_kurs'),
-      content: Text('Kurs ${m.kode} disimpan.'),
+      content: Text(tr('Kurs {p1} disimpan.', {'p1': m.kode.toString()})),
     ));
   }
 
@@ -153,7 +153,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
                 Text(
                     tr('Setiap tagihan boleh memakai mata uangnya sendiri. Total di bawah dikonversi ke Rupiah memakai kurs yang Anda isi sendiri.')),
                 const SizedBox(height: 8),
-                Text('Total tagihan aktif: ${fmtMataUang(totalRupiah, 'IDR')}',
+                Text(tr('Total tagihan aktif: {p1}', {'p1': (fmtMataUang(totalRupiah, 'IDR')).toString()}),
                     key: const Key('total_rupiah'),
                     style: tema.textTheme.titleSmall),
                 if (adaTanpaKurs)
@@ -184,7 +184,7 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${r.kode} · ${r.jumlahTagihan} tagihan'),
+                          Text(tr('{p1} · {p2} tagihan', {'p1': r.kode.toString(), 'p2': r.jumlahTagihan.toString()})),
                           Text(
                             r.adaKurs || r.kode == 'IDR'
                                 ? '${fmtMataUang(r.totalSatuanTerkecil, r.kode)} '

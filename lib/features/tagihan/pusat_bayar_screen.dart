@@ -104,7 +104,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
     await Clipboard.setData(ClipboardData(text: nomor));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('Nomor ${t.nama} disalin: $nomor')));
+        content: Text(tr('Nomor {p1} disalin: {p2}', {'p1': t.nama.toString(), 'p2': nomor.toString()}))));
   }
 
   Future<void> _tulisCatatan(TagihanData t) async {
@@ -113,7 +113,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
     final hasil = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Catatan konfirmasi — ${t.nama}'),
+        title: Text(tr('Catatan konfirmasi — {p1}', {'p1': t.nama.toString()})),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -187,7 +187,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
                 Text(
                     tr('Siapkan pembayaran sebelum jatuh tempo: pilih aplikasi bayar, simpan nomor VA/QRIS (tinggal salin), dan tulis catatan konfirmasi.')),
                 const SizedBox(height: 8),
-                Text('$siap dari ${_tagihan.length} tagihan sudah punya nomor.',
+                Text(tr('{p1} dari {p2} tagihan sudah punya nomor.', {'p1': siap.toString(), 'p2': _tagihan.length.toString()}),
                     key: const Key('ringkasan_pusat_bayar'),
                     style: tema.textTheme.bodySmall),
               ],
@@ -226,7 +226,7 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
               ],
             ),
             const SizedBox(height: 2),
-            Text('Jatuh tempo ${fmtTanggalId(t.jatuhTempo)}',
+            Text(tr('Jatuh tempo {p1}', {'p1': (fmtTanggalId(t.jatuhTempo)).toString()}),
                 style: tema.textTheme.bodySmall),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(style: AppTema.gayaIsiIsian, 

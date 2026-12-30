@@ -76,9 +76,7 @@ TinjauanTahun susunTinjauanTahun({
       cukupData: false,
       bulanTercatat: bulanTercatat,
       pesan:
-          'Tinjauan tahunan baru bisa ditampilkan setelah ada data minimal '
-          '$minimalBulan bulan. Sepanjang $tahun ini baru $bulanTercatat bulan '
-          'yang punya catatan — angkanya belum ditampilkan supaya tidak menyesatkan.',
+          tr('Tinjauan tahunan baru bisa ditampilkan setelah ada data minimal {p1} bulan. Sepanjang {p2} ini baru {p3} bulan yang punya catatan — angkanya belum ditampilkan supaya tidak menyesatkan.', {'p1': minimalBulan.toString(), 'p2': tahun.toString(), 'p3': bulanTercatat.toString()}),
       pilar: const <PilarTahun>[],
     );
   }
@@ -176,8 +174,7 @@ TinjauanTahun susunTinjauanTahun({
     cukupData: true,
     bulanTercatat: bulanTercatat,
     pesan:
-        'Angka sepanjang $tahun dari $bulanTercatat bulan yang punya catatan. '
-        'Sumbernya tabel yang sama dengan analitik & laporan bulanan.',
+        tr('Angka sepanjang {p1} dari {p2} bulan yang punya catatan. Sumbernya tabel yang sama dengan analitik & laporan bulanan.', {'p1': tahun.toString(), 'p2': bulanTercatat.toString()}),
     pilar: pilar,
   );
 }

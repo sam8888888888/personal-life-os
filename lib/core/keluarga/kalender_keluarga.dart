@@ -12,6 +12,7 @@
 /// Ulang tahun dihitung dari tanggal lahir anggota, termasuk "ke-berapa" pada
 /// tahun berjalan.
 library;
+import '../utils/bahasa.dart';
 
 /// Satu baris agenda di kalender keluarga.
 class AgendaKeluarga {
@@ -137,7 +138,7 @@ List<AgendaKeluarga> ulangTahunAnggota({
     if (umur < 0) continue;
     hasil.add(AgendaKeluarga(
       tanggal: tanggal,
-      judul: 'Ulang tahun ${a.nama}',
+      judul: tr('Ulang tahun {p1}', {'p1': a.nama.toString()}),
       modul: 'ulang_tahun',
       keterangan: 'ke-$umur',
       anggotaId: a.id,

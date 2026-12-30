@@ -99,10 +99,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-            child: Text('Ambang saat ini: berat naik ${_ambang.mingguBeratNaik} '
-                'minggu · tidur < ${_ambang.persenTidurTurun}% · '
-                'aktivitas < ${_ambang.persenAktivitasTurun}% · '
-                'sistolik +${_ambang.kenaikanSistolik} mmHg',
+            child: Text(tr('Ambang saat ini: berat naik {p1} minggu · tidur < {p2}% · aktivitas < {p3}% · sistolik +{p4} mmHg', {'p1': _ambang.mingguBeratNaik.toString(), 'p2': _ambang.persenTidurTurun.toString(), 'p3': _ambang.persenAktivitasTurun.toString(), 'p4': _ambang.kenaikanSistolik.toString()}),
                 key: const Key('peringatan_ambang_teks'),
                 style: Theme.of(context).textTheme.bodySmall),
           ),

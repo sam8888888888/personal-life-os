@@ -73,7 +73,7 @@ class _ProyeksiArusKasScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('${_baris.length} bulan ke depan',
+                  Text(tr('{p1} bulan ke depan', {'p1': _baris.length.toString()}),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 6),
                   Text(
@@ -86,8 +86,7 @@ class _ProyeksiArusKasScreenState
                   if (terberat != null) ...[
                     const Divider(height: 24),
                     Text(
-                      'Bulan paling berat: ${fmtBulanAman(terberat.bulan)} · '
-                      '${fmtRpDariSen(terberat.totalSen)}',
+                      tr('Bulan paling berat: {p1} · {p2}', {'p1': (fmtBulanAman(terberat.bulan)).toString(), 'p2': (fmtRpDariSen(terberat.totalSen)).toString()}),
                       key: const Key('proyeksi_terberat'),
                     ),
                   ],
@@ -102,8 +101,7 @@ class _ProyeksiArusKasScreenState
               child: ListTile(
                 key: Key('proyeksi_${b.bulan.year}-${b.bulan.month}'),
                 title: Text(fmtBulanAman(b.bulan)),
-                subtitle: Text('${b.jumlahTagihan} tagihan · '
-                    '${b.jumlahLangganan} langganan'),
+                subtitle: Text(tr('{p1} tagihan · {p2} langganan', {'p1': b.jumlahTagihan.toString(), 'p2': b.jumlahLangganan.toString()})),
                 trailing: Text(fmtRpDariSen(b.totalSen),
                     style: const TextStyle(fontWeight: FontWeight.bold)),
               ),

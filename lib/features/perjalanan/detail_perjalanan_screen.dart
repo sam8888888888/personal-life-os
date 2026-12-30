@@ -277,17 +277,17 @@ class _DetailPerjalananScreenState
             LinearProgressIndicator(
                 value: (r.persenAnggaran! / 100).clamp(0.0, 1.0)),
             const SizedBox(height: 4),
-            Text('Terpakai ${r.persenAnggaran}% · sisa ${fmtRingkasRp(r.sisaAnggaranSen)}'),
+            Text(tr('Terpakai {p1}% · sisa {p2}', {'p1': r.persenAnggaran.toString(), 'p2': (fmtRingkasRp(r.sisaAnggaranSen)).toString()})),
           ],
           const SizedBox(height: 4),
           Text(r.dasarAnggaran),
           if (r.rencanaSen > 0) ...[
             const SizedBox(height: 2),
-            Text('Rencana biaya item: ${fmtRingkasRp(r.rencanaSen)}'),
+            Text(tr('Rencana biaya item: {p1}', {'p1': (fmtRingkasRp(r.rencanaSen)).toString()})),
           ],
           if (r.jumlahBawaan > 0) ...[
             const SizedBox(height: 2),
-            Text('Bawaan siap ${r.bawaanSiap}/${r.jumlahBawaan} (${r.persenBawaan}%)'),
+            Text(tr('Bawaan siap {p1}/{p2} ({p3}%)', {'p1': r.bawaanSiap.toString(), 'p2': r.jumlahBawaan.toString(), 'p3': r.persenBawaan.toString()})),
           ],
           for (final w in r.peringatan) ...[
             const SizedBox(height: 6),
@@ -302,7 +302,7 @@ class _DetailPerjalananScreenState
           ],
           if (r.dokumenTertaut.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text('${tr('perjalanan.dokumen')} tertaut: ${r.dokumenTertaut.length}'),
+            Text(tr('{p1} tertaut: {p2}', {'p1': (tr('perjalanan.dokumen')).toString(), 'p2': r.dokumenTertaut.length.toString()})),
           ],
         ]),
       ),

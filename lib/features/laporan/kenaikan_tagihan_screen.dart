@@ -119,15 +119,11 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
                         ],
                       ),
                       const SizedBox(height: 6),
-                      Text('Terakhir ${fmtRpDariSen(t.nominalTerakhirSen)} '
-                          '(${fmtTanggalAman(t.tanggalTerakhir)})'),
-                      Text('Rata-rata 3 sebelumnya '
-                          '${fmtRpDariSen(t.rataRataSebelumnyaSen)} → naik '
-                          '${fmtRpDariSen(t.selisihSen)}'),
+                      Text(tr('Terakhir {p1} ({p2})', {'p1': (fmtRpDariSen(t.nominalTerakhirSen)).toString(), 'p2': (fmtTanggalAman(t.tanggalTerakhir)).toString()})),
+                      Text(tr('Rata-rata 3 sebelumnya {p1} → naik {p2}', {'p1': (fmtRpDariSen(t.rataRataSebelumnyaSen)).toString(), 'p2': (fmtRpDariSen(t.selisihSen)).toString()})),
                       const SizedBox(height: 4),
                       Text(
-                        'Bukti 3 pembayaran sebelumnya: '
-                        '${t.tigaTerakhirSen.map(fmtRpDariSen).join(" · ")}',
+                        tr('Bukti 3 pembayaran sebelumnya: {p1}', {'p1': (t.tigaTerakhirSen.map(fmtRpDariSen).join(" · ")).toString()}),
                         style: const TextStyle(fontSize: 12),
                       ),
                     ],
@@ -135,7 +131,7 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
                 ),
               ),
           const SizedBox(height: 8),
-          Text('Diperiksa dari $_jumlahRiwayat catatan pembayaran di HP ini.',
+          Text(tr('Diperiksa dari {p1} catatan pembayaran di HP ini.', {'p1': _jumlahRiwayat.toString()}),
               style: const TextStyle(fontSize: 12)),
         ],
       ),

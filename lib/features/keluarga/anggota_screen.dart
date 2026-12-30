@@ -115,10 +115,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                   ? PhosphorIconsDuotone.lock
                   : PhosphorIconsDuotone.user),
               title: Text(d.anggota.nama),
-              subtitle: Text('${d.anggota.hubungan} · '
-                  '${d.jumlahTagihan} tagihan'
-                  '${d.totalTagihanSen == 0 ? '' : ' (${fmtRpDariSen(d.totalTagihanSen)})'}'
-                  ' · ${d.jumlahTugas} tugas terbuka'),
+              subtitle: Text(tr('{p1} · {p2} tagihan{p3} · {p4} tugas terbuka', {'p1': d.anggota.hubungan.toString(), 'p2': d.jumlahTagihan.toString(), 'p3': (d.totalTagihanSen == 0 ? '' : ' (${fmtRpDariSen(d.totalTagihanSen)})').toString(), 'p4': d.jumlahTugas.toString()})),
               trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
               onTap: () => setState(() => _pilihAnggota = d.anggota.id),
               onLongPress: () => _formAnggota(d.anggota),
@@ -140,7 +137,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
         return ListView(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
           children: [
-            Text('Tagihan (${tagihan.length})',
+            Text(tr('Tagihan ({p1})', {'p1': tagihan.length.toString()}),
                 style: Theme.of(context).textTheme.titleMedium),
             if (tagihan.isEmpty)
               Padding(
@@ -152,9 +149,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                 key: Key('anggota_tagihan_${t.id}'),
                 child: ListTile(
                   title: Text(t.nama),
-                  subtitle: Text('${fmtRpDariSen(t.jumlahSen ?? 0)} · '
-                      'jatuh tempo ${fmtTanggalPendekAman(t.jatuhTempo)}'
-                      '${t.penanggungJawabId == null ? '' : ' · penanggung jawab: ${_nama(t.penanggungJawabId!)}'}'),
+                  subtitle: Text(tr('{p1} · jatuh tempo {p2}{p3}', {'p1': (fmtRpDariSen(t.jumlahSen ?? 0)).toString(), 'p2': (fmtTanggalPendekAman(t.jatuhTempo)).toString(), 'p3': (t.penanggungJawabId == null ? '' : ' · penanggung jawab: ${_nama(t.penanggungJawabId!)}').toString()})),
                   trailing: TextButton(
                     key: Key('anggota_aturop_${t.id}'),
                     onPressed: () => _aturPenanggungJawab(tagihanId: t.id),
@@ -163,7 +158,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
                 ),
               ),
             const SizedBox(height: 12),
-            Text('Tugas (${tugas.length})',
+            Text(tr('Tugas ({p1})', {'p1': tugas.length.toString()}),
                 style: Theme.of(context).textTheme.titleMedium),
             if (tugas.isEmpty)
               Padding(
@@ -280,7 +275,7 @@ class _AnggotaScreenState extends ConsumerState<AnggotaScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Belum bisa disimpan: $e')));
+          .showSnackBar(SnackBar(content: Text(tr('Belum bisa disimpan: {p1}', {'p1': e.toString()}))));
     }
   }
 

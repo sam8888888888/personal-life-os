@@ -170,10 +170,7 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
                     key: const Key('perjalanan_kosong'),
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text('${tr('umum.belumAda')} Tekan tombol '
-                          '"+ ${tr('umum.tambah')}" untuk membuat perjalanan '
-                          'pertama: agenda, tiket, hotel, anggaran, dokumen, '
-                          'daftar bawaan, dan pengingat keberangkatan.'),
+                      child: Text(tr('{p1} Tekan tombol "+ {p2}" untuk membuat perjalanan pertama: agenda, tiket, hotel, anggaran, dokumen, daftar bawaan, dan pengingat keberangkatan.', {'p1': (tr('umum.belumAda')).toString(), 'p2': (tr('umum.tambah')).toString()})),
                     ),
                   ),
                 for (final p in _daftar) _kartu(p, _ringkasan[p.id]),
@@ -220,8 +217,7 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
             Text(r?.dasarAnggaran ?? ''),
             if ((r?.jumlahBawaan ?? 0) > 0) ...[
               const SizedBox(height: 2),
-              Text('Bawaan siap ${r!.bawaanSiap}/${r.jumlahBawaan} '
-                  '(${r.persenBawaan}%)'),
+              Text(tr('Bawaan siap {p1}/{p2} ({p3}%)', {'p1': (r!.bawaanSiap).toString(), 'p2': r.jumlahBawaan.toString(), 'p3': r.persenBawaan.toString()})),
             ],
             for (final w in peringatan) ...[
               const SizedBox(height: 4),

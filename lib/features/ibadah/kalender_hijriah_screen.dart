@@ -113,8 +113,7 @@ class _StateKalenderHijriah extends State<KalenderHijriahScreen> {
             ],
           ),
           Text(
-            'Hari ini: ${hariIni?.label ?? 'belum tersedia'} '
-            '(${tanggalPendek(_tanggalHariIni)})',
+            tr('Hari ini: {p1} ({p2})', {'p1': (hariIni?.label ?? 'belum tersedia').toString(), 'p2': (tanggalPendek(_tanggalHariIni)).toString()}),
             textAlign: TextAlign.center,
             style: tema.textTheme.bodyMedium,
           ),

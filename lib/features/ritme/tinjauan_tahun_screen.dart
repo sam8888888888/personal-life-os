@@ -103,7 +103,7 @@ class _TinjauanTahunScreenState extends ConsumerState<TinjauanTahunScreen> {
             Card(
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.notePencil),
-                title: Text('Sepanjang $_tahun'),
+                title: Text(tr('Sepanjang {p1}', {'p1': _tahun.toString()})),
                 subtitle: Text(_hasil!.pesan),
               ),
             ),

@@ -229,8 +229,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                       if (ringkasan.jumlahDitunda > 0 ||
                           ringkasan.jumlahDilewati > 0)
                         Text(
-                          'Ditunda ${ringkasan.jumlahDitunda} · dilewati '
-                          '${ringkasan.jumlahDilewati}',
+                          tr('Ditunda {p1} · dilewati {p2}', {'p1': ringkasan.jumlahDitunda.toString(), 'p2': ringkasan.jumlahDilewati.toString()}),
                           key: const Key('angka_ditunda_dilewati'),
                           style: tema.textTheme.bodySmall,
                         ),
@@ -380,10 +379,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                             key: Key('riwayat_obat_${b.catatan.id}'),
                           ),
                           subtitle: Text(
-                            '${labelTanggalSedang(b.catatan.waktuRencana)} · '
-                            'jam ${formatJamHHmm(b.catatan.waktuRencana)} · '
-                            'tercatat ${b.status.label.toLowerCase()}'
-                            '${b.catatan.waktuMinum == null ? '' : ' pukul ${formatJamHHmm(b.catatan.waktuMinum!)}'}',
+                            tr('{p1} · jam {p2} · tercatat {p3}{p4}', {'p1': (labelTanggalSedang(b.catatan.waktuRencana)).toString(), 'p2': (formatJamHHmm(b.catatan.waktuRencana)).toString(), 'p3': (b.status.label.toLowerCase()).toString(), 'p4': (b.catatan.waktuMinum == null ? '' : ' pukul ${formatJamHHmm(b.catatan.waktuMinum!)}').toString()}),
                           ),
                         ),
                       ),
@@ -446,13 +442,12 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
     final hasil = await showDialog<String>(
       context: context,
       builder: (konteks) => AlertDialog(
-        title: Text('Sisa ${o.nama}'),
+        title: Text(tr('Sisa {p1}', {'p1': o.nama.toString()})),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Satuan: ${o.satuan} · dosis per hari: '
-                '${dosisHari == 0 ? 'belum ada jadwal' : '$dosisHari ${o.satuan}'}'),
+            Text(tr('Satuan: {p1} · dosis per hari: {p2}', {'p1': o.satuan.toString(), 'p2': (dosisHari == 0 ? 'belum ada jadwal' : '$dosisHari ${o.satuan}').toString()})),
             const SizedBox(height: 8),
             TextField(
               key: const Key('input_sisa_obat'),
@@ -499,8 +494,7 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${dosis == null || dosis.isEmpty ? 'Dosis belum diisi' : dosis}'
-            ' · ${o.jumlahPerMinum} ${o.satuan} per minum',
+            tr('{p1} · {p2} {p3} per minum', {'p1': (dosis == null || dosis.isEmpty ? 'Dosis belum diisi' : dosis).toString(), 'p2': o.jumlahPerMinum.toString(), 'p3': o.satuan.toString()}),
             key: Key('dosis_obat_${o.id}'),
           ),
           Text(

@@ -85,13 +85,11 @@ class _SkorDisiplinScreenState extends ConsumerState<SkorDisiplinScreen> {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    Text('Rentetan tepat waktu: ${h.streak}×',
+                    Text(tr('Rentetan tepat waktu: {p1}×', {'p1': h.streak.toString()}),
                         key: const Key('skor_streak')),
-                    Text('${h.tepatWaktu} dari ${h.jumlahPembayaran} pelunasan '
-                        'tepat waktu'
-                        '${h.lewatJatuhTempo > 0 ? " · ${h.lewatJatuhTempo} lewat jatuh tempo" : ""}'),
+                    Text(tr('{p1} dari {p2} pelunasan tepat waktu{p3}', {'p1': h.tepatWaktu.toString(), 'p2': h.jumlahPembayaran.toString(), 'p3': (h.lewatJatuhTempo > 0 ? " · ${h.lewatJatuhTempo} lewat jatuh tempo" : "").toString()})),
                     const Divider(height: 24),
-                    Text('Cara menghitung: ${h.penjelasan}',
+                    Text(tr('Cara menghitung: {p1}', {'p1': h.penjelasan.toString()}),
                         key: const Key('skor_penjelasan'),
                         style: const TextStyle(fontSize: 12)),
                   ],

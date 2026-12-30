@@ -262,8 +262,7 @@ class _TinjauanPekanScreenState extends ConsumerState<TinjauanPekanScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Periode ${fmtTanggalPendekAman(_mulai)} – '
-                '${fmtTanggalPendekAman(_mulai.add(const Duration(days: 6)))}',
+                tr('Periode {p1} – {p2}', {'p1': (fmtTanggalPendekAman(_mulai)).toString(), 'p2': (fmtTanggalPendekAman(_mulai.add(const Duration(days: 6)))).toString()}),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),

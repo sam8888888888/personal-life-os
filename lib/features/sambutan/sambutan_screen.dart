@@ -87,7 +87,7 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Text('Langkah ${_indeks + 1} dari 3',
+                    child: Text(tr('Langkah {p1} dari 3', {'p1': (_indeks + 1).toString()}),
                         style: AppTema.isi(
                             ukuran: 12.5,
                             tebal: FontWeight.w700,

@@ -173,7 +173,7 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
       final kartu = _sesi[_posisi];
       return Scaffold(
         appBar: AppBar(
-          title: Text('Ulangan ${_posisi + 1}/${_sesi.length}'),
+          title: Text(tr('Ulangan {p1}/{p2}', {'p1': (_posisi + 1).toString(), 'p2': _sesi.length.toString()})),
           leading: IconButton(
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.x),
             onPressed: () => setState(() => _sesi = const <KartuUlanganRingkas>[]),
@@ -280,10 +280,8 @@ class _UlanganScreenState extends ConsumerState<UlanganScreen> {
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${labelKotak(k.kotak)} · '
-                              'berikutnya ${fmtTanggalPendekAman(k.ulanganBerikut)}'),
-                          Text('Diulang ${k.jumlahDiulang}× · '
-                              'tepat ${k.jumlahBenar}×'),
+                          Text(tr('{p1} · berikutnya {p2}', {'p1': (labelKotak(k.kotak)).toString(), 'p2': (fmtTanggalPendekAman(k.ulanganBerikut)).toString()})),
+                          Text(tr('Diulang {p1}× · tepat {p2}×', {'p1': k.jumlahDiulang.toString(), 'p2': k.jumlahBenar.toString()})),
                           if ((k.topik ?? '').isNotEmpty)
                             Wrap(children: [lencana(k.topik!)]),
                         ],

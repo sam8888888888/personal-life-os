@@ -131,8 +131,7 @@ class KunjunganScreenState extends ConsumerState<KunjunganScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
               child: Text(
-                'Periode ${fmtTanggalPendekAman(r.dari)} – '
-                '${fmtTanggalPendekAman(r.sampai)}',
+                tr('Periode {p1} – {p2}', {'p1': (fmtTanggalPendekAman(r.dari)).toString(), 'p2': (fmtTanggalPendekAman(r.sampai)).toString()}),
                 key: const Key('kunjungan_periode'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),

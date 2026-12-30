@@ -213,7 +213,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
 
   Future<void> _hapusAset(AsetData a) async {
     final yakin = await _konfirmasiHapus(
-      judul: 'Hapus aset "${a.nama}"?',
+      judul: tr('Hapus aset "{p1}"?', {'p1': a.nama.toString()}),
       penjelasan: 'Aset dan seluruh riwayat nilai bulanannya akan dihapus. '
           'Bila hanya ingin menyembunyikannya, pilih "Arsipkan".',
     );
@@ -229,7 +229,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
 
   Future<void> _hapusKewajiban(KewajibanData k) async {
     final yakin = await _konfirmasiHapus(
-      judul: 'Hapus kewajiban "${k.nama}"?',
+      judul: tr('Hapus kewajiban "{p1}"?', {'p1': k.nama.toString()}),
       penjelasan: 'Kewajiban dan riwayat nilai bulanannya akan dihapus. Bila '
           'hanya ingin menyembunyikannya, pilih "Arsipkan".',
     );
@@ -479,7 +479,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
             if (_galat != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text('Data tidak bisa dimuat: $_galat',
+                child: Text(tr('Data tidak bisa dimuat: {p1}', {'p1': _galat.toString()}),
                     style: tema.textTheme.bodySmall
                         ?.copyWith(color: tema.colorScheme.error)),
               ),
@@ -501,7 +501,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('${labelBulanPanjang(_bulan)} sudah lewat dan terkunci',
+          Text(tr('{p1} sudah lewat dan terkunci', {'p1': (labelBulanPanjang(_bulan)).toString()}),
               style: tema.textTheme.titleSmall),
           const SizedBox(height: 4),
           Text(
@@ -527,7 +527,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
           runSpacing: 2,
           children: [
             Text(tr('Aset'), style: tema.textTheme.titleMedium),
-            Text('Subtotal ${fmtRpDariSen(subtotal)}',
+            Text(tr('Subtotal {p1}', {'p1': (fmtRpDariSen(subtotal)).toString()}),
                 key: const Key('subtotal_aset'),
                 style: tema.textTheme.titleSmall),
           ],
@@ -558,7 +558,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
           runSpacing: 2,
           children: [
             Text(tr('Kewajiban'), style: tema.textTheme.titleMedium),
-            Text('Subtotal ${fmtRpDariSen(subtotal)}',
+            Text(tr('Subtotal {p1}', {'p1': (fmtRpDariSen(subtotal)).toString()}),
                 key: const Key('subtotal_kewajiban'),
                 style: tema.textTheme.titleSmall),
           ],
@@ -687,7 +687,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       key: const Key('arsip_aset'),
       tilePadding: const EdgeInsets.symmetric(horizontal: 4),
       childrenPadding: const EdgeInsets.only(bottom: 8),
-      title: Text('Aset diarsipkan (${_asetArsip.length})',
+      title: Text(tr('Aset diarsipkan ({p1})', {'p1': _asetArsip.length.toString()}),
           style: tema.textTheme.bodyMedium),
       subtitle: Text(tr('Tidak ikut dihitung pada nilai bersih.')),
       children: [
@@ -726,7 +726,7 @@ class _KekayaanScreenState extends ConsumerState<KekayaanScreen> {
       key: const Key('arsip_kewajiban'),
       tilePadding: const EdgeInsets.symmetric(horizontal: 4),
       childrenPadding: const EdgeInsets.only(bottom: 8),
-      title: Text('Kewajiban diarsipkan (${_kewajibanArsip.length})',
+      title: Text(tr('Kewajiban diarsipkan ({p1})', {'p1': _kewajibanArsip.length.toString()}),
           style: tema.textTheme.bodyMedium),
       subtitle: Text(tr('Tidak ikut dihitung pada nilai bersih.')),
       children: [
@@ -906,8 +906,7 @@ class _DialogNilaiState extends State<_DialogNilai> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Nilai per ${labelBulanPanjang(widget.bulan)}. Isi angka rupiah, '
-              'mis. 5250000.'),
+          Text(tr('Nilai per {p1}. Isi angka rupiah, mis. 5250000.', {'p1': (labelBulanPanjang(widget.bulan)).toString()})),
           const SizedBox(height: 12),
           TextField(
             key: const Key('input_nilai'),
@@ -985,13 +984,12 @@ class _DialogAlasanState extends State<_DialogAlasan> {
   Widget build(BuildContext context) {
     return AlertDialog(
       key: const Key('dialog_alasan'),
-      title: Text('Bulan ${labelBulanPanjang(widget.bulan)} sudah terkunci'),
+      title: Text(tr('Bulan {p1} sudah terkunci', {'p1': (labelBulanPanjang(widget.bulan)).toString()})),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Nilai "${widget.nama}" untuk bulan itu disimpan tetap supaya '
-              'grafik tren tidak berubah retroaktif.'),
+          Text(tr('Nilai "{p1}" untuk bulan itu disimpan tetap supaya grafik tren tidak berubah retroaktif.', {'p1': widget.nama.toString()})),
           const SizedBox(height: 8),
           Text(tr('Bila angkanya salah ketik, tuliskan alasan di bawah. Alasan ikut tersimpan sebagai jejak perubahan.')),
           const SizedBox(height: 12),

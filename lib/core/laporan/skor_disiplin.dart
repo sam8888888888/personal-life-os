@@ -90,8 +90,8 @@ HasilSkorDisiplin hitungSkorDisiplin(
   final capaian = <Capaian>[];
   if (streak >= 3) {
     capaian.add(Capaian(
-        judul: 'Rentetan $streak×',
-        keterangan: '$streak pelunasan berturut-turut tepat waktu'));
+        judul: tr('Rentetan {p1}×', {'p1': streak.toString()}),
+        keterangan: tr('{p1} pelunasan berturut-turut tepat waktu', {'p1': streak.toString()})));
   }
   if (streak >= 5) {
     capaian.add(Capaian(
@@ -111,7 +111,7 @@ HasilSkorDisiplin hitungSkorDisiplin(
   if (jumlah >= 10 && persenTepat >= 90) {
     capaian.add(Capaian(
         judul: tr('Konsisten'),
-        keterangan: 'Ketepatan waktu $persenTepat% dari $jumlah pelunasan'));
+        keterangan: tr('Ketepatan waktu {p1}% dari {p2} pelunasan', {'p1': persenTepat.toString(), 'p2': jumlah.toString()})));
   }
 
   return HasilSkorDisiplin(

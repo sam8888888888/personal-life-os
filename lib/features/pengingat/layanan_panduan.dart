@@ -21,16 +21,27 @@ class PanduanMerek {
   final List<String> kunci;
 }
 
-/// Panduan umum bila merek tidak dikenali.
-PanduanMerek get panduanUmum => PanduanMerek(
-  nama: tr('Umum (Android)'),
-  langkah: [
-    'Buka Pengaturan HP → Aplikasi → SAM Life OS.',
-    'Buka "Notifikasi" lalu izinkan semua kanal pengingat.',
-    'Buka "Baterai" lalu pilih "Tidak dibatasi" / "Unrestricted".',
-    'Aktifkan "Autostart" bila tersedia di HP Anda.',
-  ],
-);
+/// Panduan umum bila merek tidak dikenali (di-cache per bahasa aktif supaya
+/// identitas objeknya stabil untuk pembandingan di uji & pemanggil).
+PanduanMerek? _panduanUmumCache;
+String _panduanUmumBahasa = '';
+
+PanduanMerek get panduanUmum {
+  final k = bahasaAktif.name;
+  if (_panduanUmumCache == null || _panduanUmumBahasa != k) {
+    _panduanUmumBahasa = k;
+    _panduanUmumCache = PanduanMerek(
+      nama: tr('Umum (Android)'),
+      langkah: [
+        'Buka Pengaturan HP → Aplikasi → SAM Life OS.',
+        'Buka "Notifikasi" lalu izinkan semua kanal pengingat.',
+        'Buka "Baterai" lalu pilih "Tidak dibatasi" / "Unrestricted".',
+        'Aktifkan "Autostart" bila tersedia di HP Anda.',
+      ],
+    );
+  }
+  return _panduanUmumCache!;
+}
 
 /// Panduan khusus merek yang dikenal sering mematikan aplikasi latar.
 List<PanduanMerek> daftarPanduan = [

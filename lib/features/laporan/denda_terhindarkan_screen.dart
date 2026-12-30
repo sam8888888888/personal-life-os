@@ -88,7 +88,7 @@ class _DendaTerhindarkanScreenState
       context: context,
       builder: (konteks) => StatefulBuilder(
         builder: (konteks, set) => AlertDialog(
-          title: Text('Denda $namaTagihan'),
+          title: Text(tr('Denda {p1}', {'p1': namaTagihan.toString()})),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -191,9 +191,9 @@ class _DendaTerhindarkanScreenState
                     key: const Key('denda_total'),
                     style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
                   ),
-                  Text('dari ${h.daftar.length} pelunasan tepat waktu'),
+                  Text(tr('dari {p1} pelunasan tepat waktu', {'p1': h.daftar.length.toString()})),
                   const Divider(height: 24),
-                  Text('Bulan ini: ${fmtRpDariSen(h.bulanIniSen)}',
+                  Text(tr('Bulan ini: {p1}', {'p1': (fmtRpDariSen(h.bulanIniSen)).toString()}),
                       key: const Key('denda_bulan_ini')),
                 ],
               ),
@@ -210,8 +210,7 @@ class _DendaTerhindarkanScreenState
                       key: Key('denda_hemat_${d.namaTagihan}-${d.tanggalBayar.day}'),
                       leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.piggyBank),
                       title: Text(d.namaTagihan),
-                      subtitle: Text('Dibayar ${fmtTanggalAman(d.tanggalBayar)} · '
-                          'nominal ${fmtRpDariSen(d.nominalSen)}'),
+                      subtitle: Text(tr('Dibayar {p1} · nominal {p2}', {'p1': (fmtTanggalAman(d.tanggalBayar)).toString(), 'p2': (fmtRpDariSen(d.nominalSen)).toString()})),
                       trailing: Text('+${fmtRpDariSen(d.dendaTerhindarSen)}',
                           style: const TextStyle(fontWeight: FontWeight.bold)),
                     ),

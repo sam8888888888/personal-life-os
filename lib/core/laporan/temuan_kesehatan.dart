@@ -246,7 +246,7 @@ List<TemuanKesehatan> cariTemuan(
     )).inDays;
     if (jeda >= 14) {
       temuan.add(TemuanKesehatan(
-        judul: 'Catatan terakhir sudah $jeda hari lalu',
+        judul: tr('Catatan terakhir sudah {p1} hari lalu', {'p1': jeda.toString()}),
         angka: 'catatan terakhir ${terakhir.day}/${terakhir.month}/${terakhir.year}',
         penjelasan: 'Tidak ada penilaian apa pun pada bagian ini — hanya '
             'keterangan supaya tren tetap bisa dibaca.',

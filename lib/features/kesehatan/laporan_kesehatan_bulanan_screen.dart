@@ -177,8 +177,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                     judul: l.judulBulan,
                     ikon: PhosphorIconsDuotone.fileText,
                     anak: [
-                      Text('Hari ada catatan: ${l.hariAdaCatatan} '
-                          'dari ${l.jumlahHari} hari'),
+                      Text(tr('Hari ada catatan: {p1} dari {p2} hari', {'p1': l.hariAdaCatatan.toString(), 'p2': l.jumlahHari.toString()})),
                       const SizedBox(height: 4),
                       Text(tr('Angka di bawah ini dihitung dari catatan Anda sendiri — bukan hasil pemeriksaan medis.')),
                     ],
@@ -194,7 +193,7 @@ class _LaporanKesehatanBulananScreenState extends ConsumerState<LaporanKesehatan
                             Text(bagian.judul,
                                 style: const TextStyle(
                                     fontWeight: FontWeight.w700)),
-                            Text('${bagian.jumlahData} data'),
+                            Text(tr('{p1} data', {'p1': bagian.jumlahData.toString()})),
                             const SizedBox(height: 6),
                             for (final baris in bagian.baris) Text('• $baris'),
                           ],

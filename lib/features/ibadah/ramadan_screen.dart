@@ -186,8 +186,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                     children: <Widget>[
                       if (rencana.sedangRamadan) ...<Widget>[
                         Text(
-                          'Hari ke-${rencana.hariKeRamadan} Ramadan '
-                          '${rencana.tahunHijriahRamadan} H',
+                          tr('Hari ke-{p1} Ramadan {p2} H', {'p1': rencana.hariKeRamadan.toString(), 'p2': rencana.tahunHijriahRamadan.toString()}),
                           key: const Key('status_ramadan'),
                           style: tema.textTheme.titleMedium,
                         ),
@@ -196,8 +195,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                             nilai: '${rencana.sisaHariPuasa} hari'),
                       ] else if (rencana.hariMenujuRamadan != null)
                         Text(
-                          '${rencana.hariMenujuRamadan} hari menuju 1 Ramadan '
-                          '${rencana.tahunHijriahRamadan} H',
+                          tr('{p1} hari menuju 1 Ramadan {p2} H', {'p1': rencana.hariMenujuRamadan.toString(), 'p2': rencana.tahunHijriahRamadan.toString()}),
                           key: const Key('status_ramadan'),
                           style: tema.textTheme.titleMedium,
                         ),
@@ -289,7 +287,7 @@ class _StateRamadan extends ConsumerState<RamadanScreen> {
                       onPressed: () => _ubahImsak(-1),
                       icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.minus),
                     ),
-                    Text('$_imsakMenit menit'),
+                    Text(tr('{p1} menit', {'p1': _imsakMenit.toString()})),
                     IconButton(
                       key: const Key('imsak_tambah'),
                       onPressed: () => _ubahImsak(1),

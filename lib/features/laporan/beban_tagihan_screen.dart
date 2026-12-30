@@ -336,7 +336,7 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text('Beban bulan ${bulan.labelPanjang}',
+                Text(tr('Beban bulan {p1}', {'p1': bulan.labelPanjang.toString()}),
                     key: const Key('judul_bulan'),
                     style: tema.textTheme.titleMedium),
                 const SizedBox(height: 6),
@@ -354,9 +354,7 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
                           '${bulan.jumlahSudahDibayar} sudah dibayar'
                       : '${bulan.jumlah} tagihan jatuh tempo bulan ini'),
                 const SizedBox(height: 6),
-                Text('Angka ini menghitung semua tagihan yang jatuh tempo '
-                    'bulan ini, ${BebanTagihan.catatanTermasukDibayar} — '
-                    'beban, bukan sisa utang.'),
+                Text(tr('Angka ini menghitung semua tagihan yang jatuh tempo bulan ini, {p1} — beban, bukan sisa utang.', {'p1': BebanTagihan.catatanTermasukDibayar.toString()})),
               ],
             ),
           ),
@@ -379,7 +377,7 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
-                child: Text('Rincian kategori — ${bulan.labelPanjang}',
+                child: Text(tr('Rincian kategori — {p1}', {'p1': bulan.labelPanjang.toString()}),
                     key: const Key('judul_kategori'),
                     style: tema.textTheme.titleSmall),
               ),
@@ -439,7 +437,7 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
                     : tema.textTheme.bodyMedium,
               ),
             ),
-            Text('${b.jumlah} tagihan', style: tema.textTheme.bodySmall),
+            Text(tr('{p1} tagihan', {'p1': b.jumlah.toString()}), style: tema.textTheme.bodySmall),
             const SizedBox(width: 12),
             Text(
               fmtUangDariSen(b.totalSen),
@@ -474,7 +472,7 @@ class _BebanTagihanScreenState extends ConsumerState<BebanTagihanScreen> {
           Row(
             children: <Widget>[
               Expanded(
-                child: Text('${bagian.jumlah} tagihan',
+                child: Text(tr('{p1} tagihan', {'p1': bagian.jumlah.toString()}),
                     style: tema.textTheme.bodySmall),
               ),
               Text(bagian.bagianTeks, style: tema.textTheme.bodySmall),

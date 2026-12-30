@@ -218,7 +218,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            'Tanggal bangun: ${labelTanggalSedang(_tanggal)}',
+                            tr('Tanggal bangun: {p1}', {'p1': (labelTanggalSedang(_tanggal)).toString()}),
                             key: const Key('label_tanggal_tidur'),
                           ),
                         ),
@@ -290,8 +290,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
                         child: Text(
-                          'Dipakai: $koreksi menit '
-                          '(${formatDurasiMenit(koreksi)})',
+                          tr('Dipakai: {p1} menit ({p2})', {'p1': koreksi.toString(), 'p2': (formatDurasiMenit(koreksi)).toString()}),
                           key: const Key('info_koreksi_durasi'),
                           style: tema.textTheme.bodySmall,
                         ),
@@ -377,8 +376,7 @@ class _TidurScreenState extends ConsumerState<TidurScreen> {
                         (t) => ListTile(
                           contentPadding: EdgeInsets.zero,
                           title: Text(
-                            'Tidur ${formatJamHHmm(t.jamTidur)} – bangun '
-                            '${formatJamHHmm(t.jamBangun)}',
+                            tr('Tidur {p1} – bangun {p2}', {'p1': (formatJamHHmm(t.jamTidur)).toString(), 'p2': (formatJamHHmm(t.jamBangun)).toString()}),
                             key: Key('tidur_jam_${t.id}'),
                           ),
                           subtitle: Text(

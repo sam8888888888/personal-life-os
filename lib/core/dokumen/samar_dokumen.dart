@@ -8,6 +8,7 @@
 ///
 /// Semua fungsi murni (tanpa Flutter/berkas) supaya bisa diuji langsung.
 library;
+import '../utils/bahasa.dart';
 
 /// Hasil penyamaran satu nomor.
 class NomorTersamar {
@@ -119,7 +120,7 @@ IsiBagikanTersamar susunBagikanTersamar({
           ? 'Berkas asli TIDAK diikutkan (hanya teks tersamar di atas).'
           : 'Tidak ada berkas terlampir pada dokumen ini.');
   return IsiBagikanTersamar(
-    judul: 'Bagikan $nama (tersamar)',
+    judul: tr('Bagikan {p1} (tersamar)', {'p1': nama.toString()}),
     jenis: 'text/plain',
     teks: buf.toString().trimRight(),
     berkasIkut: ikut,

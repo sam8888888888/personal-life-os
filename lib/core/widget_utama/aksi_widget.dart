@@ -20,6 +20,7 @@ import '../../data/repository/tagihan_repository.dart';
 import '../kunci/penjaga_kunci.dart';
 import '../platform/kanal_widget.dart';
 import '../providers/app_providers.dart';
+import '../utils/bahasa.dart';
 
 /// Kunci pesan global (dipakai memberi tahu hasil aksi dari luar layar).
 final GlobalKey<ScaffoldMessengerState> pesanGlobal =
@@ -144,7 +145,7 @@ class _PenanganAksiWidgetState extends ConsumerState<PenanganAksiWidget> {
           SnackBar(content: Text(hasil.pesan)));
     } catch (e) {
       pesanGlobal.currentState?.showSnackBar(
-          SnackBar(content: Text('Aksi gagal dijalankan: $e')));
+          SnackBar(content: Text(tr('Aksi gagal dijalankan: {p1}', {'p1': e.toString()}))));
     }
   }
 

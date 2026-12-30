@@ -96,7 +96,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
                     color: Theme.of(context).colorScheme.errorContainer,
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text('Belum bisa dimuat: $_galat'),
+                      child: Text(tr('Belum bisa dimuat: {p1}', {'p1': _galat.toString()})),
                     ),
                   ),
                 if (_anggota.isEmpty)
@@ -197,7 +197,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
     final ya = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Cabut semua akses ${a.nama}?'),
+        title: Text(tr('Cabut semua akses {p1}?', {'p1': a.nama.toString()})),
         content: Text(
             tr('Semua modul akan dimatikan untuk anggota ini. Data tidak dihapus, hanya tidak lagi dibagikan.')),
         actions: [
@@ -224,7 +224,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
       await showDialog<void>(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text('Paket berbagi untuk ${a.nama}'),
+          title: Text(tr('Paket berbagi untuk {p1}', {'p1': a.nama.toString()})),
           content: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,7 +245,7 @@ class _SubAksesScreenState extends ConsumerState<SubAksesScreen> {
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Belum bisa membuat paket: $e')));
+          SnackBar(content: Text(tr('Belum bisa membuat paket: {p1}', {'p1': e.toString()}))));
     }
   }
 

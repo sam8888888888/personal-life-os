@@ -187,7 +187,7 @@ HasilTemuan susunTemuan(
       final nama = kandidat.take(3).map((l) => l.nama).join(', ');
       temuan.add(Temuan(
         kode: 'langganan_jarang_dipakai',
-        judul: '${kandidat.length} langganan jarang dipakai',
+        judul: tr('{p1} langganan jarang dipakai', {'p1': kandidat.length.toString()}),
         rincian:
             '$nama${kandidat.length > 3 ? ', dan ${kandidat.length - 3} lainnya' : ''} '
             '— tidak dipakai ≥$hariLanggananJarang hari. Bila dihentikan, '

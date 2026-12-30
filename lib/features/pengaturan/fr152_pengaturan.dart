@@ -53,10 +53,7 @@ class PilihanBahasa extends ConsumerWidget {
       Text(tr('pengaturan.bahasa'),
           style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
       const SizedBox(height: 6),
-      Text('${tr('pengaturan.bahasa')}: teks kerangka aplikasi, Pengaturan, dan '
-          'layar baru mengikuti pilihan ini. $jumlahKunciKamus kalimat sudah '
-          'diterjemahkan; layar lama yang dibuat sebelum lapisan bahasa masih '
-          'berbahasa Indonesia (dicatat apa adanya, bukan diklaim tuntas).',
+      Text(tr('{p1}: teks kerangka aplikasi, Pengaturan, dan layar baru mengikuti pilihan ini. {p2} kalimat sudah diterjemahkan; layar lama yang dibuat sebelum lapisan bahasa masih berbahasa Indonesia (dicatat apa adanya, bukan diklaim tuntas).', {'p1': (tr('pengaturan.bahasa')).toString(), 'p2': jumlahKunciKamus.toString()}),
           style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
       const SizedBox(height: 12),
       DropdownButtonFormField<Bahasa>(style: AppTema.gayaIsiIsian, 
@@ -180,8 +177,7 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
             key: Key('kurs_kosong'))
       else
         Column(key: const Key('kurs_teks'), crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('1 USD = ${k.nilai('USD')?.round() ?? '—'} · '
-              '1 MYR = ${k.nilai('MYR')?.round() ?? '—'}'),
+          Text(tr('1 USD = {p1} · 1 MYR = {p2}', {'p1': (k.nilai('USD')?.round() ?? '—').toString(), 'p2': (k.nilai('MYR')?.round() ?? '—').toString()})),
           Text(k.teksSumber, style: const TextStyle(fontSize: 12)),
         ]),
       const SizedBox(height: 8),

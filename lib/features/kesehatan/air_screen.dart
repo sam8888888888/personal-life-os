@@ -191,7 +191,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                         style: tema.textTheme.headlineSmall,
                       ),
                       Text(
-                        'Target harian: ${formatMl(ringkasan.targetMl)}',
+                        tr('Target harian: {p1}', {'p1': (formatMl(ringkasan.targetMl)).toString()}),
                         key: const Key('target_air'),
                       ),
                       Text(
@@ -204,7 +204,7 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        '${ringkasan.jumlahCatatan} catatan hari ini.',
+                        tr('{p1} catatan hari ini.', {'p1': ringkasan.jumlahCatatan.toString()}),
                         key: const Key('jumlah_catatan_air'),
                         style: tema.textTheme.bodySmall,
                       ),
@@ -218,13 +218,13 @@ class _AirScreenState extends ConsumerState<AirScreen> {
                           key: const Key('tambah_gelas'),
                           onPressed: () => _tambah(_ukuranGelasMl),
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.coffee),
-                          label: Text('Tambah gelas ($_ukuranGelasMl ml)'),
+                          label: Text(tr('Tambah gelas ({p1} ml)', {'p1': _ukuranGelasMl.toString()})),
                         ),
                         OutlinedButton.icon(
                           key: const Key('tambah_botol'),
                           onPressed: () => _tambah(botolMl),
                           icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.drop),
-                          label: Text('Tambah botol ($botolMl ml)'),
+                          label: Text(tr('Tambah botol ({p1} ml)', {'p1': botolMl.toString()})),
                         ),
                         OutlinedButton(
                           key: const Key('batalkan_air_terakhir'),

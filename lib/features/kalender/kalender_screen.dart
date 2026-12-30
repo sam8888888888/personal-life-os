@@ -12,6 +12,7 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../data/repository/tagihan_repository.dart';
 import '../../core/theme/app_tema.dart';
+import '../../core/utils/bahasa.dart';
 
 class KalenderScreen extends ConsumerStatefulWidget {
   const KalenderScreen({super.key});
@@ -42,7 +43,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
 
     return async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Gagal memuat: $e')),
+      error: (e, _) => Center(child: Text(tr('Gagal memuat: {p1}', {'p1': e.toString()}))),
       data: (barisBulan) {
         final perTanggal = <int, List<BarisPeriode>>{};
         for (final b in barisBulan) {
@@ -69,7 +70,7 @@ class _KalenderScreenState extends ConsumerState<KalenderScreen> {
                       children: [
                         Text(fmtBulanId(_bulan),
                             style: AppTema.judul(ukuran: 18)),
-                        Text('${barisBulan.length} tagihan · ${fmtRpDariSen(totalBulan)}',
+                        Text(tr('{p1} tagihan · {p2}', {'p1': barisBulan.length.toString(), 'p2': (fmtRpDariSen(totalBulan)).toString()}),
                             style:
                                 TextStyle(fontSize: 12, color: skema.onSurfaceVariant)),
                       ],

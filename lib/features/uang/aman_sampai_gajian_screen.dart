@@ -178,8 +178,7 @@ class _AmanSampaiGajianScreenState
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 4),
                   Text(
-                    '${fmtTanggalAman(h.hariIni)} → ${fmtTanggalAman(h.tanggalGajian)} '
-                    '(${h.hariKeGajian} hari lagi)',
+                    tr('{p1} → {p2} ({p3} hari lagi)', {'p1': (fmtTanggalAman(h.hariIni)).toString(), 'p2': (fmtTanggalAman(h.tanggalGajian)).toString(), 'p3': h.hariKeGajian.toString()}),
                     key: const Key('gajian_rentang'),
                     style: const TextStyle(fontSize: 12),
                   ),
@@ -189,7 +188,7 @@ class _AmanSampaiGajianScreenState
                     key: const Key('gajian_total'),
                     style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
                   ),
-                  Text('untuk ${h.jumlahButir} tagihan/langganan'),
+                  Text(tr('untuk {p1} tagihan/langganan', {'p1': h.jumlahButir.toString()})),
                   if (h.saldoSen == null) ...[
                     const Divider(height: 24),
                     Text(tr('Isi saldo sekarang di atas untuk melihat sisa uang setelah tagihan dibayar.')),

@@ -192,8 +192,7 @@ class KunciAplikasi {
         berhasil: false,
         sisaPercobaan: 0,
         tungguSampai: tertahanSampai,
-        pesan: 'Terlalu banyak percobaan salah. Coba lagi setelah '
-            '${_jamMenit(tertahanSampai)}.',
+        pesan: tr('Terlalu banyak percobaan salah. Coba lagi setelah {p1}.', {'p1': (_jamMenit(tertahanSampai)).toString()}),
       );
     }
 
@@ -240,14 +239,13 @@ class KunciAplikasi {
         berhasil: false,
         sisaPercobaan: 0,
         tungguSampai: sampai,
-        pesan: 'PIN salah $kunciPercobaanMaks kali. Coba lagi setelah '
-            '${_jamMenit(sampai)}.',
+        pesan: tr('PIN salah {p1} kali. Coba lagi setelah {p2}.', {'p1': kunciPercobaanMaks.toString(), 'p2': (_jamMenit(sampai)).toString()}),
       );
     }
     return HasilBukaKunci(
       berhasil: false,
       sisaPercobaan: kunciPercobaanMaks - gagal,
-      pesan: 'PIN salah. Sisa kesempatan ${kunciPercobaanMaks - gagal}.',
+      pesan: tr('PIN salah. Sisa kesempatan {p1}.', {'p1': (kunciPercobaanMaks - gagal).toString()}),
     );
   }
 

@@ -49,7 +49,7 @@ class KartuHariBerat extends StatelessWidget {
                 PhosphorDuotoneIcon(PhosphorIconsDuotone.chartLineUp, size: 18, color: warna),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text('Hari ini padat: ${hasil.jumlah} hal',
+                  child: Text(tr('Hari ini padat: {p1} hal', {'p1': hasil.jumlah.toString()}),
                       style: tema.textTheme.titleMedium),
                 ),
               ],
@@ -99,9 +99,7 @@ class KartuHariBerat extends StatelessWidget {
             if (hasil.adaYangBisaDitunda)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text('${hasil.jumlahBisaDitunda} butir bisa ditunda '
-                    '(bukan mendesak). Menunda hanya menggeser waktu pengingat — '
-                    'tanggal jatuh tempo dan catatannya tetap utuh.'),
+                child: Text(tr('{p1} butir bisa ditunda (bukan mendesak). Menunda hanya menggeser waktu pengingat — tanggal jatuh tempo dan catatannya tetap utuh.', {'p1': hasil.jumlahBisaDitunda.toString()})),
               )
             else
               Padding(

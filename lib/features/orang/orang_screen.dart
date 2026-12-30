@@ -422,18 +422,18 @@ class _OrangDetailScreenState extends ConsumerState<OrangDetailScreen> {
                         children: <Widget>[
                           Text(o.nama, style: tema.textTheme.titleMedium),
                           const SizedBox(height: 4),
-                          Text('Hubungan: ${o.hubungan}'),
-                          if (o.peran != null) Text('Peran: ${o.peran}'),
-                          if (o.telepon != null) Text('Telepon: ${o.telepon}'),
-                          if (o.email != null) Text('Surel: ${o.email}'),
+                          Text(tr('Hubungan: {p1}', {'p1': o.hubungan.toString()})),
+                          if (o.peran != null) Text(tr('Peran: {p1}', {'p1': o.peran.toString()})),
+                          if (o.telepon != null) Text(tr('Telepon: {p1}', {'p1': o.telepon.toString()})),
+                          if (o.email != null) Text(tr('Surel: {p1}', {'p1': o.email.toString()})),
                           if (o.ulangTahun != null)
-                            Text('Ulang tahun: ${fmtTanggalAman(o.ulangTahun!)}'),
+                            Text(tr('Ulang tahun: {p1}', {'p1': (fmtTanggalAman(o.ulangTahun!)).toString()})),
                           Text(o.terakhirDihubungi == null
                               ? 'Terakhir dihubungi: belum pernah dicatat'
                               : 'Terakhir dihubungi: '
                                   '${fmtTanggalAman(o.terakhirDihubungi!)}'),
                           if (o.anggotaId != null)
-                            Text('Terhubung ke anggota keluarga #${o.anggotaId}'),
+                            Text(tr('Terhubung ke anggota keluarga #{p1}', {'p1': o.anggotaId.toString()})),
                         ],
                       ),
                     ),

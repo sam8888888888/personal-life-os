@@ -233,7 +233,7 @@ class StrategiPelunasanScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Hasil simulasi (${h.metode.label})',
+            Text(tr('Hasil simulasi ({p1})', {'p1': h.metode.label.toString()}),
                 style: tema.textTheme.titleMedium),
             const SizedBox(height: 8),
             Text(
@@ -247,24 +247,22 @@ class StrategiPelunasanScreenState
               style: tema.textTheme.titleSmall,
             ),
             const SizedBox(height: 4),
-            Text('Total bunga ${fmtRpDariSen(h.totalBungaSen)}',
+            Text(tr('Total bunga {p1}', {'p1': (fmtRpDariSen(h.totalBungaSen)).toString()}),
                 key: const Key('total_bunga')),
-            Text('Total dibayar ${fmtRpDariSen(h.totalDibayarSen)}',
+            Text(tr('Total dibayar {p1}', {'p1': (fmtRpDariSen(h.totalDibayarSen)).toString()}),
                 key: const Key('total_dibayar')),
             if (h.sisaAkhirSen > 0)
-              Text('Sisa utang setelah simulasi ${fmtRpDariSen(h.sisaAkhirSen)}',
+              Text(tr('Sisa utang setelah simulasi {p1}', {'p1': (fmtRpDariSen(h.sisaAkhirSen)).toString()}),
                   key: const Key('sisa_akhir')),
             const SizedBox(height: 12),
-            Text('Data per ${fmtTanggalAman(sekarang)}',
+            Text(tr('Data per {p1}', {'p1': (fmtTanggalAman(sekarang)).toString()}),
                 style: tema.textTheme.bodySmall),
             const SizedBox(height: 8),
             Text(tr('Urutan pelunasan'), style: tema.textTheme.labelLarge),
             const SizedBox(height: 4),
             for (var i = 0; i < h.langkah.length; i++)
               Text(
-                '${i + 1}. ${h.langkah[i].nama} - '
-                '${h.langkah[i].sudahTuntas ? 'tuntas bulan ke-${h.langkah[i].bulanKe}' : 'belum tuntas'}'
-                ' (sisa awal ${fmtRpDariSen(h.langkah[i].sisaAwalSen)})',
+                tr('{p1}. {p2} - {p3} (sisa awal {p4})', {'p1': (i + 1).toString(), 'p2': (h.langkah[i].nama).toString(), 'p3': (h.langkah[i].sudahTuntas ? 'tuntas bulan ke-${h.langkah[i].bulanKe}' : 'belum tuntas').toString(), 'p4': (fmtRpDariSen(h.langkah[i].sisaAwalSen)).toString()}),
                 key: Key('urutan_${h.langkah[i].kewajibanId}'),
               ),
           ],

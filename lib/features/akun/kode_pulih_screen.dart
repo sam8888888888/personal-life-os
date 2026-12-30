@@ -89,10 +89,7 @@ class _KodePulihTampilScreenState extends State<KodePulihTampilScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Kode terdiri dari ${kelompok.length} kelompok '
-                    '(4 karakter per kelompok) dan diakhiri satu karakter pemeriksa — '
-                    'salah ketik langsung ketahuan.'
-                    '${widget.namaAkun == null ? '' : ' Akun: ${widget.namaAkun}.'}',
+                    tr('Kode terdiri dari {p1} kelompok (4 karakter per kelompok) dan diakhiri satu karakter pemeriksa — salah ketik langsung ketahuan.{p2}', {'p1': kelompok.length.toString(), 'p2': (widget.namaAkun == null ? '' : ' Akun: ${widget.namaAkun}.').toString()}),
                     style: TextStyle(
                       fontSize: 12,
                       color: Theme.of(context).colorScheme.outline,

@@ -247,10 +247,9 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
                           if (b.progres != null) ...[
                             LinearProgressIndicator(value: b.progres),
                             const SizedBox(height: 4),
-                            Text('${b.halamanKini} / ${b.halamanTotal} halaman '
-                                '(${(b.progres! * 100).round()} %)'),
+                            Text(tr('{p1} / {p2} halaman ({p3} %)', {'p1': b.halamanKini.toString(), 'p2': b.halamanTotal.toString(), 'p3': ((b.progres! * 100).round()).toString()})),
                           ] else
-                            Text('Halaman tercatat: ${b.halamanKini}'),
+                            Text(tr('Halaman tercatat: {p1}', {'p1': b.halamanKini.toString()})),
                           const SizedBox(height: 6),
                           Wrap(
                             spacing: 6,

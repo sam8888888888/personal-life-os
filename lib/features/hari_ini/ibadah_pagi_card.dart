@@ -175,9 +175,7 @@ class KartuIbadahPagiState extends ConsumerState<KartuIbadahPagi> {
               Text(tr('Memuat catatan ibadah…'))
             else ...[
               Text(
-                'Quran hari ini: ${_teksAngka(isi.jumlahQuran)} '
-                '${isi.satuanQuran.label} dari target '
-                '${_teksAngka(isi.targetQuran)} ${isi.satuanQuran.label}',
+                tr('Quran hari ini: {p1} {p2} dari target {p3} {p4}', {'p1': (_teksAngka(isi.jumlahQuran)).toString(), 'p2': isi.satuanQuran.label.toString(), 'p3': (_teksAngka(isi.targetQuran)).toString(), 'p4': isi.satuanQuran.label.toString()}),
                 key: const ValueKey('quran_progres'),
                 style: tema.textTheme.bodyMedium,
               ),
@@ -200,7 +198,7 @@ class KartuIbadahPagiState extends ConsumerState<KartuIbadahPagi> {
                   controlAffinity: ListTileControlAffinity.leading,
                   value: isi.selesai(butir.nama),
                   title: Text(butir.nama),
-                  subtitle: Text('${butir.target} kali'),
+                  subtitle: Text(tr('{p1} kali', {'p1': butir.target.toString()})),
                   onChanged: (v) => tandai(butir, v ?? false),
                 ),
               const SizedBox(height: 4),

@@ -354,10 +354,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       builder: (BuildContext c) => AlertDialog(
         title: Text(tr('Pulihkan data dari berkas ini?')),
         content: Text(
-            'Seluruh data di perangkat ini akan diganti dengan isi berkas '
-            '${lihat.namaBerkas} (${lihat.totalBaris} baris). Data yang '
-            'sekarang ada disalin otomatis menjadi berkas cadangan pengaman '
-            'lebih dahulu, jadi masih bisa dibuka kembali.'),
+            tr('Seluruh data di perangkat ini akan diganti dengan isi berkas {p1} ({p2} baris). Data yang sekarang ada disalin otomatis menjadi berkas cadangan pengaman lebih dahulu, jadi masih bisa dibuka kembali.', {'p1': lihat.namaBerkas.toString(), 'p2': lihat.totalBaris.toString()})),
         actions: [
           TextButton(
             key: const Key('batal_impor'),
@@ -391,7 +388,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     } catch (e) {
       hasil = HasilImpor(
           berhasil: false,
-          pesan: 'Pemulihan belum bisa dijalankan: $e');
+          pesan: tr('Pemulihan belum bisa dijalankan: {p1}', {'p1': e.toString()}));
     }
     // FR-138: hanya aksi yang benar-benar berhasil yang dicatat, dan ditulis
     // SESUDAH verifikasi baca-balik selesai.
@@ -496,8 +493,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Text(
-            'Pemulihan penyimpanan: ${catatanPemulihanBasisData ?? ''} '
-            '(terjadi $jumlahPemulihanBasisData× pada penjalanan ini).',
+            tr('Pemulihan penyimpanan: {p1} (terjadi {p2}× pada penjalanan ini).', {'p1': (catatanPemulihanBasisData ?? '').toString(), 'p2': jumlahPemulihanBasisData.toString()}),
             key: const Key('catatan_pemulihan_basisdata'),
             style: const TextStyle(fontSize: 12),
           ),
@@ -522,14 +518,12 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                     style: tema.textTheme.titleSmall),
                 const SizedBox(height: 4),
                 Text(hasil.namaBerkas, key: const Key('nama_berkas_cadangan')),
-                Text('Dibuat ${fmtTanggalAman(hasil.dibuatPada)} '
-                    'pukul ${fmtJam(hasil.dibuatPada)}'),
-                Text('${hasil.totalBaris} baris pada '
-                    '${hasil.jumlahBaris.length} tabel'),
+                Text(tr('Dibuat {p1} pukul {p2}', {'p1': (fmtTanggalAman(hasil.dibuatPada)).toString(), 'p2': (fmtJam(hasil.dibuatPada)).toString()})),
+                Text(tr('{p1} baris pada {p2} tabel', {'p1': hasil.totalBaris.toString(), 'p2': hasil.jumlahBaris.length.toString()})),
                 const SizedBox(height: 8),
                 ...hasil.jumlahBaris.entries.map((e) => Padding(
                       padding: const EdgeInsets.only(bottom: 2),
-                      child: Text('${e.key}: ${e.value} baris',
+                      child: Text(tr('{p1}: {p2} baris', {'p1': e.key.toString(), 'p2': e.value.toString()}),
                           key: Key('jumlah_baris_${e.key}')),
                     )),
                 const SizedBox(height: 4),
@@ -586,7 +580,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               ),
               items: [
                 for (final int h in pilihanJedaCadanganHari)
-                  DropdownMenuItem<int>(value: h, child: Text('$h hari')),
+                  DropdownMenuItem<int>(value: h, child: Text(tr('{p1} hari', {'p1': h.toString()}))),
               ],
               onChanged: _sibuk
                   ? null
@@ -654,9 +648,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 ),
                 if (periksa.waktu != null)
                   Text(
-                    'Diperiksa ${fmtTanggalAman(periksa.waktu!)} '
-                    '${fmtJam(periksa.waktu!)}'
-                    '${periksa.namaBerkas == null ? '' : ' · ${periksa.namaBerkas}'}',
+                    tr('Diperiksa {p1} {p2}{p3}', {'p1': (fmtTanggalAman(periksa.waktu!)).toString(), 'p2': (fmtJam(periksa.waktu!)).toString(), 'p3': (periksa.namaBerkas == null ? '' : ' · ${periksa.namaBerkas}').toString()}),
                     style: tema.textTheme.bodySmall,
                   ),
               ],
@@ -695,8 +687,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 key: Key('impor_berkas_${b.nama}'),
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
                 title: Text(b.nama),
-                subtitle: Text('Diubah ${fmtTanggalAman(b.diubahPada)} pukul '
-                    '${fmtJam(b.diubahPada)} · ${_ukuran(b.ukuranByte)}'),
+                subtitle: Text(tr('Diubah {p1} pukul {p2} · {p3}', {'p1': (fmtTanggalAman(b.diubahPada)).toString(), 'p2': (fmtJam(b.diubahPada)).toString(), 'p3': (_ukuran(b.ukuranByte)).toString()})),
                 trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
                 onTap: _sibuk ? null : () => _pilihBerkas(b),
               ),
@@ -728,16 +719,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           children: [
             Text(tr('Isi berkas ini'), style: tema.textTheme.titleSmall),
             const SizedBox(height: 4),
-            Text('Nama berkas: ${lihat.namaBerkas}'),
-            Text('Dibuat: ${lihat.dibuatPada == null ? 'tidak dicatat di berkas' : '${fmtTanggalAman(lihat.dibuatPada!)} pukul ${fmtJam(lihat.dibuatPada!)}'}'),
-            Text('Versi skema: ${lihat.versiSkema} · versi aplikasi: '
-                '${lihat.versiAplikasi ?? 'tidak dicatat'}'),
-            Text('Jumlah baris: ${lihat.totalBaris} baris pada '
-                '${lihat.jumlahBaris.length} tabel'),
+            Text(tr('Nama berkas: {p1}', {'p1': lihat.namaBerkas.toString()})),
+            Text(tr('Dibuat: {p1}', {'p1': (lihat.dibuatPada == null ? 'tidak dicatat di berkas' : '${fmtTanggalAman(lihat.dibuatPada!)} pukul ${fmtJam(lihat.dibuatPada!)}').toString()})),
+            Text(tr('Versi skema: {p1} · versi aplikasi: {p2}', {'p1': lihat.versiSkema.toString(), 'p2': (lihat.versiAplikasi ?? 'tidak dicatat').toString()})),
+            Text(tr('Jumlah baris: {p1} baris pada {p2} tabel', {'p1': lihat.totalBaris.toString(), 'p2': lihat.jumlahBaris.length.toString()})),
             const SizedBox(height: 8),
             ...lihat.jumlahBaris.entries.map((e) => Padding(
                   padding: const EdgeInsets.only(bottom: 2),
-                  child: Text('${e.key}: ${e.value} baris',
+                  child: Text(tr('{p1}: {p2} baris', {'p1': e.key.toString(), 'p2': e.value.toString()}),
                       key: Key('pratinjau_baris_${e.key}')),
                 )),
             for (final c in lihat.catatanMigrasi) _catatan(c),
@@ -788,12 +777,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             const SizedBox(height: 4),
             Text(hasil.pesan, key: const Key('pesan_hasil_impor')),
             if (hasil.pathCadanganPengaman != null)
-              Text('Cadangan pengaman sebelum pemulihan: '
-                  '${hasil.pathCadanganPengaman!.split(Platform.pathSeparator).last}'),
+              Text(tr('Cadangan pengaman sebelum pemulihan: {p1}', {'p1': (hasil.pathCadanganPengaman!.split(Platform.pathSeparator).last).toString()})),
             if (hasil.berhasil) ...[
               const SizedBox(height: 8),
               ...hasil.jumlahBarisTerbaca.entries.map((e) => Text(
-                    '${e.key}: ${e.value} baris (diperiksa ulang)',
+                    tr('{p1}: {p2} baris (diperiksa ulang)', {'p1': e.key.toString(), 'p2': e.value.toString()}),
                     key: Key('verifikasi_baris_${e.key}'),
                   )),
             ] else ...[
@@ -811,7 +799,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   Widget _catatan(String teks) => Padding(
         padding: const EdgeInsets.only(top: 6),
-        child: Text('Catatan: $teks',
+        child: Text(tr('Catatan: {p1}', {'p1': teks.toString()}),
             style: const TextStyle(fontStyle: FontStyle.italic)),
       );
 

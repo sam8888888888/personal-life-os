@@ -295,7 +295,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
     } on AkunGagal catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Gagal menghapus: ${e.pesan}')));
+          .showSnackBar(SnackBar(content: Text(tr('Gagal menghapus: {p1}', {'p1': e.pesan.toString()}))));
       return;
     }
     try {
@@ -345,7 +345,7 @@ class _AkunScreenState extends ConsumerState<AkunScreen> {
       appBar: AppBar(title: Text(tr('Akun & Sinkron'))),
       body: sesi.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Gagal membaca akun: $e')),
+        error: (e, _) => Center(child: Text(tr('Gagal membaca akun: {p1}', {'p1': e.toString()}))),
         data: (s) => ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
           children: [

@@ -49,7 +49,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
             labelAtas: tr('BELUM DIBAYAR'),
             judul: fmtRpDariSen(u.belumDibayarSen),
             ukuranJudul: 39,
-            keterangan: '$aktif tagihan aktif',
+            keterangan: tr('{p1} tagihan aktif', {'p1': aktif.toString()}),
             ikonSamar: PhosphorIconsDuotone.wallet,
             anak: Align(
               alignment: Alignment.centerLeft,
@@ -82,8 +82,7 @@ class _UangHubScreenState extends ConsumerState<UangHubScreen> {
                       ),
                       BarisMenu(
                         judul: tr('Daftar tagihan'),
-                        keterangan: '$aktif tagihan aktif · belum dibayar '
-                            '${fmtRpDariSen(u.belumDibayarSen)}',
+                        keterangan: tr('{p1} tagihan aktif · belum dibayar {p2}', {'p1': aktif.toString(), 'p2': (fmtRpDariSen(u.belumDibayarSen)).toString()}),
                         ikon: PhosphorIconsDuotone.receipt,
                         warna: WarnaMenu.oranye,
                         latarKartu: false,

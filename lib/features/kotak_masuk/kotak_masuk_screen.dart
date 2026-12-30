@@ -295,7 +295,7 @@ class _KotakMasukScreenState extends ConsumerState<KotakMasukScreen> {
                         maxLines: 4, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 4),
                     Text(
-                      'Masuk ${fmtTanggalPendekAman(b.dibuatPada)} · ${b.sumber}',
+                      tr('Masuk {p1} · {p2}', {'p1': (fmtTanggalPendekAman(b.dibuatPada)).toString(), 'p2': b.sumber.toString()}),
                       style: tema.textTheme.bodySmall,
                     ),
                     const SizedBox(height: 4),

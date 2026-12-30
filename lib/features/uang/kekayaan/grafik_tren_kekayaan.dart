@@ -77,7 +77,7 @@ class GrafikTrenKekayaan extends StatelessWidget {
               style: tema.textTheme.titleSmall),
         ),
         if (tren.isNotEmpty)
-          Text('Terakhir: ${fmtRpDariSen(tren.last.bersihSen)}',
+          Text(tr('Terakhir: {p1}', {'p1': (fmtRpDariSen(tren.last.bersihSen)).toString()}),
               key: const Key('nilai_terakhir_grafik'),
               style: tema.textTheme.bodySmall),
       ],

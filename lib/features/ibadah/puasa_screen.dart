@@ -162,7 +162,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
                       children: <Widget>[
                         const PhosphorDuotoneIcon(PhosphorIconsDuotone.calendarBlank, size: 18),
                         const SizedBox(width: 8),
-                        Text('Tanggal: ${teksTanggal(_tanggal)}'),
+                        Text(tr('Tanggal: {p1}', {'p1': (teksTanggal(_tanggal)).toString()})),
                         const Spacer(),
                         Text(tr('Ubah'),
                             style: tema.textTheme.bodySmall
@@ -221,7 +221,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
             ),
           ),
           KartuBagian(
-            judul: 'Ringkasan $namaBulan ${sekarang.year}',
+            judul: tr('Ringkasan {p1} {p2}', {'p1': namaBulan.toString(), 'p2': sekarang.year.toString()}),
             isi: ringkas.kosong
                 ? BarisKosong(
                     keterangan: tr('Catat puasa lewat kartu di atas.'))

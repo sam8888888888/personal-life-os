@@ -25,6 +25,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../utils/tanggal_utils.dart';
 import '../utils/uang_utils.dart';
 import 'ringkasan_bulanan.dart';
+import '../utils/bahasa.dart';
 
 /// Kalimat kaki berkas: menyebut pembuatnya apa adanya.
 const String catatanKakiLaporan = 'Dibuat otomatis oleh SAM Life OS.';
@@ -67,7 +68,7 @@ Future<Uint8List> bangunPdfLaporanBulanan(
         ),
         pw.SizedBox(height: 2),
         pw.Text(
-          'Periode: $periode',
+          tr('Periode: {p1}', {'p1': periode.toString()}),
           style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey700),
         ),
         pw.SizedBox(height: 14),
@@ -264,9 +265,7 @@ pw.Widget _tabelTagihan(RingkasanBulanan r) {
     crossAxisAlignment: pw.CrossAxisAlignment.start,
     children: [
       pw.Text(
-        '${r.jumlahTagihan} tagihan, total ${fmtRpDariSen(r.totalTagihanSen)} - '
-        '${r.jumlahTagihanLunas} sudah lunas, '
-        '${r.jumlahTagihanBelumLunas} belum lunas.',
+        tr('{p1} tagihan, total {p2} - {p3} sudah lunas, {p4} belum lunas.', {'p1': r.jumlahTagihan.toString(), 'p2': (fmtRpDariSen(r.totalTagihanSen)).toString(), 'p3': r.jumlahTagihanLunas.toString(), 'p4': r.jumlahTagihanBelumLunas.toString()}),
         style: const pw.TextStyle(fontSize: 10),
       ),
       pw.SizedBox(height: 6),
@@ -306,8 +305,7 @@ pw.Widget _kakiHalaman(pw.Context konteks) => pw.Column(
       children: [
         pw.Divider(color: PdfColors.grey400),
         pw.Text(
-          '$catatanKakiLaporan Halaman ${konteks.pageNumber} dari '
-          '${konteks.pagesCount}.',
+          tr('{p1} Halaman {p2} dari {p3}.', {'p1': catatanKakiLaporan.toString(), 'p2': konteks.pageNumber.toString(), 'p3': konteks.pagesCount.toString()}),
           style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700),
         ),
       ],

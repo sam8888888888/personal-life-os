@@ -78,7 +78,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
 
     return async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Gagal memuat: $e')),
+      error: (e, _) => Center(child: Text(tr('Gagal memuat: {p1}', {'p1': e.toString()}))),
       data: (semua) {
         final terfilter = semua.where((t) {
           final lolosStatus = switch (_filter) {
@@ -169,11 +169,11 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 children: [
-                  Text('${terfilter.length} tagihan',
+                  Text(tr('{p1} tagihan', {'p1': terfilter.length.toString()}),
                       style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
                   const Spacer(),
                   Flexible(
-                    child: Text('Belum dibayar: ${fmtRpDariSen(total)}',
+                    child: Text(tr('Belum dibayar: {p1}', {'p1': (fmtRpDariSen(total)).toString()}),
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.right,
                         style: AppTema.isi(
@@ -332,7 +332,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Tagihan disalin: ${t.nama} (salinan)'),
+        content: Text(tr('Tagihan disalin: {p1} (salinan)', {'p1': t.nama.toString()})),
         action: SnackBarAction(
           label: tr('Ubah salinan'),
           onPressed: () => context.push('/ubah/$idBaru'),
@@ -361,7 +361,7 @@ class _DaftarTagihanScreenState extends ConsumerState<DaftarTagihanScreen> {
     if (!context.mounted) return;
     final berikut = fmtTanggalId(r.periodeJatuhTempo);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('Lunas untuk periode $berikut. Periode berikutnya sudah dibuat.'),
+      content: Text(tr('Lunas untuk periode {p1}. Periode berikutnya sudah dibuat.', {'p1': berikut.toString()})),
       action: SnackBarAction(
         label: tr('Batalkan'),
         onPressed: () => ref.read(tagihanRepoProvider).undoLunas(id),

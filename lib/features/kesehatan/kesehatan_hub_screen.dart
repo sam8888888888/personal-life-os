@@ -420,7 +420,7 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
         BilahProgres(rasio, tinggi: 6),
         const SizedBox(height: 7),
         Text(
-          '${(rasio * 100).round()}% target air hari ini',
+          tr('{p1}% target air hari ini', {'p1': ((rasio * 100).round()).toString()}),
           style: tema.textTheme.bodySmall?.copyWith(
             color: tema.colorScheme.onPrimaryContainer.withValues(alpha: 0.82),
           ),

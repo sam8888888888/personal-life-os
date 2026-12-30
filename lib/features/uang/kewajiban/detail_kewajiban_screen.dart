@@ -130,9 +130,7 @@ class DetailKewajibanScreenState
         key: const Key('dialog_hapus_pembayaran'),
         title: Text(tr('Hapus pembayaran ini?')),
         content: Text(
-            'Catatan pembayaran ${fmtRpDariSen(p.jumlahSen)} pada '
-            '${fmtTanggalAman(p.tanggal)} akan dihapus, sehingga sisa utang '
-            'dihitung ulang tanpa baris ini.'),
+            tr('Catatan pembayaran {p1} pada {p2} akan dihapus, sehingga sisa utang dihitung ulang tanpa baris ini.', {'p1': (fmtRpDariSen(p.jumlahSen)).toString(), 'p2': (fmtTanggalAman(p.tanggal)).toString()})),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
@@ -161,7 +159,7 @@ class DetailKewajibanScreenState
       context: context,
       builder: (c) => AlertDialog(
         key: const Key('dialog_hapus_kewajiban'),
-        title: Text('Hapus kewajiban "${r.kewajiban.nama}"?'),
+        title: Text(tr('Hapus kewajiban "{p1}"?', {'p1': r.kewajiban.nama.toString()})),
         content: Text(tr('Catatan pembayarannya ikut terhapus. Bila hanya ingin menyembunyikannya, pakai "Arsipkan" di layar Kekayaan bersih.')),
         actions: [
           TextButton(
@@ -279,14 +277,11 @@ class DetailKewajibanScreenState
               value: r.bagianPokokTerbayar,
             ),
             const SizedBox(height: 8),
-            Text('Bagian pokok terbayar '
-                '${fmtRpDariSen(r.totalPokokDibayarSen)} dari '
-                '${fmtRpDariSen(r.pokokAcuanSen)}'),
-            Text('Bagian bunga terbayar ${fmtRpDariSen(r.totalBungaDibayarSen)}'),
-            Text('Jumlah pembayaran tercatat: ${r.jumlahPembayaran}'),
+            Text(tr('Bagian pokok terbayar {p1} dari {p2}', {'p1': (fmtRpDariSen(r.totalPokokDibayarSen)).toString(), 'p2': (fmtRpDariSen(r.pokokAcuanSen)).toString()})),
+            Text(tr('Bagian bunga terbayar {p1}', {'p1': (fmtRpDariSen(r.totalBungaDibayarSen)).toString()})),
+            Text(tr('Jumlah pembayaran tercatat: {p1}', {'p1': r.jumlahPembayaran.toString()})),
             if (r.terakhirDibayarPada != null)
-              Text('Pembayaran terakhir '
-                  '${fmtTanggalAman(r.terakhirDibayarPada!)}'),
+              Text(tr('Pembayaran terakhir {p1}', {'p1': (fmtTanggalAman(r.terakhirDibayarPada!)).toString()})),
             const SizedBox(height: 8),
             Text(
               kalimatJatuhTempo(
@@ -297,7 +292,7 @@ class DetailKewajibanScreenState
               key: const Key('jadwal_pembayaran'),
             ),
             if (k.minimumBayarSen != null)
-              Text('Minimum bayar ${fmtRpDariSen(k.minimumBayarSen!)}'),
+              Text(tr('Minimum bayar {p1}', {'p1': (fmtRpDariSen(k.minimumBayarSen!)).toString()})),
             if (r.lunas) Text(tr('Sudah tuntas')),
           ],
         ),
@@ -315,9 +310,7 @@ class DetailKewajibanScreenState
           fmtRpDariSen(p.jumlahSen),
           key: Key('jumlah_pembayaran_${p.id}'),
         ),
-        subtitle: Text('${fmtTanggalAman(p.tanggal)} · pokok '
-            '${fmtRpDariSen(p.pokokSen)} · bunga ${fmtRpDariSen(p.bungaSen)}'
-            '${p.catatan == null || p.catatan!.isEmpty ? '' : '\n${p.catatan}'}'),
+        subtitle: Text(tr('{p1} · pokok {p2} · bunga {p3}{p4}', {'p1': (fmtTanggalAman(p.tanggal)).toString(), 'p2': (fmtRpDariSen(p.pokokSen)).toString(), 'p3': (fmtRpDariSen(p.bungaSen)).toString(), 'p4': (p.catatan == null || p.catatan!.isEmpty ? '' : '\n${p.catatan}').toString()})),
         isThreeLine: true,
         trailing: IconButton(
           key: Key('hapus_pembayaran_${p.id}'),

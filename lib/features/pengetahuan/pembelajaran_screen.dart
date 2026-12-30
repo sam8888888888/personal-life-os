@@ -219,9 +219,7 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
                     child: ListTile(
                       title: Text(b.topik,
                           style: const TextStyle(fontWeight: FontWeight.w700)),
-                      subtitle: Text('${b.menit} menit · ${b.status}'
-                          '${(b.sumber ?? '').isEmpty ? '' : ' · ${b.sumber}'}'
-                          ' · ${fmtTanggalPendekAman(b.tanggal)}'),
+                      subtitle: Text(tr('{p1} menit · {p2}{p3} · {p4}', {'p1': b.menit.toString(), 'p2': b.status.toString(), 'p3': ((b.sumber ?? '').isEmpty ? '' : ' · ${b.sumber}').toString(), 'p4': (fmtTanggalPendekAman(b.tanggal)).toString()})),
                       trailing: IconButton(
                         key: Key('hapus_pembelajaran_${b.id}'),
                         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),

@@ -139,7 +139,7 @@ List<PeringatanDini> susunPeringatanDini({
       final akhir = mingguan.last;
       hasil.add(PeringatanDini(
         jenis: JenisPeringatanDini.beratNaik,
-        judul: 'Berat naik ${ambang.mingguBeratNaik} minggu berturut-turut',
+        judul: tr('Berat naik {p1} minggu berturut-turut', {'p1': ambang.mingguBeratNaik.toString()}),
         dasar: 'Rata-rata mingguan ${_gramKeKg(awal)} kg → '
             '${_gramKeKg(akhir)} kg (${mingguan.length} minggu terakhir).',
       ));
@@ -195,8 +195,7 @@ List<PeringatanDini> susunPeringatanDini({
     if (rataKini - rataSebelum >= ambang.kenaikanSistolik) {
       hasil.add(PeringatanDini(
         jenis: JenisPeringatanDini.tekananNaik,
-        judul: '${tr('Tekanan sistolik naik ')}'
-            '${(rataKini - rataSebelum).round()} mmHg',
+        judul: tr('{p1}{p2} mmHg', {'p1': (tr('Tekanan sistolik naik ')).toString(), 'p2': ((rataKini - rataSebelum).round()).toString()}),
         dasar: 'Rata-rata ${rataKini.round()} mmHg (${sist7.length} ukuran) '
             'vs ${rataSebelum.round()} mmHg sebelumnya.',
       ));

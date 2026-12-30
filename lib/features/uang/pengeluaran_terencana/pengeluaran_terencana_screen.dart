@@ -132,7 +132,7 @@ class PengeluaranTerencanaScreenState
       context: context,
       builder: (c) => AlertDialog(
         key: const Key('dialog_hapus_pengeluaran'),
-        title: Text('Hapus "${baris.nama}"?'),
+        title: Text(tr('Hapus "{p1}"?', {'p1': baris.nama.toString()})),
         content: Text(tr('Rencana pengeluaran ini akan dihapus dari daftar.')),
         actions: [
           TextButton(
@@ -201,14 +201,13 @@ class PengeluaranTerencanaScreenState
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Sampai ${fmtTanggalAman(batas)}',
+                          tr('Sampai {p1}', {'p1': (fmtTanggalAman(batas)).toString()}),
                           key: const Key('label_batas'),
                           style: tema.textTheme.bodyMedium,
                         ),
                         if (!ringkasan.kosong)
                           Text(
-                            '${ringkasan.jumlahBaris} pengeluaran belum terjadi'
-                            '${ringkasan.jumlahTerlewat > 0 ? ' · ${ringkasan.jumlahTerlewat} tanggalnya sudah lewat' : ''}',
+                            tr('{p1} pengeluaran belum terjadi{p2}', {'p1': ringkasan.jumlahBaris.toString(), 'p2': (ringkasan.jumlahTerlewat > 0 ? ' · ${ringkasan.jumlahTerlewat} tanggalnya sudah lewat' : '').toString()}),
                             style: tema.textTheme.bodySmall,
                           ),
                       ],

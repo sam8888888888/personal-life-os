@@ -185,8 +185,7 @@ class _KartuLampiranState extends ConsumerState<KartuLampiran> {
       context: context,
       builder: (k) => AlertDialog(
         title: Text(tr('Hapus lampiran?')),
-        content: Text('${LampiranRepository.labelJenis(baris.jenis)} ini akan '
-            'dihapus dari HP (tidak bisa dikembalikan).'),
+        content: Text(tr('{p1} ini akan dihapus dari HP (tidak bisa dikembalikan).', {'p1': (LampiranRepository.labelJenis(baris.jenis)).toString()})),
         actions: [
           TextButton(onPressed: () => Navigator.pop(k, false), child: Text(tr('Batal'))),
           FilledButton(

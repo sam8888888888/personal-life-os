@@ -79,7 +79,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text('Daftar aset belum bisa dibuka: ${snap.error}'),
+                child: Text(tr('Daftar aset belum bisa dibuka: {p1}', {'p1': snap.error.toString()})),
               ),
             );
           }
@@ -94,7 +94,7 @@ class _RumahAsetScreenState extends ConsumerState<RumahAsetScreen> {
                   key: const Key('aset_total'),
                   leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.wallet),
                   title: Text(tr('Total nilai aset fisik')),
-                  subtitle: Text('${daftar.length} aset · masuk ke Kekayaan Bersih'),
+                  subtitle: Text(tr('{p1} aset · masuk ke Kekayaan Bersih', {'p1': daftar.length.toString()})),
                   trailing: Text(fmtRpDariSen(total),
                       style: Theme.of(context).textTheme.titleMedium),
                 ),

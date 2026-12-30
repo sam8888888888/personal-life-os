@@ -39,7 +39,7 @@ class GrafikBatangHarian extends StatelessWidget {
     final color = warna ?? AppTema.seed;
 
     return Semantics(
-      label: 'Grafik batang harian, satuan $satuan',
+      label: tr('Grafik batang harian, satuan {p1}', {'p1': satuan.toString()}),
       child: SizedBox(
         height: tinggi + 52,
         child: Row(

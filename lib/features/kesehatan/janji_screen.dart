@@ -265,8 +265,7 @@ class _JanjiScreenState extends ConsumerState<JanjiScreen> {
                   ),
                   if (pengingatContoh.isNotEmpty)
                     Text(
-                      'Pengingat yang akan berbunyi: '
-                      '${pengingatContoh.map((t) => '${fmtTanggalId(t)} ${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}').join(' · ')}',
+                      tr('Pengingat yang akan berbunyi: {p1}', {'p1': (pengingatContoh.map((t) => '${fmtTanggalId(t)} ${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}').join(' · ')).toString()}),
                       key: const Key('daftar_pengingat_janji'),
                       style: tema.textTheme.bodySmall,
                     ),

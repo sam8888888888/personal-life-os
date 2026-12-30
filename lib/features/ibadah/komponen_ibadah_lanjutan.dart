@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
 import '../../core/ibadah/kalender_hijriah.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Kalimat baku untuk keadaan kosong.
 const String teksBelumAdaData = 'Belum ada data';
@@ -188,8 +189,7 @@ class GrafikBatang extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          'Tertinggi: ${teksAngkaBatang(maks)}${satuanTeks == null ? '' : ' $satuanTeks'}'
-          ' · ${tanggal.length} hari ditampilkan',
+          tr('Tertinggi: {p1}{p2} · {p3} hari ditampilkan', {'p1': (teksAngkaBatang(maks)).toString(), 'p2': (satuanTeks == null ? '' : ' $satuanTeks').toString(), 'p3': tanggal.length.toString()}),
           style: tema.textTheme.bodySmall
               ?.copyWith(color: tema.colorScheme.outline),
         ),

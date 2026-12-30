@@ -101,7 +101,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(
-          'Pengingat ${u.namaTagihan}: ${teksLeadRingkas(u.leadUsul)}'),
+          tr('Pengingat {p1}: {p2}', {'p1': u.namaTagihan.toString(), 'p2': (teksLeadRingkas(u.leadUsul)).toString()})),
     ));
     await _muat();
   }
@@ -196,8 +196,8 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
           children: [
             Text(u.namaTagihan, style: tema.textTheme.titleSmall),
             const SizedBox(height: 6),
-            Text('Pengingat sekarang: ${teksLeadRingkas(u.leadSekarang)}'),
-            Text('Usul: ${teksLeadRingkas(u.leadUsul)}',
+            Text(tr('Pengingat sekarang: {p1}', {'p1': (teksLeadRingkas(u.leadSekarang)).toString()})),
+            Text(tr('Usul: {p1}', {'p1': (teksLeadRingkas(u.leadUsul)).toString()}),
                 style: tema.textTheme.bodyLarge),
             const SizedBox(height: 6),
             Text(u.alasan, style: tema.textTheme.bodySmall),

@@ -116,7 +116,7 @@ class FormPembayaranKewajibanScreenState
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.gauge),
                 title: Text(widget.namaKewajiban),
                 subtitle: Text(
-                    'Sisa utang ${fmtRpDariSen(widget.sisaSen)}'),
+                    tr('Sisa utang {p1}', {'p1': (fmtRpDariSen(widget.sisaSen)).toString()})),
               ),
             ),
             const SizedBox(height: 12),

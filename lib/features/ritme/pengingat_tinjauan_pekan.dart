@@ -76,9 +76,7 @@ List<Pengingat> pengingatTinjauanPekanUntuk(
       waktu: waktu,
       kanal: KanalNotifikasi.ringkasan,
       judul: tr('Tinjauan pekan siap diisi'),
-      isi: 'Tinjauan pekan: lihat apa yang membaik dan apa yang perlu '
-          'perhatian pekan ini, lalu tetapkan fokus pekan depan '
-          '(pekan ${fmtTanggalRingkasRitme(pekan)}).',
+      isi: tr('Tinjauan pekan: lihat apa yang membaik dan apa yang perlu perhatian pekan ini, lalu tetapkan fokus pekan depan (pekan {p1}).', {'p1': (fmtTanggalRingkasRitme(pekan)).toString()}),
       hariSebelum: 0,
       terlambat: false,
     ),

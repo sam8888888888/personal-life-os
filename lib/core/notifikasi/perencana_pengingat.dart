@@ -420,9 +420,8 @@ class PerencanaPengingat {
         tagihanId: t.id,
         waktu: waktu,
         kanal: KanalNotifikasi.terlambat,
-        judul: 'Tagihan terlambat: ${t.nama}',
-        isi: '${t.nama} lewat $telatSaatItu hari dari jatuh tempo '
-            '(${fmtTanggalAman(t.jatuhTempo)}). ${_nominal(t)}',
+        judul: tr('Tagihan terlambat: {p1}', {'p1': t.nama.toString()}),
+        isi: tr('{p1} lewat {p2} hari dari jatuh tempo ({p3}). {p4}', {'p1': t.nama.toString(), 'p2': telatSaatItu.toString(), 'p3': (fmtTanggalAman(t.jatuhTempo)).toString(), 'p4': (_nominal(t)).toString()}),
         terlambat: true,
         periode: t.jatuhTempo,
       ));
@@ -461,7 +460,7 @@ class PerencanaPengingat {
       tagihanId: 0,
       waktu: senin,
       kanal: KanalNotifikasi.ringkasan,
-      judul: 'Pekan ini: ${dekat.length} tagihan${totalSen > 0 ? ' · ${fmtRpDariSen(totalSen)}' : ''}',
+      judul: tr('Pekan ini: {p1} tagihan{p2}', {'p1': dekat.length.toString(), 'p2': (totalSen > 0 ? ' · ${fmtRpDariSen(totalSen)}' : '').toString()}),
       isi: '$rincian$sisa',
     );
   }

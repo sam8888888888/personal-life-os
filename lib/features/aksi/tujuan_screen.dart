@@ -120,7 +120,7 @@ class _StateTujuan extends ConsumerState<TujuanScreen> {
     final setuju = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Hapus tujuan "${t.nama}"?'),
+        title: Text(tr('Hapus tujuan "{p1}"?', {'p1': t.nama.toString()})),
         content: Text(
           tr('Proyek dan tugas di bawah tujuan ini tetap tersimpan. Tautannya menjadi tanpa tujuan, sehingga pekerjaan Anda tidak hilang.'),
         ),

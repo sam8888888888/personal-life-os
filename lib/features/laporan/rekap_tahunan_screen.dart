@@ -102,7 +102,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
       final kirim = widget.bagikan ?? bagikanBerkas;
       final dikirim = await kirim(
         jalur: berkas.path,
-        judul: 'Rekap ${rekap.tahun}',
+        judul: tr('Rekap {p1}', {'p1': rekap.tahun.toString()}),
         jenis: 'image/png',
       );
       if (!mounted) return;
@@ -186,7 +186,7 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
                     ),
                   const SizedBox(height: 6),
                   Text(
-                    'Disusun ${_sekarang.day}/${_sekarang.month}/${_sekarang.year} · data milik Anda sendiri',
+                    tr('Disusun {p1}/{p2}/{p3} · data milik Anda sendiri', {'p1': _sekarang.day.toString(), 'p2': _sekarang.month.toString(), 'p3': _sekarang.year.toString()}),
                     style: const TextStyle(color: Colors.white60, fontSize: 10),
                   ),
                 ],
@@ -218,19 +218,15 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Angka tahun $_tahun', style: tema.textTheme.titleSmall),
+                  Text(tr('Angka tahun {p1}', {'p1': _tahun.toString()}), style: tema.textTheme.titleSmall),
                   const SizedBox(height: 6),
-                  Text('Total dibayar: ${rupiahRingkas(rekap.totalSen)}'),
-                  Text('Pembayaran: ${rekap.jumlahPembayaran} · '
-                      'tepat waktu ${rekap.persenTepatWaktu}% · lewat jatuh '
-                      'tempo ${rekap.lewatJatuhTempo}×'),
-                  Text('Rata-rata per pembayaran: '
-                      '${rupiahRingkas(rekap.rataRataSen)}'),
+                  Text(tr('Total dibayar: {p1}', {'p1': (rupiahRingkas(rekap.totalSen)).toString()})),
+                  Text(tr('Pembayaran: {p1} · tepat waktu {p2}% · lewat jatuh tempo {p3}×', {'p1': rekap.jumlahPembayaran.toString(), 'p2': rekap.persenTepatWaktu.toString(), 'p3': rekap.lewatJatuhTempo.toString()})),
+                  Text(tr('Rata-rata per pembayaran: {p1}', {'p1': (rupiahRingkas(rekap.rataRataSen)).toString()})),
                   if (rekap.bulanTersibuk != null)
-                    Text('Bulan tersibuk: ${namaBulan(rekap.bulanTersibuk!)}'),
+                    Text(tr('Bulan tersibuk: {p1}', {'p1': (namaBulan(rekap.bulanTersibuk!)).toString()})),
                   if (rekap.tagihanTerbesar != null)
-                    Text('Tagihan terbesar: ${rekap.tagihanTerbesar} '
-                        '(${rupiahRingkas(rekap.perTagihanSen[rekap.tagihanTerbesar] ?? 0)})'),
+                    Text(tr('Tagihan terbesar: {p1} ({p2})', {'p1': rekap.tagihanTerbesar.toString(), 'p2': (rupiahRingkas(rekap.perTagihanSen[rekap.tagihanTerbesar] ?? 0)).toString()})),
                   if (rekap.kosong)
                     Padding(
                       padding: EdgeInsets.only(top: 6),

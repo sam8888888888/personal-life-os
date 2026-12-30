@@ -66,17 +66,17 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
           Card(
             child: ListTile(
               leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trendUp),
-              title: Text('Mulai dari ${fmtRpDariSen(r?.saldoAwalSen ?? 0)}'),
+              title: Text(tr('Mulai dari {p1}', {'p1': (fmtRpDariSen(r?.saldoAwalSen ?? 0)).toString()})),
               subtitle: Text(tr('Perkiraan, bukan janji: angkanya bergerak sesuai catatan Anda.')),
             ),
           ),
           Wrap(
             spacing: 8,
             children: [
-              for (final b in const [3, 4, 6])
+              for (final b in [3, 4, 6])
                 ChoiceChip(
                   key: Key('ramalan_rentang_$b'),
-                  label: Text('$b bulan'),
+                  label: Text(tr('{p1} bulan', {'p1': b.toString()})),
                   selected: _bulan == b,
                   onSelected: (_) {
                     setState(() => _bulan = b);
@@ -97,10 +97,9 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
               color: Theme.of(context).colorScheme.errorContainer,
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.warning),
-                title: Text('Saldo bisa minus pada ${minus.label}'),
+                title: Text(tr('Saldo bisa minus pada {p1}', {'p1': minus.label.toString()})),
                 subtitle: Text(
-                    'Hitungan pesimis ${fmtRpDariSen(minus.saldoPesimisSen)}. '
-                    'Angka tengah ${fmtRpDariSen(minus.saldoTengahSen)}.'),
+                    tr('Hitungan pesimis {p1}. Angka tengah {p2}.', {'p1': (fmtRpDariSen(minus.saldoPesimisSen)).toString(), 'p2': (fmtRpDariSen(minus.saldoTengahSen)).toString()})),
               ),
             ),
           if (r != null)
@@ -115,14 +114,10 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
                       Text(b.label,
                           style: Theme.of(context).textTheme.titleSmall),
                       const SizedBox(height: 6),
-                      Text('Masuk ${fmtRpDariSen(b.masukSen)} · '
-                          'keluar tetap ${fmtRpDariSen(b.keluarTetapSen)} · '
-                          'perkiraan harian ${fmtRpDariSen(b.keluarVariabelSen)}'),
+                      Text(tr('Masuk {p1} · keluar tetap {p2} · perkiraan harian {p3}', {'p1': (fmtRpDariSen(b.masukSen)).toString(), 'p2': (fmtRpDariSen(b.keluarTetapSen)).toString(), 'p3': (fmtRpDariSen(b.keluarVariabelSen)).toString()})),
                       const SizedBox(height: 6),
                       Text(
-                        'Saldo: ${fmtRpDariSen(b.saldoPesimisSen)} '
-                        '(pesimis) · ${fmtRpDariSen(b.saldoTengahSen)} '
-                        '(tengah) · ${fmtRpDariSen(b.saldoOptimisSen)} (optimis)',
+                        tr('Saldo: {p1} (pesimis) · {p2} (tengah) · {p3} (optimis)', {'p1': (fmtRpDariSen(b.saldoPesimisSen)).toString(), 'p2': (fmtRpDariSen(b.saldoTengahSen)).toString(), 'p3': (fmtRpDariSen(b.saldoOptimisSen)).toString()}),
                         key: Key('ramalan_nilai_${b.bulan.year}-${b.bulan.month}'),
                       ),
                     ],
@@ -145,8 +140,7 @@ class _RamalanSaldoScreenState extends ConsumerState<RamalanSaldoScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Text(
-                          '${t.tanggal.day}/${t.tanggal.month}/${t.tanggal.year}: '
-                          '${t.nama.join(', ')} — total ${fmtRpDariSen(t.totalSen)}',
+                          tr('{p1}/{p2}/{p3}: {p4} — total {p5}', {'p1': t.tanggal.day.toString(), 'p2': t.tanggal.month.toString(), 'p3': t.tanggal.year.toString(), 'p4': (t.nama.join(', ')).toString(), 'p5': (fmtRpDariSen(t.totalSen)).toString()}),
                         ),
                       ),
                   ],

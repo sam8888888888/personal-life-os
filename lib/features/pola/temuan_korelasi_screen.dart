@@ -145,19 +145,11 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                       children: <Widget>[
                         Text(tr('Cara kerja'), style: tema.textTheme.titleMedium),
                         const SizedBox(height: 6),
-                        const Text(
-                          'Aplikasi membandingkan catatan Anda sendiri antar '
-                          'bagian (mis. tidur dengan suasana hati). Pola hanya '
-                          'ditampilkan bila ada minimal $ambangSampelMinimum hari '
-                          'berpasangan, dan jumlah datanya selalu ditulis. '
-                          'Aplikasi tidak menyatakan sebab-akibat dan tidak '
-                          'mendiagnosis apa pun.',
+                        Text(
+                          tr('Aplikasi membandingkan catatan Anda sendiri antar bagian (mis. tidur dengan suasana hati). Pola hanya ditampilkan bila ada minimal {p1} hari berpasangan, dan jumlah datanya selalu ditulis. Aplikasi tidak menyatakan sebab-akibat dan tidak mendiagnosis apa pun.', {'p1': ambangSampelMinimum.toString()}),
                         ),
                         const SizedBox(height: 8),
-                        Text('Tampil: ${_ringkas.tampil} · dibungkam: '
-                            '${_ringkas.semua - _ringkas.tampil} · '
-                            'terakhir dihitung: '
-                            '${_ringkas.terakhir == null ? 'belum pernah' : fmtTanggalAman(_ringkas.terakhir!)}',
+                        Text(tr('Tampil: {p1} · dibungkam: {p2} · terakhir dihitung: {p3}', {'p1': _ringkas.tampil.toString(), 'p2': (_ringkas.semua - _ringkas.tampil).toString(), 'p3': (_ringkas.terakhir == null ? 'belum pernah' : fmtTanggalAman(_ringkas.terakhir!)).toString()}),
                             key: const Key('temuan_ringkas')),
                         const SizedBox(height: 8),
                         FilledButton.icon(
@@ -187,7 +179,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                   margin: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-                    child: Text('Pola yang terlihat: ${_tampil.length}',
+                    child: Text(tr('Pola yang terlihat: {p1}', {'p1': _tampil.length.toString()}),
                         key: const Key('temuan_judul_daftar'),
                         style: tema.textTheme.titleMedium),
                   ),
@@ -217,11 +209,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                           Text(t.uraian),
                           const SizedBox(height: 4),
                           Text(
-                            'n = ${t.ukuranSampel} · Spearman '
-                            '${t.kekuatan.toStringAsFixed(2)}'
-                            '${t.nilaiP == null ? '' : ' · nilai-p ${t.nilaiP!.toStringAsFixed(3)}'}'
-                            ' · ${fmtTanggalAman(t.rentangMulai)} – '
-                            '${fmtTanggalAman(t.rentangSelesai)}',
+                            tr('n = {p1} · Spearman {p2}{p3} · {p4} – {p5}', {'p1': t.ukuranSampel.toString(), 'p2': (t.kekuatan.toStringAsFixed(2)).toString(), 'p3': (t.nilaiP == null ? '' : ' · nilai-p ${t.nilaiP!.toStringAsFixed(3)}').toString(), 'p4': (fmtTanggalAman(t.rentangMulai)).toString(), 'p5': (fmtTanggalAman(t.rentangSelesai)).toString()}),
                             key: Key('temuan_angka_${t.id}'),
                             style: tema.textTheme.bodySmall,
                           ),
@@ -256,7 +244,7 @@ class _TemuanKorelasiScreenState extends ConsumerState<TemuanKorelasiScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text('Anda sembunyikan: ${_tersembunyi.length}',
+                          Text(tr('Anda sembunyikan: {p1}', {'p1': _tersembunyi.length.toString()}),
                               style: tema.textTheme.titleMedium),
                           const SizedBox(height: 4),
                           for (final TemuanData t in _tersembunyi)

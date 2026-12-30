@@ -169,9 +169,9 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (c.hasil != null) Text('Hasil: ${c.hasil}'),
-                  if (c.ringkasan != null) Text('Ringkasan: ${c.ringkasan}'),
-                  if (c.catatan != null) Text('Catatan: ${c.catatan}'),
+                  if (c.hasil != null) Text(tr('Hasil: {p1}', {'p1': c.hasil.toString()})),
+                  if (c.ringkasan != null) Text(tr('Ringkasan: {p1}', {'p1': c.ringkasan.toString()})),
+                  if (c.catatan != null) Text(tr('Catatan: {p1}', {'p1': c.catatan.toString()})),
                   const SizedBox(height: 8),
                   Row(
                     children: [
@@ -191,7 +191,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                   ),
                   if (_lampiran.isNotEmpty) ...[
                     const SizedBox(height: 4),
-                    Text('Lampiran terenkripsi (${_lampiran.length})',
+                    Text(tr('Lampiran terenkripsi ({p1})', {'p1': _lampiran.length.toString()}),
                         style: Theme.of(context).textTheme.bodySmall),
                     for (final l in _lampiran)
                       ListTile(
@@ -201,7 +201,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                         title: Text(l.keterangan.isEmpty
                             ? _namaBerkas(l.berkas)
                             : l.keterangan),
-                        subtitle: Text('${l.ukuranByte} byte'),
+                        subtitle: Text(tr('{p1} byte', {'p1': l.ukuranByte.toString()})),
                         trailing: IconButton(
                           key: Key('medis_buka_${l.id}'),
                           tooltip: tr('Buka (didekripsi sementara)'),
@@ -374,7 +374,7 @@ class _CatatanMedisScreenState extends ConsumerState<CatatanMedisScreen> {
                 Row(
                   children: [
                     Expanded(
-                      child: Text('Tanggal: ${fmtTanggalPendekAman(tanggal)}'),
+                      child: Text(tr('Tanggal: {p1}', {'p1': (fmtTanggalPendekAman(tanggal)).toString()})),
                     ),
                     TextButton(
                       key: const Key('form_medis_tanggal'),

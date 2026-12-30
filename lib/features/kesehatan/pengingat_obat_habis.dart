@@ -17,6 +17,7 @@ import '../../core/notifikasi/model_pengingat.dart';
 import '../../core/notifikasi/perencana_pengingat.dart';
 import '../../core/notifikasi/sumber_pengingat_tambahan.dart';
 import '../../data/database/database.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Cara membuka basis data (bisa diganti saat pengujian). Sengaja lokal —
 /// modul ini tidak menumpang typedef modul lain.
@@ -83,14 +84,13 @@ List<Pengingat> pengingatObatUntuk(
       judul: hari <= 1
           ? 'Obat hampir habis: ${o.nama}'
           : 'Waktunya membeli obat: ${o.nama}',
-      isi: '${kalimatSisa(
+      isi: tr('{p1}{p2} Buka aplikasi untuk memperbarui sisanya.', {'p1': (kalimatSisa(
         namaObat: o.nama,
         sisa: o.sisa,
         dosisPerHari: o.dosisPerHari,
         satuan: o.satuan,
         sekarang: sekarang,
-      )}${habis == null ? '' : ' Perkiraan habis ${tanggalAmanObat(habis)}.'} '
-          'Buka aplikasi untuk memperbarui sisanya.',
+      )).toString(), 'p2': (habis == null ? '' : ' Perkiraan habis ${tanggalAmanObat(habis)}.').toString()}),
     ));
   }
   hasil.sort((a, b) => a.waktu.compareTo(b.waktu));

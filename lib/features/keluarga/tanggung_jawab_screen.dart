@@ -268,10 +268,7 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
                               Padding(
                                 key: Key('rumah_anggota_${a.nama}'),
                                 padding: const EdgeInsets.only(top: 4),
-                                child: Text('• ${a.nama}: '
-                                    '${fmtRingkasRp(a.totalSen)} '
-                                    '(${a.jumlahLunas}/${a.jumlahItem} lunas, '
-                                    'sisa ${fmtRingkasRp(a.sisaSen)})'),
+                                child: Text(tr('• {p1}: {p2} ({p3}/{p4} lunas, sisa {p5})', {'p1': a.nama.toString(), 'p2': (fmtRingkasRp(a.totalSen)).toString(), 'p3': a.jumlahLunas.toString(), 'p4': a.jumlahItem.toString(), 'p5': (fmtRingkasRp(a.sisaSen)).toString()})),
                               ),
                             for (final b in r.belumBisa) ...[
                               const SizedBox(height: 4),
@@ -337,17 +334,13 @@ class _TanggungJawabScreenState extends ConsumerState<TanggungJawabScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(b.nama,
               style: const TextStyle(fontWeight: FontWeight.w700)),
-          Text('${fmtRingkasRp(b.jumlahSen)} · jatuh tempo '
-              '${b.jatuhTempo.day}/${b.jatuhTempo.month}/${b.jatuhTempo.year}'
-              '${b.lunas ? ' · LUNAS' : ''}'),
-          Text('${tr('rumah.siapaBayarApa')}: '
-              '${(b.pemilikNama ?? '—')} → dibayar oleh '
-              '${item.penanggungJawab}'),
+          Text(tr('{p1} · jatuh tempo {p2}/{p3}/{p4}{p5}', {'p1': (fmtRingkasRp(b.jumlahSen)).toString(), 'p2': b.jatuhTempo.day.toString(), 'p3': b.jatuhTempo.month.toString(), 'p4': b.jatuhTempo.year.toString(), 'p5': (b.lunas ? ' · LUNAS' : '').toString()})),
+          Text(tr('{p1}: {p2} → dibayar oleh {p3}', {'p1': (tr('rumah.siapaBayarApa')).toString(), 'p2': ((b.pemilikNama ?? '—')).toString(), 'p3': item.penanggungJawab.toString()})),
           if (alasan.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
-                'Ingatkan sekarang tidak bisa: ${alasan.join(' ')}',
+                tr('Ingatkan sekarang tidak bisa: {p1}', {'p1': (alasan.join(' ')).toString()}),
                 key: Key('rumah_alasan_${b.id}'),
                 style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
               ),

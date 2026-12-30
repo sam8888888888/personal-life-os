@@ -125,9 +125,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Pengingat "${b.nama}" ditunda sampai '
-              '${fmtTanggalAman(hasil.waktuPengingatBaru)}. '
-              'Tanggal jatuh temponya tidak berubah.')));
+          content: Text(tr('Pengingat "{p1}" ditunda sampai {p2}. Tanggal jatuh temponya tidak berubah.', {'p1': b.nama.toString(), 'p2': (fmtTanggalAman(hasil.waktuPengingatBaru)).toString()}))));
     } on BatasTundaTerlampaui catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
@@ -294,8 +292,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
             labelAtas: tr('SAM LIFE OS'),
             judul: sapaanWaktu(_sekarang, _namaSapaan),
             ukuranJudul: 31,
-            keterangan: '${fmtTanggalAman(_sekarang)}\n'
-                '$teksHijri · perhitungan, bukan penetapan resmi',
+            keterangan: tr('{p1}\\n{p2} · perhitungan, bukan penetapan resmi', {'p1': (fmtTanggalAman(_sekarang)).toString(), 'p2': teksHijri.toString()}),
             ikonSamar: PhosphorIconsDuotone.sunHorizon,
             tombolKanan: _TombolBulat(
               ikon: PhosphorIconsDuotone.sunHorizon,
@@ -376,7 +373,7 @@ class _HariIniScreenState extends ConsumerState<HariIniScreen> {
                       alignment: Alignment.centerLeft,
                       child: TextButton(
                         onPressed: () => context.push('/kerja'),
-                        child: Text('Lihat semua (${ringkas.jumlahAgenda})'),
+                        child: Text(tr('Lihat semua ({p1})', {'p1': ringkas.jumlahAgenda.toString()})),
                       ),
                     ),
                 ],

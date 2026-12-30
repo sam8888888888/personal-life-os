@@ -154,13 +154,12 @@ class KartuAnalitikLangganan extends StatelessWidget {
             Text(tr('Analitik langganan'), style: tema.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
-              'Setara ${fmtRpDariSen(ringkasan.totalTahunanSen)} per tahun',
+              tr('Setara {p1} per tahun', {'p1': (fmtRpDariSen(ringkasan.totalTahunanSen)).toString()}),
               key: const Key('analitik_total_tahunan'),
               style: tema.textTheme.titleSmall
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
-            Text('Dari ${ringkasan.jumlahAktif} langganan aktif. Bila semuanya '
-                'jalan terus selama 12 bulan.'),
+            Text(tr('Dari {p1} langganan aktif. Bila semuanya jalan terus selama 12 bulan.', {'p1': ringkasan.jumlahAktif.toString()})),
             const SizedBox(height: 8),
             Text(tr('Lima langganan terbesar'), style: tema.textTheme.labelLarge),
             if (terbesar.isEmpty)
@@ -170,16 +169,14 @@ class KartuAnalitikLangganan extends StatelessWidget {
                 Padding(
                   key: Key('terbesar_${terbesar[i].langganan.id}'),
                   padding: const EdgeInsets.only(top: 2),
-                  child: Text('${i + 1}. ${terbesar[i].langganan.nama} — '
-                      '${fmtRpDariSen(terbesar[i].bulananSen)} per bulan'),
+                  child: Text(tr('{p1}. {p2} — {p3} per bulan', {'p1': (i + 1).toString(), 'p2': (terbesar[i].langganan.nama).toString(), 'p3': (fmtRpDariSen(terbesar[i].bulananSen)).toString()})),
                 ),
             ExpansionTile(
               key: const Key('analitik_proyeksi'),
               tilePadding: EdgeInsets.zero,
               childrenPadding: const EdgeInsets.only(bottom: 8),
               title: Text(tr('Proyeksi 12 bulan')),
-              subtitle: Text('Total yang jatuh tempo tiap bulan '
-                  '(${ringkasan.proyeksi12Bulan.length} bulan)'),
+              subtitle: Text(tr('Total yang jatuh tempo tiap bulan ({p1} bulan)', {'p1': ringkasan.proyeksi12Bulan.length.toString()})),
               children: [
                 for (final p in ringkasan.proyeksi12Bulan)
                   Align(

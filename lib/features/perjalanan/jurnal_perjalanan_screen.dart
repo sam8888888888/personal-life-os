@@ -246,12 +246,11 @@ class _JurnalPerjalananScreenState
                             const SizedBox(height: 4),
                             Text('${tr('umum.dasarData')}: ${rekap.dasar}'),
                             if (rekap.tempatTersering != null)
-                              Text('Tempat paling sering: ${rekap.tempatTersering}'),
+                              Text(tr('Tempat paling sering: {p1}', {'p1': rekap.tempatTersering.toString()})),
                             if (rekap.rataPenilaian != null)
-                              Text('Rata-rata penilaian: '
-                                  '${rekap.rataPenilaian!.toStringAsFixed(1)} dari 5'),
+                              Text(tr('Rata-rata penilaian: {p1} dari 5', {'p1': (rekap.rataPenilaian!.toStringAsFixed(1)).toString()})),
                             if (rekap.jumlahFoto > 0)
-                              Text('Foto: ${rekap.jumlahFoto}'),
+                              Text(tr('Foto: {p1}', {'p1': rekap.jumlahFoto.toString()})),
                             for (final b in rekap.belumBisa) ...[
                               const SizedBox(height: 4),
                               Text('${tr('umum.belumBisa')}: $b',
@@ -265,9 +264,7 @@ class _JurnalPerjalananScreenState
                     key: const Key('jurnal_kosong'),
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text('${tr('umum.belumAda')} Tekan tombol "+ '
-                          '${tr('umum.tambah')}" untuk mencatat tempat, '
-                          'kenangan, foto, dan pengeluaran selama perjalanan.'),
+                      child: Text(tr('{p1} Tekan tombol "+ {p2}" untuk mencatat tempat, kenangan, foto, dan pengeluaran selama perjalanan.', {'p1': (tr('umum.belumAda')).toString(), 'p2': (tr('umum.tambah')).toString()})),
                     ),
                   ),
                 for (final c in _daftar)
@@ -297,7 +294,7 @@ class _JurnalPerjalananScreenState
                                     fontSize: 12, color: Colors.teal),
                               ),
                             ],
-                            if (c.jumlahFoto > 0) Text('Foto: ${c.jumlahFoto}'),
+                            if (c.jumlahFoto > 0) Text(tr('Foto: {p1}', {'p1': c.jumlahFoto.toString()})),
                             Align(
                               alignment: Alignment.centerRight,
                               child: TextButton.icon(

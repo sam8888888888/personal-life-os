@@ -205,7 +205,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
           const SizedBox(height: 8),
         ],
         Text(
-          '${data.daftar.length} kebiasaan tersimpan',
+          tr('{p1} kebiasaan tersimpan', {'p1': data.daftar.length.toString()}),
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
@@ -247,9 +247,7 @@ class _KebiasaanScreenState extends ConsumerState<KebiasaanScreen> {
             const SizedBox(height: 4),
             Text(kalimatKonsistensi(
                 data.deret7.values.where((d) => d.any((v) => v > 0)).length, 7)),
-            Text('$totalTercatat penanda dari '
-                '${jumlahKebiasaan * 7} kemungkinan · '
-                'tidak ada penilaian, hanya catatan.'),
+            Text(tr('{p1} penanda dari {p2} kemungkinan · tidak ada penilaian, hanya catatan.', {'p1': totalTercatat.toString(), 'p2': (jumlahKebiasaan * 7).toString()})),
             const SizedBox(height: 8),
             GrafikBatangHarian(
               batang: batang,

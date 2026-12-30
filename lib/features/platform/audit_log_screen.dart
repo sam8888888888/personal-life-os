@@ -136,9 +136,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
       builder: (c) => AlertDialog(
         title: Text(tr('Bersihkan catatan lama')),
         content: Text(
-            'Catatan yang lebih tua dari $lamaSimpanAuditHari hari akan '
-            'dihapus dari perangkat ini. Catatan yang lebih baru tetap ada. '
-            'Lanjutkan?'),
+            tr('Catatan yang lebih tua dari {p1} hari akan dihapus dari perangkat ini. Catatan yang lebih baru tetap ada. Lanjutkan?', {'p1': lamaSimpanAuditHari.toString()})),
         actions: [
           TextButton(
             key: const Key('batal_bersihkan'),
@@ -187,7 +185,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
         actions: [
           IconButton(
             key: const Key('bersihkan_audit'),
-            tooltip: 'Bersihkan catatan lebih tua dari $lamaSimpanAuditHari hari',
+            tooltip: tr('Bersihkan catatan lebih tua dari {p1} hari', {'p1': lamaSimpanAuditHari.toString()}),
             onPressed: _bersihkan,
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.broom),
           ),
@@ -202,8 +200,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
           if (snap.hasError) {
             return Padding(
               padding: const EdgeInsets.all(16),
-              child: Text('Catatan tidak bisa dibaca saat ini. '
-                  'Penyebab: ${snap.error}'),
+              child: Text(tr('Catatan tidak bisa dibaca saat ini. Penyebab: {p1}', {'p1': snap.error.toString()})),
             );
           }
           final data = snap.data!;
@@ -260,9 +257,7 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
               Text(tr('Ringkasan'),
                   style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
-              Text('Menampilkan ${data.baris.length} dari ${data.jumlahCocok} '
-                  'catatan'
-                  '${_modul == null ? ' (semua modul)' : ' (modul $_modul)'}.'),
+              Text(tr('Menampilkan {p1} dari {p2} catatan{p3}.', {'p1': data.baris.length.toString(), 'p2': data.jumlahCocok.toString(), 'p3': (_modul == null ? ' (semua modul)' : ' (modul $_modul)').toString()})),
               Text(
                 data.jumlahCocok > data.baris.length
                     ? 'Sekali tampil dibatasi $batasTampilAudit baris terbaru; '
@@ -330,13 +325,12 @@ class _AuditLogScreenState extends ConsumerState<AuditLogScreen> {
             Text(b.ringkas),
             const SizedBox(height: 4),
             Text(
-              '${fmtTanggalAman(b.waktu)} ${fmtJam(b.waktu)} · ${b.modul} · '
-              '${b.aksi} · sumber: ${b.sumber}',
+              tr('{p1} {p2} · {p3} · {p4} · sumber: {p5}', {'p1': (fmtTanggalAman(b.waktu)).toString(), 'p2': (fmtJam(b.waktu)).toString(), 'p3': b.modul.toString(), 'p4': b.aksi.toString(), 'p5': b.sumber.toString()}),
               style: tema.textTheme.bodySmall,
             ),
             if (nilai.isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text('Nilai: ${nilai.join(' \u2192 ')}',
+              Text(tr('Nilai: {p1}', {'p1': (nilai.join(' \u2192 ')).toString()}),
                   style: tema.textTheme.bodySmall),
             ],
           ],

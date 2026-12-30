@@ -118,7 +118,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
           .timeout(batasTungguLaporanHidup);
       final terkirim = await bagikanBerkas(
         jalur: berkas.path,
-        judul: 'Laporan bulanan ${l.label}',
+        judul: tr('Laporan bulanan {p1}', {'p1': l.label.toString()}),
       );
       if (!terkirim) {
         return (berkas.path,
@@ -179,9 +179,8 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
             Card(
               child: ListTile(
                 leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.fileText),
-                title: Text('Ringkasan ${l.label}'),
-                subtitle: Text('Periode ${fmtTanggalPendekAman(l.dari)} – '
-                    '${fmtTanggalPendekAman(l.sampai)}'),
+                title: Text(tr('Ringkasan {p1}', {'p1': l.label.toString()})),
+                subtitle: Text(tr('Periode {p1} – {p2}', {'p1': (fmtTanggalPendekAman(l.dari)).toString(), 'p2': (fmtTanggalPendekAman(l.sampai)).toString()})),
               ),
             ),
             for (final b in l.bagian)
@@ -212,7 +211,7 @@ class _LaporanHidupScreenState extends ConsumerState<LaporanHidupScreen> {
                                           .bodyMedium),
                                 ],
                               ),
-                              Text('sumber: ${r.sumber}',
+                              Text(tr('sumber: {p1}', {'p1': r.sumber.toString()}),
                                   style:
                                       Theme.of(context).textTheme.bodySmall),
                             ],

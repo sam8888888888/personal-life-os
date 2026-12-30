@@ -165,7 +165,7 @@ class _LiniMasaScreenState extends ConsumerState<LiniMasaScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
               child: Text(
-                '${labelBulan(b.kunci)} · ${b.peristiwa.length} kejadian',
+                tr('{p1} · {p2} kejadian', {'p1': (labelBulan(b.kunci)).toString(), 'p2': b.peristiwa.length.toString()}),
                 key: Key('lini_bulan_${b.kunci}'),
                 style: Theme.of(context).textTheme.titleSmall,
               ),

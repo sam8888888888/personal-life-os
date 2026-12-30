@@ -90,7 +90,7 @@ class _JadwalObatScreenState extends ConsumerState<JadwalObatScreen> {
     await _muat();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('${s.obat.nama} pukul ${s.jam}: ${status.label}.'),
+      content: Text(tr('{p1} pukul {p2}: {p3}.', {'p1': s.obat.nama.toString(), 'p2': s.jam.toString(), 'p3': status.label.toString()})),
     ));
   }
 

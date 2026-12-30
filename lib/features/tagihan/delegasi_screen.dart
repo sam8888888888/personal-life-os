@@ -105,9 +105,7 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
                   Padding(
                     key: const Key('delegasi_kosong'),
                     padding: const EdgeInsets.all(12),
-                    child: Text('${tr('umum.belumAda')} Tekan '
-                        '"${tr('delegasi.kirim')}" untuk meneruskan pengingat '
-                        'tagihan lewat WhatsApp/SMS ke anggota keluarga.'),
+                    child: Text(tr('{p1} Tekan "{p2}" untuk meneruskan pengingat tagihan lewat WhatsApp/SMS ke anggota keluarga.', {'p1': (tr('umum.belumAda')).toString(), 'p2': (tr('delegasi.kirim')).toString()})),
                   ),
                 for (final d in ringkas?.daftar ?? <DelegasiTercatat>[])
                   Card(
@@ -222,7 +220,7 @@ class _DelegasiScreenState extends ConsumerState<DelegasiScreen> {
                 if (alasan.isEmpty) return const SizedBox.shrink();
                 return Align(
                   alignment: Alignment.centerLeft,
-                  child: Text('Catatan: ${alasan.join(' ')}',
+                  child: Text(tr('Catatan: {p1}', {'p1': (alasan.join(' ')).toString()}),
                       key: const Key('delegasi_catatan'),
                       style: const TextStyle(fontSize: 12)),
                 );

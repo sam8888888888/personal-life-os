@@ -89,7 +89,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
     if (!mounted) return;
     setState(() {});
     ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('Mata uang diubah ke ${m.label}')));
+        .showSnackBar(SnackBar(content: Text(tr('Mata uang diubah ke {p1}', {'p1': m.label.toString()}))));
   }
 
   @override
@@ -194,9 +194,9 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
             const SizedBox(height: 12),
             ref.watch(pengingatBerikutnyaProvider).when(
                   data: (d) =>
-                      Text('Pengingat terjadwal berikutnya: ${d.length}'),
+                      Text(tr('Pengingat terjadwal berikutnya: {p1}', {'p1': d.length.toString()})),
                   loading: () => Text(tr('Menghitung pengingat…')),
-                  error: (e, _) => Text('Gagal menghitung pengingat: $e'),
+                  error: (e, _) => Text(tr('Gagal menghitung pengingat: {p1}', {'p1': e.toString()})),
                 ),
           ],
         ),
@@ -227,8 +227,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
               key: const Key('atur_nama_panggilan'),
               onPressed: _aturNamaPanggilan,
               icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.identificationBadge),
-              label: Text('Nama panggilan: '
-                  '${ref.watch(namaPanggilanProvider).value ?? namaPanggilanBawaan}'),
+              label: Text(tr('Nama panggilan: {p1}', {'p1': (ref.watch(namaPanggilanProvider).value ?? namaPanggilanBawaan).toString()})),
             ),
           ],
         ),
@@ -267,8 +266,8 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
-                'SAM Life OS · versi $versiAplikasi (build $nomorBuild) · $jalurPengembangan'),
+            Text(
+                tr('SAM Life OS · versi {p1} (build {p2}) · {p3}', {'p1': versiAplikasi.toString(), 'p2': nomorBuild.toString(), 'p3': jalurPengembangan.toString()})),
             Text(tr('Zona waktu & format: Indonesia (id-ID), Rupiah')),
             const SizedBox(height: 6),
             Text(tr('Pengingat berjalan di perangkat (tanpa internet).'),
@@ -299,7 +298,7 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
     final n = await ref.read(pengaturanRepoProvider).isiContohData();
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$n tagihan contoh ditambahkan.')));
+          SnackBar(content: Text(tr('{p1} tagihan contoh ditambahkan.', {'p1': n.toString()}))));
     }
   }
 

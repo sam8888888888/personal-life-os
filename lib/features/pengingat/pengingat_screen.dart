@@ -105,7 +105,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                     padding: EdgeInsets.symmetric(vertical: 16),
                     child: Center(child: CircularProgressIndicator()),
                   ),
-                  error: (e, _) => Text('Gagal membaca jadwal: $e'),
+                  error: (e, _) => Text(tr('Gagal membaca jadwal: {p1}', {'p1': e.toString()})),
                 ),
               ],
             ),
@@ -291,8 +291,7 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                   const SizedBox(height: 4),
                   Text(
-                    'Panduan untuk: ${panduan.nama}'
-                    '${info != null ? ' · ${info.merek} ${info.model} (${info.android})' : ''}',
+                    tr('Panduan untuk: {p1}{p2}', {'p1': panduan.nama.toString(), 'p2': (info != null ? ' · ${info.merek} ${info.model} (${info.android})' : '').toString()}),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 8),
@@ -328,8 +327,8 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               Text(tr('Diagnostik'),
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               const SizedBox(height: 6),
-              Text('Pengingat tertunda di sistem: ${_tertunda.length}'),
-              Text('Aplikasi memantau ${_tertunda.length} jadwal Android.'),
+              Text(tr('Pengingat tertunda di sistem: {p1}', {'p1': _tertunda.length.toString()})),
+              Text(tr('Aplikasi memantau {p1} jadwal Android.', {'p1': _tertunda.length.toString()})),
               // PB-12: Android tidak memberi waktu pasti untuk jadwal tertunda —
               // jangan menampilkan waktu yang tidak benar-benar diketahui.
               if (_tertunda.any((t) => t.waktu == null))
@@ -340,12 +339,10 @@ class _PengingatScreenState extends ConsumerState<PengingatScreen> {
               // PB-09: hasil sinkronisasi terakhir, termasuk kegagalan.
               if (_hasilPasang != null) ...[
                 const SizedBox(height: 6),
-                Text('Sinkron terakhir ${_jam(_hasilPasang!.waktu)} — '
-                    '${_hasilPasang!.ringkas}'),
+                Text(tr('Sinkron terakhir {p1} — {p2}', {'p1': (_jam(_hasilPasang!.waktu)).toString(), 'p2': (_hasilPasang!.ringkas).toString()})),
                 if (!_hasilPasang!.lengkap)
                   Text(
-                    'Jadwal yang gagal: ${_hasilPasang!.idGagal.join(', ')}. '
-                    'Coba tekan "Segarkan jadwal" sekali lagi.',
+                    tr('Jadwal yang gagal: {p1}. Coba tekan "Segarkan jadwal" sekali lagi.', {'p1': (_hasilPasang!.idGagal.join(', ')).toString()}),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
               ],

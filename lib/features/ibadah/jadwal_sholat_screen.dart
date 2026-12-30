@@ -257,7 +257,7 @@ class _StateJadwalSholat extends State<JadwalSholatScreen> {
                   if (berikut != null) ...<Widget>[
                     const SizedBox(height: 4),
                     Text(
-                      'Sisa ${_durasiRingkas(berikut.sisa(_sekarang))}',
+                      tr('Sisa {p1}', {'p1': (_durasiRingkas(berikut.sisa(_sekarang))).toString()}),
                       style: tema.textTheme.bodyMedium,
                     ),
                   ],

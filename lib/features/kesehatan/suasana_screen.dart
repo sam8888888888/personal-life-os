@@ -172,20 +172,16 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                     if (r.jumlahCatatan == 0)
                       const TeksBelumAdaData()
                     else ...[
-                      Text('Jumlah catatan: ${r.jumlahCatatan}'),
-                      Text('Rata-rata suasana hati: '
-                          '${r.rataRata!.toStringAsFixed(1)} dari 5'),
+                      Text(tr('Jumlah catatan: {p1}', {'p1': r.jumlahCatatan.toString()})),
+                      Text(tr('Rata-rata suasana hati: {p1} dari 5', {'p1': (r.rataRata!.toStringAsFixed(1)).toString()})),
                       if (r.energiRataRata != null)
-                        Text('Rata-rata energi: '
-                            '${r.energiRataRata!.toStringAsFixed(1)} dari 5'),
+                        Text(tr('Rata-rata energi: {p1} dari 5', {'p1': (r.energiRataRata!.toStringAsFixed(1)).toString()})),
                       if (r.stresRataRata != null)
-                        Text('Rata-rata stres: '
-                            '${r.stresRataRata!.toStringAsFixed(1)} dari 5'),
+                        Text(tr('Rata-rata stres: {p1} dari 5', {'p1': (r.stresRataRata!.toStringAsFixed(1)).toString()})),
                       const SizedBox(height: 4),
                       Text(kalimatArahSuasana(r)),
                       if (r.pemicuTersering.isNotEmpty)
-                        Text('Pemicu yang paling sering ditulis: '
-                            '${r.pemicuTersering.join(', ')}'),
+                        Text(tr('Pemicu yang paling sering ditulis: {p1}', {'p1': (r.pemicuTersering.join(', ')).toString()})),
                     ],
                   ],
                 ),
@@ -253,7 +249,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('${fmtTanggalPendekAman(s.waktu)} · ${fmtJam(s.waktu)}'),
-                          if ((s.pemicu ?? '').isNotEmpty) Text('Pemicu: ${s.pemicu}'),
+                          if ((s.pemicu ?? '').isNotEmpty) Text(tr('Pemicu: {p1}', {'p1': s.pemicu.toString()})),
                           if ((s.catatan ?? '').isNotEmpty) Text(s.catatan!),
                         ],
                       ),

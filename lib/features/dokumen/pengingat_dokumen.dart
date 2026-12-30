@@ -35,6 +35,7 @@ import '../../core/notifikasi/sumber_pengingat_tambahan.dart';
 import '../../core/utils/tanggal_utils.dart';
 import '../../data/database/database.dart';
 import '../../data/repository/dokumen_repository.dart';
+import '../../core/utils/bahasa.dart';
 
 /// Berapa hari ke belakang pengingat yang sudah lewat masih dibuat.
 const int hariKeBelakangBawaan = 3;
@@ -84,7 +85,7 @@ List<Pengingat> pengingatDokumenUntuk(
         // milik modul lain), jadi dipakai kanal pengingat tenggat yang sudah
         // ada: "Pengingat H-x sebelum jatuh tempo".
         kanal: KanalNotifikasi.tagihan,
-        judul: 'Masa berlaku: ${d.nama}',
+        judul: tr('Masa berlaku: {p1}', {'p1': d.nama.toString()}),
         isi: isiPengingatDokumen(d, leadHari, waktu, sekarang),
       ));
     }

@@ -83,11 +83,11 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
           ringkas: 'Kategori "${hasil.nama}" ditambahkan.');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Kategori "${hasil.nama}" ditambahkan.')));
+          SnackBar(content: Text(tr('Kategori "{p1}" ditambahkan.', {'p1': hasil.nama.toString()}))));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Kategori tidak bisa disimpan: $e')));
+          SnackBar(content: Text(tr('Kategori tidak bisa disimpan: {p1}', {'p1': e.toString()}))));
     }
   }
 
@@ -113,7 +113,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Kategori tidak bisa diubah: $e')));
+          SnackBar(content: Text(tr('Kategori tidak bisa diubah: {p1}', {'p1': e.toString()}))));
     }
   }
 
@@ -138,7 +138,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Kategori tidak bisa diubah: $e')));
+          SnackBar(content: Text(tr('Kategori tidak bisa diubah: {p1}', {'p1': e.toString()}))));
     }
   }
 
@@ -146,7 +146,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Hapus kategori "${k.nama}"?'),
+        title: Text(tr('Hapus kategori "{p1}"?', {'p1': k.nama.toString()})),
         content: Text(tr('Kategori hanya bisa dihapus bila belum dipakai transaksi atau anggaran. Bila sudah dipakai, sembunyikan saja.')),
         actions: [
           TextButton(
@@ -165,12 +165,12 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
           id: '${k.id}', ringkas: 'Kategori "${k.nama}" dihapus.');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Kategori "${k.nama}" dihapus.')));
+          SnackBar(content: Text(tr('Kategori "{p1}" dihapus.', {'p1': k.nama.toString()}))));
     } catch (e) {
       if (!mounted) return;
       // Pesan dari repository sudah menjelaskan sebabnya (dipakai / bawaan).
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Kategori tidak bisa dihapus: $e')));
+          SnackBar(content: Text(tr('Kategori tidak bisa dihapus: {p1}', {'p1': e.toString()}))));
     }
   }
 
@@ -231,7 +231,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: Row(
               children: [
-                Text('${daftar.length} kategori'),
+                Text(tr('{p1} kategori', {'p1': daftar.length.toString()})),
                 const Spacer(),
                 Flexible(
                   child: Text(
@@ -245,7 +245,7 @@ class _KelolaKategoriScreenState extends ConsumerState<KelolaKategoriScreen> {
           ),
           Expanded(
             child: async.hasError
-                ? Center(child: Text('Kategori tidak bisa dibaca: ${async.error}'))
+                ? Center(child: Text(tr('Kategori tidak bisa dibaca: {p1}', {'p1': async.error.toString()})))
                 : !async.hasValue
                     ? const Center(child: CircularProgressIndicator())
                     : daftar.isEmpty
@@ -370,7 +370,7 @@ class _DialogKategoriState extends State<_DialogKategori> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Jenis: ${widget.jenis.label}',
+              Text(tr('Jenis: {p1}', {'p1': widget.jenis.label.toString()}),
                   style: tema.textTheme.bodySmall),
               const SizedBox(height: 8),
               TextFormField(

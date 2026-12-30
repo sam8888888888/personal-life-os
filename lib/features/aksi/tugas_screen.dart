@@ -253,12 +253,12 @@ class _StateTugas extends ConsumerState<TugasScreen> {
                       '${lewat ? ' · tanggal sudah lewat' : ''}',
             ),
             if (t.prioritas != 'biasa')
-              Text('Prioritas ${AksiRepository.labelPrioritas(t.prioritas)}'),
-            if (t.frekuensi != 'sekali') Text('Berulang: ${t.frekuensi}'),
+              Text(tr('Prioritas {p1}', {'p1': (AksiRepository.labelPrioritas(t.prioritas)).toString()})),
+            if (t.frekuensi != 'sekali') Text(tr('Berulang: {p1}', {'p1': t.frekuensi.toString()})),
             if (t.proyekId == null && t.tujuanId == null)
               Text(tr('Berdiri sendiri (tanpa proyek)'))
             else if (tampilkanProyek && t.proyekId != null)
-              Text('Proyek #${t.proyekId}'),
+              Text(tr('Proyek #{p1}', {'p1': t.proyekId.toString()})),
           ],
         ),
       ),

@@ -140,8 +140,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('Hapus transaksi ini?')),
-        content: Text('$namaKategori · ${fmtRpDariSen(t.jumlahSen)}\n'
-            'Transaksi yang dihapus tidak bisa dikembalikan.'),
+        content: Text(tr('{p1} · {p2}\\nTransaksi yang dihapus tidak bisa dikembalikan.', {'p1': namaKategori.toString(), 'p2': (fmtRpDariSen(t.jumlahSen)).toString()})),
         actions: [
           TextButton(
               onPressed: () => Navigator.of(c).pop(false),
@@ -242,7 +241,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Ringkasan ${fmtBulanId(_bulan)}',
+            Text(tr('Ringkasan {p1}', {'p1': (fmtBulanId(_bulan)).toString()}),
                 style: tema.textTheme.titleMedium),
             const SizedBox(height: 8),
             _barisAngka('Pemasukan', fmtRpDariSen(masuk),
@@ -299,7 +298,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
       return [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 24),
-          child: Text('Data transaksi tidak bisa dibaca: ${daftar.error}'),
+          child: Text(tr('Data transaksi tidak bisa dibaca: {p1}', {'p1': daftar.error.toString()})),
         ),
       ];
     }
@@ -362,7 +361,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
             child: Text(fmtTanggalPendek(hari),
                 style: tema.textTheme.titleSmall),
           ),
-          Text('Selisih hari ini: ${fmtRpDariSen(bersih)}',
+          Text(tr('Selisih hari ini: {p1}', {'p1': (fmtRpDariSen(bersih)).toString()}),
               style: tema.textTheme.bodySmall),
         ],
       ),
@@ -432,7 +431,7 @@ class _DaftarTransaksiScreenState extends ConsumerState<DaftarTransaksiScreen> {
         ..sort((a, b) => b.value.compareTo(a.value));
       blok.add(Padding(
         padding: const EdgeInsets.only(top: 8, bottom: 4),
-        child: Text('Total ${jenis.label} per kategori',
+        child: Text(tr('Total {p1} per kategori', {'p1': jenis.label.toString()}),
             style: tema.textTheme.titleSmall),
       ));
       for (final e in urut) {
