@@ -265,9 +265,9 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 if (!qadha.adaCatatan)
-                  const BarisKosong(
-                      keterangan: 'Belum ada catatan qadha dan belum ada '
-                          'catatan Ramadan tanpa puasa.')
+                  BarisKosong(
+                      keterangan: tr(
+                          'Belum ada catatan qadha dan belum ada catatan Ramadan tanpa puasa.'))
                 else ...<Widget>[
                   BarisRingkasan(
                       label: tr('Catatan Ramadan tanpa puasa'),

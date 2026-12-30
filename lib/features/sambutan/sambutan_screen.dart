@@ -125,9 +125,8 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                   _Halaman(
                     ikon: PhosphorIconsDuotone.moonStars,
                     judul: tr('Lokasi sholat'),
-                    keterangan: 'Waktu sholat dihitung dari kota yang Anda '
-                        'pilih — hasil perhitungan, bukan jadwal resmi '
-                        'Kementerian Agama.',
+                    keterangan: tr(
+                        'Waktu sholat dihitung dari kota yang Anda pilih — hasil perhitungan, bukan jadwal resmi Kementerian Agama.'),
                     anak: <Widget>[
                       FilledButton.icon(
                         key: const Key('sambutan_pilih_kota'),
@@ -146,8 +145,8 @@ class _SambutanScreenState extends ConsumerState<SambutanScreen> {
                   _Halaman(
                     ikon: PhosphorIconsDuotone.receipt,
                     judul: tr('Satu tagihan pertama'),
-                    keterangan: 'Catat satu tagihan supaya pengingat dan '
-                        'ringkasan uang langsung berisi. Boleh dilewati.',
+                    keterangan: tr(
+                        'Catat satu tagihan supaya pengingat dan ringkasan uang langsung berisi. Boleh dilewati.'),
                     anak: <Widget>[
                       FilledButton.icon(
                         key: const Key('sambutan_tambah_tagihan'),

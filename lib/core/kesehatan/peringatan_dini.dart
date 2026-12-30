@@ -195,7 +195,7 @@ List<PeringatanDini> susunPeringatanDini({
     if (rataKini - rataSebelum >= ambang.kenaikanSistolik) {
       hasil.add(PeringatanDini(
         jenis: JenisPeringatanDini.tekananNaik,
-        judul: 'Tekanan sistolik naik '
+        judul: '${tr('Tekanan sistolik naik ')}'
             '${(rataKini - rataSebelum).round()} mmHg',
         dasar: 'Rata-rata ${rataKini.round()} mmHg (${sist7.length} ukuran) '
             'vs ${rataSebelum.round()} mmHg sebelumnya.',

@@ -216,8 +216,8 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                         kunci: 'buka_energi',
                         ikon: PhosphorIconsDuotone.lightning,
                         judul: 'Energi & jam produktif',
-                        keterangan: 'Energi & fokus 1–5 harian, plus jam '
-                            'produktif pribadi setelah 14 hari',
+                        keterangan: tr(
+                            'Energi & fokus 1–5 harian, plus jam produktif pribadi setelah 14 hari'),
                         tujuan: '/kesehatan/energi',
                       ),
                       const Divider(height: 1),
@@ -251,8 +251,8 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                         kunci: 'buka_jadwal_obat',
                         ikon: PhosphorIconsDuotone.alarm,
                         judul: tr('Pengingat obat & suplemen'),
-                        keterangan: 'Jadwal jam minum + catatan kepatuhan '
-                            '(opsional, perlu izin)',
+                        keterangan: tr(
+                            'Jadwal jam minum + catatan kepatuhan (opsional, perlu izin)'),
                         tujuan: '/kesehatan/obat/jadwal',
                       ),
                       const Divider(height: 1),

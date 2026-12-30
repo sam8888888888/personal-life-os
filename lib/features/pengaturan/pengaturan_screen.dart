@@ -110,8 +110,9 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
       children: <Widget>[
         _Bagian(
           judul: tr('Uang masuk bulan ini'),
-          keterangan: 'Dipakai untuk menghitung "uang tersisa" setelah semua '
-              'tagihan (${fmtBulanId(bulan)}).',
+          keterangan: tr(
+              'Dipakai untuk menghitung "uang tersisa" setelah semua tagihan ({bulan}).',
+              {'bulan': fmtBulanId(bulan)}),
           anak: <Widget>[
             TextField(
               controller: _pemasukan,
@@ -130,8 +131,8 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         ),
         _Bagian(
           judul: 'Mata uang',
-          keterangan: 'Dipakai untuk semua angka uang di aplikasi. '
-              'Bawaan: Rupiah (Rp).',
+          keterangan: tr(
+              'Dipakai untuk semua angka uang di aplikasi. Bawaan: Rupiah (Rp).'),
           anak: <Widget>[
             DropdownButtonFormField<MataUang>(style: AppTema.gayaIsiIsian, 
               key: const Key('pilih_mata_uang'),
@@ -151,8 +152,8 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         const _Bagian(judul: null, anak: <Widget>[BagianKurs()]),
         _Bagian(
           judul: tr('Data'),
-          keterangan: 'Semua data tersimpan di perangkat ini (offline). '
-              'Belum ada data yang dikirim ke internet.',
+          keterangan: tr(
+              'Semua data tersimpan di perangkat ini (offline). Belum ada data yang dikirim ke internet.'),
           anak: <Widget>[
             OutlinedButton.icon(
               onPressed: _isiContoh,
@@ -169,8 +170,8 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         ),
         _Bagian(
           judul: tr('Cadangan'),
-          keterangan: 'Simpan seluruh data ke satu berkas JSON, atau pulihkan '
-              'dari berkas cadangan. Berguna saat ganti HP.',
+          keterangan: tr(
+              'Simpan seluruh data ke satu berkas JSON, atau pulihkan dari berkas cadangan. Berguna saat ganti HP.'),
           anak: <Widget>[
             FilledButton.icon(
               key: const Key('buka_cadangan'),
@@ -182,8 +183,8 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         ),
         _Bagian(
           judul: tr('Pengingat'),
-          keterangan: 'Atur izin notifikasi, uji pengingat, dan lihat panduan '
-              'khusus merek HP Anda.',
+          keterangan: tr(
+              'Atur izin notifikasi, uji pengingat, dan lihat panduan khusus merek HP Anda.'),
           anak: <Widget>[
             FilledButton.icon(
               onPressed: () => context.push('/pengingat'),
@@ -201,8 +202,8 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         ),
         _Bagian(
           judul: tr('Ibadah'),
-          keterangan: 'Waktu sholat dihitung di perangkat (offline). '
-              'Hasil perhitungan, bukan jadwal resmi Kementerian Agama.',
+          keterangan: tr(
+              'Waktu sholat dihitung di perangkat (offline). Hasil perhitungan, bukan jadwal resmi Kementerian Agama.'),
           anak: <Widget>[
             FilledButton.icon(
               onPressed: () => context.push('/ibadah/jadwal-sholat'),
@@ -219,8 +220,8 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         ),
         _Bagian(
           judul: tr('Sapaan'),
-          keterangan: 'Nama yang dipakai menyapa di layar Hari Ini, '
-              'misalnya "Selamat pagi, Budi".',
+          keterangan: tr(
+              'Nama yang dipakai menyapa di layar Hari Ini, misalnya "Selamat pagi, Budi".'),
           anak: <Widget>[
             OutlinedButton.icon(
               key: const Key('atur_nama_panggilan'),
@@ -233,9 +234,8 @@ class _PengaturanScreenState extends ConsumerState<PengaturanScreen> {
         ),
         _Bagian(
           judul: tr('Kunci, profil & ikon'),
-          keterangan: 'Kunci aplikasi dengan PIN, pisahkan data per profil '
-              '(pribadi/keluarga/usaha), dan atur lencana ikon serta widget '
-              'layar utama.',
+          keterangan: tr(
+              'Kunci aplikasi dengan PIN, pisahkan data per profil (pribadi/keluarga/usaha), dan atur lencana ikon serta widget layar utama.'),
           anak: <Widget>[
             FilledButton.icon(
               onPressed: () => context.push('/pengaturan/kunci'),
