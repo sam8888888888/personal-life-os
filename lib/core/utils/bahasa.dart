@@ -3403,6 +3403,15 @@ const Map<String, List<String>> _kamus = {
   // ── fase bahasa 10b: potongan kecil ──
   'ke-{p1}': ['ke-{p1}', 'ke-{p1}', 'to-{p1}'],
 
+
+  // ── fase bahasa 11b: nama hari singkat layar kalender Hijriah ──
+  'Sen': ['Sen', 'Isn', 'Mon'],
+  'Sel': ['Sel', 'Sel', 'Tue'],
+  'Rab': ['Rab', 'Rab', 'Wed'],
+  'Kam': ['Kam', 'Kha', 'Thu'],
+  'Jum': ['Jum', 'Jum', 'Fri'],
+  'Sab': ['Sab', 'Sab', 'Sat'],
+  'Ahd': ['Ahd', 'Ahd', 'Sun'],
 };
 
 /// Terjemahkan [kunci] ke bahasa aktif. [nilai] mengisi `{nama}` di dalam teks.

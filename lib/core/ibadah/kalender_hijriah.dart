@@ -12,7 +12,7 @@
 library;
 
 import 'package:hijri_core/hijri_core.dart';
-import '../utils/tanggal_utils.dart';
+import '../utils/bahasa.dart';
 
 /// Nama bulan Hijriah dalam Bahasa Indonesia (12 bulan, urut).
 const List<String> namaBulanHijriah = <String>[
@@ -32,7 +32,7 @@ const List<String> namaBulanHijriah = <String>[
 
 /// Nama hari (0 = Senin ... 6 = Ahad), sesuai `DateTime.weekday`.
 List<String> get namaHariSingkat =>
-    List<String>.generate(7, (i) => namaHariPendek(i + 1));
+    [tr('Sen'), tr('Sel'), tr('Rab'), tr('Kam'), tr('Jum'), tr('Sab'), tr('Ahd')];
 
 /// Acuan perhitungan Hijriah yang dapat dipilih pengguna.
 enum AcuanHijriah {
