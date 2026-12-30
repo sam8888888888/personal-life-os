@@ -16,21 +16,6 @@ import '../../data/database/database.dart';
 import '../ritme/ritme_providers.dart';
 import '../../core/utils/bahasa.dart';
 
-const List<String> _namaBulan = [
-  'Januari',
-  'Februari',
-  'Maret',
-  'April',
-  'Mei',
-  'Juni',
-  'Juli',
-  'Agustus',
-  'September',
-  'Oktober',
-  'November',
-  'Desember',
-];
-
 class KalenderKeluargaScreen extends ConsumerStatefulWidget {
   const KalenderKeluargaScreen({super.key, this.jamSekarang});
 
@@ -129,7 +114,7 @@ class _KalenderKeluargaScreenState
               ),
               Expanded(
                 child: Text(
-                  '${_namaBulan[_bulan.month - 1]} ${_bulan.year}',
+                  '${namaBulanPanjang(_bulan.month)} ${_bulan.year}',
                   key: const Key('kalender_bulan'),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleMedium,

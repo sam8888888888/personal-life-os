@@ -29,6 +29,7 @@ library;
 
 import '../utils/waktu.dart';
 import '../../data/repository/periode.dart';
+import '../utils/tanggal_utils.dart';
 
 // ---------------------------------------------------------------------------
 // Model masukan
@@ -350,16 +351,6 @@ List<String> _teksBagian(List<int> totalSenPerKategori, int total) {
 // Label bulan (tanpa data locale intl — aman di isolate latar & pengujian)
 // ---------------------------------------------------------------------------
 
-const List<String> _namaBulanPanjang = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
-];
-
-const List<String> _namaBulanSingkat = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
-];
-
 /// Bulan (1–12) dari kunci `YYYY-MM`; null bila kunci tidak sah.
 int? _bulanKe(String kunci) {
   final b = bulanDariKunci(kunci);
@@ -371,7 +362,7 @@ int? _bulanKe(String kunci) {
 String labelSumbuBulan(String kunci) {
   final b = _bulanKe(kunci);
   if (b == null) return kunci.trim();
-  final nama = _namaBulanSingkat[b - 1];
+  final nama = namaBulanPendek(b);
   return b == 1 ? '$nama ${kunci.trim().split('-').first}' : nama;
 }
 
@@ -380,7 +371,7 @@ String labelBulanPendek(String kunci) {
   final b = _bulanKe(kunci);
   if (b == null) return kunci.trim();
   final tahun = kunci.trim().split('-').first;
-  return '${_namaBulanSingkat[b - 1]} $tahun';
+  return '${namaBulanPendek(b)} $tahun';
 }
 
 /// Label panjang dari kunci `YYYY-MM`: "September 2026".
@@ -388,7 +379,7 @@ String labelBulanPanjang(String kunci) {
   final b = _bulanKe(kunci);
   if (b == null) return kunci.trim();
   final tahun = kunci.trim().split('-').first;
-  return '${_namaBulanPanjang[b - 1]} $tahun';
+  return '${namaBulanPanjang(b)} $tahun';
 }
 
 /// Kunci bulan `YYYY-MM` dari sebuah tanggal (re-export agar pemakai inti ini

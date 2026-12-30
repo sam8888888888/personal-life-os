@@ -6,6 +6,7 @@
 library;
 
 import 'statistik_pembayaran.dart';
+import '../utils/tanggal_utils.dart';
 
 /// Ringkasan satu tahun.
 class RekapTahunan {
@@ -108,14 +109,9 @@ RekapTahunan hitungRekapTahunan(List<PembayaranRingkas> baris, int tahun) {
   );
 }
 
-/// Nama bulan Indonesia (tanpa `intl`, aman dipakai di mana saja).
-const List<String> namaBulanId = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
-];
-
+/// Nama bulan mengikuti bahasa aktif (tanpa `intl`, aman di mana saja).
 String namaBulan(int bulan) =>
-    bulan >= 1 && bulan <= 12 ? namaBulanId[bulan - 1] : 'Bulan $bulan';
+    bulan >= 1 && bulan <= 12 ? namaBulanPanjang(bulan) : 'Bulan $bulan';
 
 /// Baris teks kartu berbagi (fakta, tanpa nada menghakimi).
 List<String> barisKartuRekap(RekapTahunan r) {
@@ -158,7 +154,7 @@ List<({int bulan, String label, int totalSen, double porsi})> grafikBulanan(
     for (var b = 1; b <= 12; b++)
       (
         bulan: b,
-        label: namaBulanId[b - 1].substring(0, 3),
+        label: namaBulanPendek(b),
         totalSen: r.perBulanSen[b] ?? 0,
         porsi: tertinggi == 0 ? 0 : ((r.perBulanSen[b] ?? 0) / tertinggi),
       ),

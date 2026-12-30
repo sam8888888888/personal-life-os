@@ -8,6 +8,7 @@ import '../utils/uang_utils.dart';
 import 'model_hari_ini.dart';
 import 'tagihan_ringkas.dart';
 import '../utils/bahasa.dart';
+import '../utils/tanggal_utils.dart';
 
 /// Batas yang dipakai Modul 0 (jangan disebar sebagai angka liar di layar).
 const int maksBarisAgenda = 6;
@@ -17,10 +18,8 @@ const int batasMingguHari = 7;
 const int batasDokumenHari = 30;
 const int jumlahWaktuWajib = 5;
 
-const List<String> namaBulanSingkat = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
-];
+List<String> get namaBulanSingkat =>
+    List<String>.generate(12, (i) => namaBulanPendek(i + 1));
 
 /// Tanggal pendek Indonesia tanpa intl: "14 Sep".
 String tanggalSingkat(DateTime t) => '${t.day} ${namaBulanSingkat[t.month - 1]}';

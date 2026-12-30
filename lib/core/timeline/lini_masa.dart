@@ -7,6 +7,7 @@
 /// dan ringkasan bulanan dihitung dari daftar peristiwa yang sama — bukan
 /// dikarang terpisah.
 library;
+import '../utils/tanggal_utils.dart';
 
 /// Satu kejadian hidup.
 class PeristiwaHidup {
@@ -109,17 +110,13 @@ String ringkasBulanIni(List<PeristiwaHidup> peristiwa, DateTime bulan) {
 String kunciBulan(DateTime t) =>
     '${t.year}-${t.month.toString().padLeft(2, '0')}';
 
-/// Label bulan Indonesia dari kunci 'YYYY-MM'.
+/// Label bulan dari kunci 'YYYY-MM' (mengikuti bahasa aktif).
 String labelBulan(String kunci) {
-  const nama = [
-    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
-  ];
   final bagian = kunci.split('-');
   if (bagian.length != 2) return kunci;
   final bulan = int.tryParse(bagian[1]) ?? 0;
   if (bulan < 1 || bulan > 12) return kunci;
-  return '${nama[bulan - 1]} ${bagian[0]}';
+  return '${namaBulanPanjang(bulan)} ${bagian[0]}';
 }
 
 DateTime _awalHari(DateTime t) => DateTime(t.year, t.month, t.day);

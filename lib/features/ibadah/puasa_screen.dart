@@ -20,6 +20,7 @@ import 'komponen_ibadah_lanjutan.dart';
 import 'setelan_ibadah_lanjutan.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/bahasa.dart';
+import '../../core/utils/tanggal_utils.dart';
 
 /// Layar catatan puasa (FR-92).
 class PuasaScreen extends ConsumerStatefulWidget {
@@ -139,7 +140,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
     final DateTime sekarang = waktuSekarang();
-    final String namaBulan = _namaBulan(sekarang.month);
+    final String namaBulan = namaBulanPanjang(sekarang.month);
     final RingkasanPuasa ringkas = hitungRingkasanPuasa(_bulanIni);
     final HitungQadha qadha = hitungQadha(_semua);
 
@@ -320,10 +321,7 @@ class _StatePuasa extends ConsumerState<PuasaScreen> {
     );
   }
 
-  static String _namaBulan(int bulan) => const <String>[
-        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
-        'Agustus', 'September', 'Oktober', 'November', 'Desember',
-      ][bulan - 1];
+
 }
 
 class _BarisPuasa extends StatelessWidget {

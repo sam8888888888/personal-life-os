@@ -20,16 +20,7 @@ import 'package:flutter/material.dart';
 import '../../../core/utils/uang_utils.dart';
 import '../../../data/repository/aset_repository.dart';
 import '../../../core/utils/bahasa.dart';
-
-const List<String> _namaBulanSingkat = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
-];
-
-const List<String> _namaBulanPanjang = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
-];
+import '../../../core/utils/tanggal_utils.dart';
 
 /// Nomor bulan (1-12) dari kunci `YYYY-MM`; null bila kunci tidak sah.
 int? _bulanKe(String kunci) {
@@ -44,7 +35,7 @@ int? _bulanKe(String kunci) {
 String labelBulanSingkat(String kunci) {
   final b = _bulanKe(kunci);
   if (b == null) return kunci;
-  final nama = _namaBulanSingkat[b - 1];
+  final nama = namaBulanPendek(b);
   final tahun = kunci.trim().split('-').first;
   return b == 1 ? '$nama $tahun' : nama;
 }
@@ -54,7 +45,7 @@ String labelBulanPanjang(String kunci) {
   final b = _bulanKe(kunci);
   if (b == null) return kunci;
   final tahun = kunci.trim().split('-').first;
-  return '${_namaBulanPanjang[b - 1]} $tahun';
+  return '${namaBulanPanjang(b)} $tahun';
 }
 
 /// Grafik batang tren nilai bersih bulanan.

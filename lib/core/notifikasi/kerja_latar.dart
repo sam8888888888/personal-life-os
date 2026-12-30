@@ -102,6 +102,8 @@ void pengirimPengingatLatar() {
 Future<bool> _jalankanPengingatLatar(String tugas) async {
   // Isolate latar tidak menjalankan main(): siapkan format tanggal sendiri.
   await initializeDateFormatting('id_ID');
+  await initializeDateFormatting('ms_MY');
+  await initializeDateFormatting('en_US');
   daftarkanSumberPengingatLatar();
   final layanan = LayananNotifikasiLokal();
   AppDatabase? db;

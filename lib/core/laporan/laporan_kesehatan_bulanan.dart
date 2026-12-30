@@ -6,15 +6,10 @@
 library;
 
 import '../utils/bahasa.dart';
+import '../utils/tanggal_utils.dart';
 
-/// Nama bulan (tanpa pakai paket locale — aman di pekerja latar & uji).
-const List<String> _namaBulan = <String>[
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
-];
-
-/// Nama bulan penuh, mis. 9 → "September".
-String namaBulanPenuh(int bulan) => _namaBulan[(bulan - 1).clamp(0, 11)];
+/// Nama bulan penuh, mis. 9 → "September" (mengikuti bahasa aktif).
+String namaBulanPenuh(int bulan) => namaBulanPanjang(bulan);
 
 /// Satu angka harian (mis. menit aktivitas, jam tidur, ml air, skor suasana).
 class TitikBulanan {

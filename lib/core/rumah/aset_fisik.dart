@@ -7,6 +7,7 @@
 /// tidak menilai pengguna, dan tidak ada klaim mutlak (FR-127: "estimasi
 /// menampilkan dasar perhitungan; tidak ada klaim mutlak").
 library;
+import '../utils/tanggal_utils.dart';
 
 /// Jenis aset fisik yang dikenali (FR-124).
 ///
@@ -241,14 +242,9 @@ int bulanAntara(DateTime dari, DateTime ke) {
   return bulan;
 }
 
-const List<String> _namaBulan = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
-];
-
 /// Format tanggal aman (tanpa locale) — mis. "12 Jan 2023".
 String fmtTanggal(DateTime d) =>
-    '${d.day} ${_namaBulan[d.month - 1]} ${d.year}';
+    '${d.day} ${namaBulanPendek(d.month)} ${d.year}';
 
 /// Format rupiah dari sen — mis. "Rp 12.500.000".
 String fmtRupiah(int sen) {

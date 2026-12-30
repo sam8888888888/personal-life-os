@@ -1,17 +1,12 @@
 /// Label hari Bahasa Indonesia untuk grafik & riwayat.
 library;
+import '../../core/utils/tanggal_utils.dart';
 
-const List<String> _namaHari = [
-  'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min',
-];
+/// "Sen" untuk 2026-09-14 (Senin) — mengikuti bahasa aktif.
+String labelHariSingkat(DateTime t) => namaHariPendek(t.weekday);
 
-/// "Sen" untuk 2026-09-14 (Senin).
-String labelHariSingkat(DateTime t) => _namaHari[t.weekday - 1];
-
-/// "Senin" untuk 2026-09-14.
-String labelHariPanjang(DateTime t) => const [
-      'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu',
-    ][t.weekday - 1];
+/// "Senin" untuk 2026-09-14 — mengikuti bahasa aktif.
+String labelHariPanjang(DateTime t) => namaHariPanjang(t.weekday);
 
 /// "14/09" — tanggal ringkas tanpa pustaka locale.
 String labelTanggalPendek(DateTime t) =>
@@ -21,7 +16,4 @@ String labelTanggalPendek(DateTime t) =>
 String labelTanggalSedang(DateTime t) => '${t.day} ${bulanSingkat(t.month)} ${t.year}';
 
 /// "Sep" untuk bulan 9.
-String bulanSingkat(int bulan) => const [
-      'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-      'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
-    ][(bulan - 1).clamp(0, 11)];
+String bulanSingkat(int bulan) => namaBulanPendek(bulan);

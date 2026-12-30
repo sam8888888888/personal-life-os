@@ -27,6 +27,7 @@ Future<void> main() async {
   // FR-67 — dua locale: Indonesia (bawaan) & Malaysia (saat mata uang Ringgit).
   await initializeDateFormatting('id_ID');
   await initializeDateFormatting('ms_MY');
+  await initializeDateFormatting('en_US');
   await seedDemoJikaDiminta(); // hanya aktif bila dibangun dengan --dart-define=DEMO_SEED=true
   // FR-44: profil aktif dibaca SEBELUM basis data dibuka, supaya aplikasi
   // langsung memakai berkas basis data profil yang benar.
@@ -61,6 +62,7 @@ Future<void> siapkanPengingatSaatMulai() async {
   try {
     await initializeDateFormatting('id_ID');
     await initializeDateFormatting('ms_MY');
+  await initializeDateFormatting('en_US');
     await LayananNotifikasiLokal().siapkan();
     // FR-63 & FR-87: daftarkan pengingat ibadah di isolate utama.
     daftarkanSumberPengingatUtama();

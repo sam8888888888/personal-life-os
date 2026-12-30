@@ -4,6 +4,7 @@ library;
 
 import 'package:intl/intl.dart';
 
+import 'bahasa.dart';
 import 'mata_uang.dart';
 
 import '../../data/model/enums.dart';
@@ -103,7 +104,7 @@ DateTime? parseTanggal(String? s) {
   }
   for (final fmt in ['d MMMM yyyy', 'd MMM yyyy']) {
     try {
-      return DateFormat(fmt, localeTanggalAktif).parse(v);
+      return DateFormat(fmt, localeTanggalEfektif).parse(v);
     } catch (_) {}
   }
   return null;
@@ -116,19 +117,19 @@ bool validTanggal(int tahun, int bulan, int hari) {
 
 /// Format tanggal pendek Indonesia: 9 September 2026
 String fmtTanggalId(DateTime tgl) =>
-    DateFormat('d MMMM yyyy', localeTanggalAktif).format(tgl);
+    DateFormat('d MMMM yyyy', localeTanggalEfektif).format(tgl);
 
 /// Format tanggal pendek: Sen, 9 Sep 2026
 String fmtTanggalPendek(DateTime tgl) =>
-    DateFormat('EEE, d MMM yyyy', localeTanggalAktif).format(tgl);
+    DateFormat('EEE, d MMM yyyy', localeTanggalEfektif).format(tgl);
 
 /// "September 2026"
 String fmtBulanId(DateTime tgl) =>
-    DateFormat('MMMM yyyy', localeTanggalAktif).format(tgl);
+    DateFormat('MMMM yyyy', localeTanggalEfektif).format(tgl);
 
 /// "Sep 2026"
 String fmtBulanPendekId(DateTime tgl) =>
-    DateFormat('MMM yyyy', localeTanggalAktif).format(tgl);
+    DateFormat('MMM yyyy', localeTanggalEfektif).format(tgl);
 
 
 // ---------------------------------------------------------------------------
@@ -154,6 +155,10 @@ const Map<String, List<String>> _bulanPanjangLokal = {
     'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
     'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember',
   ],
+  'en_US': [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ],
 };
 
 const Map<String, List<String>> _bulanSingkatLokal = {
@@ -161,15 +166,46 @@ const Map<String, List<String>> _bulanSingkatLokal = {
     'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
   'ms_MY': ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun',
     'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'],
+  'en_US': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+
+const Map<String, List<String>> _hariPanjangLokal = {
+  'id_ID': ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'],
+  'ms_MY': ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'],
+  'en_US': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
 };
 
 const Map<String, List<String>> _hariSingkatLokal = {
   'id_ID': ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
   'ms_MY': ['Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab', 'Ahd'],
+  'en_US': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
 };
 
+/// Locale format tanggal yang dipakai saat ini: mengikuti BAHASA aktif,
+/// bukan cuma mata uang (English memakai nama bulan/hari Inggris).
+String get localeTanggalEfektif =>
+    bahasaAktif == Bahasa.inggris ? 'en_US' : localeTanggalAktif;
+
 List<String> _pilihLokal(Map<String, List<String>> peta) =>
-    peta[localeTanggalAktif] ?? peta['id_ID']!;
+    peta[localeTanggalEfektif] ?? peta[localeTanggalAktif] ?? peta['id_ID']!;
+
+/// Nama bulan panjang (1..12) mengikuti bahasa aktif — pengganti tabel
+/// bulan lokal yang dulu disalin di banyak berkas.
+String namaBulanPanjang(int bulan) =>
+    _pilihLokal(_bulanPanjangLokal)[(bulan - 1).clamp(0, 11)];
+
+/// Nama bulan pendek (1..12): Jan, Feb, ... (mengikuti bahasa aktif)
+String namaBulanPendek(int bulan) =>
+    _pilihLokal(_bulanSingkatLokal)[(bulan - 1).clamp(0, 11)];
+
+/// Nama hari pendek, Senin = 1 ... Minggu = 7 (sama dengan DateTime.weekday).
+String namaHariPendek(int hari) =>
+    _pilihLokal(_hariSingkatLokal)[(hari - 1).clamp(0, 6)];
+
+/// Nama hari panjang, Senin = 1 ... Minggu = 7 (sama dengan DateTime.weekday).
+String namaHariPanjang(int hari) =>
+    _pilihLokal(_hariPanjangLokal)[(hari - 1).clamp(0, 6)];
 
 /// "9 September 2026" (atau "9 Ogos 2026" pada locale Malaysia) —
 /// tanpa bergantung data locale intl.
@@ -190,9 +226,7 @@ String fmtJam(DateTime t) =>
 String fmtBulanAman(DateTime t) =>
     '${_pilihLokal(_bulanPanjangLokal)[t.month - 1]} ${t.year}';
 
-/// Nama bulan singkat bahasa Indonesia (dipakai grafik & pemilih bulan).
-/// Indeks mengikuti nomor bulan: namaBulanSingkat[9] == 'Sep'.
-const List<String> namaBulanSingkat = [
-  '', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
-];
+/// Nama bulan singkat mengikuti bahasa aktif (dipakai grafik & pemilih bulan).
+/// Indeks mengikuti nomor bulan: namaBulanSingkat[9] == 'Sep' (Indonesia).
+List<String> get namaBulanSingkat =>
+    ['', ...List<String>.generate(12, (i) => namaBulanPendek(i + 1))];

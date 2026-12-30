@@ -26,30 +26,19 @@ library;
 
 import '../../data/model/enums.dart';
 import '../utils/uang_utils.dart';
+import '../utils/tanggal_utils.dart';
 
 /// Nama bulan Indonesia.
 ///
 /// Ditulis sebagai daftar tetap — bukan lewat `DateFormat(..., 'id_ID')` —
 /// supaya ringkasan dan PDF tetap benar walau data locale intl belum dimuat
 /// (mis. saat dibangun dari isolate latar).
-const List<String> namaBulanIndonesia = [
-  'Januari',
-  'Februari',
-  'Maret',
-  'April',
-  'Mei',
-  'Juni',
-  'Juli',
-  'Agustus',
-  'September',
-  'Oktober',
-  'November',
-  'Desember',
-];
+List<String> get namaBulanIndonesia =>
+    List<String>.generate(12, (i) => namaBulanPanjang(i + 1));
 
 /// "September 2026" dari tanggal mana pun di bulan itu.
 String namaBulanTahunId(DateTime bulan) =>
-    '${namaBulanIndonesia[bulan.month - 1]} ${bulan.year}';
+    '${namaBulanPanjang(bulan.month)} ${bulan.year}';
 
 /// Kunci periode `YYYY-MM` (dipakai blok ringkasan CSV).
 String kunciBulanLaporan(DateTime bulan) =>
