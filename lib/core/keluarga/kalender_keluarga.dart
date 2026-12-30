@@ -140,7 +140,7 @@ List<AgendaKeluarga> ulangTahunAnggota({
       tanggal: tanggal,
       judul: tr('Ulang tahun {p1}', {'p1': a.nama.toString()}),
       modul: 'ulang_tahun',
-      keterangan: 'ke-$umur',
+      keterangan: tr('ke-{p1}', {'p1': umur.toString()}),
       anggotaId: a.id,
     ));
   }

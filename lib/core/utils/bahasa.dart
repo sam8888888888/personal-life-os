@@ -3400,6 +3400,9 @@ const Map<String, List<String>> _kamus = {
   '{p1}: {p2} → dibayar oleh {p3}': ['{p1}: {p2} → dibayar oleh {p3}', '{p1}: {p2} → dibayar oleh {p3}', '{p1}: {p2} → paid by {p3}'],
   '{p1}{p2} Buka aplikasi untuk memperbarui sisanya.': ['{p1}{p2} Buka aplikasi untuk memperbarui sisanya.', '{p1}{p2} Buka aplikasi untuk mengemas kini selebihnya.', '{p1}{p2} Open the app to update the rest.'],
   '{p1}{p2} mmHg': ['{p1}{p2} mmHg', '{p1}{p2} mmHg', '{p1}{p2} mmHg'],
+  // ── fase bahasa 10b: potongan kecil ──
+  'ke-{p1}': ['ke-{p1}', 'ke-{p1}', 'to-{p1}'],
+
 };
 
 /// Terjemahkan [kunci] ke bahasa aktif. [nilai] mengisi `{nama}` di dalam teks.
