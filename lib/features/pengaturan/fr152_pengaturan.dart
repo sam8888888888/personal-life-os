@@ -53,7 +53,7 @@ class PilihanBahasa extends ConsumerWidget {
       Text(tr('pengaturan.bahasa'),
           style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),
       const SizedBox(height: 6),
-      Text(tr('{p1}: teks kerangka aplikasi, Pengaturan, dan layar baru mengikuti pilihan ini. {p2} kalimat sudah diterjemahkan; layar lama yang dibuat sebelum lapisan bahasa masih berbahasa Indonesia (dicatat apa adanya, bukan diklaim tuntas).', {'p1': (tr('pengaturan.bahasa')).toString(), 'p2': jumlahKunciKamus.toString()}),
+      Text(tr('{p1}: teks kerangka aplikasi, Pengaturan, dan seluruh layar mengikuti pilihan ini. {p2} kalimat sudah diterjemahkan ke tiga bahasa; nama diri (nama orang, nama tempat) dan angka tetap ditulis apa adanya.', {'p1': (tr('pengaturan.bahasa')).toString(), 'p2': jumlahKunciKamus.toString()}),
           style: AppTema.isi(ukuran: 12.5, warna: AppTema.tintaRedup)),
       const SizedBox(height: 12),
       DropdownButtonFormField<Bahasa>(style: AppTema.gayaIsiIsian, 
