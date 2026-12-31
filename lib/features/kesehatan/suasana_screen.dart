@@ -191,7 +191,9 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
                     ikon: PhosphorIconsDuotone.chartBar,
                     anak: [
                       SizedBox(
-                        height: 110,
+                        // 110 → 118: label + batang + label butuh ruang; pada
+                        // ukuran huruf besar isi 110 melimpah 6 px ke bawah.
+                        height: 118,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
