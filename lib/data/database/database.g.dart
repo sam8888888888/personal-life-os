@@ -58755,6 +58755,560 @@ class TumbuhKembangCompanion extends UpdateCompanion<TumbuhKembangData> {
   }
 }
 
+class $CatatanSiklusTable extends CatatanSiklus
+    with TableInfo<$CatatanSiklusTable, CatatanSiklusData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CatatanSiklusTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _mulaiMeta = const VerificationMeta('mulai');
+  @override
+  late final GeneratedColumn<DateTime> mulai = GeneratedColumn<DateTime>(
+    'mulai',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _selesaiMeta = const VerificationMeta(
+    'selesai',
+  );
+  @override
+  late final GeneratedColumn<DateTime> selesai = GeneratedColumn<DateTime>(
+    'selesai',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _aliranMeta = const VerificationMeta('aliran');
+  @override
+  late final GeneratedColumn<String> aliran = GeneratedColumn<String>(
+    'aliran',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _gejalaMeta = const VerificationMeta('gejala');
+  @override
+  late final GeneratedColumn<String> gejala = GeneratedColumn<String>(
+    'gejala',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _catatanMeta = const VerificationMeta(
+    'catatan',
+  );
+  @override
+  late final GeneratedColumn<String> catatan = GeneratedColumn<String>(
+    'catatan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dibuatPadaMeta = const VerificationMeta(
+    'dibuatPada',
+  );
+  @override
+  late final GeneratedColumn<DateTime> dibuatPada = GeneratedColumn<DateTime>(
+    'dibuat_pada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _diubahPadaMeta = const VerificationMeta(
+    'diubahPada',
+  );
+  @override
+  late final GeneratedColumn<DateTime> diubahPada = GeneratedColumn<DateTime>(
+    'diubah_pada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    uid,
+    mulai,
+    selesai,
+    aliran,
+    gejala,
+    catatan,
+    dibuatPada,
+    diubahPada,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'catatan_siklus';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CatatanSiklusData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    }
+    if (data.containsKey('mulai')) {
+      context.handle(
+        _mulaiMeta,
+        mulai.isAcceptableOrUnknown(data['mulai']!, _mulaiMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mulaiMeta);
+    }
+    if (data.containsKey('selesai')) {
+      context.handle(
+        _selesaiMeta,
+        selesai.isAcceptableOrUnknown(data['selesai']!, _selesaiMeta),
+      );
+    }
+    if (data.containsKey('aliran')) {
+      context.handle(
+        _aliranMeta,
+        aliran.isAcceptableOrUnknown(data['aliran']!, _aliranMeta),
+      );
+    }
+    if (data.containsKey('gejala')) {
+      context.handle(
+        _gejalaMeta,
+        gejala.isAcceptableOrUnknown(data['gejala']!, _gejalaMeta),
+      );
+    }
+    if (data.containsKey('catatan')) {
+      context.handle(
+        _catatanMeta,
+        catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
+      );
+    }
+    if (data.containsKey('dibuat_pada')) {
+      context.handle(
+        _dibuatPadaMeta,
+        dibuatPada.isAcceptableOrUnknown(data['dibuat_pada']!, _dibuatPadaMeta),
+      );
+    }
+    if (data.containsKey('diubah_pada')) {
+      context.handle(
+        _diubahPadaMeta,
+        diubahPada.isAcceptableOrUnknown(data['diubah_pada']!, _diubahPadaMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CatatanSiklusData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CatatanSiklusData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      ),
+      mulai: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}mulai'],
+      )!,
+      selesai: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}selesai'],
+      ),
+      aliran: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}aliran'],
+      ),
+      gejala: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}gejala'],
+      ),
+      catatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}catatan'],
+      ),
+      dibuatPada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}dibuat_pada'],
+      )!,
+      diubahPada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}diubah_pada'],
+      )!,
+    );
+  }
+
+  @override
+  $CatatanSiklusTable createAlias(String alias) {
+    return $CatatanSiklusTable(attachedDatabase, alias);
+  }
+}
+
+class CatatanSiklusData extends DataClass
+    implements Insertable<CatatanSiklusData> {
+  final int id;
+  final String? uid;
+
+  /// Hari pertama haid.
+  final DateTime mulai;
+
+  /// Hari terakhir haid. Kosong = masih berlangsung.
+  final DateTime? selesai;
+
+  /// ringan · sedang · berat (persepsi pengguna, boleh kosong).
+  final String? aliran;
+
+  /// Gejala yang dirasa, dipisah koma (mis. `kram,lelah,mood`).
+  final String? gejala;
+  final String? catatan;
+  final DateTime dibuatPada;
+  final DateTime diubahPada;
+  const CatatanSiklusData({
+    required this.id,
+    this.uid,
+    required this.mulai,
+    this.selesai,
+    this.aliran,
+    this.gejala,
+    this.catatan,
+    required this.dibuatPada,
+    required this.diubahPada,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || uid != null) {
+      map['uid'] = Variable<String>(uid);
+    }
+    map['mulai'] = Variable<DateTime>(mulai);
+    if (!nullToAbsent || selesai != null) {
+      map['selesai'] = Variable<DateTime>(selesai);
+    }
+    if (!nullToAbsent || aliran != null) {
+      map['aliran'] = Variable<String>(aliran);
+    }
+    if (!nullToAbsent || gejala != null) {
+      map['gejala'] = Variable<String>(gejala);
+    }
+    if (!nullToAbsent || catatan != null) {
+      map['catatan'] = Variable<String>(catatan);
+    }
+    map['dibuat_pada'] = Variable<DateTime>(dibuatPada);
+    map['diubah_pada'] = Variable<DateTime>(diubahPada);
+    return map;
+  }
+
+  CatatanSiklusCompanion toCompanion(bool nullToAbsent) {
+    return CatatanSiklusCompanion(
+      id: Value(id),
+      uid: uid == null && nullToAbsent ? const Value.absent() : Value(uid),
+      mulai: Value(mulai),
+      selesai: selesai == null && nullToAbsent
+          ? const Value.absent()
+          : Value(selesai),
+      aliran: aliran == null && nullToAbsent
+          ? const Value.absent()
+          : Value(aliran),
+      gejala: gejala == null && nullToAbsent
+          ? const Value.absent()
+          : Value(gejala),
+      catatan: catatan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(catatan),
+      dibuatPada: Value(dibuatPada),
+      diubahPada: Value(diubahPada),
+    );
+  }
+
+  factory CatatanSiklusData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CatatanSiklusData(
+      id: serializer.fromJson<int>(json['id']),
+      uid: serializer.fromJson<String?>(json['uid']),
+      mulai: serializer.fromJson<DateTime>(json['mulai']),
+      selesai: serializer.fromJson<DateTime?>(json['selesai']),
+      aliran: serializer.fromJson<String?>(json['aliran']),
+      gejala: serializer.fromJson<String?>(json['gejala']),
+      catatan: serializer.fromJson<String?>(json['catatan']),
+      dibuatPada: serializer.fromJson<DateTime>(json['dibuatPada']),
+      diubahPada: serializer.fromJson<DateTime>(json['diubahPada']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'uid': serializer.toJson<String?>(uid),
+      'mulai': serializer.toJson<DateTime>(mulai),
+      'selesai': serializer.toJson<DateTime?>(selesai),
+      'aliran': serializer.toJson<String?>(aliran),
+      'gejala': serializer.toJson<String?>(gejala),
+      'catatan': serializer.toJson<String?>(catatan),
+      'dibuatPada': serializer.toJson<DateTime>(dibuatPada),
+      'diubahPada': serializer.toJson<DateTime>(diubahPada),
+    };
+  }
+
+  CatatanSiklusData copyWith({
+    int? id,
+    Value<String?> uid = const Value.absent(),
+    DateTime? mulai,
+    Value<DateTime?> selesai = const Value.absent(),
+    Value<String?> aliran = const Value.absent(),
+    Value<String?> gejala = const Value.absent(),
+    Value<String?> catatan = const Value.absent(),
+    DateTime? dibuatPada,
+    DateTime? diubahPada,
+  }) => CatatanSiklusData(
+    id: id ?? this.id,
+    uid: uid.present ? uid.value : this.uid,
+    mulai: mulai ?? this.mulai,
+    selesai: selesai.present ? selesai.value : this.selesai,
+    aliran: aliran.present ? aliran.value : this.aliran,
+    gejala: gejala.present ? gejala.value : this.gejala,
+    catatan: catatan.present ? catatan.value : this.catatan,
+    dibuatPada: dibuatPada ?? this.dibuatPada,
+    diubahPada: diubahPada ?? this.diubahPada,
+  );
+  CatatanSiklusData copyWithCompanion(CatatanSiklusCompanion data) {
+    return CatatanSiklusData(
+      id: data.id.present ? data.id.value : this.id,
+      uid: data.uid.present ? data.uid.value : this.uid,
+      mulai: data.mulai.present ? data.mulai.value : this.mulai,
+      selesai: data.selesai.present ? data.selesai.value : this.selesai,
+      aliran: data.aliran.present ? data.aliran.value : this.aliran,
+      gejala: data.gejala.present ? data.gejala.value : this.gejala,
+      catatan: data.catatan.present ? data.catatan.value : this.catatan,
+      dibuatPada: data.dibuatPada.present
+          ? data.dibuatPada.value
+          : this.dibuatPada,
+      diubahPada: data.diubahPada.present
+          ? data.diubahPada.value
+          : this.diubahPada,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatatanSiklusData(')
+          ..write('id: $id, ')
+          ..write('uid: $uid, ')
+          ..write('mulai: $mulai, ')
+          ..write('selesai: $selesai, ')
+          ..write('aliran: $aliran, ')
+          ..write('gejala: $gejala, ')
+          ..write('catatan: $catatan, ')
+          ..write('dibuatPada: $dibuatPada, ')
+          ..write('diubahPada: $diubahPada')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    uid,
+    mulai,
+    selesai,
+    aliran,
+    gejala,
+    catatan,
+    dibuatPada,
+    diubahPada,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CatatanSiklusData &&
+          other.id == this.id &&
+          other.uid == this.uid &&
+          other.mulai == this.mulai &&
+          other.selesai == this.selesai &&
+          other.aliran == this.aliran &&
+          other.gejala == this.gejala &&
+          other.catatan == this.catatan &&
+          other.dibuatPada == this.dibuatPada &&
+          other.diubahPada == this.diubahPada);
+}
+
+class CatatanSiklusCompanion extends UpdateCompanion<CatatanSiklusData> {
+  final Value<int> id;
+  final Value<String?> uid;
+  final Value<DateTime> mulai;
+  final Value<DateTime?> selesai;
+  final Value<String?> aliran;
+  final Value<String?> gejala;
+  final Value<String?> catatan;
+  final Value<DateTime> dibuatPada;
+  final Value<DateTime> diubahPada;
+  const CatatanSiklusCompanion({
+    this.id = const Value.absent(),
+    this.uid = const Value.absent(),
+    this.mulai = const Value.absent(),
+    this.selesai = const Value.absent(),
+    this.aliran = const Value.absent(),
+    this.gejala = const Value.absent(),
+    this.catatan = const Value.absent(),
+    this.dibuatPada = const Value.absent(),
+    this.diubahPada = const Value.absent(),
+  });
+  CatatanSiklusCompanion.insert({
+    this.id = const Value.absent(),
+    this.uid = const Value.absent(),
+    required DateTime mulai,
+    this.selesai = const Value.absent(),
+    this.aliran = const Value.absent(),
+    this.gejala = const Value.absent(),
+    this.catatan = const Value.absent(),
+    this.dibuatPada = const Value.absent(),
+    this.diubahPada = const Value.absent(),
+  }) : mulai = Value(mulai);
+  static Insertable<CatatanSiklusData> custom({
+    Expression<int>? id,
+    Expression<String>? uid,
+    Expression<DateTime>? mulai,
+    Expression<DateTime>? selesai,
+    Expression<String>? aliran,
+    Expression<String>? gejala,
+    Expression<String>? catatan,
+    Expression<DateTime>? dibuatPada,
+    Expression<DateTime>? diubahPada,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (uid != null) 'uid': uid,
+      if (mulai != null) 'mulai': mulai,
+      if (selesai != null) 'selesai': selesai,
+      if (aliran != null) 'aliran': aliran,
+      if (gejala != null) 'gejala': gejala,
+      if (catatan != null) 'catatan': catatan,
+      if (dibuatPada != null) 'dibuat_pada': dibuatPada,
+      if (diubahPada != null) 'diubah_pada': diubahPada,
+    });
+  }
+
+  CatatanSiklusCompanion copyWith({
+    Value<int>? id,
+    Value<String?>? uid,
+    Value<DateTime>? mulai,
+    Value<DateTime?>? selesai,
+    Value<String?>? aliran,
+    Value<String?>? gejala,
+    Value<String?>? catatan,
+    Value<DateTime>? dibuatPada,
+    Value<DateTime>? diubahPada,
+  }) {
+    return CatatanSiklusCompanion(
+      id: id ?? this.id,
+      uid: uid ?? this.uid,
+      mulai: mulai ?? this.mulai,
+      selesai: selesai ?? this.selesai,
+      aliran: aliran ?? this.aliran,
+      gejala: gejala ?? this.gejala,
+      catatan: catatan ?? this.catatan,
+      dibuatPada: dibuatPada ?? this.dibuatPada,
+      diubahPada: diubahPada ?? this.diubahPada,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (mulai.present) {
+      map['mulai'] = Variable<DateTime>(mulai.value);
+    }
+    if (selesai.present) {
+      map['selesai'] = Variable<DateTime>(selesai.value);
+    }
+    if (aliran.present) {
+      map['aliran'] = Variable<String>(aliran.value);
+    }
+    if (gejala.present) {
+      map['gejala'] = Variable<String>(gejala.value);
+    }
+    if (catatan.present) {
+      map['catatan'] = Variable<String>(catatan.value);
+    }
+    if (dibuatPada.present) {
+      map['dibuat_pada'] = Variable<DateTime>(dibuatPada.value);
+    }
+    if (diubahPada.present) {
+      map['diubah_pada'] = Variable<DateTime>(diubahPada.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatatanSiklusCompanion(')
+          ..write('id: $id, ')
+          ..write('uid: $uid, ')
+          ..write('mulai: $mulai, ')
+          ..write('selesai: $selesai, ')
+          ..write('aliran: $aliran, ')
+          ..write('gejala: $gejala, ')
+          ..write('catatan: $catatan, ')
+          ..write('dibuatPada: $dibuatPada, ')
+          ..write('diubahPada: $diubahPada')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -58886,6 +59440,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $GejalaTable gejala = $GejalaTable(this);
   late final $ImunisasiTable imunisasi = $ImunisasiTable(this);
   late final $TumbuhKembangTable tumbuhKembang = $TumbuhKembangTable(this);
+  late final $CatatanSiklusTable catatanSiklus = $CatatanSiklusTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -58981,6 +59536,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     gejala,
     imunisasi,
     tumbuhKembang,
+    catatanSiklus,
   ];
 }
 
@@ -93656,6 +94212,293 @@ typedef $$TumbuhKembangTableProcessedTableManager =
       TumbuhKembangData,
       PrefetchHooks Function({bool anggotaId})
     >;
+typedef $$CatatanSiklusTableCreateCompanionBuilder =
+    CatatanSiklusCompanion Function({
+      Value<int> id,
+      Value<String?> uid,
+      required DateTime mulai,
+      Value<DateTime?> selesai,
+      Value<String?> aliran,
+      Value<String?> gejala,
+      Value<String?> catatan,
+      Value<DateTime> dibuatPada,
+      Value<DateTime> diubahPada,
+    });
+typedef $$CatatanSiklusTableUpdateCompanionBuilder =
+    CatatanSiklusCompanion Function({
+      Value<int> id,
+      Value<String?> uid,
+      Value<DateTime> mulai,
+      Value<DateTime?> selesai,
+      Value<String?> aliran,
+      Value<String?> gejala,
+      Value<String?> catatan,
+      Value<DateTime> dibuatPada,
+      Value<DateTime> diubahPada,
+    });
+
+class $$CatatanSiklusTableFilterComposer
+    extends Composer<_$AppDatabase, $CatatanSiklusTable> {
+  $$CatatanSiklusTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get mulai => $composableBuilder(
+    column: $table.mulai,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get selesai => $composableBuilder(
+    column: $table.selesai,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get aliran => $composableBuilder(
+    column: $table.aliran,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get gejala => $composableBuilder(
+    column: $table.gejala,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get dibuatPada => $composableBuilder(
+    column: $table.dibuatPada,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CatatanSiklusTableOrderingComposer
+    extends Composer<_$AppDatabase, $CatatanSiklusTable> {
+  $$CatatanSiklusTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get mulai => $composableBuilder(
+    column: $table.mulai,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get selesai => $composableBuilder(
+    column: $table.selesai,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get aliran => $composableBuilder(
+    column: $table.aliran,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get gejala => $composableBuilder(
+    column: $table.gejala,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get dibuatPada => $composableBuilder(
+    column: $table.dibuatPada,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CatatanSiklusTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CatatanSiklusTable> {
+  $$CatatanSiklusTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get mulai =>
+      $composableBuilder(column: $table.mulai, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get selesai =>
+      $composableBuilder(column: $table.selesai, builder: (column) => column);
+
+  GeneratedColumn<String> get aliran =>
+      $composableBuilder(column: $table.aliran, builder: (column) => column);
+
+  GeneratedColumn<String> get gejala =>
+      $composableBuilder(column: $table.gejala, builder: (column) => column);
+
+  GeneratedColumn<String> get catatan =>
+      $composableBuilder(column: $table.catatan, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get dibuatPada => $composableBuilder(
+    column: $table.dibuatPada,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => column,
+  );
+}
+
+class $$CatatanSiklusTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CatatanSiklusTable,
+          CatatanSiklusData,
+          $$CatatanSiklusTableFilterComposer,
+          $$CatatanSiklusTableOrderingComposer,
+          $$CatatanSiklusTableAnnotationComposer,
+          $$CatatanSiklusTableCreateCompanionBuilder,
+          $$CatatanSiklusTableUpdateCompanionBuilder,
+          (
+            CatatanSiklusData,
+            BaseReferences<
+              _$AppDatabase,
+              $CatatanSiklusTable,
+              CatatanSiklusData
+            >,
+          ),
+          CatatanSiklusData,
+          PrefetchHooks Function()
+        > {
+  $$CatatanSiklusTableTableManager(_$AppDatabase db, $CatatanSiklusTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CatatanSiklusTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CatatanSiklusTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CatatanSiklusTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
+                Value<DateTime> mulai = const Value.absent(),
+                Value<DateTime?> selesai = const Value.absent(),
+                Value<String?> aliran = const Value.absent(),
+                Value<String?> gejala = const Value.absent(),
+                Value<String?> catatan = const Value.absent(),
+                Value<DateTime> dibuatPada = const Value.absent(),
+                Value<DateTime> diubahPada = const Value.absent(),
+              }) => CatatanSiklusCompanion(
+                id: id,
+                uid: uid,
+                mulai: mulai,
+                selesai: selesai,
+                aliran: aliran,
+                gejala: gejala,
+                catatan: catatan,
+                dibuatPada: dibuatPada,
+                diubahPada: diubahPada,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
+                required DateTime mulai,
+                Value<DateTime?> selesai = const Value.absent(),
+                Value<String?> aliran = const Value.absent(),
+                Value<String?> gejala = const Value.absent(),
+                Value<String?> catatan = const Value.absent(),
+                Value<DateTime> dibuatPada = const Value.absent(),
+                Value<DateTime> diubahPada = const Value.absent(),
+              }) => CatatanSiklusCompanion.insert(
+                id: id,
+                uid: uid,
+                mulai: mulai,
+                selesai: selesai,
+                aliran: aliran,
+                gejala: gejala,
+                catatan: catatan,
+                dibuatPada: dibuatPada,
+                diubahPada: diubahPada,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CatatanSiklusTable, CatatanSiklusData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CatatanSiklusTable,
+                    CatatanSiklusData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CatatanSiklusTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CatatanSiklusTable,
+      CatatanSiklusData,
+      $$CatatanSiklusTableFilterComposer,
+      $$CatatanSiklusTableOrderingComposer,
+      $$CatatanSiklusTableAnnotationComposer,
+      $$CatatanSiklusTableCreateCompanionBuilder,
+      $$CatatanSiklusTableUpdateCompanionBuilder,
+      (
+        CatatanSiklusData,
+        BaseReferences<_$AppDatabase, $CatatanSiklusTable, CatatanSiklusData>,
+      ),
+      CatatanSiklusData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -93837,4 +94680,6 @@ class $AppDatabaseManager {
       $$ImunisasiTableTableManager(_db, _db.imunisasi);
   $$TumbuhKembangTableTableManager get tumbuhKembang =>
       $$TumbuhKembangTableTableManager(_db, _db.tumbuhKembang);
+  $$CatatanSiklusTableTableManager get catatanSiklus =>
+      $$CatatanSiklusTableTableManager(_db, _db.catatanSiklus);
 }

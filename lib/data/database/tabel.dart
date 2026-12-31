@@ -2139,3 +2139,31 @@ class Temuan extends Table {
 
   BoolColumn get diabaikan => boolean().withDefault(const Constant(false))();
 }
+
+/// Siklus haid (ditambahkan 12 Okt 2026).
+///
+/// Satu baris = satu periode haid. `selesai` kosong berarti masih berlangsung.
+/// Aplikasi hanya MENGHITUNG perkiraan siklus berikutnya dari riwayat ini;
+/// tidak ada diagnosis, tidak ada saran obat, dan perkiraan ini bukan alat
+/// kontrasepsi.
+class CatatanSiklus extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get uid => text().nullable()();
+
+  /// Hari pertama haid.
+  DateTimeColumn get mulai => dateTime()();
+
+  /// Hari terakhir haid. Kosong = masih berlangsung.
+  DateTimeColumn get selesai => dateTime().nullable()();
+
+  /// ringan · sedang · berat (persepsi pengguna, boleh kosong).
+  TextColumn get aliran => text().nullable()();
+
+  /// Gejala yang dirasa, dipisah koma (mis. `kram,lelah,mood`).
+  TextColumn get gejala => text().nullable()();
+
+  TextColumn get catatan => text().nullable()();
+
+  DateTimeColumn get dibuatPada => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get diubahPada => dateTime().withDefault(currentDateAndTime)();
+}

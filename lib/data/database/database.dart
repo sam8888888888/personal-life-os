@@ -148,7 +148,8 @@ const Map<String, String> uidKategoriBawaan = <String, String>{
   Gejala,
   Imunisasi,
   TumbuhKembang,
-
+  // Skema v24 — siklus haid (12 Okt 2026).
+  CatatanSiklus,
 ])
 class AppDatabase extends _$AppDatabase {
   /// [nama] = nama berkas basis data. FR-44 (multi-profil) memakai nama
@@ -158,7 +159,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 23;
+  int get schemaVersion => 24;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -173,6 +174,7 @@ class AppDatabase extends _$AppDatabase {
           await _pasangIndeksV21();
           await _pasangIndeksV22();
           await _pasangIndeksV23();
+          await _pasangIndeksV24();
           await _seedKategori();
           await seedKategoriTransaksi();
           await _seedPerawatanV4();
@@ -414,6 +416,16 @@ DELETE FROM pemasukan_bulanan WHERE id NOT IN (
             await _pasangIndeksV23();
             debugPrint('migrasi v23 selesai (uid kategori ditambahkan)');
             }
+          }
+
+          if (dari < 24) {
+            // v24 (12 Okt 2026): tabel BARU `catatan_siklus` (siklus haid).
+            // Tidak ada tabel lama yang diubah, jadi data pengguna utuh.
+            if (!await _tabelAda('catatan_siklus')) {
+              await m.createTable(catatanSiklus);
+            }
+            await _pasangIndeksV24();
+            debugPrint('migrasi v24 selesai (tabel siklus haid dibuat)');
           }
         },
       );
@@ -1194,6 +1206,14 @@ DELETE FROM pemasukan_bulanan WHERE id NOT IN (
   Future<void> _pasangIndeksV23() async {
     await customStatement(
         'CREATE UNIQUE INDEX IF NOT EXISTS idx_kategori_uid ON kategori(uid)');
+  }
+
+  /// Indeks v24 (siklus haid): uid unik supaya sinkron tidak menggandakan baris.
+  Future<void> _pasangIndeksV24() async {
+    await customStatement('CREATE UNIQUE INDEX IF NOT EXISTS idx_siklus_uid '
+        'ON catatan_siklus(uid)');
+    await customStatement('CREATE INDEX IF NOT EXISTS idx_siklus_mulai '
+        'ON catatan_siklus(mulai)');
   }
 
   static QueryExecutor _buka(String nama) => LazyDatabase(() async {

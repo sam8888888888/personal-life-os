@@ -12,6 +12,7 @@ import '../../data/database/database.dart';
 import '../../data/repository/gejala_repository.dart';
 import '../../data/repository/hasil_lab_repository.dart';
 import '../../data/repository/imunisasi_repository.dart';
+import '../../data/repository/siklus_repository.dart';
 import '../../data/repository/tumbuh_kembang_repository.dart';
 import 'app_providers.dart';
 
@@ -29,6 +30,11 @@ final repoImunisasiProvider = Provider<ImunisasiRepository>(
 
 final repoTumbuhKembangProvider = Provider<TumbuhKembangRepository>(
   (ref) => TumbuhKembangRepository(ref.watch(databaseProvider)),
+);
+
+/// Siklus haid (menu Kesehatan → Siklus haid).
+final repoSiklusProvider = Provider<SiklusRepository>(
+  (ref) => SiklusRepository(ref.watch(databaseProvider)),
 );
 
 /// Anggota keluarga yang belum diarsipkan — dipakai pemilih di layar kesehatan.

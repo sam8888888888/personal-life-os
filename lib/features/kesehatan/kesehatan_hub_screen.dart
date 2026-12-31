@@ -346,6 +346,14 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       ),
                       const Divider(height: 1),
                       _pintu(
+                        kunci: 'buka_siklus',
+                        ikon: PhosphorIconsDuotone.drop,
+                        judul: tr('Siklus haid'),
+                        keterangan: tr('Kalender haid, catatan, dan perkiraan berikutnya'),
+                        tujuan: '/kesehatan/siklus',
+                      ),
+                      const Divider(height: 1),
+                      _pintu(
                         kunci: 'buka_imunisasi',
                         ikon: PhosphorIconsDuotone.syringe,
                         judul: tr('Imunisasi'),

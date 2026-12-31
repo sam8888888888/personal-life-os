@@ -299,6 +299,13 @@ List<JalurSinkron> daftarJalurSinkron(AppDatabase db) => <JalurSinkron>[
     kolomKunci: db.janjiKesehatan.id,
   ),
   JalurSinkron(
+    nama: tr('catatan_siklus'),
+    tabel: db.catatanSiklus,
+    kolomUid: db.catatanSiklus.uid,
+    kolomKunci: db.catatanSiklus.id,
+    kolomDiubah: db.catatanSiklus.diubahPada,
+  ),
+  JalurSinkron(
     nama: tr('catatan_makan'),
     tabel: db.catatanMakan,
     kolomUid: db.catatanMakan.uid,
