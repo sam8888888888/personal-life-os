@@ -66,6 +66,7 @@ import 'features/ritme/tinjauan_tahun_screen.dart';
 import 'features/kesehatan/energi_tidur_screen.dart';
 import 'features/kesehatan/gejala_screen.dart';
 import 'features/kesehatan/siklus_screen.dart';
+import 'features/kesehatan/vital_screen.dart';
 import 'features/kesehatan/imunisasi_tumbuh_screen.dart';
 import 'features/kesehatan/lab_screen.dart';
 import 'features/orang/orang_screen.dart';
@@ -623,6 +624,10 @@ GoRouter buatRouter({String awal = '/'}) => GoRouter(
         GoRoute(
           path: 'siklus',
           builder: (c, s) => const SiklusScreen(),
+        ),
+        GoRoute(
+          path: 'vital',
+          builder: (c, s) => const VitalScreen(),
         ),
         GoRoute(
           path: 'imunisasi',

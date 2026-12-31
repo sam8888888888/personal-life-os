@@ -354,6 +354,14 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       ),
                       const Divider(height: 1),
                       _pintu(
+                        kunci: 'buka_vital',
+                        ikon: PhosphorIconsDuotone.heartbeat,
+                        judul: tr('Gula darah & tekanan darah'),
+                        keterangan: tr('Bacaan, target sendiri, dan persen dalam rentang'),
+                        tujuan: '/kesehatan/vital',
+                      ),
+                      const Divider(height: 1),
+                      _pintu(
                         kunci: 'buka_imunisasi',
                         ikon: PhosphorIconsDuotone.syringe,
                         judul: tr('Imunisasi'),

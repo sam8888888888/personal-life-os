@@ -26315,6 +26315,17 @@ class $CatatanKesehatanTable extends CatatanKesehatan
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _konteksMeta = const VerificationMeta(
+    'konteks',
+  );
+  @override
+  late final GeneratedColumn<String> konteks = GeneratedColumn<String>(
+    'konteks',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _dibuatPadaMeta = const VerificationMeta(
     'dibuatPada',
   );
@@ -26337,6 +26348,7 @@ class $CatatanKesehatanTable extends CatatanKesehatan
     nilaiKedua,
     satuan,
     catatan,
+    konteks,
     dibuatPada,
   ];
   @override
@@ -26402,6 +26414,12 @@ class $CatatanKesehatanTable extends CatatanKesehatan
         catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
       );
     }
+    if (data.containsKey('konteks')) {
+      context.handle(
+        _konteksMeta,
+        konteks.isAcceptableOrUnknown(data['konteks']!, _konteksMeta),
+      );
+    }
     if (data.containsKey('dibuat_pada')) {
       context.handle(
         _dibuatPadaMeta,
@@ -26449,6 +26467,10 @@ class $CatatanKesehatanTable extends CatatanKesehatan
         DriftSqlType.string,
         data['${effectivePrefix}catatan'],
       ),
+      konteks: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}konteks'],
+      ),
       dibuatPada: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}dibuat_pada'],
@@ -26483,6 +26505,10 @@ class CatatanKesehatanData extends DataClass
   /// Satuan yang dipakai pengguna (mis. mmHg, mg/dL) — disimpan apa adanya.
   final String satuan;
   final String? catatan;
+
+  /// Konteks pembacaan (khusus gula darah): puasa · sebelum_makan ·
+  /// sesudah_makan · sewaktu · malam. Null = tidak diisi (data lama).
+  final String? konteks;
   final DateTime dibuatPada;
   const CatatanKesehatanData({
     required this.id,
@@ -26493,6 +26519,7 @@ class CatatanKesehatanData extends DataClass
     this.nilaiKedua,
     required this.satuan,
     this.catatan,
+    this.konteks,
     required this.dibuatPada,
   });
   @override
@@ -26512,6 +26539,9 @@ class CatatanKesehatanData extends DataClass
     if (!nullToAbsent || catatan != null) {
       map['catatan'] = Variable<String>(catatan);
     }
+    if (!nullToAbsent || konteks != null) {
+      map['konteks'] = Variable<String>(konteks);
+    }
     map['dibuat_pada'] = Variable<DateTime>(dibuatPada);
     return map;
   }
@@ -26530,6 +26560,9 @@ class CatatanKesehatanData extends DataClass
       catatan: catatan == null && nullToAbsent
           ? const Value.absent()
           : Value(catatan),
+      konteks: konteks == null && nullToAbsent
+          ? const Value.absent()
+          : Value(konteks),
       dibuatPada: Value(dibuatPada),
     );
   }
@@ -26548,6 +26581,7 @@ class CatatanKesehatanData extends DataClass
       nilaiKedua: serializer.fromJson<double?>(json['nilaiKedua']),
       satuan: serializer.fromJson<String>(json['satuan']),
       catatan: serializer.fromJson<String?>(json['catatan']),
+      konteks: serializer.fromJson<String?>(json['konteks']),
       dibuatPada: serializer.fromJson<DateTime>(json['dibuatPada']),
     );
   }
@@ -26563,6 +26597,7 @@ class CatatanKesehatanData extends DataClass
       'nilaiKedua': serializer.toJson<double?>(nilaiKedua),
       'satuan': serializer.toJson<String>(satuan),
       'catatan': serializer.toJson<String?>(catatan),
+      'konteks': serializer.toJson<String?>(konteks),
       'dibuatPada': serializer.toJson<DateTime>(dibuatPada),
     };
   }
@@ -26576,6 +26611,7 @@ class CatatanKesehatanData extends DataClass
     Value<double?> nilaiKedua = const Value.absent(),
     String? satuan,
     Value<String?> catatan = const Value.absent(),
+    Value<String?> konteks = const Value.absent(),
     DateTime? dibuatPada,
   }) => CatatanKesehatanData(
     id: id ?? this.id,
@@ -26586,6 +26622,7 @@ class CatatanKesehatanData extends DataClass
     nilaiKedua: nilaiKedua.present ? nilaiKedua.value : this.nilaiKedua,
     satuan: satuan ?? this.satuan,
     catatan: catatan.present ? catatan.value : this.catatan,
+    konteks: konteks.present ? konteks.value : this.konteks,
     dibuatPada: dibuatPada ?? this.dibuatPada,
   );
   CatatanKesehatanData copyWithCompanion(CatatanKesehatanCompanion data) {
@@ -26600,6 +26637,7 @@ class CatatanKesehatanData extends DataClass
           : this.nilaiKedua,
       satuan: data.satuan.present ? data.satuan.value : this.satuan,
       catatan: data.catatan.present ? data.catatan.value : this.catatan,
+      konteks: data.konteks.present ? data.konteks.value : this.konteks,
       dibuatPada: data.dibuatPada.present
           ? data.dibuatPada.value
           : this.dibuatPada,
@@ -26617,6 +26655,7 @@ class CatatanKesehatanData extends DataClass
           ..write('nilaiKedua: $nilaiKedua, ')
           ..write('satuan: $satuan, ')
           ..write('catatan: $catatan, ')
+          ..write('konteks: $konteks, ')
           ..write('dibuatPada: $dibuatPada')
           ..write(')'))
         .toString();
@@ -26632,6 +26671,7 @@ class CatatanKesehatanData extends DataClass
     nilaiKedua,
     satuan,
     catatan,
+    konteks,
     dibuatPada,
   );
   @override
@@ -26646,6 +26686,7 @@ class CatatanKesehatanData extends DataClass
           other.nilaiKedua == this.nilaiKedua &&
           other.satuan == this.satuan &&
           other.catatan == this.catatan &&
+          other.konteks == this.konteks &&
           other.dibuatPada == this.dibuatPada);
 }
 
@@ -26658,6 +26699,7 @@ class CatatanKesehatanCompanion extends UpdateCompanion<CatatanKesehatanData> {
   final Value<double?> nilaiKedua;
   final Value<String> satuan;
   final Value<String?> catatan;
+  final Value<String?> konteks;
   final Value<DateTime> dibuatPada;
   const CatatanKesehatanCompanion({
     this.id = const Value.absent(),
@@ -26668,6 +26710,7 @@ class CatatanKesehatanCompanion extends UpdateCompanion<CatatanKesehatanData> {
     this.nilaiKedua = const Value.absent(),
     this.satuan = const Value.absent(),
     this.catatan = const Value.absent(),
+    this.konteks = const Value.absent(),
     this.dibuatPada = const Value.absent(),
   });
   CatatanKesehatanCompanion.insert({
@@ -26679,6 +26722,7 @@ class CatatanKesehatanCompanion extends UpdateCompanion<CatatanKesehatanData> {
     this.nilaiKedua = const Value.absent(),
     this.satuan = const Value.absent(),
     this.catatan = const Value.absent(),
+    this.konteks = const Value.absent(),
     this.dibuatPada = const Value.absent(),
   }) : jenis = Value(jenis),
        waktu = Value(waktu),
@@ -26692,6 +26736,7 @@ class CatatanKesehatanCompanion extends UpdateCompanion<CatatanKesehatanData> {
     Expression<double>? nilaiKedua,
     Expression<String>? satuan,
     Expression<String>? catatan,
+    Expression<String>? konteks,
     Expression<DateTime>? dibuatPada,
   }) {
     return RawValuesInsertable({
@@ -26703,6 +26748,7 @@ class CatatanKesehatanCompanion extends UpdateCompanion<CatatanKesehatanData> {
       if (nilaiKedua != null) 'nilai_kedua': nilaiKedua,
       if (satuan != null) 'satuan': satuan,
       if (catatan != null) 'catatan': catatan,
+      if (konteks != null) 'konteks': konteks,
       if (dibuatPada != null) 'dibuat_pada': dibuatPada,
     });
   }
@@ -26716,6 +26762,7 @@ class CatatanKesehatanCompanion extends UpdateCompanion<CatatanKesehatanData> {
     Value<double?>? nilaiKedua,
     Value<String>? satuan,
     Value<String?>? catatan,
+    Value<String?>? konteks,
     Value<DateTime>? dibuatPada,
   }) {
     return CatatanKesehatanCompanion(
@@ -26727,6 +26774,7 @@ class CatatanKesehatanCompanion extends UpdateCompanion<CatatanKesehatanData> {
       nilaiKedua: nilaiKedua ?? this.nilaiKedua,
       satuan: satuan ?? this.satuan,
       catatan: catatan ?? this.catatan,
+      konteks: konteks ?? this.konteks,
       dibuatPada: dibuatPada ?? this.dibuatPada,
     );
   }
@@ -26758,6 +26806,9 @@ class CatatanKesehatanCompanion extends UpdateCompanion<CatatanKesehatanData> {
     if (catatan.present) {
       map['catatan'] = Variable<String>(catatan.value);
     }
+    if (konteks.present) {
+      map['konteks'] = Variable<String>(konteks.value);
+    }
     if (dibuatPada.present) {
       map['dibuat_pada'] = Variable<DateTime>(dibuatPada.value);
     }
@@ -26775,6 +26826,7 @@ class CatatanKesehatanCompanion extends UpdateCompanion<CatatanKesehatanData> {
           ..write('nilaiKedua: $nilaiKedua, ')
           ..write('satuan: $satuan, ')
           ..write('catatan: $catatan, ')
+          ..write('konteks: $konteks, ')
           ..write('dibuatPada: $dibuatPada')
           ..write(')'))
         .toString();
@@ -76072,6 +76124,7 @@ typedef $$CatatanKesehatanTableCreateCompanionBuilder =
       Value<double?> nilaiKedua,
       Value<String> satuan,
       Value<String?> catatan,
+      Value<String?> konteks,
       Value<DateTime> dibuatPada,
     });
 typedef $$CatatanKesehatanTableUpdateCompanionBuilder =
@@ -76084,6 +76137,7 @@ typedef $$CatatanKesehatanTableUpdateCompanionBuilder =
       Value<double?> nilaiKedua,
       Value<String> satuan,
       Value<String?> catatan,
+      Value<String?> konteks,
       Value<DateTime> dibuatPada,
     });
 
@@ -76133,6 +76187,11 @@ class $$CatatanKesehatanTableFilterComposer
 
   ColumnFilters<String> get catatan => $composableBuilder(
     column: $table.catatan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get konteks => $composableBuilder(
+    column: $table.konteks,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -76191,6 +76250,11 @@ class $$CatatanKesehatanTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get konteks => $composableBuilder(
+    column: $table.konteks,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get dibuatPada => $composableBuilder(
     column: $table.dibuatPada,
     builder: (column) => ColumnOrderings(column),
@@ -76231,6 +76295,9 @@ class $$CatatanKesehatanTableAnnotationComposer
 
   GeneratedColumn<String> get catatan =>
       $composableBuilder(column: $table.catatan, builder: (column) => column);
+
+  GeneratedColumn<String> get konteks =>
+      $composableBuilder(column: $table.konteks, builder: (column) => column);
 
   GeneratedColumn<DateTime> get dibuatPada => $composableBuilder(
     column: $table.dibuatPada,
@@ -76283,6 +76350,7 @@ class $$CatatanKesehatanTableTableManager
                 Value<double?> nilaiKedua = const Value.absent(),
                 Value<String> satuan = const Value.absent(),
                 Value<String?> catatan = const Value.absent(),
+                Value<String?> konteks = const Value.absent(),
                 Value<DateTime> dibuatPada = const Value.absent(),
               }) => CatatanKesehatanCompanion(
                 id: id,
@@ -76293,6 +76361,7 @@ class $$CatatanKesehatanTableTableManager
                 nilaiKedua: nilaiKedua,
                 satuan: satuan,
                 catatan: catatan,
+                konteks: konteks,
                 dibuatPada: dibuatPada,
               ),
           createCompanionCallback:
@@ -76305,6 +76374,7 @@ class $$CatatanKesehatanTableTableManager
                 Value<double?> nilaiKedua = const Value.absent(),
                 Value<String> satuan = const Value.absent(),
                 Value<String?> catatan = const Value.absent(),
+                Value<String?> konteks = const Value.absent(),
                 Value<DateTime> dibuatPada = const Value.absent(),
               }) => CatatanKesehatanCompanion.insert(
                 id: id,
@@ -76315,6 +76385,7 @@ class $$CatatanKesehatanTableTableManager
                 nilaiKedua: nilaiKedua,
                 satuan: satuan,
                 catatan: catatan,
+                konteks: konteks,
                 dibuatPada: dibuatPada,
               ),
           withReferenceMapper: (p0) => p0

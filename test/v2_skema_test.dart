@@ -86,7 +86,7 @@ void main() {
       // tagihan.uid + sinkron_kotor); 7 = lima tabel kesehatan/ibadah/kas;
       // 8 = kolom sisa obat; 15 = energi/fokus/rencana ibadah; 16 = perjalanan
       // & rumah tangga; 22 = uid obat, jadwal_obat, minum_obat; 23 = uid kategori.
-      expect(db.schemaVersion, 24);
+      expect(db.schemaVersion, 25);
       final tabel = await _namaTabel(db);
       for (final nama in _tabelV2) {
         expect(tabel.contains(nama), isTrue, reason: 'tabel $nama belum dibuat');

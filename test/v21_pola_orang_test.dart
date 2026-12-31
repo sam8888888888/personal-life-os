@@ -98,8 +98,8 @@ void main() {
 
   // ─────────────────────────────────────────────────────────────── skema
   group('skema v21', () {
-    test('versi skema = 24', () {
-      expect(db.schemaVersion, 24);
+    test('versi skema = 25', () {
+      expect(db.schemaVersion, 25);
     });
 
     test('tabel orang & temuan ada', () async {

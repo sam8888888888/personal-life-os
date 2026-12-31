@@ -159,7 +159,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 24;
+  int get schemaVersion => 25;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -426,6 +426,23 @@ DELETE FROM pemasukan_bulanan WHERE id NOT IN (
             }
             await _pasangIndeksV24();
             debugPrint('migrasi v24 selesai (tabel siklus haid dibuat)');
+          }
+
+          if (dari < 25) {
+            // v25 (12 Okt 2026): kolom `konteks` pada `catatan_kesehatan`
+            // (konteks bacaan gula darah: puasa / sesudah makan / ...).
+            // Nullable, jadi baris lama tetap utuh tanpa diisi apa pun.
+            if (await _tabelAda('catatan_kesehatan')) {
+              final kolom = await customSelect(
+                      'PRAGMA table_info(catatan_kesehatan)')
+                  .get();
+              final sudahAda =
+                  kolom.any((r) => (r.data['name'] as String?) == 'konteks');
+              if (!sudahAda) {
+                await m.addColumn(catatanKesehatan, catatanKesehatan.konteks);
+              }
+            }
+            debugPrint('migrasi v25 selesai (kolom konteks gula darah)');
           }
         },
       );

@@ -91,8 +91,8 @@ void main() {
 
   // ─────────────────────────────────────────────────────────────── skema
   group('skema v19', () {
-    test('versi skema = 24', () {
-      expect(db.schemaVersion, 24);
+    test('versi skema = 25', () {
+      expect(db.schemaVersion, 25);
     });
 
     test('empat tabel jaringan ikat ada', () async {

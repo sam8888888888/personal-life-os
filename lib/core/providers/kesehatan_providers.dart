@@ -13,6 +13,7 @@ import '../../data/repository/gejala_repository.dart';
 import '../../data/repository/hasil_lab_repository.dart';
 import '../../data/repository/imunisasi_repository.dart';
 import '../../data/repository/siklus_repository.dart';
+import '../../data/repository/vital_repository.dart';
 import '../../data/repository/tumbuh_kembang_repository.dart';
 import 'app_providers.dart';
 
@@ -35,6 +36,14 @@ final repoTumbuhKembangProvider = Provider<TumbuhKembangRepository>(
 /// Siklus haid (menu Kesehatan → Siklus haid).
 final repoSiklusProvider = Provider<SiklusRepository>(
   (ref) => SiklusRepository(ref.watch(databaseProvider)),
+);
+
+/// Gula darah & tekanan darah ber-target.
+final repoVitalProvider = Provider<VitalRepository>(
+  (ref) => VitalRepository(
+    ref.watch(databaseProvider),
+    ref.watch(pengaturanRepoProvider),
+  ),
 );
 
 /// Anggota keluarga yang belum diarsipkan — dipakai pemilih di layar kesehatan.

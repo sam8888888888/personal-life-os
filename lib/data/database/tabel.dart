@@ -999,6 +999,11 @@ class CatatanKesehatan extends Table {
   /// Satuan yang dipakai pengguna (mis. mmHg, mg/dL) — disimpan apa adanya.
   TextColumn get satuan => text().withDefault(const Constant(''))();
   TextColumn get catatan => text().nullable()();
+
+  /// Konteks pembacaan (khusus gula darah): puasa · sebelum_makan ·
+  /// sesudah_makan · sewaktu · malam. Null = tidak diisi (data lama).
+  TextColumn get konteks => text().nullable()();
+
   DateTimeColumn get dibuatPada => dateTime().withDefault(currentDateAndTime)();
 }
 
