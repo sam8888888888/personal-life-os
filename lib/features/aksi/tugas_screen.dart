@@ -224,6 +224,43 @@ class _StateTugas extends ConsumerState<TugasScreen> {
     );
   }
 
+  Future<void> _dialogUbahTugas(BarisTugas t) async {
+    final tersimpan = await showDialog<bool>(
+      context: context,
+      builder: (_) => _DialogTugas(awal: t),
+    );
+    if (tersimpan == true) await _muat();
+  }
+
+  Future<void> _hapusTugas(BarisTugas t) async {
+    final bool? ya = await showDialog<bool>(
+      context: context,
+      builder: (k) => AlertDialog(
+        title: Text(tr('Hapus tugas "{p1}"?', {'p1': t.nama.toString()})),
+        content: Text(tr('Tugas ini dihapus dari daftar. Proyek dan tujuan di atasnya tidak ikut terhapus.')),
+        actions: <Widget>[
+          TextButton(
+            key: const Key('batal_hapus_tugas'),
+            onPressed: () => Navigator.of(k).pop(false),
+            child: Text(tr('Batal')),
+          ),
+          FilledButton(
+            key: const Key('konfirmasi_hapus_tugas'),
+            onPressed: () => Navigator.of(k).pop(true),
+            child: Text(tr('Hapus')),
+          ),
+        ],
+      ),
+    );
+    if (ya != true) return;
+    await _repo.hapusTugas(t.id).timeout(const Duration(seconds: 5));
+    if (!mounted) return;
+    await _muat();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(tr('Tugas dihapus.'))));
+  }
+
   Widget _kartuTugas(
     BarisTugas t, {
     String kunciAwalan = 'tugas',
@@ -241,6 +278,23 @@ class _StateTugas extends ConsumerState<TugasScreen> {
           key: Key('selesai_tugas_${t.id}'),
           value: t.selesai,
           onChanged: (v) => _ubahSelesai(t, v ?? false),
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            IconButton(
+              key: Key('ubah_tugas_${t.id}'),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
+              tooltip: tr('Ubah tugas'),
+              onPressed: () => _dialogUbahTugas(t),
+            ),
+            IconButton(
+              key: Key('hapus_tugas_${t.id}'),
+              icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
+              tooltip: tr('Hapus tugas'),
+              onPressed: () => _hapusTugas(t),
+            ),
+          ],
         ),
         title: Text(t.nama),
         subtitle: Column(
@@ -268,10 +322,13 @@ class _StateTugas extends ConsumerState<TugasScreen> {
 
 /// Form tugas lengkap: proyek/tujuan, jatuh tempo, jam, prioritas, frekuensi.
 class _DialogTugas extends ConsumerStatefulWidget {
-  const _DialogTugas({this.proyekId, this.tujuanId});
+  const _DialogTugas({this.proyekId, this.tujuanId, this.awal});
 
   final int? proyekId;
   final int? tujuanId;
+
+  /// Bila diisi: form dipakai untuk mengubah tugas yang sudah ada.
+  final BarisTugas? awal;
 
   @override
   ConsumerState<_DialogTugas> createState() => _StateDialogTugas();
@@ -284,6 +341,19 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
   String _prioritas = 'biasa';
   String _frekuensi = 'sekali';
   String? _pesanGalat;
+
+  @override
+  void initState() {
+    super.initState();
+    final awal = widget.awal;
+    if (awal != null) {
+      _kendaliNama.text = awal.nama;
+      _kendaliCatatan.text = awal.catatan ?? '';
+      _jatuhTempo = awal.jatuhTempo;
+      _prioritas = awal.prioritas;
+      _frekuensi = awal.frekuensi;
+    }
+  }
 
   static const List<String> _pilihanFrekuensi = <String>[
     'sekali',
@@ -308,6 +378,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
     }
     try {
       await ref.read(repoAksiProvider).simpanTugas(
+            id: widget.awal?.id,
             nama: nama,
             proyekId: widget.proyekId,
             tujuanId: widget.tujuanId,
@@ -330,7 +401,7 @@ class _StateDialogTugas extends ConsumerState<_DialogTugas> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(tr('Tugas baru')),
+      title: Text(widget.awal == null ? tr('Tugas baru') : tr('Ubah tugas')),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

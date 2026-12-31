@@ -3426,6 +3426,103 @@ const Map<String, List<String>> _kamus = {
   'Syawal': ['Syawal', 'Syawal', 'Shawwal'],
   'Dzulqadah': ['Dzulqadah', 'Zulkaedah', 'Dhu al-Qi\'dah'],
   'Dzulhijjah': ['Dzulhijjah', 'Zulhijjah', 'Dhu al-Hijjah'],
+
+  // ── fase bahasa 11d: ubah obat & kelola jam minum ──
+  'Ubah obat': ['Ubah obat', 'Ubah ubat', 'Edit medicine'],
+  'Nama obat': ['Nama obat', 'Nama ubat', 'Medicine name'],
+  'Dosis': ['Dosis', 'Dos', 'Dose'],
+  'Atur jam minum': ['Atur jam minum', 'Atur waktu makan ubat', 'Set dose times'],
+  'Jam minum': ['Jam minum', 'Waktu makan ubat', 'Dose time'],
+  'Hapus jam': ['Hapus jam', 'Hapus waktu', 'Delete time'],
+  'Belum ada jam minum': [
+    'Belum ada jam minum',
+    'Belum ada waktu makan ubat',
+    'No dose times yet',
+  ],
+  'Obat diperbarui.': [
+    'Obat diperbarui.',
+    'Ubat dikemas kini.',
+    'Medicine updated.',
+  ],
+  'Jam minum ditulis HH:mm, contoh 08:00.': [
+    'Jam minum ditulis HH:mm, contoh 08:00.',
+    'Waktu makan ubat ditulis HH:mm, contoh 08:00.',
+    'Dose time is HH:mm, e.g. 08:00.',
+  ],
+
+  // ── fase bahasa 11e: ubah & hapus tugas ──
+  'Ubah tugas': ['Ubah tugas', 'Ubah tugasan', 'Edit task'],
+  'Hapus tugas': ['Hapus tugas', 'Hapus tugasan', 'Delete task'],
+  'Tugas dihapus.': ['Tugas dihapus.', 'Tugasan dihapus.', 'Task deleted.'],
+  'Hapus tugas "{p1}"?': [
+    'Hapus tugas "{p1}"?',
+    'Hapus tugasan "{p1}"?',
+    'Delete task "{p1}"?',
+  ],
+  'Tugas ini dihapus dari daftar. Proyek dan tujuan di atasnya tidak ikut terhapus.':
+      [
+    'Tugas ini dihapus dari daftar. Proyek dan tujuan di atasnya tidak ikut terhapus.',
+    'Tugasan ini dihapus daripada senarai. Projek dan matlamat di atasnya tidak turut terhapus.',
+    'This task is removed from the list. Its project and goal are kept.',
+  ],
+
+  // ── fase bahasa 11f: rumah tangga (ubah nama + hapus tagihan) ──
+  'Hapus tagihan': ['Hapus tagihan', 'Hapus bil', 'Delete bill'],
+  'Hapus tagihan "{p1}"?': [
+    'Hapus tagihan "{p1}"?',
+    'Hapus bil "{p1}"?',
+    'Delete bill "{p1}"?',
+  ],
+  'Tagihan ini beserta bagian anggotanya ikut terhapus.': [
+    'Tagihan ini beserta bagian anggotanya ikut terhapus.',
+    'Bil ini bersama bahagian ahlinya turut terhapus.',
+    'This bill and its member shares are removed too.',
+  ],
+  'Ubah nama rumah tangga': [
+    'Ubah nama rumah tangga',
+    'Ubah nama rumah tangga',
+    'Rename household',
+  ],
+
+  // ── fase bahasa 11g: patungan & rencana ibadah ──
+  'Ubah nama grup': [
+    'Ubah nama grup',
+    'Ubah nama kumpulan',
+    'Rename group',
+  ],
+  'Hapus grup': ['Hapus grup', 'Hapus kumpulan', 'Delete group'],
+  'Hapus grup "{p1}"?': [
+    'Hapus grup "{p1}"?',
+    'Hapus kumpulan "{p1}"?',
+    'Delete group "{p1}"?',
+  ],
+  'Anggota, belanja, dan bagian tiap orang di grup ini ikut terhapus.': [
+    'Anggota, belanja, dan bagian tiap orang di grup ini ikut terhapus.',
+    'Ahli, perbelanjaan, dan bahagian setiap orang dalam kumpulan ini turut terhapus.',
+    'Members, expenses, and each person\'s share in this group are removed too.',
+  ],
+  'Ubah rencana': ['Ubah rencana', 'Ubah rancangan', 'Edit plan'],
+  'Hapus butir': ['Hapus butir', 'Hapus butiran', 'Delete item'],
+
+  // ── fase bahasa 11h: riwayat setoran & hapus refleksi ──
+  'Riwayat setoran': [
+    'Riwayat setoran',
+    'Riwayat simpanan',
+    'Deposit history',
+  ],
+  'Hapus setoran': ['Hapus setoran', 'Hapus simpanan', 'Delete deposit'],
+  'Hapus refleksi': ['Hapus refleksi', 'Hapus refleksi', 'Delete reflection'],
+  'Hapus refleksi tanggal {p1}?': [
+    'Hapus refleksi tanggal {p1}?',
+    'Hapus refleksi tarikh {p1}?',
+    'Delete the reflection for {p1}?',
+  ],
+  'Isian butir dan catatan refleksi hari itu dikosongkan lagi. Catatan lain tidak ikut terhapus.':
+      [
+    'Isian butir dan catatan refleksi hari itu dikosongkan lagi. Catatan lain tidak ikut terhapus.',
+    'Isian butiran dan catatan refleksi hari itu dikosongkan semula. Catatan lain tidak turut terhapus.',
+    'That day\'s reflection points and note are cleared. Other records are kept.',
+  ],
 };
 
 /// Terjemahkan [kunci] ke bahasa aktif. [nilai] mengisi `{nama}` di dalam teks.

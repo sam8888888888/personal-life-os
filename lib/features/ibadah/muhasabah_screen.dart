@@ -47,6 +47,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
   NilaiRefleksi _nilai = NilaiRefleksi.kosong;
   final TextEditingController _catatan = TextEditingController();
   List<RefleksiMuhasabahData> _rentang = const <RefleksiMuhasabahData>[];
+  RefleksiMuhasabahData? _baris;
   late DateTime _tanggal;
 
   @override
@@ -75,6 +76,7 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
           .timeout(_batas);
       if (!mounted) return;
       setState(() {
+        _baris = baris;
         _nilai = NilaiRefleksi.dariBaris(baris);
         _catatan.text = baris?.catatan ?? '';
         _rentang = rentang;
@@ -104,6 +106,32 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(tr('Refleksi belum bisa disimpan saat ini'))));
     }
+  }
+
+  Future<void> _hapusRefleksi() async {
+    final baris = _baris;
+    if (baris == null) return;
+    final ya = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('Hapus refleksi tanggal {p1}?', {'p1': teksTanggal(_tanggal)})),
+        content: Text(tr('Isian butir dan catatan refleksi hari itu dikosongkan lagi. Catatan lain tidak ikut terhapus.')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(false),
+            child: Text(tr('Batal')),
+          ),
+          FilledButton(
+            key: const Key('konfirmasi_hapus_refleksi'),
+            onPressed: () => Navigator.of(c).pop(true),
+            child: Text(tr('Hapus')),
+          ),
+        ],
+      ),
+    );
+    if (ya != true) return;
+    await _repo.hapusRefleksi(baris.id).timeout(_batas);
+    await _muat();
   }
 
   Future<void> _pilihTanggal() async {
@@ -199,6 +227,17 @@ class _StateMuhasabah extends ConsumerState<MuhasabahScreen> {
                   onPressed: _simpan,
                   child: Text(tr('Simpan refleksi')),
                 ),
+                if (_baris != null)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      key: const Key('hapus_refleksi'),
+                      onPressed: _hapusRefleksi,
+                      icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash,
+                          size: 18),
+                      label: Text(tr('Hapus refleksi')),
+                    ),
+                  ),
               ],
             ),
           ),

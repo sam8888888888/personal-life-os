@@ -209,6 +209,12 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
                 icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
                 label: Text(tr('umum.ubah')),
               ),
+              TextButton.icon(
+                key: Key('dana_riwayat_${b.id}'),
+                onPressed: () => _riwayatSetoran(b),
+                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clockCounterClockwise),
+                label: Text(tr('Riwayat setoran')),
+              ),
             ]),
           ],
         ),
@@ -242,6 +248,72 @@ class _DanaPersiapanScreenState extends ConsumerState<DanaPersiapanScreen> {
       catatan: hasil.catatan,
     );
     await _muat();
+  }
+
+  /// Riwayat setoran satu dana: tampak semuanya, tiap baris bisa dihapus.
+  Future<void> _riwayatSetoran(DanaPersiapanData b) async {
+    final uid = b.uid ?? '';
+    if (uid.isEmpty) return;
+    final repo = ref.read(repoDanaPersiapanProvider);
+    List<SetoranDanaData> daftar = await repo.setoran(uid, batas: 50);
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (c) => StatefulBuilder(
+        builder: (c, ubah) {
+          Future<void> segarkan() async {
+            final baru = await repo.setoran(uid, batas: 50);
+            ubah(() => daftar = baru);
+            await _muat();
+          }
+
+          return AlertDialog(
+            title: Text('${tr('Riwayat setoran')} — ${b.nama}'),
+            content: SizedBox(
+              width: 320,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (daftar.isEmpty)
+                    Text(tr('umum.belumAda'), key: const Key('setoran_kosong'))
+                  else
+                    for (final s in daftar)
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${s.tanggal.day}/${s.tanggal.month}/${s.tanggal.year} · '
+                              '${fmtRpDariSen(s.jumlahSen)}',
+                              key: Key('setoran_${s.id}'),
+                            ),
+                          ),
+                          IconButton(
+                            key: Key('hapus_setoran_${s.id}'),
+                            tooltip: tr('Hapus setoran'),
+                            icon: const PhosphorDuotoneIcon(
+                                PhosphorIconsDuotone.trash),
+                            onPressed: () async {
+                              await repo.hapusSetoran(s.id);
+                              await segarkan();
+                            },
+                          ),
+                        ],
+                      ),
+                ],
+              ),
+            ),
+            actions: [
+              FilledButton(
+                key: const Key('tutup_riwayat_setoran'),
+                onPressed: () => Navigator.of(c).pop(),
+                child: Text(tr('Selesai')),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   Future<void> _setor(DanaPersiapanData b) async {

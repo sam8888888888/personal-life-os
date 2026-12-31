@@ -253,6 +253,103 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
     }
   }
 
+  Future<void> _ubahButirHapus(RencanaIbadahRingkas r, String nama) async {
+    if (r.id == null) return;
+    final idButir = await _idButir(r, nama);
+    if (idButir == null) return;
+    await ref.read(repoRencanaIbadahProvider).hapusPersiapan(idButir);
+    await muat();
+  }
+
+  Future<void> _ubah(RencanaIbadahRingkas r) async {
+    if (r.id == null) return;
+    final nama = TextEditingController(text: r.nama);
+    final target = TextEditingController(text: '${r.targetSen ~/ 100}');
+    final terkumpul =
+        TextEditingController(text: '${r.terkumpulSen ~/ 100}');
+    final tanggal = TextEditingController(
+        text: r.targetTanggal.toIso8601String().substring(0, 10));
+
+    final simpan = await showDialog<bool>(
+      context: context,
+      builder: (konteks) => AlertDialog(
+        title: Text(tr('Ubah rencana')),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                key: const Key('ibadah_ubah_nama'),
+                controller: nama,
+                decoration: InputDecoration(labelText: tr('Nama rencana')),
+              ),
+              TextField(
+                key: const Key('ibadah_ubah_target'),
+                controller: target,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: tr('Target dana (Rp)')),
+              ),
+              TextField(
+                key: const Key('ibadah_ubah_terkumpul'),
+                controller: terkumpul,
+                keyboardType: TextInputType.number,
+                decoration:
+                    InputDecoration(labelText: tr('Sudah terkumpul (Rp)')),
+              ),
+              TextField(
+                key: const Key('ibadah_ubah_tanggal'),
+                controller: tanggal,
+                decoration: InputDecoration(
+                    labelText: tr('Target berangkat (YYYY-MM-DD)')),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(konteks).pop(false),
+            child: Text(tr('Batal')),
+          ),
+          FilledButton(
+            key: const Key('ibadah_ubah_simpan'),
+            onPressed: () => Navigator.of(konteks).pop(true),
+            child: Text(tr('Simpan perubahan')),
+          ),
+        ],
+      ),
+    );
+    if (simpan != true) return;
+
+    final targetSen = bacaRupiahKeSen(target.text);
+    final terkumpulSen = bacaRupiahKeSen(terkumpul.text) ?? 0;
+    final tanggalTarget = DateTime.tryParse(tanggal.text.trim());
+    if (nama.text.trim().isEmpty) {
+      _pesan('Nama rencana belum diisi.');
+      return;
+    }
+    if (targetSen == null || targetSen <= 0) {
+      _pesan('Target dana belum diisi dengan benar (contoh: 45.000.000).');
+      return;
+    }
+    if (tanggalTarget == null) {
+      _pesan('Tanggal target harus berbentuk YYYY-MM-DD.');
+      return;
+    }
+    try {
+      await ref.read(repoRencanaIbadahProvider).ubahRencana(
+            r.id!,
+            nama: nama.text,
+            targetSen: targetSen,
+            terkumpulSen: terkumpulSen,
+            targetTanggal: tanggalTarget,
+          );
+      await muat();
+    } catch (e) {
+      _pesan('Gagal mengubah: $e');
+    }
+  }
+
   Future<void> _hapus(RencanaIbadahRingkas r) async {
     if (r.id == null) return;
     final ya = await showDialog<bool>(
@@ -343,6 +440,13 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
                       style: Theme.of(context).textTheme.titleSmall),
                 ),
                 IconButton(
+                  key: Key('ibadah_ubah_$kunci'),
+                  tooltip: tr('Ubah rencana'),
+                  onPressed: () => _ubah(r),
+                  icon: const PhosphorDuotoneIcon(
+                      PhosphorIconsDuotone.pencilSimple),
+                ),
+                IconButton(
                   key: Key('ibadah_hapus_$kunci'),
                   tooltip: tr('Hapus rencana'),
                   onPressed: () => _hapus(r),
@@ -390,6 +494,14 @@ class _RencanaIbadahScreenState extends ConsumerState<RencanaIbadahScreen> {
             for (var i = 0; i < r.persiapan.length; i++)
               CheckboxListTile(
                 key: Key('ibadah_butir_${kunci}_$i'),
+                secondary: IconButton(
+                  key: Key('ibadah_butir_hapus_${kunci}_$i'),
+                  tooltip: tr('Hapus butir'),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
+                  onPressed: r.id == null
+                      ? null
+                      : () => _ubahButirHapus(r, r.persiapan[i].nama),
+                ),
                 // ignore: use_build_context_synchronously
                 // (dialog/await memakai `ref`, bukan BuildContext).
                 dense: true,

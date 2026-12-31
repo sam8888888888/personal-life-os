@@ -189,6 +189,200 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
     _pesan('Catatan obat dihapus.');
   }
 
+  /// Ubah nama, dosis, jumlah, satuan, dan catatan obat.
+  Future<void> _ubahObat(ObatData o) async {
+    final nama = TextEditingController(text: o.nama);
+    final dosis = TextEditingController(text: o.dosisTeks ?? '');
+    final jumlah = TextEditingController(text: '${o.jumlahPerMinum}');
+    final satuan = TextEditingController(text: o.satuan);
+    final catatan = TextEditingController(text: o.catatan ?? '');
+    final bool? hasil = await showDialog<bool>(
+      context: context,
+      builder: (konteks) => AlertDialog(
+        title: Text(tr('Ubah obat')),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                key: const Key('ubah_nama_obat'),
+                controller: nama,
+                decoration: InputDecoration(labelText: tr('Nama obat')),
+              ),
+              TextField(
+                key: const Key('ubah_dosis_obat'),
+                controller: dosis,
+                decoration: InputDecoration(labelText: tr('Dosis')),
+              ),
+              TextField(
+                key: const Key('ubah_jumlah_obat'),
+                controller: jumlah,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: tr('Jumlah per minum')),
+              ),
+              TextField(
+                key: const Key('ubah_satuan_obat'),
+                controller: satuan,
+                decoration: InputDecoration(labelText: tr('Satuan')),
+              ),
+              TextField(
+                key: const Key('ubah_catatan_obat'),
+                controller: catatan,
+                decoration: InputDecoration(labelText: tr('Catatan')),
+              ),
+            ],
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(konteks).pop(false),
+            child: Text(tr('Batal')),
+          ),
+          FilledButton(
+            key: const Key('simpan_ubah_obat'),
+            onPressed: () => Navigator.of(konteks).pop(true),
+            child: Text(tr('Simpan perubahan')),
+          ),
+        ],
+      ),
+    );
+    if (hasil != true) return;
+    final namaBaru = nama.text.trim();
+    final angka = int.tryParse(jumlah.text.trim());
+    if (namaBaru.isEmpty) {
+      _pesan('Nama obat tidak boleh kosong.');
+      return;
+    }
+    if (angka == null) {
+      _pesan('Jumlah per minum diisi angka, contoh 1.');
+      return;
+    }
+    try {
+      await ref.read(obatRepoProvider).ubahObat(
+            o.id,
+            nama: namaBaru,
+            dosisTeks: dosis.text,
+            jumlahPerMinum: angka,
+            satuan: satuan.text,
+            catatan: catatan.text,
+          );
+      await catatAuditAman(
+        ref.read(databaseProvider),
+        modul: ModulAudit.kesehatan,
+        aksi: AksiAudit.ubah,
+        entitas: 'obat',
+        entitasId: '${o.id}',
+        ringkas: 'Obat "$namaBaru" diubah.',
+      );
+    } on ArgumentError catch (e) {
+      _pesan('Perubahan belum bisa disimpan: ${e.message}');
+      return;
+    }
+    await _muat();
+    _pesan(tr('Obat diperbarui.'));
+  }
+
+  /// Kelola jam minum satu obat: tambah, matikan/nyalakan, hapus.
+  Future<void> _aturJam(ObatData o) async {
+    final repo = ref.read(obatRepoProvider);
+    final kendali = TextEditingController();
+    List<JadwalObatData> jadwal = await repo.jadwalObat(o.id, aktifSaja: false);
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (konteks) => StatefulBuilder(
+        builder: (konteks, ubah) {
+          Future<void> segarkan() async {
+            final baru = await repo.jadwalObat(o.id, aktifSaja: false);
+            ubah(() => jadwal = baru);
+            await _muat();
+          }
+
+          return AlertDialog(
+            title: Text(tr('Atur jam minum')),
+            content: SizedBox(
+              width: 320,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  if (jadwal.isEmpty)
+                    Text(tr('Belum ada jam minum'), key: const Key('jam_kosong'))
+                  else
+                    for (final j in jadwal)
+                      Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Text(j.jam, key: Key('jam_teks_${j.id}')),
+                          ),
+                          Switch(
+                            key: Key('jam_aktif_${j.id}'),
+                            value: j.aktif,
+                            onChanged: (v) async {
+                              await repo.aturJadwalAktif(j.id, v);
+                              await segarkan();
+                            },
+                          ),
+                          IconButton(
+                            key: Key('hapus_jam_${j.id}'),
+                            icon: const PhosphorDuotoneIcon(
+                                PhosphorIconsDuotone.trash),
+                            tooltip: tr('Hapus jam'),
+                            onPressed: () async {
+                              await repo.hapusJadwal(j.id);
+                              await segarkan();
+                            },
+                          ),
+                        ],
+                      ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: TextField(
+                          key: const Key('jam_baru_obat'),
+                          controller: kendali,
+                          decoration: InputDecoration(
+                            labelText: tr('Jam minum'),
+                            hintText: '08:00',
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        key: const Key('tambah_jam_obat'),
+                        icon: const PhosphorDuotoneIcon(
+                            PhosphorIconsDuotone.plus),
+                        tooltip: tr('Tambah jam'),
+                        onPressed: () async {
+                          final jam =
+                              ObatRepository.normalisasiJam(kendali.text);
+                          if (jam == null) {
+                            _pesan(tr('Jam minum ditulis HH:mm, contoh 08:00.'));
+                            return;
+                          }
+                          await repo.tambahJadwal(o.id, jam);
+                          kendali.clear();
+                          await segarkan();
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            actions: <Widget>[
+              FilledButton(
+                key: const Key('tutup_atur_jam'),
+                onPressed: () => Navigator.of(konteks).pop(),
+                child: Text(tr('Selesai')),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
   Future<void> _gantiAktif(ObatData o, bool aktif) async {
     await ref.read(obatRepoProvider).ubahObat(o.id, aktif: aktif);
     await catatAuditAman(
@@ -504,6 +698,12 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
                     '${jadwal.every((j) => j.aktif) ? '' : ' (sebagian tidak aktif)'}',
             key: Key('jadwal_obat_${o.id}'),
           ),
+          TextButton.icon(
+            key: Key('atur_jam_${o.id}'),
+            onPressed: () => _aturJam(o),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.clock, size: 18),
+            label: Text(tr('Atur jam minum')),
+          ),
           // FR-107: perkiraan habis dihitung dari sisa ÷ dosis per hari.
           Builder(builder: (_) {
             final dosisHari = dosisPerHari(
@@ -539,6 +739,12 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          IconButton(
+            key: Key('ubah_obat_${o.id}'),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
+            tooltip: tr('Ubah obat'),
+            onPressed: () => _ubahObat(o),
+          ),
           Switch(
             key: Key('saklar_obat_${o.id}'),
             value: o.aktif,

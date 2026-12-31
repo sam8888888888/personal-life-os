@@ -66,6 +66,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
           (daftar.isEmpty ? null : daftar.first.id);
       HasilRumahTangga? hasil;
       final petaUid = <String, String>{};
+      final petaId = <String, int>{};
       final cacheBagian = <String, List<BagianRumah>>{};
       if (pilih != null) {
         final rumah = daftar.firstWhere((r) => r.id == pilih);
@@ -81,6 +82,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
           );
           final kunci = kunciTagihanBersama(model);
           if (t.uid != null) petaUid[kunci] = t.uid!;
+          petaId[kunci] = t.id;
           cacheBagian[kunci] = [
             for (final b in await repo.bagian(t.uid ?? ''))
               BagianRumah(
@@ -107,6 +109,9 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
         _petaUid
           ..clear()
           ..addAll(petaUid);
+        _petaId
+          ..clear()
+          ..addAll(petaId);
         _bagianCache = cacheBagian;
         _siap = true;
         _galat = null;
@@ -215,10 +220,23 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
                   : PhosphorIconsDuotone.circle),
               title: Text(r.nama),
               subtitle: Text(tr('Kode undangan: {p1}', {'p1': (r.kodeUndangan ?? '-').toString()})),
-              trailing: IconButton(
-                tooltip: tr('Hapus rumah tangga'),
-                icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
-                onPressed: () => _konfirmasiHapusRumah(context, r),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  IconButton(
+                    key: Key('ubah_rumah_${r.id}'),
+                    tooltip: tr('Ubah nama rumah tangga'),
+                    icon: const PhosphorDuotoneIcon(
+                        PhosphorIconsDuotone.pencilSimple),
+                    onPressed: () => _ubahNamaRumah(context, r),
+                  ),
+                  IconButton(
+                    key: Key('hapus_rumah_${r.id}'),
+                    tooltip: tr('Hapus rumah tangga'),
+                    icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
+                    onPressed: () => _konfirmasiHapusRumah(context, r),
+                  ),
+                ],
               ),
             ),
         ],
@@ -308,7 +326,20 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(t.judul, style: Theme.of(context).textTheme.titleMedium),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(t.judul,
+                      style: Theme.of(context).textTheme.titleMedium),
+                ),
+                IconButton(
+                  key: Key('hapus_tagihan_${_petaId[kunciTagihanBersama(t)] ?? 0}'),
+                  tooltip: tr('Hapus tagihan'),
+                  icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
+                  onPressed: () => _hapusTagihan(context, t),
+                ),
+              ],
+            ),
             Text(tr('Total {p1} · jatuh tempo {p2}/{p3}/{p4}', {'p1': (fmtRpDariSen(t.totalSen)).toString(), 'p2': t.jatuhTempo.day.toString(), 'p3': t.jatuhTempo.month.toString(), 'p4': t.jatuhTempo.year.toString()})),
             if (total != t.totalSen)
               Text(tr('Jumlah bagian tercatat {p1}', {'p1': (fmtRpDariSen(total)).toString()}),
@@ -395,6 +426,7 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
   }
 
   final Map<String, String> _petaUid = {};
+  final Map<String, int> _petaId = {};
 
   /// Siapkan pengingat: salin ke papan klip & (bila ada) buka WhatsApp.
   /// Aplikasi tidak pernah mengirim sendiri.
@@ -573,6 +605,65 @@ class _RumahTanggaScreenState extends ConsumerState<RumahTanggaScreen> {
     if (ya != true) return;
     await ref.read(repoRumahTanggaProvider).hapusRumah(r.id);
     setState(() => _terpilih = null);
+    await _muat();
+  }
+
+  Future<void> _ubahNamaRumah(
+      BuildContext context, RumahTanggaData r) async {
+    final kendali = TextEditingController(text: r.nama);
+    final hasil = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('Ubah nama rumah tangga')),
+        content: TextField(
+          key: const Key('ubah_nama_rumah'),
+          controller: kendali,
+          decoration: InputDecoration(labelText: tr('Nama rumah tangga')),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(tr('Batal'))),
+          FilledButton(
+              key: const Key('simpan_nama_rumah'),
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(tr('Simpan perubahan'))),
+        ],
+      ),
+    );
+    if (hasil != true) return;
+    final nama = kendali.text.trim();
+    if (nama.isEmpty) return;
+    await ref.read(repoRumahTanggaProvider).ubahRumah(r.id, nama: nama);
+    if (!mounted) return;
+    await _muat();
+  }
+
+  Future<void> _hapusTagihan(
+      BuildContext context, TagihanBersama t) async {
+    final id = _petaId[kunciTagihanBersama(t)];
+    if (id == null) return;
+    final ya = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('Hapus tagihan "{p1}"?', {'p1': t.judul}),
+            key: const Key('dialog_hapus_tagihan')),
+        content: Text(tr('Tagihan ini beserta bagian anggotanya ikut terhapus.')),
+        actions: [
+          TextButton(
+              key: const Key('batal_hapus_tagihan'),
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(tr('Batal'))),
+          FilledButton(
+              key: const Key('konfirmasi_hapus_tagihan'),
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(tr('Hapus'))),
+        ],
+      ),
+    );
+    if (ya != true) return;
+    await ref.read(repoRumahTanggaProvider).hapusTagihan(id);
+    if (!mounted) return;
     await _muat();
   }
 }

@@ -218,11 +218,83 @@ class _GrupPatunganScreenState extends ConsumerState<GrupPatunganScreen> {
     }
   }
 
+  Future<void> _ubahNamaGrup() async {
+    final kendali = TextEditingController(text: _namaGrup);
+    final hasil = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('Ubah nama grup')),
+        content: TextField(
+          key: const Key('ubah_nama_grup'),
+          controller: kendali,
+          decoration: InputDecoration(labelText: tr('Nama grup')),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(tr('Batal'))),
+          FilledButton(
+              key: const Key('simpan_nama_grup'),
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(tr('Simpan perubahan'))),
+        ],
+      ),
+    );
+    if (hasil != true) return;
+    final nama = kendali.text.trim();
+    if (nama.isEmpty) return;
+    await ref.read(repoPatunganProvider).ubahGrup(widget.grupId, nama: nama);
+    if (!mounted) return;
+    await _muat();
+  }
+
+  Future<void> _hapusGrup() async {
+    final ya = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('Hapus grup "{p1}"?', {'p1': _namaGrup}),
+            key: const Key('dialog_hapus_grup')),
+        content: Text(
+            tr('Anggota, belanja, dan bagian tiap orang di grup ini ikut terhapus.')),
+        actions: [
+          TextButton(
+              key: const Key('batal_hapus_grup'),
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(tr('Batal'))),
+          FilledButton(
+              key: const Key('konfirmasi_hapus_grup'),
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(tr('Hapus'))),
+        ],
+      ),
+    );
+    if (ya != true) return;
+    await ref.read(repoPatunganProvider).hapusGrup(widget.grupId);
+    if (!mounted) return;
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final hasil = _hasil;
     return Scaffold(
-      appBar: AppBar(title: Text(_namaGrup.isEmpty ? tr('patungan.judul') : _namaGrup)),
+      appBar: AppBar(
+        title: Text(_namaGrup.isEmpty ? tr('patungan.judul') : _namaGrup),
+        actions: <Widget>[
+          IconButton(
+            key: const Key('ubah_grup'),
+            tooltip: tr('Ubah nama grup'),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
+            onPressed: _ubahNamaGrup,
+          ),
+          IconButton(
+            key: const Key('hapus_grup'),
+            tooltip: tr('Hapus grup'),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.trash),
+            onPressed: _hapusGrup,
+          ),
+        ],
+      ),
       body: !_siap
           ? const Center(child: CircularProgressIndicator())
           : ListView(

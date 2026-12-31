@@ -101,12 +101,18 @@ class _IbadahHubScreenState extends ConsumerState<IbadahHubScreen> {
                           style: AppTema.judul(
                               ukuran: 53, warna: Colors.white)),
                       const SizedBox(width: 12),
-                      Text(_namaBerikutnya ?? '',
+                      Flexible(
+                        child: Text(
+                          _namaBerikutnya ?? '',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                           style: AppTema.isi(
                             ukuran: 15,
                             tebal: FontWeight.w600,
                             warna: AppTema.emasDiZamrud,
-                          )),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
           ),
