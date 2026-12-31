@@ -127,7 +127,12 @@ class _MataUangScreenState extends ConsumerState<MataUangScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(tr('Multi-mata uang'))),
+        body: _badan(context),
+      );
+
+  Widget _badan(BuildContext context) {
     if (_memuat) return const Center(child: CircularProgressIndicator());
     final tema = Theme.of(context);
     final ringkas = ringkasPerMataUang([

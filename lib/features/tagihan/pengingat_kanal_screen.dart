@@ -154,7 +154,12 @@ class _PengingatKanalScreenState extends ConsumerState<PengingatKanalScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(tr('Pengingat multi-kanal'))),
+        body: _badan(context),
+      );
+
+  Widget _badan(BuildContext context) {
     if (_memuat) return const Center(child: CircularProgressIndicator());
     final tema = Theme.of(context);
     return ListView(

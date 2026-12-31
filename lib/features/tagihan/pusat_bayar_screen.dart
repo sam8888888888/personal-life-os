@@ -169,7 +169,12 @@ class _PusatBayarScreenState extends ConsumerState<PusatBayarScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(tr('Pusat Bayar'))),
+        body: _badan(context),
+      );
+
+  Widget _badan(BuildContext context) {
     if (_memuat) return const Center(child: CircularProgressIndicator());
     final tema = Theme.of(context);
     final siap = _tagihan.where((t) => _pref(t.id).adaNomor).length;

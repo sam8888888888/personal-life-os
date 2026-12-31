@@ -223,6 +223,10 @@ void main() {
         findsOneWidget);
     expect(find.text('Usul: H-5, H-4, H-1, H'), findsOneWidget);
 
+    // Layar kini punya AppBar sendiri (Scaffold), jadi tombol bisa terdorong
+    // ke bawah layar uji — gulir dulu supaya bisa ditekan.
+    await t.ensureVisible(find.byKey(Key('terapkan_usul_$id')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(Key('terapkan_usul_$id')));
     await t.pumpAndSettle();
 

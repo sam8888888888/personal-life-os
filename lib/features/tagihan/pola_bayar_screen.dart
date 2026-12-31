@@ -107,7 +107,12 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(tr('Pola bayar yang terbaca'))),
+        body: _badan(context),
+      );
+
+  Widget _badan(BuildContext context) {
     if (_memuat) {
       return const Center(child: CircularProgressIndicator());
     }
