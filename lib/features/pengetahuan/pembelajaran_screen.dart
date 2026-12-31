@@ -168,7 +168,9 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
                     Text(tr('Belum ada catatan.'))
                   else
                     SizedBox(
-                      height: 90,
+                      // 90 → 100: batang + label butuh ruang; pada ukuran
+                      // huruf besar isi 90 melimpah 6 px ke bawah.
+                      height: 100,
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [

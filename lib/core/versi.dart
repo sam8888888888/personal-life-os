@@ -9,11 +9,11 @@
 library;
 
 /// Versi yang tampil ke pengguna.
-const String versiAplikasi = '1.17.5';
+const String versiAplikasi = '1.17.6';
 
 /// Nomor build (harus sama dengan versionCode di android/app/build.gradle.kts,
 /// yang diambil dari `version:` di pubspec.yaml).
-const int nomorBuild = 40;
+const int nomorBuild = 41;
 
 /// Keterangan jalur pengembangan (bukan nomor versi).
 const String jalurPengembangan = 'V3';
