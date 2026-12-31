@@ -59,8 +59,9 @@ class TanggalHijriah implements Comparable<TanggalHijriah> {
   final int bulan; // 1..12
   final int hari; // 1..29/30
 
-  String get namaBulan =>
-      (bulan >= 1 && bulan <= 12) ? namaBulanHijriah[bulan - 1] : '?';
+  String get namaBulan => (bulan >= 1 && bulan <= 12)
+      ? tr(namaBulanHijriah[bulan - 1])
+      : '?';
 
   String get label => '$hari $namaBulan $tahun H';
 
@@ -207,8 +208,9 @@ class BulanHijriah {
   final AcuanHijriah acuan;
   final List<SelKalenderHijriah> sel;
 
-  String get namaBulan =>
-      (bulan >= 1 && bulan <= 12) ? namaBulanHijriah[bulan - 1] : '?';
+  String get namaBulan => (bulan >= 1 && bulan <= 12)
+      ? tr(namaBulanHijriah[bulan - 1])
+      : '?';
 
   String get label => '$namaBulan $tahun H';
 

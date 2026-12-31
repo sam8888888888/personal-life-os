@@ -3412,6 +3412,20 @@ const Map<String, List<String>> _kamus = {
   'Jum': ['Jum', 'Jum', 'Fri'],
   'Sab': ['Sab', 'Sab', 'Sat'],
   'Ahd': ['Ahd', 'Ahd', 'Sun'],
+
+  // ── fase bahasa 11c: nama bulan Hijriah ──
+  'Muharram': ['Muharram', 'Muharam', 'Muharram'],
+  'Safar': ['Safar', 'Safar', 'Safar'],
+  'Rabiul Awal': ['Rabiul Awal', 'Rabiulawal', 'Rabi\' al-Awwal'],
+  'Rabiul Akhir': ['Rabiul Akhir', 'Rabiulakhir', 'Rabi\' al-Thani'],
+  'Jumadil Awal': ['Jumadil Awal', 'Jamadilawal', 'Jumada al-Awwal'],
+  'Jumadil Akhir': ['Jumadil Akhir', 'Jamadilakhir', 'Jumada al-Akhirah'],
+  'Rajab': ['Rajab', 'Rejab', 'Rajab'],
+  'Syaban': ['Syaban', 'Sya\'ban', 'Sha\'ban'],
+  'Ramadhan': ['Ramadhan', 'Ramadan', 'Ramadan'],
+  'Syawal': ['Syawal', 'Syawal', 'Shawwal'],
+  'Dzulqadah': ['Dzulqadah', 'Zulkaedah', 'Dhu al-Qi\'dah'],
+  'Dzulhijjah': ['Dzulhijjah', 'Zulhijjah', 'Dhu al-Hijjah'],
 };
 
 /// Terjemahkan [kunci] ke bahasa aktif. [nilai] mengisi `{nama}` di dalam teks.
