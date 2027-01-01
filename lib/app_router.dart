@@ -68,6 +68,7 @@ import 'features/kesehatan/gejala_screen.dart';
 import 'features/kesehatan/siklus_screen.dart';
 import 'features/kesehatan/vital_screen.dart';
 import 'features/kesehatan/impor_kesehatan_screen.dart';
+import 'features/kesehatan/rekap_obat_screen.dart';
 import 'features/kesehatan/imunisasi_tumbuh_screen.dart';
 import 'features/kesehatan/lab_screen.dart';
 import 'features/orang/orang_screen.dart';
@@ -633,6 +634,10 @@ GoRouter buatRouter({String awal = '/'}) => GoRouter(
         GoRoute(
           path: 'impor-health',
           builder: (c, s) => const ImporKesehatanScreen(),
+        ),
+        GoRoute(
+          path: 'rekap-obat',
+          builder: (c, s) => const RekapObatScreen(),
         ),
         GoRoute(
           path: 'imunisasi',

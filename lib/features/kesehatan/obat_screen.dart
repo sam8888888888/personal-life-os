@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -402,7 +403,17 @@ class _ObatScreenState extends ConsumerState<ObatScreen> {
     final ringkasan = _ringkasan;
 
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Obat & vitamin'))),
+      appBar: AppBar(
+        title: Text(tr('Obat & vitamin')),
+        actions: <Widget>[
+          IconButton(
+            key: const Key('buka_rekap_obat_dari_obat'),
+            tooltip: tr('Rekap jadwal minum obat'),
+            icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.chartBar),
+            onPressed: () => context.push('/kesehatan/rekap-obat'),
+          ),
+        ],
+      ),
       body: _memuat
           ? const Center(child: CircularProgressIndicator())
           : ListView(

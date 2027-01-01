@@ -3631,6 +3631,16 @@ const Map<String, List<String>> _kamus = {
   '{p1} malam dilewati karena sudah Anda catat sendiri.': ['{p1} malam dilewati karena sudah Anda catat sendiri.', '{p1} malam dilangkaui kerana sudah anda catat sendiri.', '{p1} nights skipped because you already logged them yourself.'],
   'Izin Health Connect belum diberikan. Tekan "Izinkan akses" dulu.': ['Izin Health Connect belum diberikan. Tekan "Izinkan akses" dulu.', 'Kebenaran Health Connect belum diberi. Tekan "Benarkan akses" dahulu.', 'Health Connect permission is not granted yet. Tap "Allow access" first.'],
   'Aplikasi hanya membaca dari Health Connect dan tidak menulis apa pun ke sana. Data masuk ke catatan di HP ini, sama seperti bila diketik sendiri.': ['Aplikasi hanya membaca dari Health Connect dan tidak menulis apa pun ke sana. Data masuk ke catatan di HP ini, sama seperti bila diketik sendiri.', 'Aplikasi hanya membaca dari Health Connect dan tidak menulis apa-apa ke sana. Data masuk ke catatan di telefon ini, sama seperti jika ditaip sendiri.', 'The app only reads from Health Connect and never writes anything back. The data lands in your notes on this phone, just as if you typed it yourself.'],
+
+  // ── fase bahasa 11l: rekap jadwal minum obat ──
+  'Rekap jadwal minum obat': ['Rekap jadwal minum obat', 'Rekap jadual makan ubat', 'Medicine schedule recap'],
+  'Berapa jadwal yang tercatat diminum, ditunda, atau dilewati': ['Berapa jadwal yang tercatat diminum, ditunda, atau dilewati', 'Berapa jadual yang tercatat dimakan, ditangguh, atau dilangkaui', 'How many doses were logged as taken, postponed, or skipped'],
+  'Belum ada jadwal obat pada rentang ini.': ['Belum ada jadwal obat pada rentang ini.', 'Belum ada jadual ubat pada julat ini.', 'No medicine schedule in this range yet.'],
+  'Ditunda {p1} · Dilewati {p2} · Belum tercatat {p3}': ['Ditunda {p1} · Dilewati {p2} · Belum tercatat {p3}', 'Ditangguh {p1} · Dilangkaui {p2} · Belum tercatat {p3}', 'Postponed {p1} · Skipped {p2} · Not logged {p3}'],
+  'Jadwal dihitung {p1} hari terakhir, termasuk hari ini.': ['Jadwal dihitung {p1} hari terakhir, termasuk hari ini.', 'Jadual dikira {p1} hari terakhir, termasuk hari ini.', 'Schedule counted over the last {p1} days, including today.'],
+  '{p1} dari {p2} jadwal tercatat diminum ({p3}%)': ['{p1} dari {p2} jadwal tercatat diminum ({p3}%)', '{p1} daripada {p2} jadual tercatat dimakan ({p3}%)', '{p1} of {p2} doses logged as taken ({p3}%)'],
+  '{p1} dari {p2} tercatat diminum · ditunda {p3} · dilewati {p4}': ['{p1} dari {p2} tercatat diminum · ditunda {p3} · dilewati {p4}', '{p1} daripada {p2} tercatat dimakan · ditangguh {p3} · dilangkaui {p4}', '{p1} of {p2} logged as taken · postponed {p3} · skipped {p4}'],
+  'Ini laporan angka apa adanya. Aplikasi tidak menilai, tidak menghitung dosis, dan tidak mengubah jadwal Anda.': ['Ini laporan angka apa adanya. Aplikasi tidak menilai, tidak menghitung dosis, dan tidak mengubah jadwal Anda.', 'Ini laporan angka apa adanya. Aplikasi tidak menilai, tidak mengira dos, dan tidak mengubah jadual anda.', 'A plain report of the numbers. The app does not judge, does not calculate doses, and does not change your schedule.'],
 };
 
 /// Terjemahkan [kunci] ke bahasa aktif. [nilai] mengisi `{nama}` di dalam teks.

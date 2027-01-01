@@ -370,6 +370,14 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       ),
                       const Divider(height: 1),
                       _pintu(
+                        kunci: 'buka_rekap_obat',
+                        ikon: PhosphorIconsDuotone.chartBar,
+                        judul: tr('Rekap jadwal minum obat'),
+                        keterangan: tr('Berapa jadwal yang tercatat diminum, ditunda, atau dilewati'),
+                        tujuan: '/kesehatan/rekap-obat',
+                      ),
+                      const Divider(height: 1),
+                      _pintu(
                         kunci: 'buka_imunisasi',
                         ikon: PhosphorIconsDuotone.syringe,
                         judul: tr('Imunisasi'),

@@ -107,6 +107,79 @@ class BarisRiwayatMinum {
   StatusMinum get status => StatusMinum.dariDb(catatan.status);
 }
 
+/// Rekap angka jadwal minum obat selama beberapa hari.
+///
+/// Sengaja tanpa kata penilaian: tidak ada "patuh", "bolong", atau "gagal".
+/// Yang dilaporkan hanya keadaan catatan.
+class RekapMinumObat {
+  const RekapMinumObat({
+    required this.hari,
+    required this.jadwal,
+    required this.diminum,
+    required this.ditunda,
+    required this.dilewati,
+    this.perObat = const <RekapPerObat>[],
+  });
+
+  final int hari;
+
+  /// Jumlah jadwal yang seharusnya tercatat selama rentang ini.
+  final int jadwal;
+  final int diminum;
+  final int ditunda;
+  final int dilewati;
+
+  final List<RekapPerObat> perObat;
+
+  /// Jadwal yang belum punya catatan (termasuk jadwal hari ini yang belum tiba).
+  int get belum => jadwal - diminum - ditunda - dilewati;
+
+  bool get adaJadwal => jadwal > 0;
+
+  /// Persen jadwal yang tercatat diminum; null bila belum ada jadwal.
+  double? get persenDiminum => jadwal == 0 ? null : diminum / jadwal * 100;
+}
+
+/// Rekap satu obat.
+class RekapPerObat {
+  const RekapPerObat({
+    required this.obatId,
+    required this.nama,
+    required this.jadwal,
+    required this.diminum,
+    required this.ditunda,
+    required this.dilewati,
+  });
+
+  final int obatId;
+  final String nama;
+  final int jadwal;
+  final int diminum;
+  final int ditunda;
+  final int dilewati;
+
+  int get belum => jadwal - diminum - ditunda - dilewati;
+  double? get persenDiminum => jadwal == 0 ? null : diminum / jadwal * 100;
+}
+
+/// Penghitung sementara satu obat (dipakai [ObatRepository.rekapMinum]).
+class _HitungPerObat {
+  _HitungPerObat({required this.obatId, required this.nama});
+
+  final int obatId;
+  String nama;
+  int jadwal = 0, diminum = 0, ditunda = 0, dilewati = 0;
+
+  RekapPerObat hasil() => RekapPerObat(
+        obatId: obatId,
+        nama: nama,
+        jadwal: jadwal,
+        diminum: diminum,
+        ditunda: ditunda,
+        dilewati: dilewati,
+      );
+}
+
 /// Penyimpanan obat, jadwal minum & penanda minum di atas skema v4.
 class ObatRepository {
   ObatRepository(
@@ -434,6 +507,61 @@ class ObatRepository {
               daftar.where((d) => d.status == StatusMinum.ditunda).length,
           jumlahDilewati:
               daftar.where((d) => d.status == StatusMinum.dilewati).length,
+        );
+      });
+
+  /// Rekap jadwal minum obat [hari] hari terakhir (termasuk hari ini).
+  ///
+  /// Isinya HANYA angka apa adanya: berapa jadwal yang seharusnya ada, berapa
+  /// yang tercatat diminum / ditunda / dilewati, dan berapa yang belum punya
+  /// catatan. Tidak ada kata penilaian (PRD III-11).
+  Future<RekapMinumObat> rekapMinum({int hari = 7, DateTime? sampai}) =>
+      _hitung(() async {
+        final jumlahHari = hari < 1 ? 1 : hari;
+        final akhir = awalHari(sampai ?? _jam());
+        var jadwal = 0, diminum = 0, ditunda = 0, dilewati = 0;
+        final perObat = <int, _HitungPerObat>{};
+
+        for (var i = jumlahHari - 1; i >= 0; i--) {
+          final tgl = akhir.subtract(Duration(days: i));
+          final ringkas = await ringkasanHariIni(hari: tgl);
+          for (final j in ringkas.jadwal) {
+            jadwal++;
+            final h = perObat.putIfAbsent(
+              j.obatId,
+              () => _HitungPerObat(obatId: j.obatId, nama: j.obat.nama),
+            );
+            h.jadwal++;
+            switch (j.status) {
+              case StatusMinum.diminum:
+                diminum++;
+                h.diminum++;
+                break;
+              case StatusMinum.ditunda:
+                ditunda++;
+                h.ditunda++;
+                break;
+              case StatusMinum.dilewati:
+                dilewati++;
+                h.dilewati++;
+                break;
+              case null:
+                break;
+            }
+          }
+        }
+
+        final daftar = perObat.values
+            .map((h) => h.hasil())
+            .toList()
+          ..sort((a, b) => b.jadwal.compareTo(a.jadwal));
+        return RekapMinumObat(
+          hari: jumlahHari,
+          jadwal: jadwal,
+          diminum: diminum,
+          ditunda: ditunda,
+          dilewati: dilewati,
+          perObat: daftar,
         );
       });
 
