@@ -159,7 +159,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 25;
+  int get schemaVersion => 26;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -443,6 +443,35 @@ DELETE FROM pemasukan_bulanan WHERE id NOT IN (
               }
             }
             debugPrint('migrasi v25 selesai (kolom konteks gula darah)');
+          }
+
+          if (dari < 26) {
+            // v26 (12 Okt 2026): menu Kalori — kolom hitungan pada `aktivitas`
+            // (kalori, met, ulangan, satuan_hitung) dan kolom `kalori` pada
+            // `catatan_makan`. Semuanya nullable: baris lama tetap utuh.
+            Future<void> tambahKolom(
+              String tabel,
+              String kolom,
+              Future<void> Function() aksi,
+            ) async {
+              if (!await _tabelAda(tabel)) return;
+              final ada = await customSelect('PRAGMA table_info($tabel)').get();
+              final sudah =
+                  ada.any((r) => (r.data['name'] as String?) == kolom);
+              if (!sudah) await aksi();
+            }
+
+            await tambahKolom('aktivitas', 'kalori',
+                () => m.addColumn(aktivitas, aktivitas.kalori));
+            await tambahKolom('aktivitas', 'met',
+                () => m.addColumn(aktivitas, aktivitas.met));
+            await tambahKolom('aktivitas', 'ulangan',
+                () => m.addColumn(aktivitas, aktivitas.ulangan));
+            await tambahKolom('aktivitas', 'satuan_hitung',
+                () => m.addColumn(aktivitas, aktivitas.satuanHitung));
+            await tambahKolom('catatan_makan', 'kalori',
+                () => m.addColumn(catatanMakan, catatanMakan.kalori));
+            debugPrint('migrasi v26 selesai (kolom kalori)');
           }
         },
       );

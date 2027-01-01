@@ -83,7 +83,7 @@ void main() {
         reason: 'kategori buatan pengguna memakai uid acak');
 
     final versi = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(versi.data.values.first, 25);
+    expect(versi.data.values.first, 26);
     final indeks = await db.customSelect(
       "SELECT name FROM sqlite_master WHERE type='index'",
     ).get();

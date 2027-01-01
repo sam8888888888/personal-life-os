@@ -652,6 +652,18 @@ class Aktivitas extends Table {
   TextColumn get intensitas => text().withDefault(const Constant('sedang'))();
   DateTimeColumn get tanggal => dateTime()();
   TextColumn get catatan => text().nullable()();
+
+  // --- skema v26: pembakaran kalori (menu Kalori) ---------------------
+  // Semua nullable: catatan aktivitas lama tetap utuh tanpa diisi apa pun.
+  /// Perkiraan kalori terbakar (kkal) — dihitung dari MET × berat × waktu.
+  RealColumn get kalori => real().nullable()();
+  /// Nilai MET yang dipakai saat menghitung (disimpan supaya bisa ditelusuri).
+  RealColumn get met => real().nullable()();
+  /// Jumlah ulangan bila aktivitas dihitung per ulangan (mis. 100 push up).
+  IntColumn get ulangan => integer().nullable()();
+  /// Cara hitung: menit / km / ulangan.
+  TextColumn get satuanHitung => text().nullable()();
+
   DateTimeColumn get dicatatPada => dateTime().withDefault(currentDateAndTime)();
 }
 
@@ -1223,6 +1235,8 @@ class CatatanMakan extends Table {
   TextColumn get porsi => text().nullable()();
   /// Penilaian pengguna sendiri: baik / cukup / kurang (boleh kosong).
   TextColumn get mutu => text().nullable()();
+  /// Perkiraan kalori makanan (kkal) — diisi pengguna sendiri, boleh kosong.
+  RealColumn get kalori => real().nullable()();
   TextColumn get catatan => text().nullable()();
   DateTimeColumn get waktu => dateTime()();
   TextColumn get uid => text().nullable()();

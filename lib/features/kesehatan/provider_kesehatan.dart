@@ -10,6 +10,7 @@ import '../../core/kesehatan/health_connect.dart';
 import '../../core/kesehatan/impor_kesehatan.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/repository/kesehatan_repository.dart';
+import '../../data/repository/kalori_repository.dart';
 import '../../data/repository/obat_repository.dart';
 import 'pengingat_jadwal_obat.dart';
 
@@ -38,5 +39,13 @@ final imporKesehatanProvider = Provider<ImporKesehatan>(
   (ref) => ImporKesehatan(
     db: ref.watch(databaseProvider),
     kesehatan: ref.watch(kesehatanRepoProvider),
+  ),
+);
+
+/// Menu Kalori: profil (BMR), pembakaran aktivitas, kalori makanan.
+final kaloriRepoProvider = Provider<KaloriRepository>(
+  (ref) => KaloriRepository(
+    ref.watch(databaseProvider),
+    ref.watch(pengaturanRepoProvider),
   ),
 );

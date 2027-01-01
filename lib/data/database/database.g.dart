@@ -16818,6 +16818,46 @@ class $AktivitasTable extends Aktivitas
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _kaloriMeta = const VerificationMeta('kalori');
+  @override
+  late final GeneratedColumn<double> kalori = GeneratedColumn<double>(
+    'kalori',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _metMeta = const VerificationMeta('met');
+  @override
+  late final GeneratedColumn<double> met = GeneratedColumn<double>(
+    'met',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ulanganMeta = const VerificationMeta(
+    'ulangan',
+  );
+  @override
+  late final GeneratedColumn<int> ulangan = GeneratedColumn<int>(
+    'ulangan',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _satuanHitungMeta = const VerificationMeta(
+    'satuanHitung',
+  );
+  @override
+  late final GeneratedColumn<String> satuanHitung = GeneratedColumn<String>(
+    'satuan_hitung',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _dicatatPadaMeta = const VerificationMeta(
     'dicatatPada',
   );
@@ -16840,6 +16880,10 @@ class $AktivitasTable extends Aktivitas
     intensitas,
     tanggal,
     catatan,
+    kalori,
+    met,
+    ulangan,
+    satuanHitung,
     dicatatPada,
   ];
   @override
@@ -16908,6 +16952,33 @@ class $AktivitasTable extends Aktivitas
         catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
       );
     }
+    if (data.containsKey('kalori')) {
+      context.handle(
+        _kaloriMeta,
+        kalori.isAcceptableOrUnknown(data['kalori']!, _kaloriMeta),
+      );
+    }
+    if (data.containsKey('met')) {
+      context.handle(
+        _metMeta,
+        met.isAcceptableOrUnknown(data['met']!, _metMeta),
+      );
+    }
+    if (data.containsKey('ulangan')) {
+      context.handle(
+        _ulanganMeta,
+        ulangan.isAcceptableOrUnknown(data['ulangan']!, _ulanganMeta),
+      );
+    }
+    if (data.containsKey('satuan_hitung')) {
+      context.handle(
+        _satuanHitungMeta,
+        satuanHitung.isAcceptableOrUnknown(
+          data['satuan_hitung']!,
+          _satuanHitungMeta,
+        ),
+      );
+    }
     if (data.containsKey('dicatat_pada')) {
       context.handle(
         _dicatatPadaMeta,
@@ -16958,6 +17029,22 @@ class $AktivitasTable extends Aktivitas
         DriftSqlType.string,
         data['${effectivePrefix}catatan'],
       ),
+      kalori: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}kalori'],
+      ),
+      met: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}met'],
+      ),
+      ulangan: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ulangan'],
+      ),
+      satuanHitung: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}satuan_hitung'],
+      ),
       dicatatPada: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}dicatat_pada'],
@@ -16989,6 +17076,18 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
   final String intensitas;
   final DateTime tanggal;
   final String? catatan;
+
+  /// Perkiraan kalori terbakar (kkal) — dihitung dari MET × berat × waktu.
+  final double? kalori;
+
+  /// Nilai MET yang dipakai saat menghitung (disimpan supaya bisa ditelusuri).
+  final double? met;
+
+  /// Jumlah ulangan bila aktivitas dihitung per ulangan (mis. 100 push up).
+  final int? ulangan;
+
+  /// Cara hitung: menit / km / ulangan.
+  final String? satuanHitung;
   final DateTime dicatatPada;
   const Aktivita({
     required this.id,
@@ -16999,6 +17098,10 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
     required this.intensitas,
     required this.tanggal,
     this.catatan,
+    this.kalori,
+    this.met,
+    this.ulangan,
+    this.satuanHitung,
     required this.dicatatPada,
   });
   @override
@@ -17018,6 +17121,18 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
     if (!nullToAbsent || catatan != null) {
       map['catatan'] = Variable<String>(catatan);
     }
+    if (!nullToAbsent || kalori != null) {
+      map['kalori'] = Variable<double>(kalori);
+    }
+    if (!nullToAbsent || met != null) {
+      map['met'] = Variable<double>(met);
+    }
+    if (!nullToAbsent || ulangan != null) {
+      map['ulangan'] = Variable<int>(ulangan);
+    }
+    if (!nullToAbsent || satuanHitung != null) {
+      map['satuan_hitung'] = Variable<String>(satuanHitung);
+    }
     map['dicatat_pada'] = Variable<DateTime>(dicatatPada);
     return map;
   }
@@ -17036,6 +17151,16 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
       catatan: catatan == null && nullToAbsent
           ? const Value.absent()
           : Value(catatan),
+      kalori: kalori == null && nullToAbsent
+          ? const Value.absent()
+          : Value(kalori),
+      met: met == null && nullToAbsent ? const Value.absent() : Value(met),
+      ulangan: ulangan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ulangan),
+      satuanHitung: satuanHitung == null && nullToAbsent
+          ? const Value.absent()
+          : Value(satuanHitung),
       dicatatPada: Value(dicatatPada),
     );
   }
@@ -17054,6 +17179,10 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
       intensitas: serializer.fromJson<String>(json['intensitas']),
       tanggal: serializer.fromJson<DateTime>(json['tanggal']),
       catatan: serializer.fromJson<String?>(json['catatan']),
+      kalori: serializer.fromJson<double?>(json['kalori']),
+      met: serializer.fromJson<double?>(json['met']),
+      ulangan: serializer.fromJson<int?>(json['ulangan']),
+      satuanHitung: serializer.fromJson<String?>(json['satuanHitung']),
       dicatatPada: serializer.fromJson<DateTime>(json['dicatatPada']),
     );
   }
@@ -17069,6 +17198,10 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
       'intensitas': serializer.toJson<String>(intensitas),
       'tanggal': serializer.toJson<DateTime>(tanggal),
       'catatan': serializer.toJson<String?>(catatan),
+      'kalori': serializer.toJson<double?>(kalori),
+      'met': serializer.toJson<double?>(met),
+      'ulangan': serializer.toJson<int?>(ulangan),
+      'satuanHitung': serializer.toJson<String?>(satuanHitung),
       'dicatatPada': serializer.toJson<DateTime>(dicatatPada),
     };
   }
@@ -17082,6 +17215,10 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
     String? intensitas,
     DateTime? tanggal,
     Value<String?> catatan = const Value.absent(),
+    Value<double?> kalori = const Value.absent(),
+    Value<double?> met = const Value.absent(),
+    Value<int?> ulangan = const Value.absent(),
+    Value<String?> satuanHitung = const Value.absent(),
     DateTime? dicatatPada,
   }) => Aktivita(
     id: id ?? this.id,
@@ -17092,6 +17229,10 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
     intensitas: intensitas ?? this.intensitas,
     tanggal: tanggal ?? this.tanggal,
     catatan: catatan.present ? catatan.value : this.catatan,
+    kalori: kalori.present ? kalori.value : this.kalori,
+    met: met.present ? met.value : this.met,
+    ulangan: ulangan.present ? ulangan.value : this.ulangan,
+    satuanHitung: satuanHitung.present ? satuanHitung.value : this.satuanHitung,
     dicatatPada: dicatatPada ?? this.dicatatPada,
   );
   Aktivita copyWithCompanion(AktivitasCompanion data) {
@@ -17108,6 +17249,12 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
           : this.intensitas,
       tanggal: data.tanggal.present ? data.tanggal.value : this.tanggal,
       catatan: data.catatan.present ? data.catatan.value : this.catatan,
+      kalori: data.kalori.present ? data.kalori.value : this.kalori,
+      met: data.met.present ? data.met.value : this.met,
+      ulangan: data.ulangan.present ? data.ulangan.value : this.ulangan,
+      satuanHitung: data.satuanHitung.present
+          ? data.satuanHitung.value
+          : this.satuanHitung,
       dicatatPada: data.dicatatPada.present
           ? data.dicatatPada.value
           : this.dicatatPada,
@@ -17125,6 +17272,10 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
           ..write('intensitas: $intensitas, ')
           ..write('tanggal: $tanggal, ')
           ..write('catatan: $catatan, ')
+          ..write('kalori: $kalori, ')
+          ..write('met: $met, ')
+          ..write('ulangan: $ulangan, ')
+          ..write('satuanHitung: $satuanHitung, ')
           ..write('dicatatPada: $dicatatPada')
           ..write(')'))
         .toString();
@@ -17140,6 +17291,10 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
     intensitas,
     tanggal,
     catatan,
+    kalori,
+    met,
+    ulangan,
+    satuanHitung,
     dicatatPada,
   );
   @override
@@ -17154,6 +17309,10 @@ class Aktivita extends DataClass implements Insertable<Aktivita> {
           other.intensitas == this.intensitas &&
           other.tanggal == this.tanggal &&
           other.catatan == this.catatan &&
+          other.kalori == this.kalori &&
+          other.met == this.met &&
+          other.ulangan == this.ulangan &&
+          other.satuanHitung == this.satuanHitung &&
           other.dicatatPada == this.dicatatPada);
 }
 
@@ -17166,6 +17325,10 @@ class AktivitasCompanion extends UpdateCompanion<Aktivita> {
   final Value<String> intensitas;
   final Value<DateTime> tanggal;
   final Value<String?> catatan;
+  final Value<double?> kalori;
+  final Value<double?> met;
+  final Value<int?> ulangan;
+  final Value<String?> satuanHitung;
   final Value<DateTime> dicatatPada;
   const AktivitasCompanion({
     this.id = const Value.absent(),
@@ -17176,6 +17339,10 @@ class AktivitasCompanion extends UpdateCompanion<Aktivita> {
     this.intensitas = const Value.absent(),
     this.tanggal = const Value.absent(),
     this.catatan = const Value.absent(),
+    this.kalori = const Value.absent(),
+    this.met = const Value.absent(),
+    this.ulangan = const Value.absent(),
+    this.satuanHitung = const Value.absent(),
     this.dicatatPada = const Value.absent(),
   });
   AktivitasCompanion.insert({
@@ -17187,6 +17354,10 @@ class AktivitasCompanion extends UpdateCompanion<Aktivita> {
     this.intensitas = const Value.absent(),
     required DateTime tanggal,
     this.catatan = const Value.absent(),
+    this.kalori = const Value.absent(),
+    this.met = const Value.absent(),
+    this.ulangan = const Value.absent(),
+    this.satuanHitung = const Value.absent(),
     this.dicatatPada = const Value.absent(),
   }) : jenis = Value(jenis),
        durasiMenit = Value(durasiMenit),
@@ -17200,6 +17371,10 @@ class AktivitasCompanion extends UpdateCompanion<Aktivita> {
     Expression<String>? intensitas,
     Expression<DateTime>? tanggal,
     Expression<String>? catatan,
+    Expression<double>? kalori,
+    Expression<double>? met,
+    Expression<int>? ulangan,
+    Expression<String>? satuanHitung,
     Expression<DateTime>? dicatatPada,
   }) {
     return RawValuesInsertable({
@@ -17211,6 +17386,10 @@ class AktivitasCompanion extends UpdateCompanion<Aktivita> {
       if (intensitas != null) 'intensitas': intensitas,
       if (tanggal != null) 'tanggal': tanggal,
       if (catatan != null) 'catatan': catatan,
+      if (kalori != null) 'kalori': kalori,
+      if (met != null) 'met': met,
+      if (ulangan != null) 'ulangan': ulangan,
+      if (satuanHitung != null) 'satuan_hitung': satuanHitung,
       if (dicatatPada != null) 'dicatat_pada': dicatatPada,
     });
   }
@@ -17224,6 +17403,10 @@ class AktivitasCompanion extends UpdateCompanion<Aktivita> {
     Value<String>? intensitas,
     Value<DateTime>? tanggal,
     Value<String?>? catatan,
+    Value<double?>? kalori,
+    Value<double?>? met,
+    Value<int?>? ulangan,
+    Value<String?>? satuanHitung,
     Value<DateTime>? dicatatPada,
   }) {
     return AktivitasCompanion(
@@ -17235,6 +17418,10 @@ class AktivitasCompanion extends UpdateCompanion<Aktivita> {
       intensitas: intensitas ?? this.intensitas,
       tanggal: tanggal ?? this.tanggal,
       catatan: catatan ?? this.catatan,
+      kalori: kalori ?? this.kalori,
+      met: met ?? this.met,
+      ulangan: ulangan ?? this.ulangan,
+      satuanHitung: satuanHitung ?? this.satuanHitung,
       dicatatPada: dicatatPada ?? this.dicatatPada,
     );
   }
@@ -17266,6 +17453,18 @@ class AktivitasCompanion extends UpdateCompanion<Aktivita> {
     if (catatan.present) {
       map['catatan'] = Variable<String>(catatan.value);
     }
+    if (kalori.present) {
+      map['kalori'] = Variable<double>(kalori.value);
+    }
+    if (met.present) {
+      map['met'] = Variable<double>(met.value);
+    }
+    if (ulangan.present) {
+      map['ulangan'] = Variable<int>(ulangan.value);
+    }
+    if (satuanHitung.present) {
+      map['satuan_hitung'] = Variable<String>(satuanHitung.value);
+    }
     if (dicatatPada.present) {
       map['dicatat_pada'] = Variable<DateTime>(dicatatPada.value);
     }
@@ -17283,6 +17482,10 @@ class AktivitasCompanion extends UpdateCompanion<Aktivita> {
           ..write('intensitas: $intensitas, ')
           ..write('tanggal: $tanggal, ')
           ..write('catatan: $catatan, ')
+          ..write('kalori: $kalori, ')
+          ..write('met: $met, ')
+          ..write('ulangan: $ulangan, ')
+          ..write('satuanHitung: $satuanHitung, ')
           ..write('dicatatPada: $dicatatPada')
           ..write(')'))
         .toString();
@@ -33852,6 +34055,15 @@ class $CatatanMakanTable extends CatatanMakan
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _kaloriMeta = const VerificationMeta('kalori');
+  @override
+  late final GeneratedColumn<double> kalori = GeneratedColumn<double>(
+    'kalori',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _catatanMeta = const VerificationMeta(
     'catatan',
   );
@@ -33912,6 +34124,7 @@ class $CatatanMakanTable extends CatatanMakan
     isi,
     porsi,
     mutu,
+    kalori,
     catatan,
     waktu,
     uid,
@@ -33959,6 +34172,12 @@ class $CatatanMakanTable extends CatatanMakan
       context.handle(
         _mutuMeta,
         mutu.isAcceptableOrUnknown(data['mutu']!, _mutuMeta),
+      );
+    }
+    if (data.containsKey('kalori')) {
+      context.handle(
+        _kaloriMeta,
+        kalori.isAcceptableOrUnknown(data['kalori']!, _kaloriMeta),
       );
     }
     if (data.containsKey('catatan')) {
@@ -34022,6 +34241,10 @@ class $CatatanMakanTable extends CatatanMakan
         DriftSqlType.string,
         data['${effectivePrefix}mutu'],
       ),
+      kalori: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}kalori'],
+      ),
       catatan: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}catatan'],
@@ -34062,6 +34285,9 @@ class CatatanMakanData extends DataClass
 
   /// Penilaian pengguna sendiri: baik / cukup / kurang (boleh kosong).
   final String? mutu;
+
+  /// Perkiraan kalori makanan (kkal) — diisi pengguna sendiri, boleh kosong.
+  final double? kalori;
   final String? catatan;
   final DateTime waktu;
   final String? uid;
@@ -34073,6 +34299,7 @@ class CatatanMakanData extends DataClass
     required this.isi,
     this.porsi,
     this.mutu,
+    this.kalori,
     this.catatan,
     required this.waktu,
     this.uid,
@@ -34090,6 +34317,9 @@ class CatatanMakanData extends DataClass
     }
     if (!nullToAbsent || mutu != null) {
       map['mutu'] = Variable<String>(mutu);
+    }
+    if (!nullToAbsent || kalori != null) {
+      map['kalori'] = Variable<double>(kalori);
     }
     if (!nullToAbsent || catatan != null) {
       map['catatan'] = Variable<String>(catatan);
@@ -34112,6 +34342,9 @@ class CatatanMakanData extends DataClass
           ? const Value.absent()
           : Value(porsi),
       mutu: mutu == null && nullToAbsent ? const Value.absent() : Value(mutu),
+      kalori: kalori == null && nullToAbsent
+          ? const Value.absent()
+          : Value(kalori),
       catatan: catatan == null && nullToAbsent
           ? const Value.absent()
           : Value(catatan),
@@ -34133,6 +34366,7 @@ class CatatanMakanData extends DataClass
       isi: serializer.fromJson<String>(json['isi']),
       porsi: serializer.fromJson<String?>(json['porsi']),
       mutu: serializer.fromJson<String?>(json['mutu']),
+      kalori: serializer.fromJson<double?>(json['kalori']),
       catatan: serializer.fromJson<String?>(json['catatan']),
       waktu: serializer.fromJson<DateTime>(json['waktu']),
       uid: serializer.fromJson<String?>(json['uid']),
@@ -34149,6 +34383,7 @@ class CatatanMakanData extends DataClass
       'isi': serializer.toJson<String>(isi),
       'porsi': serializer.toJson<String?>(porsi),
       'mutu': serializer.toJson<String?>(mutu),
+      'kalori': serializer.toJson<double?>(kalori),
       'catatan': serializer.toJson<String?>(catatan),
       'waktu': serializer.toJson<DateTime>(waktu),
       'uid': serializer.toJson<String?>(uid),
@@ -34163,6 +34398,7 @@ class CatatanMakanData extends DataClass
     String? isi,
     Value<String?> porsi = const Value.absent(),
     Value<String?> mutu = const Value.absent(),
+    Value<double?> kalori = const Value.absent(),
     Value<String?> catatan = const Value.absent(),
     DateTime? waktu,
     Value<String?> uid = const Value.absent(),
@@ -34174,6 +34410,7 @@ class CatatanMakanData extends DataClass
     isi: isi ?? this.isi,
     porsi: porsi.present ? porsi.value : this.porsi,
     mutu: mutu.present ? mutu.value : this.mutu,
+    kalori: kalori.present ? kalori.value : this.kalori,
     catatan: catatan.present ? catatan.value : this.catatan,
     waktu: waktu ?? this.waktu,
     uid: uid.present ? uid.value : this.uid,
@@ -34187,6 +34424,7 @@ class CatatanMakanData extends DataClass
       isi: data.isi.present ? data.isi.value : this.isi,
       porsi: data.porsi.present ? data.porsi.value : this.porsi,
       mutu: data.mutu.present ? data.mutu.value : this.mutu,
+      kalori: data.kalori.present ? data.kalori.value : this.kalori,
       catatan: data.catatan.present ? data.catatan.value : this.catatan,
       waktu: data.waktu.present ? data.waktu.value : this.waktu,
       uid: data.uid.present ? data.uid.value : this.uid,
@@ -34207,6 +34445,7 @@ class CatatanMakanData extends DataClass
           ..write('isi: $isi, ')
           ..write('porsi: $porsi, ')
           ..write('mutu: $mutu, ')
+          ..write('kalori: $kalori, ')
           ..write('catatan: $catatan, ')
           ..write('waktu: $waktu, ')
           ..write('uid: $uid, ')
@@ -34223,6 +34462,7 @@ class CatatanMakanData extends DataClass
     isi,
     porsi,
     mutu,
+    kalori,
     catatan,
     waktu,
     uid,
@@ -34238,6 +34478,7 @@ class CatatanMakanData extends DataClass
           other.isi == this.isi &&
           other.porsi == this.porsi &&
           other.mutu == this.mutu &&
+          other.kalori == this.kalori &&
           other.catatan == this.catatan &&
           other.waktu == this.waktu &&
           other.uid == this.uid &&
@@ -34251,6 +34492,7 @@ class CatatanMakanCompanion extends UpdateCompanion<CatatanMakanData> {
   final Value<String> isi;
   final Value<String?> porsi;
   final Value<String?> mutu;
+  final Value<double?> kalori;
   final Value<String?> catatan;
   final Value<DateTime> waktu;
   final Value<String?> uid;
@@ -34262,6 +34504,7 @@ class CatatanMakanCompanion extends UpdateCompanion<CatatanMakanData> {
     this.isi = const Value.absent(),
     this.porsi = const Value.absent(),
     this.mutu = const Value.absent(),
+    this.kalori = const Value.absent(),
     this.catatan = const Value.absent(),
     this.waktu = const Value.absent(),
     this.uid = const Value.absent(),
@@ -34274,6 +34517,7 @@ class CatatanMakanCompanion extends UpdateCompanion<CatatanMakanData> {
     required String isi,
     this.porsi = const Value.absent(),
     this.mutu = const Value.absent(),
+    this.kalori = const Value.absent(),
     this.catatan = const Value.absent(),
     required DateTime waktu,
     this.uid = const Value.absent(),
@@ -34288,6 +34532,7 @@ class CatatanMakanCompanion extends UpdateCompanion<CatatanMakanData> {
     Expression<String>? isi,
     Expression<String>? porsi,
     Expression<String>? mutu,
+    Expression<double>? kalori,
     Expression<String>? catatan,
     Expression<DateTime>? waktu,
     Expression<String>? uid,
@@ -34300,6 +34545,7 @@ class CatatanMakanCompanion extends UpdateCompanion<CatatanMakanData> {
       if (isi != null) 'isi': isi,
       if (porsi != null) 'porsi': porsi,
       if (mutu != null) 'mutu': mutu,
+      if (kalori != null) 'kalori': kalori,
       if (catatan != null) 'catatan': catatan,
       if (waktu != null) 'waktu': waktu,
       if (uid != null) 'uid': uid,
@@ -34314,6 +34560,7 @@ class CatatanMakanCompanion extends UpdateCompanion<CatatanMakanData> {
     Value<String>? isi,
     Value<String?>? porsi,
     Value<String?>? mutu,
+    Value<double?>? kalori,
     Value<String?>? catatan,
     Value<DateTime>? waktu,
     Value<String?>? uid,
@@ -34326,6 +34573,7 @@ class CatatanMakanCompanion extends UpdateCompanion<CatatanMakanData> {
       isi: isi ?? this.isi,
       porsi: porsi ?? this.porsi,
       mutu: mutu ?? this.mutu,
+      kalori: kalori ?? this.kalori,
       catatan: catatan ?? this.catatan,
       waktu: waktu ?? this.waktu,
       uid: uid ?? this.uid,
@@ -34351,6 +34599,9 @@ class CatatanMakanCompanion extends UpdateCompanion<CatatanMakanData> {
     }
     if (mutu.present) {
       map['mutu'] = Variable<String>(mutu.value);
+    }
+    if (kalori.present) {
+      map['kalori'] = Variable<double>(kalori.value);
     }
     if (catatan.present) {
       map['catatan'] = Variable<String>(catatan.value);
@@ -34378,6 +34629,7 @@ class CatatanMakanCompanion extends UpdateCompanion<CatatanMakanData> {
           ..write('isi: $isi, ')
           ..write('porsi: $porsi, ')
           ..write('mutu: $mutu, ')
+          ..write('kalori: $kalori, ')
           ..write('catatan: $catatan, ')
           ..write('waktu: $waktu, ')
           ..write('uid: $uid, ')
@@ -70662,6 +70914,10 @@ typedef $$AktivitasTableCreateCompanionBuilder = AktivitasCompanion Function({
   Value<String> intensitas,
   required DateTime tanggal,
   Value<String?> catatan,
+  Value<double?> kalori,
+  Value<double?> met,
+  Value<int?> ulangan,
+  Value<String?> satuanHitung,
   Value<DateTime> dicatatPada,
 });
 typedef $$AktivitasTableUpdateCompanionBuilder = AktivitasCompanion Function({
@@ -70673,6 +70929,10 @@ typedef $$AktivitasTableUpdateCompanionBuilder = AktivitasCompanion Function({
   Value<String> intensitas,
   Value<DateTime> tanggal,
   Value<String?> catatan,
+  Value<double?> kalori,
+  Value<double?> met,
+  Value<int?> ulangan,
+  Value<String?> satuanHitung,
   Value<DateTime> dicatatPada,
 });
 
@@ -70722,6 +70982,26 @@ class $$AktivitasTableFilterComposer
 
   ColumnFilters<String> get catatan => $composableBuilder(
     column: $table.catatan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get kalori => $composableBuilder(
+    column: $table.kalori,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get met => $composableBuilder(
+    column: $table.met,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get ulangan => $composableBuilder(
+    column: $table.ulangan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get satuanHitung => $composableBuilder(
+    column: $table.satuanHitung,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -70780,6 +71060,26 @@ class $$AktivitasTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get kalori => $composableBuilder(
+    column: $table.kalori,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get met => $composableBuilder(
+    column: $table.met,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ulangan => $composableBuilder(
+    column: $table.ulangan,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get satuanHitung => $composableBuilder(
+    column: $table.satuanHitung,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get dicatatPada => $composableBuilder(
     column: $table.dicatatPada,
     builder: (column) => ColumnOrderings(column),
@@ -70823,6 +71123,20 @@ class $$AktivitasTableAnnotationComposer
   GeneratedColumn<String> get catatan =>
       $composableBuilder(column: $table.catatan, builder: (column) => column);
 
+  GeneratedColumn<double> get kalori =>
+      $composableBuilder(column: $table.kalori, builder: (column) => column);
+
+  GeneratedColumn<double> get met =>
+      $composableBuilder(column: $table.met, builder: (column) => column);
+
+  GeneratedColumn<int> get ulangan =>
+      $composableBuilder(column: $table.ulangan, builder: (column) => column);
+
+  GeneratedColumn<String> get satuanHitung => $composableBuilder(
+    column: $table.satuanHitung,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get dicatatPada => $composableBuilder(
     column: $table.dicatatPada,
     builder: (column) => column,
@@ -70865,6 +71179,10 @@ class $$AktivitasTableTableManager
                 Value<String> intensitas = const Value.absent(),
                 Value<DateTime> tanggal = const Value.absent(),
                 Value<String?> catatan = const Value.absent(),
+                Value<double?> kalori = const Value.absent(),
+                Value<double?> met = const Value.absent(),
+                Value<int?> ulangan = const Value.absent(),
+                Value<String?> satuanHitung = const Value.absent(),
                 Value<DateTime> dicatatPada = const Value.absent(),
               }) => AktivitasCompanion(
                 id: id,
@@ -70875,6 +71193,10 @@ class $$AktivitasTableTableManager
                 intensitas: intensitas,
                 tanggal: tanggal,
                 catatan: catatan,
+                kalori: kalori,
+                met: met,
+                ulangan: ulangan,
+                satuanHitung: satuanHitung,
                 dicatatPada: dicatatPada,
               ),
           createCompanionCallback:
@@ -70887,6 +71209,10 @@ class $$AktivitasTableTableManager
                 Value<String> intensitas = const Value.absent(),
                 required DateTime tanggal,
                 Value<String?> catatan = const Value.absent(),
+                Value<double?> kalori = const Value.absent(),
+                Value<double?> met = const Value.absent(),
+                Value<int?> ulangan = const Value.absent(),
+                Value<String?> satuanHitung = const Value.absent(),
                 Value<DateTime> dicatatPada = const Value.absent(),
               }) => AktivitasCompanion.insert(
                 id: id,
@@ -70897,6 +71223,10 @@ class $$AktivitasTableTableManager
                 intensitas: intensitas,
                 tanggal: tanggal,
                 catatan: catatan,
+                kalori: kalori,
+                met: met,
+                ulangan: ulangan,
+                satuanHitung: satuanHitung,
                 dicatatPada: dicatatPada,
               ),
           withReferenceMapper: (p0) => p0
@@ -79892,6 +80222,7 @@ typedef $$CatatanMakanTableCreateCompanionBuilder =
       required String isi,
       Value<String?> porsi,
       Value<String?> mutu,
+      Value<double?> kalori,
       Value<String?> catatan,
       required DateTime waktu,
       Value<String?> uid,
@@ -79905,6 +80236,7 @@ typedef $$CatatanMakanTableUpdateCompanionBuilder =
       Value<String> isi,
       Value<String?> porsi,
       Value<String?> mutu,
+      Value<double?> kalori,
       Value<String?> catatan,
       Value<DateTime> waktu,
       Value<String?> uid,
@@ -79943,6 +80275,11 @@ class $$CatatanMakanTableFilterComposer
 
   ColumnFilters<String> get mutu => $composableBuilder(
     column: $table.mutu,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get kalori => $composableBuilder(
+    column: $table.kalori,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -80006,6 +80343,11 @@ class $$CatatanMakanTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get kalori => $composableBuilder(
+    column: $table.kalori,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get catatan => $composableBuilder(
     column: $table.catatan,
     builder: (column) => ColumnOrderings(column),
@@ -80055,6 +80397,9 @@ class $$CatatanMakanTableAnnotationComposer
 
   GeneratedColumn<String> get mutu =>
       $composableBuilder(column: $table.mutu, builder: (column) => column);
+
+  GeneratedColumn<double> get kalori =>
+      $composableBuilder(column: $table.kalori, builder: (column) => column);
 
   GeneratedColumn<String> get catatan =>
       $composableBuilder(column: $table.catatan, builder: (column) => column);
@@ -80112,6 +80457,7 @@ class $$CatatanMakanTableTableManager
                 Value<String> isi = const Value.absent(),
                 Value<String?> porsi = const Value.absent(),
                 Value<String?> mutu = const Value.absent(),
+                Value<double?> kalori = const Value.absent(),
                 Value<String?> catatan = const Value.absent(),
                 Value<DateTime> waktu = const Value.absent(),
                 Value<String?> uid = const Value.absent(),
@@ -80123,6 +80469,7 @@ class $$CatatanMakanTableTableManager
                 isi: isi,
                 porsi: porsi,
                 mutu: mutu,
+                kalori: kalori,
                 catatan: catatan,
                 waktu: waktu,
                 uid: uid,
@@ -80136,6 +80483,7 @@ class $$CatatanMakanTableTableManager
                 required String isi,
                 Value<String?> porsi = const Value.absent(),
                 Value<String?> mutu = const Value.absent(),
+                Value<double?> kalori = const Value.absent(),
                 Value<String?> catatan = const Value.absent(),
                 required DateTime waktu,
                 Value<String?> uid = const Value.absent(),
@@ -80147,6 +80495,7 @@ class $$CatatanMakanTableTableManager
                 isi: isi,
                 porsi: porsi,
                 mutu: mutu,
+                kalori: kalori,
                 catatan: catatan,
                 waktu: waktu,
                 uid: uid,

@@ -378,6 +378,14 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       ),
                       const Divider(height: 1),
                       _pintu(
+                        kunci: 'buka_kalori',
+                        ikon: PhosphorIconsDuotone.fire,
+                        judul: tr('Kalori: makan, bakar, tidur'),
+                        keterangan: tr('Perkiraan kalori terbakar dan kalori makanan'),
+                        tujuan: '/kesehatan/kalori',
+                      ),
+                      const Divider(height: 1),
+                      _pintu(
                         kunci: 'buka_imunisasi',
                         ikon: PhosphorIconsDuotone.syringe,
                         judul: tr('Imunisasi'),
