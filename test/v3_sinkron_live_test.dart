@@ -9,6 +9,8 @@
 /// (bukan gagal) — tidak ada klaim palsu.
 library;
 
+import 'dart:io';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,10 +34,15 @@ void main() {
   // Uji ini MENEMBAK server sungguhan dan membuat akun uji. Supaya tidak
   // menumpuk akun setiap kali seluruh suite dijalankan, ia hanya berjalan
   // saat diminta:  flutter test --dart-define=LIFEOS_UJI_LIVE=1 ...
-  const jalankanLive = bool.fromEnvironment('LIFEOS_UJI_LIVE');
+  // `bool.fromEnvironment` hanya benar bila nilainya persis `true`; `=1`
+  // juga diterima supaya sesuai panduan yang tertulis di atas.
+  const String nilaiLive = String.fromEnvironment('LIFEOS_UJI_LIVE');
+  final bool jalankanLive = nilaiLive == '1' || nilaiLive == 'true';
 
   setUpAll(() async {
     if (!jalankanLive) return;
+    // Binding uji Flutter menahan jaringan; uji ini menembak server sungguhan.
+    HttpOverrides.global = null;
     // Akun khusus uji, alamat unik supaya bisa dijalankan berkali-kali.
     final cap = DateTime.now().millisecondsSinceEpoch;
     try {
