@@ -209,6 +209,12 @@ const List<AktivitasKalori> daftarAktivitasKalori = <AktivitasKalori>[
       sumber: '02057'),
 ];
 
+/// Nama yang ditampilkan untuk satu baris aktivitas: kode menu Kalori
+/// (`push_up`, `lari_5k`) diterjemahkan jadi kalimat; jenis tulisan pengguna
+/// sendiri dikembalikan apa adanya.
+String labelJenisAktivitas(String jenis) =>
+    cariAktivitasKalori(jenis)?.label ?? jenis;
+
 AktivitasKalori? cariAktivitasKalori(String kode) {
   for (final a in daftarAktivitasKalori) {
     if (a.kode == kode) return a;

@@ -285,4 +285,98 @@ void main() {
       await tutup(t);
     });
   });
+
+  group('audit: batas & label', () {
+    test('batas masuk akal menolak salah ketik', () async {
+      await expectLater(
+        repo.catatBakar(
+          aktivitas: cariAktivitasKalori('lari_santai')!,
+          profil: _profilUji,
+          menit: 2000,
+        ),
+        throwsA(isA<GalatKalori>()),
+      );
+      await expectLater(
+        repo.catatBakar(
+          aktivitas: cariAktivitasKalori('lari_5k')!,
+          profil: _profilUji,
+          km: 600,
+        ),
+        throwsA(isA<GalatKalori>()),
+      );
+      await expectLater(
+        repo.catatBakar(
+          aktivitas: cariAktivitasKalori('push_up')!,
+          profil: _profilUji,
+          ulangan: 30000,
+        ),
+        throwsA(isA<GalatKalori>()),
+      );
+      // Batas yang sah tetap diterima.
+      final baris = await repo.catatBakar(
+        aktivitas: cariAktivitasKalori('lari_santai')!,
+        profil: _profilUji,
+        menit: 1440,
+      );
+      expect(baris.kalori!, greaterThan(0));
+    });
+
+    test('kode aktivitas jadi kalimat; jenis tulisan sendiri apa adanya', () {
+      expect(labelJenisAktivitas('push_up'), 'Push up');
+      expect(labelJenisAktivitas('lari_5k'), 'Lari 5 km (9,5 km/j)');
+      expect(labelJenisAktivitas('senam pagi'), 'senam pagi');
+    });
+
+    test('kebutuhan harian memakai tingkat aktivitas pilihan', () async {
+      final p = await repo.bacaProfil();
+      expect(p.faktor, 1.375);
+      await repo.simpanProfil(_profilUji.salin(faktor: 1.55));
+      final r = await repo.ringkasanHari(DateTime.now());
+      expect(r.kebutuhanHarian!, closeTo(1617.5 * 1.55, 0.5));
+      // Kebutuhan harian tidak dicampur ke total keluar.
+      expect(r.keluar!, closeTo(1617.5, 0.5));
+    });
+  });
+
+  group('audit: layar', () {
+    testWidgets('layar Aktivitas menampilkan nama, bukan kode push_up',
+        (t) async {
+      await t.runAsync(() async {
+        await repo.catatBakar(
+          aktivitas: cariAktivitasKalori('push_up')!,
+          profil: _profilUji,
+          ulangan: 100,
+        );
+      });
+      await t.binding.setSurfaceSize(const Size(420, 1600));
+      final GoRouter router = buatRouter(awal: '/kesehatan/aktivitas');
+      addTearDown(router.dispose);
+      await t.pumpWidget(ProviderScope(
+        overrides: [databaseProvider.overrideWithValue(db)],
+        child: MaterialApp.router(
+            theme: AppTema.terang(), routerConfig: router),
+      ));
+      await t.pump();
+      await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 500)));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 200));
+
+      expect(find.text('Push up'), findsWidgets);
+      expect(find.text('push_up'), findsNothing);
+      expect(t.takeException(), isNull);
+      await tutup(t);
+    });
+
+    testWidgets('kartu kebutuhan harian tampil di tab Hari ini', (t) async {
+      await t.runAsync(() => repo.simpanProfil(_profilUji));
+      await buka(t);
+      expect(find.byKey(const Key('kebutuhan_harian')), findsOneWidget);
+      // 1617,5 × 1,375 = 2.224,06 → 2.224
+      expect(find.text('2.224 kkal'), findsOneWidget);
+      expect(find.textContaining('bukan target diet'), findsOneWidget);
+      expect(t.takeException(), isNull);
+      await tutup(t);
+    });
+  });
 }

@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 
@@ -31,6 +32,13 @@ String _angka(num v) {
   return '${bulat < 0 ? '−' : ''}$buf';
 }
 
+/// Jarak/kecepatan: bulat bila pas, kalau tidak satu angka desimal (2,5).
+String _angkaJarak(double v) {
+  final bulat = v.round();
+  if ((v - bulat).abs() < 0.05) return '$bulat';
+  return v.toStringAsFixed(1).replaceAll('.', ',');
+}
+
 class KaloriScreen extends ConsumerStatefulWidget {
   const KaloriScreen({super.key, this.jamSekarang});
 
@@ -48,6 +56,7 @@ class _KaloriScreenState extends ConsumerState<KaloriScreen> {
   RingkasanKalori? _ringkasan;
   List<BarisBakar> _bakar = const <BarisBakar>[];
   List<CatatanMakanData> _makan = const <CatatanMakanData>[];
+  double? _beratTerakhir;
 
   AktivitasKalori _aktivitas = daftarAktivitasKalori.first;
   final TextEditingController _jumlah = TextEditingController();
@@ -73,12 +82,16 @@ class _KaloriScreenState extends ConsumerState<KaloriScreen> {
     final ringkas = await repo.ringkasanHari(_sekarang, profil: profil);
     final bakar = await repo.daftarBakar(_sekarang);
     final makan = await repo.daftarMakan(_sekarang);
+    // Berat terakhir dari catatan Ukuran tubuh dipakai sebagai isian awal
+    // profil (pengguna tetap bisa mengubahnya).
+    final berat = await ref.read(kesehatanRepoProvider).ukuranTerbaru('berat');
     if (!mounted) return;
     setState(() {
       _profil = profil;
       _ringkasan = ringkas;
       _bakar = bakar;
       _makan = makan;
+      _beratTerakhir = berat?.nilai;
       _memuat = false;
     });
   }
@@ -91,7 +104,9 @@ class _KaloriScreenState extends ConsumerState<KaloriScreen> {
   // ── profil ──────────────────────────────────────────────────────────────
   Future<void> _formProfil() async {
     final p = _profil;
-    final berat = TextEditingController(text: p.beratKg == null ? '' : '${p.beratKg}');
+    final beratAwal = p.beratKg ?? _beratTerakhir;
+    final berat = TextEditingController(
+        text: beratAwal == null ? '' : _angka(beratAwal));
     final tinggi = TextEditingController(text: p.tinggiCm == null ? '' : '${p.tinggiCm}');
     final umur = TextEditingController(text: p.umur == null ? '' : '${p.umur}');
     bool laki = p.lakiLaki;
@@ -434,6 +449,33 @@ class _KaloriScreenState extends ConsumerState<KaloriScreen> {
           ),
         ),
         const SizedBox(height: 8),
+        if (r.kebutuhanHarian != null)
+          Card(
+            key: const Key('kebutuhan_harian'),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(tr('Perkiraan kebutuhan harian'),
+                      style: tema.textTheme.labelLarge),
+                  const SizedBox(height: 2),
+                  Text(
+                    tr('{p1} kkal', {'p1': _angka(r.kebutuhanHarian!)}),
+                    key: const Key('kebutuhan_angka'),
+                    style: tema.textTheme.titleLarge,
+                  ),
+                  Text(
+                    tr('BMR × tingkat aktivitas ({p1}). Angka pembanding, bukan target diet.', {
+                      'p1': r.faktor.toStringAsFixed(3).replaceAll('.', ','),
+                    }),
+                    style: tema.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        const SizedBox(height: 8),
         Card(
           key: const Key('selisih_kalori'),
           child: Padding(
@@ -517,7 +559,7 @@ class _KaloriScreenState extends ConsumerState<KaloriScreen> {
               if (mode == ModeHitung.km && _aktivitas.kph != null)
                 Text(
                   tr('Dihitung dengan kecepatan khas {p1} km/j', {
-                    'p1': _angka(_aktivitas.kph!),
+                    'p1': _angkaJarak(_aktivitas.kph!),
                   }),
                   style: tema.textTheme.bodySmall,
                 ),
@@ -593,7 +635,8 @@ class _KaloriScreenState extends ConsumerState<KaloriScreen> {
                     title: Text(tr(b.label)),
                     subtitle: Text(<String>[
                       if (b.data.ulangan != null) '${b.data.ulangan} ×',
-                      if (b.data.jarakKm != null) '${_angka(b.data.jarakKm!)} km',
+                      if (b.data.jarakKm != null)
+                        '${_angkaJarak(b.data.jarakKm!)} km',
                       '${b.data.durasiMenit} ${tr('menit')}',
                     ].join(' · ')),
                     trailing: Row(
@@ -657,6 +700,16 @@ class _KaloriScreenState extends ConsumerState<KaloriScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(tr('Catatan makan hari ini'), style: tema.textTheme.titleSmall),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const Key('buka_catat_makan'),
+                onPressed: () => context.push('/kesehatan/makan'),
+                icon: const PhosphorDuotoneIcon(
+                    PhosphorIconsDuotone.forkKnife, size: 18),
+                label: Text(tr('Buka catatan makan')),
+              ),
+            ),
             if (daftar.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 6),

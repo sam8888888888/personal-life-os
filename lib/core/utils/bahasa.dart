@@ -3722,6 +3722,15 @@ const Map<String, List<String>> _kamus = {
   'Push up cepat / burpee': ['Push up cepat / burpee', 'Push up cepat / burpee', 'Fast push-ups / burpees'],
   'Sit up / crunch': ['Sit up / crunch', 'Sit up / crunch', 'Sit-up / crunch'],
   'Squat tanpa beban': ['Squat tanpa beban', 'Squat tanpa beban', 'Bodyweight squat'],
+
+  // ── fase bahasa 11n: kalori (audit) ──
+  'Perkiraan kebutuhan harian': ['Perkiraan kebutuhan harian', 'Anggaran keperluan harian', 'Estimated daily needs'],
+  'BMR × tingkat aktivitas ({p1}). Angka pembanding, bukan target diet.': ['BMR × tingkat aktivitas ({p1}). Angka pembanding, bukan target diet.', 'BMR × tahap aktiviti ({p1}). Angka pembanding, bukan sasaran diet.', 'BMR × activity level ({p1}). A reference number, not a diet target.'],
+  'Buka catatan makan': ['Buka catatan makan', 'Buka catatan makan', 'Open food log'],
+  'Satu aktivitas paling lama 1.440 menit (24 jam).': ['Satu aktivitas paling lama 1.440 menit (24 jam).', 'Satu aktiviti paling lama 1,440 minit (24 jam).', 'One activity is at most 1,440 minutes (24 hours).'],
+  'Jarak satu aktivitas paling jauh 500 km.': ['Jarak satu aktivitas paling jauh 500 km.', 'Jarak satu aktiviti paling jauh 500 km.', 'One activity covers at most 500 km.'],
+  'Jumlah ulangan paling banyak 20.000.': ['Jumlah ulangan paling banyak 20.000.', 'Jumlah ulangan paling banyak 20,000.', 'At most 20,000 repetitions.'],
+  'Hasil kalori tidak masuk akal — periksa lagi angkanya.': ['Hasil kalori tidak masuk akal — periksa lagi angkanya.', 'Hasil kalori tidak masuk akal — periksa semula angkanya.', 'The calorie result is implausible — please check the numbers.'],
 };
 
 /// Terjemahkan [kunci] ke bahasa aktif. [nilai] mengisi `{nama}` di dalam teks.

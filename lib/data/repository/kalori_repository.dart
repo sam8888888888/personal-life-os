@@ -79,6 +79,7 @@ class RingkasanKalori {
     this.masuk = 0,
     this.jumlahBakar = 0,
     this.jumlahMakanBerKalori = 0,
+    this.faktor = 1.375,
   });
 
   final DateTime tanggal;
@@ -98,6 +99,9 @@ class RingkasanKalori {
   final int jumlahBakar;
   final int jumlahMakanBerKalori;
 
+  /// Tingkat aktivitas harian yang dipilih pengguna (pengali BMR).
+  final double faktor;
+
   bool get adaData =>
       bmr != null || aktivitas > 0 || masuk > 0 || tidurMenit > 0;
 
@@ -107,6 +111,14 @@ class RingkasanKalori {
     final b = bmr;
     if (b == null || tidurMenit <= 0) return null;
     return kaloriTidur(bmr: b, jamTidur: tidurMenit / 60);
+  }
+
+  /// Perkiraan kebutuhan harian = BMR × tingkat aktivitas. Angka PEMBANDING
+  /// (sudah mencakup seluruh kegiatan sehari-hari), bukan target diet.
+  double? get kebutuhanHarian {
+    final b = bmr;
+    if (b == null) return null;
+    return b * faktor;
   }
 
   /// Total perkiraan keluar: BMR 24 jam + aktivitas.
@@ -216,6 +228,20 @@ class KaloriRepository {
         'Angka belum lengkap. Isi berat badan di Profil dan jumlah aktivitasnya.',
       );
     }
+    // Batas masuk akal — menolak salah ketik (mis. 100000 menit) yang membuat
+    // ringkasan harian tidak masuk akal.
+    if (menit != null && menit > 1440) {
+      throw GalatKalori('Satu aktivitas paling lama 1.440 menit (24 jam).');
+    }
+    if (km != null && km > 500) {
+      throw GalatKalori('Jarak satu aktivitas paling jauh 500 km.');
+    }
+    if (ulangan != null && ulangan > 20000) {
+      throw GalatKalori('Jumlah ulangan paling banyak 20.000.');
+    }
+    if (kalori > 20000) {
+      throw GalatKalori('Hasil kalori tidak masuk akal — periksa lagi angkanya.');
+    }
     final jam = jamAktivitas(aktivitas, menit: menit, km: km, ulangan: ulangan) ?? 0;
     final durasiMenit = (jam * 60).round();
     final intensitas = aktivitas.met < 3
@@ -226,7 +252,7 @@ class KaloriRepository {
           durasiMenit: durasiMenit < 1 ? 1 : durasiMenit,
           jarakKm: Value(km),
           intensitas: Value(intensitas),
-          tanggal: waktu ?? _jam(),
+          tanggal: _awalHari(waktu ?? _jam()),
           catatan: Value(catatan?.trim().isEmpty ?? true ? null : catatan!.trim()),
           kalori: Value(kalori),
           met: Value(aktivitas.met),
@@ -301,6 +327,7 @@ class KaloriRepository {
       masuk: masuk,
       jumlahBakar: bakar.length,
       jumlahMakanBerKalori: berKalori,
+      faktor: p.faktor,
     );
   }
 }

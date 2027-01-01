@@ -403,7 +403,7 @@ class KesehatanRepository {
       (db.select(db.aktivitas)
             ..where((a) =>
                 a.tanggal.isBiggerOrEqualValue(mulai) &
-                a.tanggal.isSmallerOrEqualValue(akhir))
+                a.tanggal.isSmallerThanValue(akhirHari(akhir)))
             ..orderBy([
               (a) => OrderingTerm.desc(a.tanggal),
               (a) => OrderingTerm.desc(a.id),

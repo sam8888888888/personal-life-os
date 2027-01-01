@@ -16,6 +16,7 @@ import '../../core/audit/audit_log.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/waktu.dart';
 import '../../data/database/database.dart';
+import '../../core/kesehatan/kalori.dart';
 import '../../data/repository/kesehatan_repository.dart';
 import 'grafik_batang_harian.dart';
 import 'kartu_bagian.dart';
@@ -152,7 +153,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
       aksi: AksiAudit.hapus,
       entitas: 'aktivitas',
       entitasId: '${a.id}',
-      ringkas: 'Aktivitas "${a.jenis}" dihapus.',
+      ringkas: 'Aktivitas "${tr(labelJenisAktivitas(a.jenis))}" dihapus.',
     );
     await _muat();
     _pesan('Catatan dihapus.');
@@ -313,7 +314,7 @@ class _AktivitasScreenState extends ConsumerState<AktivitasScreen> {
                         (a) => ListTile(
                           contentPadding: EdgeInsets.zero,
                           title: Text(
-                            a.jenis,
+                            tr(labelJenisAktivitas(a.jenis)),
                             key: Key('jenis_aktivitas_${a.id}'),
                           ),
                           subtitle: Text(
