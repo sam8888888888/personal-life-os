@@ -30,6 +30,8 @@ SinkronTagihan mesin(AppDatabase db, KlienAkun klien) => SinkronTagihan(
 void main() {
   final klien = KlienAkun(namaPerangkat: 'uji-otomatis');
   late String token;
+  String? emailUji;
+  const String sandiUji = 'sandi-uji-contoh-01';
 
   // Uji ini MENEMBAK server sungguhan dan membuat akun uji. Supaya tidak
   // menumpuk akun setiap kali seluruh suite dijalankan, ia hanya berjalan
@@ -45,15 +47,17 @@ void main() {
     HttpOverrides.global = null;
     // Akun khusus uji, alamat unik supaya bisa dijalankan berkali-kali.
     final cap = DateTime.now().millisecondsSinceEpoch;
+    final email = 'otomatis.$cap@lifeos.test';
     try {
       final sesi = await klien.daftar(
-        email: 'otomatis.$cap@lifeos.test',
+        email: email,
         nama: 'Uji Otomatis',
         // Akun uji didaftarkan baru tiap jalan, jadi sandi bebas — jangan pakai
         // sandi sungguhan di berkas repo.
-        sandi: 'sandi-uji-contoh-01',
+        sandi: sandiUji,
       );
       token = sesi.token;
+      emailUji = email;
     } on AkunGagal catch (e) {
       if (e.pesan.contains('Tidak bisa menghubungi server') ||
           e.pesan.contains('Server tidak menjawab')) {
@@ -61,6 +65,20 @@ void main() {
         return;
       }
       rethrow;
+    }
+  });
+
+  // Akun uji dihapus lagi sesudah uji selesai supaya tidak menumpuk di server.
+  tearDownAll(() async {
+    if (!jalankanLive) return;
+    final email = emailUji;
+    if (email == null || token.isEmpty) return;
+    try {
+      await klien.hapusAkun(token: token, sandi: sandiUji);
+    } on AkunGagal catch (e) {
+      // Jangan pernah menutupi kegagalan uji; cukup laporkan apa adanya.
+      // ignore: avoid_print
+      print('Pembersihan akun uji $email gagal: ${e.pesan}');
     }
   });
 
