@@ -241,4 +241,9 @@ List<JenisUkuran> jenisUkuranTubuh = [
   JenisUkuran(nilaiDb: 'massa_otot', label: tr('Massa otot'), satuan: 'kg'),
   JenisUkuran(
       nilaiDb: 'detak_istirahat', label: tr('Detak jantung istirahat'), satuan: 'bpm'),
+  JenisUkuran(nilaiDb: 'langkah', label: tr('Langkah kaki'), satuan: 'langkah'),
+  JenisUkuran(
+      nilaiDb: 'detak_harian',
+      label: tr('Detak jantung harian (rerata)'),
+      satuan: 'bpm'),
 ];

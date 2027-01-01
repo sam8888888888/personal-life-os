@@ -109,4 +109,7 @@ dependencies {
     // FR-38/FR-50 — OCR di perangkat (model terbundel, tanpa Play Services
     // dan tetap jalan tanpa internet). Konsekuensi jujur: ukuran APK naik.
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    // Impor kesehatan (Health Connect) — hanya membaca langkah, detak jantung,
+    // dan tidur. Tanpa Play Services; Health Connect bawaan Android 14+.
+    implementation("androidx.health.connect:connect-client:1.1.0")
 }

@@ -3606,6 +3606,31 @@ const Map<String, List<String>> _kamus = {
   'HbA1c terakhir {p1}% ({p2})': ['HbA1c terakhir {p1}% ({p2})', 'HbA1c terakhir {p1}% ({p2})', 'Last HbA1c {p1}% ({p2})'],
   'HbA1c ditulis dalam persen, contoh 6.5.': ['HbA1c ditulis dalam persen, contoh 6.5.', 'HbA1c ditulis dalam peratus, contoh 6.5.', 'HbA1c is written in percent, e.g. 6.5.'],
   'Aplikasi hanya menghitung berapa bacaan yang masuk batas target yang Anda isi sendiri. Ini bukan diagnosis dan bukan saran obat.': ['Aplikasi hanya menghitung berapa bacaan yang masuk batas target yang Anda isi sendiri. Ini bukan diagnosis dan bukan saran obat.', 'Aplikasi hanya mengira berapa bacaan yang masuk had sasaran yang anda isi sendiri. Ini bukan diagnosis dan bukan cadangan ubat.', 'The app only counts how many readings fall inside the limits you set yourself. This is not a diagnosis or medical advice.'],
+
+  // ── fase bahasa 11k: impor Health Connect ──
+  'Impor dari Health Connect': ['Impor dari Health Connect', 'Import dari Health Connect', 'Import from Health Connect'],
+  'Langkah kaki, detak jantung, dan tidur dari HP': ['Langkah kaki, detak jantung, dan tidur dari HP', 'Langkah kaki, denyutan jantung, dan tidur dari telefon', 'Steps, heart rate, and sleep from your phone'],
+  'Langkah kaki': ['Langkah kaki', 'Langkah kaki', 'Steps'],
+  'Detak jantung harian (rerata)': ['Detak jantung harian (rerata)', 'Denyutan jantung harian (purata)', 'Daily heart rate (average)'],
+  'Health Connect siap dipakai.': ['Health Connect siap dipakai.', 'Health Connect sedia digunakan.', 'Health Connect is ready.'],
+  'Health Connect perlu diperbarui dulu.': ['Health Connect perlu diperbarui dulu.', 'Health Connect perlu dikemas kini dahulu.', 'Health Connect needs an update first.'],
+  'Health Connect tidak ada di HP ini.': ['Health Connect tidak ada di HP ini.', 'Health Connect tiada di telefon ini.', 'Health Connect is not on this phone.'],
+  'Health Connect belum siap di HP ini.': ['Health Connect belum siap di HP ini.', 'Health Connect belum sedia di telefon ini.', 'Health Connect is not ready on this phone.'],
+  'Health Connect tidak menjawab.': ['Health Connect tidak menjawab.', 'Health Connect tidak menjawab.', 'Health Connect did not answer.'],
+  'Layar izin Health Connect tidak bisa dibuka.': ['Layar izin Health Connect tidak bisa dibuka.', 'Skrin kebenaran Health Connect tidak boleh dibuka.', 'The Health Connect permission screen could not be opened.'],
+  'Izin diberikan: {p1} dari 3 (langkah, detak jantung, tidur)': ['Izin diberikan: {p1} dari 3 (langkah, detak jantung, tidur)', 'Kebenaran diberi: {p1} daripada 3 (langkah, denyutan jantung, tidur)', 'Permissions granted: {p1} of 3 (steps, heart rate, sleep)'],
+  'HP perlu Health Connect (bawaan Android 14 ke atas, atau dipasang dari Play Store). Tanpa itu menu ini tidak bisa membaca apa pun.': ['HP perlu Health Connect (bawaan Android 14 ke atas, atau dipasang dari Play Store). Tanpa itu menu ini tidak bisa membaca apa pun.', 'Telefon perlu Health Connect (bawaan Android 14 ke atas, atau dipasang dari Play Store). Tanpanya menu ini tidak boleh membaca apa-apa.', 'Your phone needs Health Connect (built into Android 14 and above, or installed from the Play Store). Without it this menu cannot read anything.'],
+  'Izinkan akses': ['Izinkan akses', 'Benarkan akses', 'Allow access'],
+  'Impor sekarang': ['Impor sekarang', 'Import sekarang', 'Import now'],
+  'Berapa hari ke belakang': ['Berapa hari ke belakang', 'Berapa hari ke belakang', 'How many days back'],
+  'Hasil impor': ['Hasil impor', 'Hasil import', 'Import result'],
+  'Tidak ada data baru untuk disimpan': ['Tidak ada data baru untuk disimpan', 'Tiada data baharu untuk disimpan', 'No new data to save'],
+  'Langkah kaki: {p1} hari baru, {p2} hari diperbarui': ['Langkah kaki: {p1} hari baru, {p2} hari diperbarui', 'Langkah kaki: {p1} hari baharu, {p2} hari dikemas kini', 'Steps: {p1} new days, {p2} updated days'],
+  'Detak jantung: {p1} hari baru, {p2} hari diperbarui': ['Detak jantung: {p1} hari baru, {p2} hari diperbarui', 'Denyutan jantung: {p1} hari baharu, {p2} hari dikemas kini', 'Heart rate: {p1} new days, {p2} updated days'],
+  'Tidur: {p1} malam baru, {p2} malam diperbarui': ['Tidur: {p1} malam baru, {p2} malam diperbarui', 'Tidur: {p1} malam baharu, {p2} malam dikemas kini', 'Sleep: {p1} new nights, {p2} updated nights'],
+  '{p1} malam dilewati karena sudah Anda catat sendiri.': ['{p1} malam dilewati karena sudah Anda catat sendiri.', '{p1} malam dilangkaui kerana sudah anda catat sendiri.', '{p1} nights skipped because you already logged them yourself.'],
+  'Izin Health Connect belum diberikan. Tekan "Izinkan akses" dulu.': ['Izin Health Connect belum diberikan. Tekan "Izinkan akses" dulu.', 'Kebenaran Health Connect belum diberi. Tekan "Benarkan akses" dahulu.', 'Health Connect permission is not granted yet. Tap "Allow access" first.'],
+  'Aplikasi hanya membaca dari Health Connect dan tidak menulis apa pun ke sana. Data masuk ke catatan di HP ini, sama seperti bila diketik sendiri.': ['Aplikasi hanya membaca dari Health Connect dan tidak menulis apa pun ke sana. Data masuk ke catatan di HP ini, sama seperti bila diketik sendiri.', 'Aplikasi hanya membaca dari Health Connect dan tidak menulis apa-apa ke sana. Data masuk ke catatan di telefon ini, sama seperti jika ditaip sendiri.', 'The app only reads from Health Connect and never writes anything back. The data lands in your notes on this phone, just as if you typed it yourself.'],
 };
 
 /// Terjemahkan [kunci] ke bahasa aktif. [nilai] mengisi `{nama}` di dalam teks.

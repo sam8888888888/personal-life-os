@@ -362,6 +362,14 @@ class _KesehatanHubScreenState extends ConsumerState<KesehatanHubScreen> {
                       ),
                       const Divider(height: 1),
                       _pintu(
+                        kunci: 'buka_impor_health',
+                        ikon: PhosphorIconsDuotone.watch,
+                        judul: tr('Impor dari Health Connect'),
+                        keterangan: tr('Langkah kaki, detak jantung, dan tidur dari HP'),
+                        tujuan: '/kesehatan/impor-health',
+                      ),
+                      const Divider(height: 1),
+                      _pintu(
                         kunci: 'buka_imunisasi',
                         ikon: PhosphorIconsDuotone.syringe,
                         judul: tr('Imunisasi'),

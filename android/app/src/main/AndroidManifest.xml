@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Sinkron antar perangkat, AI Copilot (bila diizinkan pengguna), jadwal
          sholat/kota, dan pemeriksaan versi membutuhkan jaringan. Rilis TIDAK
          boleh mengandalkan izin "development only" dari src/debug &
@@ -15,6 +16,15 @@
     <!-- FR-118: lampiran foto & rekaman suara pada catatan. -->
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- Impor kesehatan (Health Connect) — HANYA MEMBACA langkah, detak
+         jantung, dan tidur. Tidak ada izin tulis. -->
+    <uses-permission android:name="android.permission.health.READ_STEPS"/>
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE"/>
+    <uses-permission android:name="android.permission.health.READ_SLEEP"/>
+    <!-- Pustaka Health Connect menuntut minSdk 26; aplikasi ini tetap berjalan
+         di Android 7–8 (minSdk 24) dan kanal kesehatan menjawab "tidak
+         tersedia" di sana. Karena itu tuntutan pustaka ditembus di sini. -->
+    <uses-sdk tools:overrideLibrary="androidx.health.connect.client"/>
     <!-- Izin READ_SMS DIBUANG (perintah Papi 23 Sep 2026: SMS bahaya).
          Pemicu Play Protect memblokir pemasangan. Fitur baca bank via SMS tidak dipakai. -->
     <!-- Kamera tidak wajib ada: aplikasi tetap jalan tanpa kamera. -->
@@ -57,6 +67,16 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Layar penjelasan izin Health Connect (wajib untuk Android 14+). -->
+        <activity
+            android:name=".IzinKesehatanActivity"
+            android:exported="true"
+            android:label="Akses data kesehatan"
+            android:theme="@android:style/Theme.DeviceDefault.Light">
+            <intent-filter>
+                <action android:name="androidx.health.connect.action.SHOW_PERMISSIONS_RATIONALE"/>
             </intent-filter>
         </activity>
         <!-- FR-31 & FR-151: widget "Tagihan 7 hari" di layar utama. -->
@@ -110,6 +130,8 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- Health Connect (APK di Android 13 ke bawah). -->
+        <package android:name="com.google.android.apps.healthdata"/>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

@@ -6,6 +6,8 @@ library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/kesehatan/health_connect.dart';
+import '../../core/kesehatan/impor_kesehatan.dart';
 import '../../core/providers/app_providers.dart';
 import '../../data/repository/kesehatan_repository.dart';
 import '../../data/repository/obat_repository.dart';
@@ -24,4 +26,17 @@ final obatRepoProvider = Provider<ObatRepository>(
 /// FR-54 — izin pengingat obat (saklar tersimpan di tabel `pengaturan`).
 final izinPengingatObatProvider = Provider<IzinPengingatObat>(
   (ref) => IzinPengingatObat(ref.watch(databaseProvider)),
+);
+
+/// Jemhatan Health Connect (hanya membaca). Bisa diganti tiruan saat uji.
+final healthConnectProvider = Provider<HealthConnect>(
+  (ref) => const HealthConnect(),
+);
+
+/// Penyimpan hasil impor Health Connect ke basis data lokal.
+final imporKesehatanProvider = Provider<ImporKesehatan>(
+  (ref) => ImporKesehatan(
+    db: ref.watch(databaseProvider),
+    kesehatan: ref.watch(kesehatanRepoProvider),
+  ),
 );

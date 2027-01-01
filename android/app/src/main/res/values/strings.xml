@@ -19,4 +19,7 @@
     <string name="widget_keterangan">Tagihan 7 hari ke depan beserta totalnya. Bisa langsung menandai lunas.</string>
     <string name="widget_tombol_lunas">Tandai lunas</string>
     <string name="widget_tombol_catat">Catat pengeluaran</string>
+    <string name="izin_kesehatan_judul">Akses data kesehatan</string>
+    <string name="izin_kesehatan_isi">SAM Life OS hanya MEMBACA tiga hal dari Health Connect: langkah kaki, detak jantung, dan jam tidur. Data itu dipakai untuk mengisi riwayat Kesehatan di aplikasi ini dan tetap disimpan di HP Anda. Aplikasi tidak menulis apa pun ke Health Connect dan tidak mengirim data ini ke mana pun kecuali Anda sendiri yang menyalakan sinkron.</string>
+    <string name="izin_kesehatan_tutup">Tutup</string>
 </resources>

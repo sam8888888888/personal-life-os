@@ -32,6 +32,7 @@
 -keep class com.personallifeos.personal_life_os.WidgetHariIni { *; }
 -keep class * implements android.appwidget.AppWidgetProvider
 -keep class * extends androidx.core.content.FileProvider
+-keep class com.personallifeos.personal_life_os.IzinKesehatanActivity { *; }
 
 # ── JSON (payload notifikasi & konfigurasi plugin) ──────────────────────────
 -keepattributes Signature

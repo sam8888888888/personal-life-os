@@ -45,6 +45,8 @@ class MainActivity : FlutterActivity() {
     // pernah dipanggil, sehingga kanal gaya lama akan gagal.
     // FR-38/FR-50 — OCR di perangkat (tagihan dari foto, struk, nota).
     private val kanalOcr = KanalOcr(this)
+    // Impor kesehatan dari Health Connect (langkah, detak jantung, tidur).
+    private val kanalKesehatan = KanalKesehatan(this)
 
     companion object {
         /// Rute yang boleh datang dari luar aplikasi (pintasan ikon & widget).
@@ -117,6 +119,8 @@ class MainActivity : FlutterActivity() {
         kanalOcr.pasang(flutterEngine)
         // FR-108 — brankas berkas medis.
         kanalBerkasMedis.pasang(flutterEngine)
+        // Impor kesehatan (Health Connect) — hanya membaca.
+        kanalKesehatan.pasang(flutterEngine.dartExecutor.binaryMessenger)
     }
 
     /// FR-49: buka tautan ke aplikasi lain (WhatsApp / SMS / Telegram).
@@ -212,6 +216,8 @@ class MainActivity : FlutterActivity() {
         kanalMedia.onActivityResult(requestCode, resultCode, data)
         // FR-26: hasil permintaan kunci perangkat.
         kanalKunci.onActivityResult(requestCode, resultCode, data)
+        // Izin Health Connect.
+        kanalKesehatan.onActivityResult(requestCode, resultCode, data)
     }
 
     override fun onRequestPermissionsResult(
