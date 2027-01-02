@@ -14,6 +14,21 @@ import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Data laporan lewat provider (P3-6), bukan disalin ke state layar.
+final proyeksiArusKasProvider = FutureProvider.autoDispose
+    .family<List<BarisProyeksi>, ({DateTime acuan, int jumlahBulan})>(
+        (ref, p) async {
+  final db = ref.watch(databaseProvider);
+  final tagihan = await ref.watch(tagihanRepoProvider).ambilSemua();
+  final langganan = await db.select(db.langganan).get();
+  return proyeksiArusKas(
+    tagihan: tagihan,
+    langganan: langganan,
+    mulai: p.acuan,
+    jumlahBulan: p.jumlahBulan,
+  );
+});
+
 class ProyeksiArusKasScreen extends ConsumerStatefulWidget {
   const ProyeksiArusKasScreen({super.key, this.acuan, this.jumlahBulan = 3});
 
@@ -28,39 +43,26 @@ class ProyeksiArusKasScreen extends ConsumerStatefulWidget {
 
 class _ProyeksiArusKasScreenState
     extends ConsumerState<ProyeksiArusKasScreen> {
-  bool _memuat = true;
-  List<BarisProyeksi> _baris = const [];
-
-  @override
-  void initState() {
-    super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    final db = ref.read(databaseProvider);
-    final tagihan = await ref.read(tagihanRepoProvider).ambilSemua();
-    final langganan = await db.select(db.langganan).get();
-    final hasil = proyeksiArusKas(
-      tagihan: tagihan,
-      langganan: langganan,
-      mulai: widget.acuan ?? waktuSekarang(),
-      jumlahBulan: widget.jumlahBulan,
-    );
-    if (!mounted) return;
-    setState(() {
-      _baris = hasil;
-      _memuat = false;
-    });
-  }
+  /// Acuan "hari ini" dihitung sekali (bukan state data, hanya penanda waktu).
+  late final DateTime _acuan = widget.acuan ?? waktuSekarang();
 
   @override
   Widget build(BuildContext context) {
-    if (_memuat) {
+    final async = ref.watch(proyeksiArusKasProvider(
+        (acuan: _acuan, jumlahBulan: widget.jumlahBulan)));
+    if (async.hasError) {
+      return Scaffold(
+        appBar: AppBar(title: Text(tr('Proyeksi Arus Kas'))),
+        body: Center(
+            child: Text(tr('Tidak bisa memuat proyeksi arus kas saat ini.'))),
+      );
+    }
+    if (!async.hasValue) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final total = totalProyeksiSen(_baris);
-    final terberat = bulanTerberat(_baris);
+    final baris = async.requireValue;
+    final total = totalProyeksiSen(baris);
+    final terberat = bulanTerberat(baris);
     return Scaffold(
       appBar: AppBar(title: Text(tr('Proyeksi Arus Kas'))),
       body: ListView(
@@ -73,7 +75,7 @@ class _ProyeksiArusKasScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(tr('{p1} bulan ke depan', {'p1': _baris.length.toString()}),
+                  Text(tr('{p1} bulan ke depan', {'p1': baris.length.toString()}),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 6),
                   Text(
@@ -95,7 +97,7 @@ class _ProyeksiArusKasScreenState
             ),
           ),
           const SizedBox(height: 16),
-          for (final b in _baris) ...[
+          for (final b in baris) ...[
             Card(
               margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(

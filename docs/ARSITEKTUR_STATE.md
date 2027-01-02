@@ -16,13 +16,14 @@ field layar, bila data itu juga dipakai layar lain (itulah pencampuran yang dica
 Layar seperti itu seharusnya `ref.watch` sebuah provider (`FutureProvider` / `NotifierProvider`),
 sehingga data tidak disalin dua kali dan tidak basi saat layar lain mengubahnya.
 
-## Keadaan sekarang (baseline 2 Jan 2027)
+## Keadaan sekarang (diperiksa 2 Jan 2027, setelah gelombang 1)
 
 - layar memakai Riverpod (`ConsumerWidget` / `ConsumerStatefulWidget`): **146**
 - layar `StatefulWidget` biasa (murni tampilan): **12**
-- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **136**
+- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **130**
+  (baseline sebelum gelombang 1: 136)
 - berkas yang sudah memakai provider asinkron (`FutureProvider` / `StreamProvider` /
-  `NotifierProvider`): **21**
+  `NotifierProvider`): **27** (baseline 21)
 
 ## Rencana bertahap (belum selesai)
 
@@ -33,3 +34,29 @@ angkanya diperiksa dengan `tool/hitung_state.sh` supaya kemajuan bisa diukur.
 
 Menulis "selesai" untuk P3-6 hanya boleh kalau angka kandidat (136) benar-benar turun
 sampai 0 — bukan karena aturannya sudah ditulis.
+
+## Gelombang 1 — 2 Jan 2027 (6 layar)
+
+Data yang dulu dimuat `initState` → `setState` sekarang lewat `FutureProvider.autoDispose`:
+
+| Layar | Provider |
+|---|---|
+| `laporan/proyeksi_arus_kas_screen.dart` | `proyeksiArusKasProvider` (family: acuan, jumlahBulan) |
+| `laporan/skor_disiplin_screen.dart` | `skorDisiplinProvider` (family: acuan) |
+| `laporan/kenaikan_tagihan_screen.dart` | `kenaikanTagihanProvider` (family: ambangPersen) |
+| `kesehatan/rekap_obat_screen.dart` | `rekapObatProvider` (family: hari) |
+| `pengetahuan/pengetahuan_hub_screen.dart` | `ringkasanPengetahuanProvider` (family: kini) |
+| `kesehatan/temuan_screen.dart` | `temuanKesehatanProvider` (family: kini) |
+
+Semua kunci widget (`Key('rekap_kosong')`, `proyeksi_total`, `temuan_…`) dipertahankan;
+keadaan galat ditampilkan sebagai kartu/teks, bukan layar kosong. Bukti: analyze bersih,
+suite 1.730 lulus / 4 dilewati / 0 gagal, `tool/hitung_state.sh` → 136 → 130 kandidat.
+
+Jebakan yang kena: Riverpod 3 memakai `async.value` (bukan `valueOrNull`), dan variabel
+lokal tidak boleh diawali `_` (aturan lint) — nama field lama `_baris`/`_temuan` harus
+diganti saat jadi variabel lokal.
+
+## Sisa (belum)
+
+130 layar kandidat belum dimigrasi. Gelombang berikutnya mengikuti urutan yang sama:
+satu gelombang = satu commit, angka diperiksa dengan `tool/hitung_state.sh`.

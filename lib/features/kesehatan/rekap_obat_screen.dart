@@ -12,6 +12,11 @@ import '../../core/utils/bahasa.dart';
 import '../../data/repository/obat_repository.dart';
 import 'provider_kesehatan.dart';
 
+/// Rekap minum obat lewat provider (P3-6) — data aplikasi, bukan state layar.
+final rekapObatProvider = FutureProvider.autoDispose
+    .family<RekapMinumObat, int>((ref, hari) async =>
+        ref.watch(obatRepoProvider).rekapMinum(hari: hari));
+
 class RekapObatScreen extends ConsumerStatefulWidget {
   const RekapObatScreen({super.key});
 
@@ -21,29 +26,12 @@ class RekapObatScreen extends ConsumerStatefulWidget {
 
 class _RekapObatScreenState extends ConsumerState<RekapObatScreen> {
   int _hari = 7;
-  RekapMinumObat? _rekap;
-  bool _memuat = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    setState(() => _memuat = true);
-    final hasil = await ref.read(obatRepoProvider).rekapMinum(hari: _hari);
-    if (!mounted) return;
-    setState(() {
-      _rekap = hasil;
-      _memuat = false;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final r = _rekap;
+    final async = ref.watch(rekapObatProvider(_hari));
+    final r = async.value;
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Rekap jadwal minum obat'))),
@@ -64,18 +52,23 @@ class _RekapObatScreenState extends ConsumerState<RekapObatScreen> {
               ),
             ],
             selected: <int>{_hari},
-            onSelectionChanged: (p) {
-              setState(() => _hari = p.first);
-              _muat();
-            },
+            onSelectionChanged: (p) => setState(() => _hari = p.first),
           ),
           const SizedBox(height: 12),
-          if (_memuat)
+          if (async.hasError)
+            Card(
+              key: const Key('rekap_galat'),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(tr('Tidak bisa memuat rekap saat ini.')),
+              ),
+            )
+          else if (r == null)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(child: CircularProgressIndicator()),
             )
-          else if (r == null || !r.adaJadwal)
+          else if (!r.adaJadwal)
             Card(
               key: const Key('rekap_kosong'),
               child: Padding(

@@ -13,6 +13,24 @@ import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Deteksi kenaikan tagihan lewat provider (P3-6).
+final kenaikanTagihanProvider = FutureProvider.autoDispose
+    .family<({List<KenaikanTagihan> temuan, int jumlahRiwayat}), int>(
+        (ref, ambangPersen) async {
+  final riwayat = await ref.watch(tagihanRepoProvider).riwayatUntukEkspor();
+  final temuan = deteksiKenaikanTagihan(
+    riwayat: riwayat
+        .map((r) => (
+              nama: r.namaTagihan,
+              tanggalBayar: r.tanggalBayar,
+              nominalSen: r.jumlahSen,
+            ))
+        .toList(),
+    ambangPersen: ambangPersen,
+  );
+  return (temuan: temuan, jumlahRiwayat: riwayat.length);
+});
+
 class KenaikanTagihanScreen extends ConsumerStatefulWidget {
   const KenaikanTagihanScreen({super.key, this.ambangPersen = 10});
 
@@ -24,41 +42,20 @@ class KenaikanTagihanScreen extends ConsumerStatefulWidget {
 }
 
 class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
-  bool _memuat = true;
-  List<KenaikanTagihan> _temuan = const [];
-  int _jumlahRiwayat = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    final riwayat = await ref.read(tagihanRepoProvider).riwayatUntukEkspor();
-    final temuan = deteksiKenaikanTagihan(
-      riwayat: riwayat
-          .map((r) => (
-                nama: r.namaTagihan,
-                tanggalBayar: r.tanggalBayar,
-                nominalSen: r.jumlahSen,
-              ))
-          .toList(),
-      ambangPersen: widget.ambangPersen,
-    );
-    if (!mounted) return;
-    setState(() {
-      _temuan = temuan;
-      _jumlahRiwayat = riwayat.length;
-      _memuat = false;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    if (_memuat) {
+    final async = ref.watch(kenaikanTagihanProvider(widget.ambangPersen));
+    if (async.hasError) {
+      return Scaffold(
+        appBar: AppBar(title: Text(tr('Kenaikan tagihan'))),
+        body: Center(child: Text(tr('Tidak bisa memuat data kenaikan saat ini.'))),
+      );
+    }
+    if (!async.hasValue) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
+    final temuan = async.requireValue.temuan;
+    final jumlahRiwayat = async.requireValue.jumlahRiwayat;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Kenaikan tagihan'))),
       body: ListView(
@@ -75,9 +72,9 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 6),
                   Text(
-                    _temuan.isEmpty
+                    temuan.isEmpty
                         ? 'Belum ada kenaikan yang menonjol (ambang ${widget.ambangPersen}%).'
-                        : '${_temuan.length} tagihan naik lebih dari '
+                        : '${temuan.length} tagihan naik lebih dari '
                             '${widget.ambangPersen}% dibanding rata-rata 3 pembayaran sebelumnya.',
                     key: const Key('kenaikan_ringkas'),
                   ),
@@ -86,7 +83,7 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          if (_temuan.isEmpty)
+          if (temuan.isEmpty)
             Card(
               margin: EdgeInsets.zero,
               child: Padding(
@@ -95,7 +92,7 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
               ),
             )
           else
-            for (final t in _temuan)
+            for (final t in temuan)
               Card(
                 margin: const EdgeInsets.only(bottom: 10),
                 child: Padding(
@@ -131,7 +128,7 @@ class _KenaikanTagihanScreenState extends ConsumerState<KenaikanTagihanScreen> {
                 ),
               ),
           const SizedBox(height: 8),
-          Text(tr('Diperiksa dari {p1} catatan pembayaran di HP ini.', {'p1': _jumlahRiwayat.toString()}),
+          Text(tr('Diperiksa dari {p1} catatan pembayaran di HP ini.', {'p1': jumlahRiwayat.toString()}),
               style: const TextStyle(fontSize: 12)),
         ],
       ),

@@ -16,6 +16,47 @@ import '../kesehatan/kartu_bagian.dart';
 import 'provider_pengetahuan.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Semua angka ringkas pengetahuan — satu provider (P3-6).
+typedef RingkasanPengetahuan = ({
+  RingkasCatatan? catatan,
+  RingkasKeputusan? keputusan,
+  RingkasUlangan? ulangan,
+  RingkasBacaan? bacaan,
+  RingkasPembelajaran? belajar,
+  int jumlahTautan,
+});
+
+final ringkasanPengetahuanProvider = FutureProvider.autoDispose
+    .family<RingkasanPengetahuan, DateTime>((ref, kini) async {
+  final repo = ref.watch(pengetahuanRepoProvider);
+  try {
+    final catatan = await repo.daftarCatatan(termasukArsip: true);
+    final keputusan = await repo.daftarKeputusan();
+    final kartu = await repo.daftarKartu();
+    final bacaan = await repo.daftarBacaan();
+    final belajar = await repo.daftarPembelajaran();
+    final tautan = await repo.daftarTautan();
+    return (
+      catatan: ringkasCatatan(catatan),
+      keputusan: ringkasKeputusan(keputusan, acuan: kini),
+      ulangan: ringkasUlangan(kartu, acuan: kini),
+      bacaan: ringkasBacaan(bacaan, acuan: kini),
+      belajar: ringkasPembelajaran(belajar, acuan: kini),
+      jumlahTautan: tautan.length,
+    );
+  } catch (_) {
+    // Sama seperti sebelumnya: gagal baca → angka nol, layar tetap terbuka.
+    return (
+      catatan: null,
+      keputusan: null,
+      ulangan: null,
+      bacaan: null,
+      belajar: null,
+      jumlahTautan: 0,
+    );
+  }
+});
+
 class PengetahuanHubScreen extends ConsumerStatefulWidget {
   const PengetahuanHubScreen({super.key, this.jamSekarang});
 
@@ -27,47 +68,8 @@ class PengetahuanHubScreen extends ConsumerStatefulWidget {
 }
 
 class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
-  bool _memuat = true;
-  RingkasCatatan? _catatan;
-  RingkasKeputusan? _keputusan;
-  RingkasUlangan? _ulangan;
-  RingkasBacaan? _bacaan;
-  RingkasPembelajaran? _belajar;
-  int _jumlahTautan = 0;
-
-  DateTime get _sekarang => widget.jamSekarang?.call() ?? waktuSekarang();
-
-  @override
-  void initState() {
-    super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    final repo = ref.read(pengetahuanRepoProvider);
-    final kini = _sekarang;
-    try {
-      final catatan = await repo.daftarCatatan(termasukArsip: true);
-      final keputusan = await repo.daftarKeputusan();
-      final kartu = await repo.daftarKartu();
-      final bacaan = await repo.daftarBacaan();
-      final belajar = await repo.daftarPembelajaran();
-      final tautan = await repo.daftarTautan();
-      if (!mounted) return;
-      setState(() {
-        _catatan = ringkasCatatan(catatan);
-        _keputusan = ringkasKeputusan(keputusan, acuan: kini);
-        _ulangan = ringkasUlangan(kartu, acuan: kini);
-        _bacaan = ringkasBacaan(bacaan, acuan: kini);
-        _belajar = ringkasPembelajaran(belajar, acuan: kini);
-        _jumlahTautan = tautan.length;
-        _memuat = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _memuat = false);
-    }
-  }
+  /// "Sekarang" dihitung sekali supaya kunci provider tidak berubah tiap build.
+  late final DateTime _kini = widget.jamSekarang?.call() ?? waktuSekarang();
 
   Widget _tombol(BuildContext c, String judul, String keterangan, String rute) => Card(
         child: ListTile(
@@ -81,15 +83,18 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final catatan = _catatan;
-    final keputusan = _keputusan;
-    final ulangan = _ulangan;
-    final bacaan = _bacaan;
-    final belajar = _belajar;
+    final async = ref.watch(ringkasanPengetahuanProvider(_kini));
+    final r = async.value;
+    final catatan = r?.catatan;
+    final keputusan = r?.keputusan;
+    final ulangan = r?.ulangan;
+    final bacaan = r?.bacaan;
+    final belajar = r?.belajar;
+    final jumlahTautan = r?.jumlahTautan ?? 0;
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Pengetahuan'))),
-      body: _memuat
+      body: r == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(12),
@@ -124,7 +129,7 @@ class _PengetahuanHubScreenState extends ConsumerState<PengetahuanHubScreen> {
                 KartuBagian(
                   judul: tr('Penghubung pengetahuan'),
                   ikon: PhosphorIconsDuotone.shareNetwork,
-                  anak: [Text(tr('{p1} tautan antar butir', {'p1': _jumlahTautan.toString()}))],
+                  anak: [Text(tr('{p1} tautan antar butir', {'p1': jumlahTautan.toString()}))],
                 ),
                 const SizedBox(height: 8),
                 _tombol(context, 'Catatan & ide',

@@ -12,6 +12,22 @@ import '../../core/laporan/skor_disiplin.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Skor disiplin lewat provider (P3-6).
+final skorDisiplinProvider =
+    FutureProvider.autoDispose.family<HasilSkorDisiplin, DateTime?>(
+        (ref, acuan) async {
+  final riwayat = await ref.watch(tagihanRepoProvider).riwayatUntukEkspor();
+  return hitungSkorDisiplin(
+    riwayat
+        .map((r) => (
+              tepatWaktu: (r.telatHari ?? 0) <= 0,
+              tanggalBayar: r.tanggalBayar,
+            ))
+        .toList(),
+    acuan: acuan,
+  );
+});
+
 class SkorDisiplinScreen extends ConsumerStatefulWidget {
   const SkorDisiplinScreen({super.key, this.acuan});
 
@@ -22,39 +38,19 @@ class SkorDisiplinScreen extends ConsumerStatefulWidget {
 }
 
 class _SkorDisiplinScreenState extends ConsumerState<SkorDisiplinScreen> {
-  bool _memuat = true;
-  HasilSkorDisiplin? _hasil;
-
-  @override
-  void initState() {
-    super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    final riwayat = await ref.read(tagihanRepoProvider).riwayatUntukEkspor();
-    final hasil = hitungSkorDisiplin(
-      riwayat
-          .map((r) => (
-                tepatWaktu: (r.telatHari ?? 0) <= 0,
-                tanggalBayar: r.tanggalBayar,
-              ))
-          .toList(),
-      acuan: widget.acuan,
-    );
-    if (!mounted) return;
-    setState(() {
-      _hasil = hasil;
-      _memuat = false;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    if (_memuat) {
+    final async = ref.watch(skorDisiplinProvider(widget.acuan));
+    if (async.hasError) {
+      return Scaffold(
+        appBar: AppBar(title: Text(tr('Skor disiplin tagihan'))),
+        body: Center(child: Text(tr('Tidak bisa memuat skor saat ini.'))),
+      );
+    }
+    if (!async.hasValue) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final h = _hasil!;
+    final h = async.requireValue;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Skor disiplin tagihan'))),
       body: ListView(
