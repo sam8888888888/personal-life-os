@@ -130,9 +130,21 @@ Future<bool> _jalankanCadanganLatar() async {
       setelan: SetelanBasisData(PengaturanRepository(db)),
       cadangan: LayananCadangan(db: db),
     );
-    final hasil = await layanan
-        .jalankan()
-        .timeout(batasCadanganOtomatis * 3);
+    return await jalankanCadanganLatar(db: db, layanan: layanan);
+  } finally {
+    await db?.close();
+  }
+}
+
+/// Badan pekerja latar cadangan — dipisah supaya jalur yang dipakai WorkManager
+/// bisa diuji langsung (tanpa WorkManager dan tanpa folder aplikasi).
+@visibleForTesting
+Future<bool> jalankanCadanganLatar({
+  required AppDatabase db,
+  required LayananCadanganOtomatis layanan,
+}) async {
+  try {
+    final hasil = await layanan.jalankan().timeout(batasCadanganOtomatis * 3);
     if (!hasil.berhasil || hasil.dijalankan) {
       await catatJejak({
         'jenis': 'cadangan_latar',
@@ -145,8 +157,6 @@ Future<bool> _jalankanCadanganLatar() async {
   } catch (e) {
     await catatJejak({'jenis': 'cadangan_latar', 'galat': '$e'});
     return false;
-  } finally {
-    await db?.close();
   }
 }
 

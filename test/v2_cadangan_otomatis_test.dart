@@ -66,7 +66,7 @@ void main() {
 
     test('nama berkas cadangan otomatis', () {
       expect(namaBerkasCadanganOtomatis(DateTime(2026, 9, 17, 8, 5)),
-          'plo_auto_20260917_0805.json');
+          'plo_backup_20260917_0805.json');
     });
 
     test('sisa waktu cadangan', () {

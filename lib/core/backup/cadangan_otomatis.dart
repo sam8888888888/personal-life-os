@@ -74,9 +74,16 @@ Duration? sisaWaktuCadangan({
 /// Angka dua digit.
 String duaDigitCadangan(int angka) => angka.toString().padLeft(2, '0');
 
-/// Nama berkas cadangan otomatis: `plo_auto_YYYYMMDD_HHMM.json`.
+/// Nama berkas cadangan otomatis.
+///
+/// Memakai pola yang SAMA dengan cadangan biasa (`plo_backup_YYYYMMDD_HHMM.json`)
+/// — dulu disebut `plo_auto_...` di sini padahal kenyataannya tidak begitu, dan
+/// pemulihan hanya mengenali awalan `plo_backup`. Yang membedakan cadangan
+/// otomatis dari cadangan buatan pengguna adalah DAFTAR yang dicatat
+/// ([kunciCadanganOtomatisDaftar]): hanya berkas di daftar itu yang bisa
+/// diputar keluar.
 String namaBerkasCadanganOtomatis(DateTime t) =>
-    'plo_auto_${t.year}${duaDigitCadangan(t.month)}${duaDigitCadangan(t.day)}'
+    'plo_backup_${t.year}${duaDigitCadangan(t.month)}${duaDigitCadangan(t.day)}'
     '_${duaDigitCadangan(t.hour)}${duaDigitCadangan(t.minute)}.json';
 
 /// Daftar berkas yang harus diputar keluar: seluruh berkas otomatis di luar
