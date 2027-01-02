@@ -12,7 +12,13 @@ for f in $(grep -rl "setState(" lib/features --include=*.dart); do
 done
 asinkron=$(grep -rl "FutureProvider\|StreamProvider\|NotifierProvider\|AsyncNotifier" lib --include=*.dart | wc -l | tr -d ' ')
 
+pola_lama=0
+for f in $(grep -rl "Future<void> _muat(" lib/features --include=*.dart); do
+  if grep -q "setState(" "$f"; then pola_lama=$((pola_lama + 1)); fi
+done
+
 echo "layar Riverpod            : $riverpod"
 echo "layar StatefulWidget biasa: $biasa"
 echo "kandidat (setState+ref.read): $kandidat"
 echo "berkas provider asinkron  : $asinkron"
+echo "pola lama (_muat+setState): $pola_lama  ← ukuran kemajuan P3-6 yang dipakai"

@@ -21,6 +21,19 @@ import 'grafik_batang_harian.dart';
 import 'kartu_bagian.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Catatan makan 30 hari — lewat provider (P3-6).
+final makanProvider = FutureProvider.autoDispose
+    .family<List<BarisMakan>, DateTime>((ref, kini) async {
+  try {
+    return await ref
+        .watch(kesehatanRingkasRepoProvider)
+        .daftarMakan(sampai: kini, hari: 30);
+  } catch (_) {
+    // Sama seperti sebelumnya: gagal baca → daftar kosong, layar tetap terbuka.
+    return const <BarisMakan>[];
+  }
+});
+
 class MakanRingkasScreen extends ConsumerStatefulWidget {
   const MakanRingkasScreen({super.key, this.jamSekarang});
 
@@ -31,31 +44,22 @@ class MakanRingkasScreen extends ConsumerStatefulWidget {
 }
 
 class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
-  bool _memuat = true;
-  List<BarisMakan> _catatan = const <BarisMakan>[];
+  /// "Sekarang" dihitung sekali supaya kunci provider tidak berubah tiap build.
+  late final DateTime _kini = widget.jamSekarang?.call() ?? waktuSekarang();
 
-  DateTime get _sekarang => widget.jamSekarang?.call() ?? waktuSekarang();
+  DateTime get _sekarang => _kini;
+
+  /// Dibaca dari provider; dipakai dialog (di luar build).
+  List<BarisMakan> get _catatan =>
+      ref.read(makanProvider(_kini)).value ?? const <BarisMakan>[];
 
   @override
   void initState() {
     super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    try {
-      final daftar = await ref
-          .read(kesehatanRingkasRepoProvider)
-          .daftarMakan(sampai: _sekarang, hari: 30);
-      if (!mounted) return;
-      setState(() {
-        _catatan = daftar;
-        _memuat = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _memuat = false);
-    }
+    // Catatan makan bisa berubah di layar lain — baca ulang saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(makanProvider);
+    });
   }
 
   Future<void> _catat(String jenis) async {
@@ -135,7 +139,8 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
       entitas: 'catatan_makan',
       ringkas: 'Makan dicatat (${labelMakan(jenis)}): ${isi.text.trim()}',
     );
-    await _muat();
+    ref.invalidate(makanProvider);
+    await ref.read(makanProvider(_kini).future);
   }
 
   Future<void> _hapus(BarisMakan m) async {
@@ -143,23 +148,26 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
     if (id == null) return;
     if (!await konfirmasiHapus(context, 'Catatan "${m.isi}"')) return;
     await ref.read(kesehatanRingkasRepoProvider).hapusMakan(id);
-    await _muat();
+    ref.invalidate(makanProvider);
+    await ref.read(makanProvider(_kini).future);
   }
 
   @override
   Widget build(BuildContext context) {
-    final ringkas = ringkasMakanHari(_catatan, acuan: _sekarang);
-    final batang = batangMakan(_catatan, acuan: _sekarang)
+    final async = ref.watch(makanProvider(_kini));
+    final catatan = async.value ?? const <BarisMakan>[];
+    final ringkas = ringkasMakanHari(catatan, acuan: _sekarang);
+    final batang = batangMakan(catatan, acuan: _sekarang)
         .map((b) => BatangHarian(tanggal: b.tanggal, nilai: b.jumlah))
         .toList();
-    final hariIni = _catatan
+    final hariIni = catatan
         .where((c) => hariMakanSama(c.waktu, _sekarang))
         .toList()
       ..sort((a, b) => a.waktu.compareTo(b.waktu));
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Catatan makan'))),
-      body: _memuat
+      body: !async.hasValue
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(12),
@@ -203,14 +211,14 @@ class _MakanRingkasScreenState extends ConsumerState<MakanRingkasScreen> {
                   judul: tr('Catatan per hari (7 hari)'),
                   ikon: PhosphorIconsDuotone.chartBar,
                   anak: [
-                    if (_catatan.isEmpty)
+                    if (catatan.isEmpty)
                       const TeksBelumAdaData()
                     else
                       GrafikBatangHarian(batang: batang, satuan: 'catatan'),
                     const SizedBox(height: 6),
                     Text(
-                      hariBerturutTercatat(_catatan, acuan: _sekarang) > 0
-                          ? 'Tercatat ${hariBerturutTercatat(_catatan, acuan: _sekarang)} '
+                      hariBerturutTercatat(catatan, acuan: _sekarang) > 0
+                          ? 'Tercatat ${hariBerturutTercatat(catatan, acuan: _sekarang)} '
                               'hari berturut-turut (termasuk hari ini).'
                           : 'Belum ada catatan pada hari ini.',
                     ),

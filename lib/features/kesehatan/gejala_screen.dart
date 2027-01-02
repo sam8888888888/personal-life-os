@@ -21,6 +21,19 @@ import '../../data/repository/gejala_repository.dart';
 import '../../core/utils/waktu.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Daftar gejala + yang paling sering — lewat provider (P3-6).
+typedef HasilGejala = ({
+  List<GejalaData> daftar,
+  List<FrekuensiGejala> frekuensi,
+});
+
+final gejalaProvider = FutureProvider.autoDispose<HasilGejala>((ref) async {
+  final GejalaRepository repo = ref.watch(repoGejalaProvider);
+  final List<GejalaData> d = await repo.daftar();
+  final List<FrekuensiGejala> f = await repo.palingSering();
+  return (daftar: d, frekuensi: f);
+});
+
 class GejalaScreen extends ConsumerStatefulWidget {
   const GejalaScreen({super.key});
 
@@ -36,15 +49,15 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
   int? _berat;
   String? _lokasi;
 
-  List<GejalaData> _daftar = const <GejalaData>[];
-  List<FrekuensiGejala> _frekuensi = const <FrekuensiGejala>[];
-  bool _memuat = true;
   String? _pesan;
 
   @override
   void initState() {
     super.initState();
-    _muat();
+    // Catatan gejala bisa berubah di layar lain — baca ulang saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(gejalaProvider);
+    });
   }
 
   @override
@@ -52,26 +65,6 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
     _nama.dispose();
     _catatan.dispose();
     super.dispose();
-  }
-
-  Future<void> _muat() async {
-    try {
-      final GejalaRepository repo = ref.read(repoGejalaProvider);
-      final List<GejalaData> d = await repo.daftar();
-      final List<FrekuensiGejala> f = await repo.palingSering();
-      if (!mounted) return;
-      setState(() {
-        _daftar = d;
-        _frekuensi = f;
-        _memuat = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _memuat = false;
-        _pesan = 'Daftar gejala tidak bisa dibuka: $e';
-      });
-    }
   }
 
   Future<void> _pilihMulai() async {
@@ -110,7 +103,8 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
         _berat = null;
         _lokasi = null;
       });
-      await _muat();
+      ref.invalidate(gejalaProvider);
+      await ref.read(gejalaProvider.future);
       if (!mounted) return;
       setState(() => _pesan = 'Gejala tersimpan.');
     } catch (e) {
@@ -122,6 +116,10 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
   @override
   Widget build(BuildContext context) {
     final ThemeData tema = Theme.of(context);
+    final async = ref.watch(gejalaProvider);
+    final memuat = !async.hasValue;
+    final daftar = async.value?.daftar ?? const <GejalaData>[];
+    final frekuensi = async.value?.frekuensi ?? const <FrekuensiGejala>[];
     return Scaffold(
       appBar: AppBar(title: Text(tr('Catatan Gejala'))),
       body: ListView(
@@ -225,12 +223,12 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                 children: <Widget>[
                   Text(tr('Paling sering'), style: tema.textTheme.titleMedium),
                   const SizedBox(height: 4),
-                  if (_frekuensi.isEmpty)
+                  if (frekuensi.isEmpty)
                     Padding(
                       padding: EdgeInsets.only(bottom: 8),
                       child: Text(tr('Belum ada catatan.'), key: Key('gejala_frek_kosong')),
                     ),
-                  for (final FrekuensiGejala f in _frekuensi)
+                  for (final FrekuensiGejala f in frekuensi)
                     Text(
                       tr('{p1}: {p2}× (terakhir {p3})', {'p1': f.nama.toString(), 'p2': f.jumlah.toString(), 'p3': (fmtTanggalAman(f.terakhir)).toString()}),
                       key: Key('gejala_frek_${f.nama}'),
@@ -244,12 +242,12 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
             margin: EdgeInsets.zero,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-              child: Text(_memuat ? 'Memuat…' : 'Catatan: ${_daftar.length}',
+              child: Text(memuat ? 'Memuat…' : 'Catatan: ${daftar.length}',
                   key: const Key('gejala_judul_daftar'),
                   style: tema.textTheme.titleMedium),
             ),
           ),
-          if (!_memuat && _daftar.isEmpty)
+          if (!memuat && daftar.isEmpty)
             Card(
               margin: EdgeInsets.only(top: 12),
               child: Padding(
@@ -258,7 +256,7 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                     key: Key('gejala_kosong')),
               ),
             ),
-          for (final GejalaData g in _daftar)
+          for (final GejalaData g in daftar)
             Card(
               key: Key('gejala_baris_${g.id}'),
               margin: const EdgeInsets.only(top: 12),
@@ -277,7 +275,8 @@ class _GejalaScreenState extends ConsumerState<GejalaScreen> {
                   tooltip: tr('Hapus catatan ini'),
                   onPressed: () async {
                     await ref.read(repoGejalaProvider).hapus(g.id);
-                    await _muat();
+                    ref.invalidate(gejalaProvider);
+      await ref.read(gejalaProvider.future);
                   },
                 ),
               ),

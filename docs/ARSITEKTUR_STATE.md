@@ -20,10 +20,10 @@ sehingga data tidak disalin dua kali dan tidak basi saat layar lain mengubahnya.
 
 - layar memakai Riverpod (`ConsumerWidget` / `ConsumerStatefulWidget`): **146**
 - layar `StatefulWidget` biasa (murni tampilan): **12**
-- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **123**
+- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **122**
   (baseline sebelum gelombang 1: 136)
 - berkas yang sudah memakai provider asinkron (`FutureProvider` / `StreamProvider` /
-  `NotifierProvider`): **34** (baseline 21)
+  `NotifierProvider`): **37** (baseline 21)
 
 ## Rencana bertahap (belum selesai)
 
@@ -94,3 +94,18 @@ Kandidat 126 → 123, berkas provider asinkron 31 → 34. Suite 1.730 lulus / 4 
 Catatan: `pembelajaran_screen.dart` yang gagal di gelombang 2 dikerjakan ulang dengan
 penggantian teks tepat (tanpa rename regex) — berhasil. Semua layar gelombang ini memakai
 `ref.invalidate` saat dibuka + setelah simpan/hapus (pelajaran gelombang 2).
+
+## Gelombang 4 — 2 Jan 2027 (3 layar) + ukuran yang lebih jujur
+
+| Layar | Provider |
+|---|---|
+| `pengetahuan/bacaan_screen.dart` | `bacaanProvider` (family: kini); saringan tetap state UI |
+| `kesehatan/gejala_screen.dart` | `gejalaProvider` (daftar + paling sering) |
+| `kesehatan/makan_screen.dart` | `makanProvider` (family: kini); `_catatan` di dialog dibaca lewat provider |
+
+Angka kasar `setState + ref.read` hanya turun 123 → 122 walau 3 layar dimigrasi: layar yang
+masih punya dialog/formulir tetap memakai `setState` (state UI) dan `ref.read` (aksi) — itu sah
+menurut aturan. Karena itu ukuran kemajuan yang dipakai sekarang:
+
+**`pola lama (_muat + setState)` = 65 berkas** (dihitung `tool/hitung_state.sh`).
+Angka inilah yang harus turun ke 0 sebelum P3-6 boleh disebut SELESAI.

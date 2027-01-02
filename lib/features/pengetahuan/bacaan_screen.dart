@@ -26,6 +26,17 @@ const List<String> jenisBacaan = <String>[
 
 const List<String> statusBacaan = <String>['antre', 'dibaca', 'selesai', 'berhenti'];
 
+/// Daftar bacaan lewat provider (P3-6).
+final bacaanProvider = FutureProvider.autoDispose
+    .family<List<BarisBacaan>, DateTime>((ref, kini) async {
+  try {
+    return await ref.watch(pengetahuanRepoProvider).daftarBacaan();
+  } catch (_) {
+    // Sama seperti sebelumnya: gagal baca → daftar kosong, layar tetap terbuka.
+    return const <BarisBacaan>[];
+  }
+});
+
 class BacaanScreen extends ConsumerStatefulWidget {
   const BacaanScreen({super.key, this.jamSekarang});
 
@@ -36,35 +47,26 @@ class BacaanScreen extends ConsumerStatefulWidget {
 }
 
 class _BacaanScreenState extends ConsumerState<BacaanScreen> {
-  bool _memuat = true;
   String _saringan = 'semua';
-  List<BarisBacaan> _bacaan = const <BarisBacaan>[];
 
-  DateTime get _sekarang => widget.jamSekarang?.call() ?? waktuSekarang();
+  /// "Sekarang" dihitung sekali supaya kunci provider tidak berubah tiap build.
+  late final DateTime _kini = widget.jamSekarang?.call() ?? waktuSekarang();
+
+  DateTime get _sekarang => _kini;
 
   @override
   void initState() {
     super.initState();
-    _muat();
+    // Bacaan bisa berubah di layar lain — baca ulang saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(bacaanProvider);
+    });
   }
 
-  Future<void> _muat() async {
-    try {
-      final daftar = await ref.read(pengetahuanRepoProvider).daftarBacaan();
-      if (!mounted) return;
-      setState(() {
-        _bacaan = daftar;
-        _memuat = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _memuat = false);
-    }
-  }
-
-  List<BarisBacaan> get _terlihat => _saringan == 'semua'
-      ? _bacaan
-      : _bacaan.where((b) => b.status == _saringan).toList();
+  List<BarisBacaan> _terlihat(List<BarisBacaan> semua) =>
+      _saringan == 'semua'
+          ? semua
+          : semua.where((b) => b.status == _saringan).toList();
 
   Future<void> _form({BarisBacaan? ada}) async {
     final judul = TextEditingController(text: ada?.judul ?? '');
@@ -156,26 +158,31 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
       ringkas: '${ada == null ? 'Bacaan ditambah' : 'Bacaan diubah'}: '
           '${judul.text.trim()}',
     );
-    await _muat();
+    ref.invalidate(bacaanProvider);
+    await ref.read(bacaanProvider(_kini).future);
   }
 
   Future<void> _tambahHalaman(BarisBacaan b, int tambahan) async {
     await ref
         .read(pengetahuanRepoProvider)
         .majukanHalaman(b.id, b.halamanKini + tambahan);
-    await _muat();
+    ref.invalidate(bacaanProvider);
+    await ref.read(bacaanProvider(_kini).future);
   }
 
   Future<void> _hapus(BarisBacaan b) async {
     if (!await konfirmasiHapus(context, 'Bacaan "${b.judul}"')) return;
     await ref.read(pengetahuanRepoProvider).hapusBacaan(b.id);
-    await _muat();
+    ref.invalidate(bacaanProvider);
+    await ref.read(bacaanProvider(_kini).future);
   }
 
   @override
   Widget build(BuildContext context) {
-    final ringkas = ringkasBacaan(_bacaan, acuan: _sekarang);
-    final lihat = _terlihat;
+    final async = ref.watch(bacaanProvider(_kini));
+    final bacaan = async.value ?? const <BarisBacaan>[];
+    final ringkas = ringkasBacaan(bacaan, acuan: _sekarang);
+    final lihat = _terlihat(bacaan);
     return Scaffold(
       appBar: AppBar(title: Text(tr('Buku & bacaan'))),
       floatingActionButton: FloatingActionButton.extended(
@@ -184,7 +191,7 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('Bacaan baru')),
       ),
-      body: _memuat
+      body: !async.hasValue
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(12),
@@ -220,7 +227,7 @@ class _BacaanScreenState extends ConsumerState<BacaanScreen> {
                 const SizedBox(height: 8),
                 if (lihat.isEmpty)
                   kartuKosong(
-                    _bacaan.isEmpty ? 'Belum ada bacaan' : 'Tidak ada pada saringan ini',
+                    bacaan.isEmpty ? 'Belum ada bacaan' : 'Tidak ada pada saringan ini',
                     petunjuk: 'Tekan "Bacaan baru" untuk mencatat buku/artikel '
                         'dan halaman yang sudah dibaca.',
                   ),
