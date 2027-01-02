@@ -6,12 +6,19 @@ import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/rumah/aset_fisik.dart';
+import '../../data/database/database.dart' show AsetData;
 import '../../core/utils/tanggal_utils.dart';
 import '../../core/utils/uang_utils.dart';
 import 'rumah_providers.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/waktu.dart';
 import '../../core/utils/bahasa.dart';
+
+/// Satu aset fisik — lewat provider (P3-6). Formulir memakai pengendali teks
+/// sendiri; isinya diisi SEKALI dari nilai provider (lihat `_terisi`).
+final asetFisikProvider = FutureProvider.autoDispose
+    .family<AsetData?, int>((ref, id) =>
+        ref.watch(repoRumahProvider).ambilAsetSatu(id));
 
 class FormAsetFisikScreen extends ConsumerStatefulWidget {
   const FormAsetFisikScreen({super.key, this.id});
@@ -36,6 +43,7 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
   DateTime? _tanggalBeli;
   DateTime? _garansiSampai;
   bool _siap = false;
+  bool _terisi = false;
   String? _galat;
 
   @override
@@ -43,29 +51,38 @@ class _FormAsetFisikScreenState extends ConsumerState<FormAsetFisikScreen> {
     super.initState();
     if (widget.id == null) {
       _siap = true;
-    } else {
-      _muat();
-    }
-  }
-
-  Future<void> _muat() async {
-    final a = await ref.read(repoRumahProvider).ambilAsetSatu(widget.id!);
-    if (a == null) {
-      if (mounted) setState(() => _galat = 'Aset tidak ditemukan.');
       return;
     }
-    _nama.text = a.nama;
-    _jenis = JenisAsetFisik.dariKode(a.jenis) ?? JenisAsetFisik.lain;
-    _harga.text = a.hargaBeliSen == null
-        ? ''
-        : (a.hargaBeliSen! ~/ 100).toString();
-    _nomorSeri.text = a.nomorSeri ?? '';
-    _masaPakai.text = a.masaPakaiBulan?.toString() ?? '';
-    _lokasi.text = a.lokasi ?? '';
-    _catatan.text = a.catatan ?? '';
-    _tanggalBeli = a.tanggalBeli;
-    _garansiSampai = a.garansiSampai;
-    if (mounted) setState(() => _siap = true);
+    // Isi formulir sekali saat nilai aset datang dari provider.
+    ref.listenManual<AsyncValue<AsetData?>>(
+      asetFisikProvider(widget.id!),
+      (sebelum, kini) {
+        if (_terisi || !kini.hasValue) return;
+        _terisi = true;
+        final a = kini.value;
+        if (a == null) {
+          setState(() {
+            _galat = 'Aset tidak ditemukan.';
+            _siap = true;
+          });
+          return;
+        }
+        setState(() {
+          _nama.text = a.nama;
+          _jenis = JenisAsetFisik.dariKode(a.jenis) ?? JenisAsetFisik.lain;
+          _harga.text =
+              a.hargaBeliSen == null ? '' : (a.hargaBeliSen! ~/ 100).toString();
+          _nomorSeri.text = a.nomorSeri ?? '';
+          _masaPakai.text = a.masaPakaiBulan?.toString() ?? '';
+          _lokasi.text = a.lokasi ?? '';
+          _catatan.text = a.catatan ?? '';
+          _tanggalBeli = a.tanggalBeli;
+          _garansiSampai = a.garansiSampai;
+          _siap = true;
+        });
+      },
+      fireImmediately: true,
+    );
   }
 
   @override

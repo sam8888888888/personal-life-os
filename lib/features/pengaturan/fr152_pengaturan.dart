@@ -79,6 +79,10 @@ class PilihanBahasa extends ConsumerWidget {
 }
 
 /// Kartu kurs: menampilkan sumber & waktu, tombol ambil terbaru, dan isi manual.
+/// Kurs tersimpan — lewat provider (P3-6).
+final kursProvider =
+    FutureProvider.autoDispose<Kurs?>((ref) => ref.watch(repoKursProvider).muat());
+
 class BagianKurs extends ConsumerStatefulWidget {
   const BagianKurs({super.key});
 
@@ -87,20 +91,16 @@ class BagianKurs extends ConsumerStatefulWidget {
 }
 
 class _BagianKursState extends ConsumerState<BagianKurs> {
-  Kurs? _kurs;
   bool _sibuk = false;
   String? _pesan;
 
   @override
   void initState() {
     super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    final k = await ref.read(repoKursProvider).muat();
-    if (!mounted) return;
-    setState(() => _kurs = k);
+    // Kurs bisa berubah di layar lain — baca ulang saat bagian ini dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(kursProvider);
+    });
   }
 
   Future<void> _ambil() async {
@@ -111,8 +111,10 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
     try {
       final k = await ref.read(repoKursProvider).ambilDariJaringan();
       if (!mounted) return;
+      ref.invalidate(kursProvider);
+      await ref.read(kursProvider.future);
+      if (!mounted) return;
       setState(() {
-        _kurs = k;
         _sibuk = false;
         _pesan = 'Kurs diperbarui: ${k.teksSumber}';
       });
@@ -152,10 +154,10 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
       final v = double.tryParse(nilai.text.trim().replaceAll('.', ''));
       final k = await ref.read(repoKursProvider).isiManual(kode, v ?? 0);
       if (!mounted) return;
-      setState(() {
-        _kurs = k;
-        _pesan = 'Kurs manual disimpan: ${k.teksSumber}';
-      });
+      ref.invalidate(kursProvider);
+      await ref.read(kursProvider.future);
+      if (!mounted) return;
+      setState(() => _pesan = 'Kurs manual disimpan: ${k.teksSumber}');
     } on KursGagal catch (e) {
       if (!mounted) return;
       setState(() => _pesan = e.pesan);
@@ -164,7 +166,7 @@ class _BagianKursState extends ConsumerState<BagianKurs> {
 
   @override
   Widget build(BuildContext context) {
-    final k = _kurs;
+    final k = ref.watch(kursProvider).value;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(tr('pengaturan.kurs'),
           style: AppTema.judul(ukuran: 18, warna: AppTema.tinta)),

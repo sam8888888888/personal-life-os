@@ -23,7 +23,7 @@ sehingga data tidak disalin dua kali dan tidak basi saat layar lain mengubahnya.
 - layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **118**
   (baseline sebelum gelombang 1: 136)
 - berkas yang sudah memakai provider asinkron (`FutureProvider` / `StreamProvider` /
-  `NotifierProvider`): **42** (baseline 21)
+  `NotifierProvider`): **43** (baseline 21)
 
 ## Rencana bertahap (belum selesai)
 
@@ -137,3 +137,15 @@ Resep untuk layar FORMULIR (pengendali teks): formulir tetap memegang controller
 provider diisikan sekali lewat `ref.listenManual(provider, ..., fireImmediately: true)` dengan
 penjaga `bool _terisi` supaya simpul tidak menimpa ketikan pengguna saat provider menyegar ulang.
 Setelah simpan: `ref.invalidate(provider)` lalu `await ref.read(provider.future)`.
+
+## Gelombang 7 — 2 Jan 2027 (2 layar/formulir)
+
+| Layar | Provider |
+|---|---|
+| `pengaturan/fr152_pengaturan.dart` — bagian **Kurs** | `kursProvider`; ambil dari jaringan & isi manual → invalidate |
+| `rumah/form_aset_fisik_screen.dart` **formulir** | `asetFisikProvider` (family: id) + `ref.listenManual` mengisi pengendali sekali (`_terisi`) |
+
+Ukuran kemajuan: **pola lama (`_muat` + setState) 60 → 58 berkas**; provider asinkron 42 → 43.
+
+Jebakan: tipe baris Drift (`AsetData`, `ProfilKesehatanData`) harus diimpor dari
+`data/database/database.dart` — tidak ikut terekspor lewat repositori.
