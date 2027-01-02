@@ -14,6 +14,32 @@ import '../../core/utils/uang_utils.dart';
 import '../../data/database/database.dart';
 import 'detail_perjalanan_screen.dart';
 
+/// Daftar perjalanan + ringkasannya — lewat provider (P3-6).
+typedef HasilPerjalanan = ({
+  List<PerjalananData> daftar,
+  Map<int, RingkasanPerjalanan> ringkasan,
+  String? galat,
+});
+
+final perjalananProvider =
+    FutureProvider.autoDispose<HasilPerjalanan>((ref) async {
+  try {
+    final repo = ref.watch(repoPerjalananProvider);
+    final daftar = await repo.semua();
+    final ringkas = <int, RingkasanPerjalanan>{};
+    for (final p in daftar) {
+      ringkas[p.id] = await repo.ringkasan(p);
+    }
+    return (daftar: daftar, ringkasan: ringkas, galat: null);
+  } catch (e) {
+    return (
+      daftar: const <PerjalananData>[],
+      ringkasan: <int, RingkasanPerjalanan>{},
+      galat: 'Gagal memuat perjalanan: ${e.runtimeType}.',
+    );
+  }
+});
+
 class PerjalananScreen extends ConsumerStatefulWidget {
   const PerjalananScreen({super.key});
 
@@ -22,41 +48,13 @@ class PerjalananScreen extends ConsumerStatefulWidget {
 }
 
 class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
-  List<PerjalananData> _daftar = const [];
-  final Map<int, RingkasanPerjalanan> _ringkasan = {};
-  bool _siap = false;
-  String? _galat;
-
   @override
   void initState() {
     super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    try {
-      final repo = ref.read(repoPerjalananProvider);
-      final daftar = await repo.semua();
-      final ringkas = <int, RingkasanPerjalanan>{};
-      for (final p in daftar) {
-        ringkas[p.id] = await repo.ringkasan(p);
-      }
-      if (!mounted) return;
-      setState(() {
-        _daftar = daftar;
-        _ringkasan
-          ..clear()
-          ..addAll(ringkas);
-        _siap = true;
-        _galat = null;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _siap = true;
-        _galat = 'Gagal memuat perjalanan: ${e.runtimeType}.';
-      });
-    }
+    // Perjalanan bisa berubah di layar lain — baca ulang saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(perjalananProvider);
+    });
   }
 
   Future<void> _tambah() async {
@@ -129,7 +127,8 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
             sampai: b,
             anggaranSen: senDariKetikan(anggaran.text),
           );
-      await _muat();
+      ref.invalidate(perjalananProvider);
+      await ref.read(perjalananProvider.future);
       _pesan('Perjalanan disimpan.');
     } catch (e) {
       _pesan(e is ArgumentError ? '${e.message}' : 'Gagal menyimpan: ${e.runtimeType}.');
@@ -143,6 +142,11 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final async = ref.watch(perjalananProvider);
+    final h = async.value;
+    final daftar = h?.daftar ?? const <PerjalananData>[];
+    final ringkasan = h?.ringkasan ?? <int, RingkasanPerjalanan>{};
+    final galat = h?.galat;
     return Scaffold(
       appBar: AppBar(title: Text(tr('perjalanan.judul'))),
       floatingActionButton: FloatingActionButton.extended(
@@ -151,21 +155,21 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('umum.tambah')),
       ),
-      body: !_siap
+      body: !async.hasValue
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
               children: [
-                if (_galat != null)
+                if (galat != null)
                   Card(
                     key: const Key('perjalanan_galat'),
                     color: Theme.of(context).colorScheme.errorContainer,
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text(_galat!),
+                      child: Text(galat),
                     ),
                   ),
-                if (_daftar.isEmpty && _galat == null)
+                if (daftar.isEmpty && galat == null)
                   Card(
                     key: const Key('perjalanan_kosong'),
                     child: Padding(
@@ -173,7 +177,7 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
                       child: Text(tr('{p1} Tekan tombol "+ {p2}" untuk membuat perjalanan pertama: agenda, tiket, hotel, anggaran, dokumen, daftar bawaan, dan pengingat keberangkatan.', {'p1': (tr('umum.belumAda')).toString(), 'p2': (tr('umum.tambah')).toString()})),
                     ),
                   ),
-                for (final p in _daftar) _kartu(p, _ringkasan[p.id]),
+                for (final p in daftar) _kartu(p, ringkasan[p.id]),
               ],
             ),
     );
@@ -188,7 +192,8 @@ class _PerjalananScreenState extends ConsumerState<PerjalananScreen> {
           await Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => DetailPerjalananScreen(id: p.id),
           ));
-          await _muat();
+          ref.invalidate(perjalananProvider);
+      await ref.read(perjalananProvider.future);
         },
         child: Padding(
           padding: const EdgeInsets.all(12),

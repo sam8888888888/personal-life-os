@@ -8,10 +8,17 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_glyphs/phosphor_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/database/database.dart' show ProfilKesehatanData;
 import '../../data/repository/medis_repository.dart';
 import 'kesehatan_medis_providers.dart';
 import '../../core/theme/app_tema.dart';
 import '../../core/utils/bahasa.dart';
+
+/// Profil kesehatan — lewat provider (P3-6). Formulir tetap memakai
+/// pengendali teks milik layar; isinya diisi sekali dari nilai provider.
+final profilKesehatanProvider =
+    FutureProvider.autoDispose<ProfilKesehatanData?>(
+        (ref) => ref.watch(repoMedisProvider).ambilProfil());
 
 class ProfilKesehatanScreen extends ConsumerStatefulWidget {
   const ProfilKesehatanScreen({super.key});
@@ -31,7 +38,6 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
   final _catatan = TextEditingController();
   String _hubungan = 'pasangan';
   bool _sembunyikan = true;
-  bool _siap = false;
   String? _pesan;
 
   static const List<String> _golongan = [
@@ -46,10 +52,34 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
     'lain',
   ];
 
+  bool _terisi = false;
+
   @override
   void initState() {
     super.initState();
-    _muat();
+    // Isi formulir sekali saat nilai pertama datang dari provider.
+    ref.listenManual<AsyncValue<ProfilKesehatanData?>>(
+      profilKesehatanProvider,
+      (sebelum, kini) {
+        if (_terisi || !kini.hasValue) return;
+        _terisi = true;
+        final p = kini.value;
+        setState(() {
+          if (p != null) {
+            _darah.text = p.golonganDarah ?? '';
+            _alergi.text = p.alergi ?? '';
+            _kondisi.text = p.kondisi ?? '';
+            _obat.text = p.obatPenting ?? '';
+            _kontakNama.text = p.kontakNama ?? '';
+            _kontakTelepon.text = p.kontakTelepon ?? '';
+            _catatan.text = p.catatan ?? '';
+            _hubungan = p.kontakHubungan ?? 'pasangan';
+            _sembunyikan = p.sembunyikanRincianDikunci;
+          }
+        });
+      },
+      fireImmediately: true,
+    );
   }
 
   @override
@@ -68,28 +98,9 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
     super.dispose();
   }
 
-  Future<void> _muat() async {
-    final p = await ref.read(repoMedisProvider).ambilProfil();
-    if (!mounted) return;
-    setState(() {
-      if (p != null) {
-        _darah.text = p.golonganDarah ?? '';
-        _alergi.text = p.alergi ?? '';
-        _kondisi.text = p.kondisi ?? '';
-        _obat.text = p.obatPenting ?? '';
-        _kontakNama.text = p.kontakNama ?? '';
-        _kontakTelepon.text = p.kontakTelepon ?? '';
-        _catatan.text = p.catatan ?? '';
-        _hubungan = p.kontakHubungan ?? 'pasangan';
-        _sembunyikan = p.sembunyikanRincianDikunci;
-      }
-      _siap = true;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    if (!_siap) {
+    if (!_terisi) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     return Scaffold(
@@ -193,6 +204,9 @@ class _ProfilKesehatanScreenState extends ConsumerState<ProfilKesehatanScreen> {
             catatan: _catatan.text,
             sembunyikanRincianDikunci: _sembunyikan,
           );
+      if (!mounted) return;
+      ref.invalidate(profilKesehatanProvider);
+      await ref.read(profilKesehatanProvider.future);
       if (!mounted) return;
       setState(() => _pesan = MedisRepository.kartuSiap(p)
           ? 'Profil tersimpan. Kartu darurat sudah bisa dipakai.'

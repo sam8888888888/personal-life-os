@@ -20,10 +20,10 @@ sehingga data tidak disalin dua kali dan tidak basi saat layar lain mengubahnya.
 
 - layar memakai Riverpod (`ConsumerWidget` / `ConsumerStatefulWidget`): **146**
 - layar `StatefulWidget` biasa (murni tampilan): **12**
-- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **120**
+- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **118**
   (baseline sebelum gelombang 1: 136)
 - berkas yang sudah memakai provider asinkron (`FutureProvider` / `StreamProvider` /
-  `NotifierProvider`): **39** (baseline 21)
+  `NotifierProvider`): **42** (baseline 21)
 
 ## Rencana bertahap (belum selesai)
 
@@ -122,3 +122,18 @@ Ukuran kemajuan: **pola lama (`_muat` + setState) 65 → 63 berkas**; provider a
 Jebakan baru: uji `v2_aksi_test.dart` memindai kata terlarang III-11 (`kamu`, `gagal`, `skor`, …)
 di **seluruh berkas modul aksi, termasuk komentar** — komentar yang memakai kata "gagal" membuat
 uji merah. Tulis "pembacaan tidak berhasil", bukan "gagal baca".
+
+## Gelombang 6 — 2 Jan 2027 (3 layar, termasuk 1 formulir)
+
+| Layar | Provider |
+|---|---|
+| `laporan/kesehatan_laporan_bulanan` → `kesehatan/laporan_kesehatan_bulanan_screen.dart` | `laporanKesehatanBulananProvider` (family: kini, bulan) — daftar bulan + laporan |
+| `perjalanan/perjalanan_screen.dart` | `perjalananProvider` (daftar + ringkasan; galat dibawa di record) |
+| `kesehatan/profil_kesehatan_screen.dart` **formulir** | `profilKesehatanProvider` + `ref.listenManual(..., fireImmediately: true)` mengisi `TextEditingController` SEKALI |
+
+Ukuran kemajuan: **pola lama (`_muat` + setState) 63 → 60 berkas**; provider asinkron 39 → 42.
+
+Resep untuk layar FORMULIR (pengendali teks): formulir tetap memegang controller-nya; nilai
+provider diisikan sekali lewat `ref.listenManual(provider, ..., fireImmediately: true)` dengan
+penjaga `bool _terisi` supaya simpul tidak menimpa ketikan pengguna saat provider menyegar ulang.
+Setelah simpan: `ref.invalidate(provider)` lalu `await ref.read(provider.future)`.
