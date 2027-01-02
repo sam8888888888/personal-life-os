@@ -15,6 +15,43 @@ import '../../core/utils/uang_utils.dart';
 import '../../core/utils/waktu.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Denda terhindarkan lewat provider (P3-6).
+typedef HasilDendaProvider = ({
+  HasilDendaTerhindarkan hasil,
+  Map<String, AturanDenda> aturan,
+  List<String> namaTagihan,
+});
+
+final dendaTerhindarkanProvider = FutureProvider.autoDispose
+    .family<HasilDendaProvider, DateTime?>((ref, acuan) async {
+  final pengaturan = ref.watch(pengaturanRepoProvider);
+  final tagihan = await ref.watch(tagihanRepoProvider).ambilSemua();
+  final riwayat = await ref.watch(tagihanRepoProvider).riwayatUntukEkspor();
+
+  final nama = tagihan.map((t) => t.nama).toSet().toList()..sort();
+  final aturan = <String, AturanDenda>{};
+  for (final n in nama) {
+    final teks = await pengaturan.baca(kunciAturanDenda(n));
+    final a = teksKeAturan(teks);
+    if (a != null) aturan[n] = a;
+  }
+
+  final hasil = hitungDendaTerhindarkan(
+    riwayat: riwayat
+        .map((r) => (
+              nama: r.namaTagihan,
+              tanggalBayar: r.tanggalBayar,
+              nominalSen: r.jumlahSen,
+              tepatWaktu: (r.telatHari ?? 0) <= 0,
+            ))
+        .toList(),
+    aturan: aturan,
+    semuaNamaTagihan: nama,
+    acuan: acuan,
+  );
+  return (hasil: hasil, aturan: aturan, namaTagihan: nama);
+});
+
 class DendaTerhindarkanScreen extends ConsumerStatefulWidget {
   const DendaTerhindarkanScreen({super.key, this.acuan});
 
@@ -27,55 +64,21 @@ class DendaTerhindarkanScreen extends ConsumerStatefulWidget {
 
 class _DendaTerhindarkanScreenState
     extends ConsumerState<DendaTerhindarkanScreen> {
-  bool _memuat = true;
-  HasilDendaTerhindarkan? _hasil;
-  Map<String, AturanDenda> _aturan = const {};
-  List<String> _namaTagihan = const [];
-
   @override
   void initState() {
     super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    final pengaturan = ref.read(pengaturanRepoProvider);
-    final tagihan = await ref.read(tagihanRepoProvider).ambilSemua();
-    final riwayat = await ref.read(tagihanRepoProvider).riwayatUntukEkspor();
-
-    final nama = tagihan.map((t) => t.nama).toSet().toList()..sort();
-    final aturan = <String, AturanDenda>{};
-    for (final n in nama) {
-      final teks = await pengaturan.baca(kunciAturanDenda(n));
-      final a = teksKeAturan(teks);
-      if (a != null) aturan[n] = a;
-    }
-
-    final hasil = hitungDendaTerhindarkan(
-      riwayat: riwayat
-          .map((r) => (
-                nama: r.namaTagihan,
-                tanggalBayar: r.tanggalBayar,
-                nominalSen: r.jumlahSen,
-                tepatWaktu: (r.telatHari ?? 0) <= 0,
-              ))
-          .toList(),
-      aturan: aturan,
-      semuaNamaTagihan: nama,
-      acuan: widget.acuan,
-    );
-
-    if (!mounted) return;
-    setState(() {
-      _aturan = aturan;
-      _namaTagihan = nama;
-      _hasil = hasil;
-      _memuat = false;
+    // Data bisa berubah selama layar tidak tampil (mis. pelunasan dicatat di
+    // layar lain) — baca ulang sekali saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(dendaTerhindarkanProvider);
     });
   }
 
   Future<void> _aturDenda(String namaTagihan) async {
-    final lama = _aturan[namaTagihan];
+    final lama = ref
+        .read(dendaTerhindarkanProvider(widget.acuan))
+        .value
+        ?.aturan[namaTagihan];
     final kendaliPersen = TextEditingController(
         text: (lama?.persenPerBulan ?? 0) == 0 ? '' : '${lama!.persenPerBulan}');
     final kendaliNominal = TextEditingController(
@@ -162,15 +165,26 @@ class _DendaTerhindarkanScreenState
         .read(pengaturanRepoProvider)
         .simpan(kunciAturanDenda(namaTagihan), aturanKeTeks(aturan));
     if (!mounted) return;
-    await _muat();
+    ref.invalidate(dendaTerhindarkanProvider);
+    // Tunggu hasil hitung ulang supaya angka di layar langsung ikut berubah.
+    await ref.read(dendaTerhindarkanProvider(widget.acuan).future);
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_memuat) {
+    final async = ref.watch(dendaTerhindarkanProvider(widget.acuan));
+    if (async.hasError) {
+      return Scaffold(
+        appBar: AppBar(title: Text(tr('Denda terhindarkan'))),
+        body: Center(child: Text(tr('Tidak bisa memuat data denda saat ini.'))),
+      );
+    }
+    if (!async.hasValue) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final h = _hasil!;
+    final aturan = async.requireValue.aturan;
+    final namaTagihan = async.requireValue.namaTagihan;
+    final h = async.requireValue.hasil;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Denda terhindarkan'))),
       body: ListView(
@@ -233,17 +247,17 @@ class _DendaTerhindarkanScreenState
                     style: TextStyle(fontSize: 12),
                   ),
                   const SizedBox(height: 8),
-                  if (_namaTagihan.isEmpty)
+                  if (namaTagihan.isEmpty)
                     Text(tr('Belum ada tagihan.'))
                   else
-                    for (final n in _namaTagihan)
+                    for (final n in namaTagihan)
                       ListTile(
                         key: Key('atur_denda_$n'),
                         contentPadding: EdgeInsets.zero,
                         title: Text(n),
-                        subtitle: Text(_aturan[n]?.ada ?? false
-                            ? '${_aturan[n]!.persenPerBulan}% per bulan'
-                                '${_aturan[n]!.nominalSen > 0 ? " · min ${fmtRpDariSen(_aturan[n]!.nominalSen)}" : ""}'
+                        subtitle: Text(aturan[n]?.ada ?? false
+                            ? '${aturan[n]!.persenPerBulan}% per bulan'
+                                '${aturan[n]!.nominalSen > 0 ? " · min ${fmtRpDariSen(aturan[n]!.nominalSen)}" : ""}'
                             : 'Belum diatur'),
                         trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.pencilSimple),
                         onTap: () => _aturDenda(n),

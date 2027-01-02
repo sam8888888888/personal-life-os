@@ -18,6 +18,11 @@ import '../../data/database/database.dart';
 import 'kesehatan_medis_providers.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Profil kesehatan untuk kartu darurat — lewat provider (P3-6).
+final profilDaruratProvider =
+    FutureProvider.autoDispose<ProfilKesehatanData?>(
+        (ref) => ref.watch(repoMedisProvider).ambilProfil());
+
 class KartuDaruratScreen extends ConsumerStatefulWidget {
   const KartuDaruratScreen({super.key, this.paksaTerkunci});
 
@@ -29,44 +34,34 @@ class KartuDaruratScreen extends ConsumerStatefulWidget {
 }
 
 class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
-  ProfilKesehatanData? _profil;
-  bool _siap = false;
+  /// Hanya status kunci perangkat (state UI) yang tinggal di layar.
   bool _terkunci = true;
 
   @override
   void initState() {
     super.initState();
-    _muat();
+    _muatKunci();
   }
 
-  Future<void> _muat() async {
-    _terkunci =
-        widget.paksaTerkunci ?? await _terkunciSekarang();
-    final p = await ref.read(repoMedisProvider).ambilProfil();
+  Future<void> _muatKunci() async {
+    final k = widget.paksaTerkunci ?? await perangkatTerkunci();
     if (!mounted) return;
-    setState(() {
-      _profil = p;
-      _siap = true;
-    });
+    setState(() => _terkunci = k);
   }
-
-  Future<bool> _terkunciSekarang() => perangkatTerkunci();
 
   /// Rincian sensitif boleh tampil?
-  bool get _bolehRincian {
-    final p = _profil;
+  bool _bolehRincian(ProfilKesehatanData? p) {
     if (p == null) return false;
     if (!p.sembunyikanRincianDikunci) return true;
     return !_terkunci;
   }
 
-  String get _teksKartu {
-    final p = _profil;
+  String _teksKartu(ProfilKesehatanData? p) {
     if (p == null) return 'Profil kesehatan belum diisi.';
     final b = StringBuffer('KARTU DARURAT\n');
     if (p.golonganDarah != null) b.writeln('Golongan darah: ${p.golonganDarah}');
     if (p.alergi != null) b.writeln('Alergi: ${p.alergi}');
-    if (_bolehRincian) {
+    if (_bolehRincian(p)) {
       if (p.kondisi != null) b.writeln('Kondisi: ${p.kondisi}');
       if (p.obatPenting != null) b.writeln('Obat penting: ${p.obatPenting}');
       if (p.catatan != null) b.writeln('Catatan: ${p.catatan}');
@@ -80,10 +75,11 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_siap) {
+    final async = ref.watch(profilDaruratProvider);
+    if (!async.hasValue) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final p = _profil;
+    final p = async.value;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Kartu darurat'))),
       body: ListView(
@@ -120,7 +116,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
                 ),
               ),
             ),
-            if (_bolehRincian)
+            if (_bolehRincian(p))
               Card(
                 key: const Key('kartu_rincian'),
                 child: Padding(
@@ -152,7 +148,7 @@ class _KartuDaruratScreenState extends ConsumerState<KartuDaruratScreen> {
               key: const Key('kartu_salin'),
               onPressed: () async {
                 final pengumum = ScaffoldMessenger.of(context);
-                await Clipboard.setData(ClipboardData(text: _teksKartu));
+                await Clipboard.setData(ClipboardData(text: _teksKartu(p)));
                 if (!mounted) return;
                 pengumum.showSnackBar(SnackBar(
                     content: Text(tr('Teks kartu disalin — bisa ditempel di catatan atau dikirim ke penolong.'))));

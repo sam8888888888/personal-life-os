@@ -20,10 +20,10 @@ sehingga data tidak disalin dua kali dan tidak basi saat layar lain mengubahnya.
 
 - layar memakai Riverpod (`ConsumerWidget` / `ConsumerStatefulWidget`): **146**
 - layar `StatefulWidget` biasa (murni tampilan): **12**
-- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **130**
+- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **126**
   (baseline sebelum gelombang 1: 136)
 - berkas yang sudah memakai provider asinkron (`FutureProvider` / `StreamProvider` /
-  `NotifierProvider`): **27** (baseline 21)
+  `NotifierProvider`): **31** (baseline 21)
 
 ## Rencana bertahap (belum selesai)
 
@@ -60,3 +60,23 @@ diganti saat jadi variabel lokal.
 
 130 layar kandidat belum dimigrasi. Gelombang berikutnya mengikuti urutan yang sama:
 satu gelombang = satu commit, angka diperiksa dengan `tool/hitung_state.sh`.
+
+## Gelombang 2 — 2 Jan 2027 (4 layar)
+
+| Layar | Provider |
+|---|---|
+| `kesehatan/kartu_darurat_screen.dart` | `profilDaruratProvider` (status kunci perangkat tetap state UI) |
+| `laporan/statistik_pembayaran_screen.dart` | `statistikPembayaranProvider` (family: acuan) |
+| `laporan/denda_terhindarkan_screen.dart` | `dendaTerhindarkanProvider` (family: acuan) + invalidate setelah simpan aturan |
+| `tagihan/pola_bayar_screen.dart` | `polaBayarProvider` (family: db) + invalidate setelah ubah saklar/terapkan usul |
+
+Kandidat 130 → 126, berkas provider asinkron 27 → 31. Suite 1.730 lulus / 4 dilewati / 0 gagal.
+
+Jebakan penting gelombang ini (sudah dicatat di skill):
+- **Provider di dalam `ProviderScope` yang widget-nya dipakai ulang tidak otomatis disegarkan.**
+  Bila data bisa berubah di layar lain, layar perlu `ref.invalidate(provider)` saat dibuka
+  (`addPostFrameCallback` di `initState`) atau setelah aksi yang mengubah data.
+- Metode bantu (`_kartu…`, getter) yang dulu membaca field layar kini membaca provider sendiri
+  lewat `ref.watch(...).requireValue` — atau menerima nilai lewat parameter.
+- Rencana awal 10 layar; `pembelajaran_screen.dart` dibatalkan setelah rename otomatis bentrok
+  dengan identifier lain — dikembalikan ke keadaan sebelumnya (tidak diklaim).

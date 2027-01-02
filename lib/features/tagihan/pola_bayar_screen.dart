@@ -26,6 +26,40 @@ String teksLeadRingkas(List<int> lead) {
   return lead.map((h) => h == 0 ? 'H' : 'H-$h').join(', ');
 }
 
+/// Pola bayar + usulan pengingat — lewat provider (P3-6).
+typedef HasilPolaBayar = ({
+  List<PolaBayar> pola,
+  List<UsulPengingat> usul,
+  bool saklar,
+});
+
+final polaBayarProvider = FutureProvider.autoDispose
+    .family<HasilPolaBayar, AppDatabase>((ref, db) async {
+  final repo = TagihanRepository(db);
+  final pengaturan = PengaturanRepository(db);
+  final riwayat = await repo.riwayatDenganId();
+  final tagihan = await repo.ambilSemua();
+  final saklar = await pengaturan.bacaSaklar(kunciPengingatPintar);
+
+  final pola = hitungPolaBayar([
+    for (final r in riwayat)
+      CatatanBayar(
+        tagihanId: r.tagihanId,
+        namaTagihan: r.nama,
+        tanggalBayar: r.tanggalBayar,
+        jatuhTempoPeriode: r.periode,
+      ),
+  ]);
+  final lead = <int, List<int>>{
+    for (final t in tagihan) t.id: teksKeLead(t.pengingatLeadHari),
+  };
+  return (
+    pola: pola,
+    usul: usulPengingat(pola: pola, leadSekarang: lead),
+    saklar: saklar,
+  );
+});
+
 class PolaBayarScreen extends ConsumerStatefulWidget {
   const PolaBayarScreen({super.key, this.db});
 
@@ -41,48 +75,10 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
   late final TagihanRepository _repo = TagihanRepository(_db);
   late final PengaturanRepository _pengaturan = PengaturanRepository(_db);
 
-  bool _memuat = true;
-  bool _saklar = false;
-  List<PolaBayar> _pola = const [];
-  List<UsulPengingat> _usul = const [];
-
-  @override
-  void initState() {
-    super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    setState(() => _memuat = true);
-    final riwayat = await _repo.riwayatDenganId();
-    final tagihan = await _repo.ambilSemua();
-    final saklar = await _pengaturan.bacaSaklar(kunciPengingatPintar);
-
-    final pola = hitungPolaBayar([
-      for (final r in riwayat)
-        CatatanBayar(
-          tagihanId: r.tagihanId,
-          namaTagihan: r.nama,
-          tanggalBayar: r.tanggalBayar,
-          jatuhTempoPeriode: r.periode,
-        ),
-    ]);
-    final lead = <int, List<int>>{
-      for (final t in tagihan) t.id: teksKeLead(t.pengingatLeadHari),
-    };
-    if (!mounted) return;
-    setState(() {
-      _pola = pola;
-      _usul = usulPengingat(pola: pola, leadSekarang: lead);
-      _saklar = saklar;
-      _memuat = false;
-    });
-  }
-
   Future<void> _ubahSaklar(bool nilai) async {
-    setState(() => _saklar = nilai);
     await _pengaturan.simpan(kunciPengingatPintar, nilai ? 'true' : 'false');
     if (!mounted) return;
+    ref.invalidate(polaBayarProvider);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(nilai
           ? 'Pengingat akan menyesuaikan pola pembayaran.'
@@ -103,7 +99,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
       content: Text(
           tr('Pengingat {p1}: {p2}', {'p1': u.namaTagihan.toString(), 'p2': (teksLeadRingkas(u.leadUsul)).toString()})),
     ));
-    await _muat();
+    ref.invalidate(polaBayarProvider);
   }
 
   @override
@@ -113,9 +109,16 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
       );
 
   Widget _badan(BuildContext context) {
-    if (_memuat) {
+    final async = ref.watch(polaBayarProvider(_db));
+    if (async.hasError) {
+      return const Center(child: Text('Tidak bisa memuat pola bayar saat ini.'));
+    }
+    if (!async.hasValue) {
       return const Center(child: CircularProgressIndicator());
     }
+    final pola = async.requireValue.pola;
+    final usul = async.requireValue.usul;
+    final saklar = async.requireValue.saklar;
     final tema = Theme.of(context);
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -123,7 +126,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
         Card(
           child: SwitchListTile(
             key: const Key('saklar_pengingat_pintar'),
-            value: _saklar,
+            value: saklar,
             onChanged: _ubahSaklar,
             title: Text(tr('Pengingat menyesuaikan pola')),
             subtitle: Text(
@@ -138,7 +141,7 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
           style: tema.textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
-        if (_pola.isEmpty)
+        if (pola.isEmpty)
           Card(
             child: Padding(
               padding: EdgeInsets.all(16),
@@ -146,12 +149,12 @@ class _PolaBayarScreenState extends ConsumerState<PolaBayarScreen> {
             ),
           )
         else
-          for (final p in _pola) _kartuPola(p, tema),
-        if (_usul.isNotEmpty) ...[
+          for (final p in pola) _kartuPola(p, tema),
+        if (usul.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(tr('Usul penyesuaian pengingat'), style: tema.textTheme.titleMedium),
           const SizedBox(height: 8),
-          for (final u in _usul) _kartuUsul(u, tema),
+          for (final u in usul) _kartuUsul(u, tema),
         ],
       ],
     );
