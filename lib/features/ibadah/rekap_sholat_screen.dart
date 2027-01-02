@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/ibadah/model_log_sholat.dart';
@@ -17,7 +18,32 @@ import '../../core/utils/bahasa.dart';
 /// Bentuk ringkas untuk label rentang, mis. "1 Sep".
 final DateFormat _fmtRentang = DateFormat('d MMM', 'id_ID');
 
-class RekapSholatScreen extends StatefulWidget {
+/// Rekap sholat untuk satu rentang hari — lewat provider (P3-6).
+///
+/// Kunci provider memuat penyimpanan (bisa diganti saat diuji), waktu acuan,
+/// dan jumlah hari; waktu acuan diambil sekali supaya tidak memicu baca ulang.
+typedef HasilRekapSholat = ({RekapSholat rekap, List<String> kunci});
+
+final rekapSholatProvider = FutureProvider.autoDispose.family<HasilRekapSholat,
+    ({PenyimpananLogSholat simpan, DateTime jam, int hari})>((ref, p) async {
+  final List<String> kunci =
+      RekapSholat.rentangTanggal(p.jam, jumlahHari: p.hari);
+  Map<String, CatatanSholat> data = <String, CatatanSholat>{};
+  try {
+    // Batas waktu: bila penyimpanan tidak menjawab (mis. izin berkas
+    // bermasalah), layar menampilkan "belum ada catatan" — bukan berputar
+    // tanpa henti.
+    data = await p.simpan.ambilRentang(kunci.first, kunci.last).timeout(
+          const Duration(seconds: 4),
+          onTimeout: () => <String, CatatanSholat>{},
+        );
+  } catch (_) {
+    data = <String, CatatanSholat>{};
+  }
+  return (rekap: RekapSholat.hitung(tanggal: kunci, catatan: data), kunci: kunci);
+});
+
+class RekapSholatScreen extends ConsumerStatefulWidget {
   const RekapSholatScreen({super.key, this.penyimpananLog, this.jamSekarang});
 
   /// Penyimpanan log sholat; bisa diganti saat diuji.
@@ -27,60 +53,34 @@ class RekapSholatScreen extends StatefulWidget {
   final DateTime Function()? jamSekarang;
 
   @override
-  State<RekapSholatScreen> createState() => _StateRekapSholat();
+  ConsumerState<RekapSholatScreen> createState() => _StateRekapSholat();
 }
 
-class _StateRekapSholat extends State<RekapSholatScreen> {
+class _StateRekapSholat extends ConsumerState<RekapSholatScreen> {
   late final PenyimpananLogSholat _simpan =
       widget.penyimpananLog ?? PenyimpananLogSholat();
   late final DateTime Function() _jam =
       widget.jamSekarang ?? (() => waktuSekarang());
 
   int _hari = 7;
-  bool _memuat = true;
-  RekapSholat? _rekap;
 
-  @override
-  void initState() {
-    super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    setState(() => _memuat = true);
-    final List<String> kunci =
-        RekapSholat.rentangTanggal(_jam(), jumlahHari: _hari);
-    Map<String, CatatanSholat> data = <String, CatatanSholat>{};
-    try {
-      // Batas waktu: bila penyimpanan tidak menjawab (mis. izin berkas
-      // bermasalah), layar menampilkan "belum ada catatan" — bukan berputar
-      // tanpa henti.
-      data = await _simpan
-          .ambilRentang(kunci.first, kunci.last)
-          .timeout(const Duration(seconds: 4),
-              onTimeout: () => <String, CatatanSholat>{});
-    } catch (_) {
-      data = <String, CatatanSholat>{};
-    }
-    if (!mounted) return;
-    setState(() {
-      _rekap = RekapSholat.hitung(tanggal: kunci, catatan: data);
-      _memuat = false;
-    });
-  }
+  /// Waktu acuan diambil SEKALI supaya kunci provider tidak berubah tiap build.
+  late final DateTime _jamAcuan = _jam();
 
   void _ubahHari(int hari) {
     if (hari == _hari) return;
     setState(() => _hari = hari);
-    _muat();
   }
 
   @override
   Widget build(BuildContext context) {
-    final bool adaCatatan = (_rekap?.totalTercatat ?? 0) > 0;
+    final async = ref
+        .watch(rekapSholatProvider((simpan: _simpan, jam: _jamAcuan, hari: _hari)));
+    final rekap = async.value?.rekap;
+    final bool adaCatatan = (rekap?.totalTercatat ?? 0) > 0;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Riwayat sholat'))),
-      body: _memuat
+      body: !async.hasValue
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
@@ -111,13 +111,13 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          _rentangTeks(),
+                          _rentangTeks(rekap),
                           key: const Key('rentang_rekap'),
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          _rekap?.kalimatTotal ?? 'Belum ada data',
+                          rekap?.kalimatTotal ?? 'Belum ada data',
                           key: const Key('total_rekap'),
                         ),
                         const SizedBox(height: 6),
@@ -141,7 +141,7 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
                     child: Column(
                       children: <Widget>[
                         for (final WaktuSholat w in WaktuSholat.wajibSaja)
-                          _barisWaktu(w),
+                          _barisWaktu(w, rekap),
                       ],
                     ),
                   ),
@@ -153,13 +153,13 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
                   runSpacing: 8,
                   children: <Widget>[
                     for (int i = 0;
-                        i < (_rekap?.tanggal.length ?? 0);
+                        i < (rekap?.tanggal.length ?? 0);
                         i++)
                       Tooltip(
-                        message: _rekap!.tanggal[i],
+                        message: rekap!.tanggal[i],
                         child: Chip(
-                          key: Key('hari_${_rekap!.tanggal[i]}'),
-                          label: Text('${_rekap!.jumlahHariKe(i)}/5'),
+                          key: Key('hari_${rekap.tanggal[i]}'),
+                          label: Text('${rekap.jumlahHariKe(i)}/5'),
                         ),
                       ),
                   ],
@@ -173,8 +173,7 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
     );
   }
 
-  String _rentangTeks() {
-    final RekapSholat? r = _rekap;
+  String _rentangTeks(RekapSholat? r) {
     if (r == null || r.tanggal.isEmpty) return 'Belum ada data';
     final DateTime? a = tanggalDariKunci(r.tanggal.first);
     final DateTime? b = tanggalDariKunci(r.tanggal.last);
@@ -182,8 +181,8 @@ class _StateRekapSholat extends State<RekapSholatScreen> {
     return '${_fmtRentang.format(a)} – ${_fmtRentang.format(b)}';
   }
 
-  Widget _barisWaktu(WaktuSholat w) {
-    final RekapWaktu? r = _rekap?.rekapWaktu(w);
+  Widget _barisWaktu(WaktuSholat w, RekapSholat? rekap) {
+    final RekapWaktu? r = rekap?.rekapWaktu(w);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       child: Column(

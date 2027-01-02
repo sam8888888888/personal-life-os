@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:personal_life_os/core/ibadah/model_log_sholat.dart';
@@ -184,11 +185,13 @@ void main() {
 
     Future<void> buka(WidgetTester t, {DateTime? sekarang}) async {
       await t.binding.setSurfaceSize(const Size(420, 900));
-      await t.pumpWidget(MaterialApp(
-        home: RekapSholatScreen(
-          penyimpananLog: PenyimpananLogSholat(
-              penentuFolder: () => Future<Directory>.value(dirUji)),
-          jamSekarang: () => sekarang ?? DateTime(2026, 9, 7, 9, 0),
+      await t.pumpWidget(ProviderScope(
+        child: MaterialApp(
+          home: RekapSholatScreen(
+            penyimpananLog: PenyimpananLogSholat(
+                penentuFolder: () => Future<Directory>.value(dirUji)),
+            jamSekarang: () => sekarang ?? DateTime(2026, 9, 7, 9, 0),
+          ),
         ),
       ));
       await t.pump();

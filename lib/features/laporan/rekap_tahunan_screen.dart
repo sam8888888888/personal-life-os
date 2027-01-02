@@ -27,6 +27,16 @@ import '../../data/database/database.dart';
 import '../../core/utils/waktu.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Baris pembayaran ringkas untuk rekap tahunan — lewat provider (P3-6).
+final rekapTahunanBarisProvider =
+    FutureProvider.autoDispose.family<List<PembayaranRingkas>, AppDatabase>(
+        (ref, db) async {
+  final riwayat = await db.select(db.riwayatPembayaran).get();
+  final tagihan = await db.select(db.tagihan).get();
+  final nama = {for (final t in tagihan) t.id: t.nama};
+  return ringkasRiwayat(riwayat, namaTagihan: nama);
+});
+
 class RekapTahunanScreen extends ConsumerStatefulWidget {
   const RekapTahunanScreen({
     super.key,
@@ -63,8 +73,6 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
 
   final GlobalKey _kunciKartu = GlobalKey();
   late int _tahun;
-  bool _memuat = true;
-  List<PembayaranRingkas> _baris = const [];
   String? _pesan;
 
   DateTime get _sekarang => widget.sekarang ?? waktuSekarang();
@@ -73,18 +81,9 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
   void initState() {
     super.initState();
     _tahun = _sekarang.year;
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    setState(() => _memuat = true);
-    final riwayat = await _db.select(_db.riwayatPembayaran).get();
-    final tagihan = await _db.select(_db.tagihan).get();
-    final nama = {for (final t in tagihan) t.id: t.nama};
-    if (!mounted) return;
-    setState(() {
-      _baris = ringkasRiwayat(riwayat, namaTagihan: nama);
-      _memuat = false;
+    // Pembayaran bisa berubah di layar lain — baca ulang saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(rekapTahunanBarisProvider);
     });
   }
 
@@ -119,15 +118,17 @@ class _RekapTahunanScreenState extends ConsumerState<RekapTahunanScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_memuat) return const Center(child: CircularProgressIndicator());
+    final async = ref.watch(rekapTahunanBarisProvider(_db));
+    if (!async.hasValue) return const Center(child: CircularProgressIndicator());
+    final baris = async.value!;
     final tema = Theme.of(context);
-    final rekap = hitungRekapTahunan(_baris, _tahun);
+    final rekap = hitungRekapTahunan(baris, _tahun);
     final grafik = grafikBulanan(rekap);
     final tahunTersedia = <int>{
       _sekarang.year,
       _sekarang.year - 1,
       _sekarang.year - 2,
-      for (final b in _baris) b.tanggalBayar.year,
+      for (final b in baris) b.tanggalBayar.year,
     }.toList()
       ..sort((a, b) => b.compareTo(a));
 

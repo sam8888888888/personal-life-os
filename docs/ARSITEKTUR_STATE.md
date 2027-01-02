@@ -23,7 +23,7 @@ sehingga data tidak disalin dua kali dan tidak basi saat layar lain mengubahnya.
 - layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **118**
   (baseline sebelum gelombang 1: 136)
 - berkas yang sudah memakai provider asinkron (`FutureProvider` / `StreamProvider` /
-  `NotifierProvider`): **43** (baseline 21)
+  `NotifierProvider`): **45** (baseline 21)
 
 ## Rencana bertahap (belum selesai)
 
@@ -149,3 +149,17 @@ Ukuran kemajuan: **pola lama (`_muat` + setState) 60 → 58 berkas**; provider a
 
 Jebakan: tipe baris Drift (`AsetData`, `ProfilKesehatanData`) harus diimpor dari
 `data/database/database.dart` — tidak ikut terekspor lewat repositori.
+
+## Gelombang 8 — 2 Jan 2027 (2 layar)
+
+| Layar | Provider |
+|---|---|
+| `ibadah/rekap_sholat_screen.dart` | `rekapSholatProvider` (family: simpan, jam, hari) — dulu layar `StatefulWidget` biasa, kini `ConsumerStatefulWidget` |
+| `laporan/rekap_tahunan_screen.dart` | `rekapTahunanBarisProvider` (family: `AppDatabase`); pemilihan tahun tetap filter tampilan |
+
+Ukuran kemajuan: **pola lama (`_muat` + setState) 58 → 56 berkas**; provider asinkron 43 → 45.
+
+Jebakan: mengubah layar jadi `ConsumerStatefulWidget` menuntut `ProviderScope` di pengujian yang
+memompa layar langsung — 4 uji `test/rekap_sholat_test.dart` merah sampai pembantunya dibungkus
+`ProviderScope`. Jam acuan (`late final DateTime _jamAcuan`) wajib, kalau tidak kunci provider
+berubah tiap build → baca ulang tanpa henti.
