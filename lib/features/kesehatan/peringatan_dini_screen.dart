@@ -12,6 +12,34 @@ import '../../data/repository/pengaturan_repository.dart';
 import '../../core/utils/waktu.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Ambang + daftar peringatan dini — lewat provider (P3-6).
+typedef HasilPeringatanDini = ({
+  AmbangPeringatan ambang,
+  List<PeringatanDini> daftar,
+});
+
+final peringatanDiniProvider =
+    FutureProvider.autoDispose<HasilPeringatanDini>((ref) async {
+  final db = ref.watch(databaseProvider);
+  final pengaturan = PengaturanRepository(db);
+  final ambang = AmbangPeringatan.dariPeta({
+    'minggu_berat_naik': await pengaturan.baca('minggu_berat_naik'),
+    'persen_tidur_turun': await pengaturan.baca('persen_tidur_turun'),
+    'persen_aktivitas_turun': await pengaturan.baca('persen_aktivitas_turun'),
+    'kenaikan_sistolik': await pengaturan.baca('kenaikan_sistolik'),
+  });
+  final repo = KesehatanPemantauRepository(db);
+  final hasil = susunPeringatanDini(
+    sekarang: waktuSekarang(),
+    berat: await repo.berat(),
+    tidur: await repo.tidur(),
+    aktivitas: await repo.aktivitas(),
+    sistolik: await repo.tekanan(),
+    ambang: ambang,
+  );
+  return (ambang: ambang, daftar: hasil);
+});
+
 class PeringatanDiniScreen extends ConsumerStatefulWidget {
   const PeringatanDiniScreen({super.key});
 
@@ -21,53 +49,27 @@ class PeringatanDiniScreen extends ConsumerStatefulWidget {
 }
 
 class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
-  AmbangPeringatan _ambang = const AmbangPeringatan();
-  List<PeringatanDini> _daftar = const [];
-  bool _siap = false;
-  String? _galat;
-
   @override
   void initState() {
     super.initState();
-    _muat();
+    // Ambang & catatan bisa berubah di layar lain — baca ulang saat dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(peringatanDiniProvider);
+    });
   }
 
-  Future<void> _muat() async {
-    try {
-      final pengaturan = PengaturanRepository(ref.read(databaseProvider));
-      _ambang = AmbangPeringatan.dariPeta({
-        'minggu_berat_naik': await pengaturan.baca('minggu_berat_naik'),
-        'persen_tidur_turun': await pengaturan.baca('persen_tidur_turun'),
-        'persen_aktivitas_turun':
-            await pengaturan.baca('persen_aktivitas_turun'),
-        'kenaikan_sistolik': await pengaturan.baca('kenaikan_sistolik'),
-      });
-      final repo = KesehatanPemantauRepository(ref.read(databaseProvider));
-      final hasil = susunPeringatanDini(
-        sekarang: waktuSekarang(),
-        berat: await repo.berat(),
-        tidur: await repo.tidur(),
-        aktivitas: await repo.aktivitas(),
-        sistolik: await repo.tekanan(),
-        ambang: _ambang,
-      );
-      if (!mounted) return;
-      setState(() {
-        _daftar = hasil;
-        _siap = true;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _galat = 'Data belum bisa dibaca: $e';
-        _siap = true;
-      });
-    }
-  }
+  AmbangPeringatan get _ambang =>
+      ref.read(peringatanDiniProvider).value?.ambang ??
+      const AmbangPeringatan();
 
   @override
   Widget build(BuildContext context) {
-    if (!_siap) {
+    final async = ref.watch(peringatanDiniProvider);
+    final galat =
+        async.hasError ? 'Data belum bisa dibaca: ${async.error}' : null;
+    final ambang = async.value?.ambang ?? const AmbangPeringatan();
+    final daftar = async.value?.daftar ?? const <PeringatanDini>[];
+    if (!async.hasValue && !async.hasError) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     return Scaffold(
@@ -92,18 +94,18 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
               subtitle: Text(tr('Peringatan dihitung dari catatan aplikasi dibanding kebiasaan sendiri. Bukan hasil pemeriksaan dan bukan penilaian.')),
             ),
           ),
-          if (_galat != null)
+          if (galat != null)
             Padding(
               padding: const EdgeInsets.all(12),
-              child: Text(_galat!, key: const Key('peringatan_galat')),
+              child: Text(galat, key: const Key('peringatan_galat')),
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-            child: Text(tr('Ambang saat ini: berat naik {p1} minggu · tidur < {p2}% · aktivitas < {p3}% · sistolik +{p4} mmHg', {'p1': _ambang.mingguBeratNaik.toString(), 'p2': _ambang.persenTidurTurun.toString(), 'p3': _ambang.persenAktivitasTurun.toString(), 'p4': _ambang.kenaikanSistolik.toString()}),
+            child: Text(tr('Ambang saat ini: berat naik {p1} minggu · tidur < {p2}% · aktivitas < {p3}% · sistolik +{p4} mmHg', {'p1': ambang.mingguBeratNaik.toString(), 'p2': ambang.persenTidurTurun.toString(), 'p3': ambang.persenAktivitasTurun.toString(), 'p4': ambang.kenaikanSistolik.toString()}),
                 key: const Key('peringatan_ambang_teks'),
                 style: Theme.of(context).textTheme.bodySmall),
           ),
-          if (_daftar.isEmpty)
+          if (daftar.isEmpty)
             Card(
               key: Key('peringatan_kosong'),
               child: ListTile(
@@ -112,7 +114,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
                 subtitle: Text(tr('Belum ada pola yang melewati ambang. Ini bukan berarti sehat atau tidak sehat — hanya belum ada polanya.')),
               ),
             ),
-          for (final p in _daftar)
+          for (final p in daftar)
             Card(
               key: Key('peringatan_${p.jenis.name}'),
               child: ListTile(
@@ -192,6 +194,7 @@ class _PeringatanDiniScreenState extends ConsumerState<PeringatanDiniScreen> {
     for (final e in kerja.kePeta().entries) {
       await pengaturan.simpan(e.key, '${e.value}');
     }
-    await _muat();
+    ref.invalidate(peringatanDiniProvider);
+    await ref.read(peringatanDiniProvider.future);
   }
 }

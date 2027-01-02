@@ -31,6 +31,72 @@ import '../../core/utils/bahasa.dart';
 /// Batas hari sorotan perawatan (sama dengan FR-83 & layar perawatan).
 const int batasHariSorotanPerawatan = 30;
 
+/// Hitungan ringkas modul Aksi — lewat provider (P3-6).
+typedef HitunganAksiHub = ({
+  int? tujuanAktif,
+  int? proyek,
+  int? tugasBelumSelesai,
+  int? tugasHariIni,
+  int? kebiasaanDipromosikan,
+  int? perawatanDekat,
+});
+
+final aksiHubProvider =
+    FutureProvider.autoDispose<HitunganAksiHub>((ref) async {
+  final db = ref.watch(databaseProvider);
+  final repo = ref.watch(repoAksiProvider);
+  try {
+    final tujuan = await repo
+        .ambilTujuan(status: 'aktif')
+        .timeout(const Duration(seconds: 5));
+    final proyek = await repo.ambilProyek().timeout(const Duration(seconds: 5));
+    final tugas = await repo
+        .ambilTugas(selesai: false)
+        .timeout(const Duration(seconds: 5));
+    final kebiasaan = await (db.select(db.kebiasaan)
+          ..where((k) => k.dipromosikan.equals(true)))
+        .get()
+        .timeout(const Duration(seconds: 5));
+    final perawatan = await (db.select(db.perawatan))
+        .get()
+        .timeout(const Duration(seconds: 5));
+
+    final hariIni = AksiRepository.hariSaja(waktuSekarang());
+    final dekat = perawatan.where((p) {
+      if (!p.aktif) return false;
+      final sisa =
+          AksiRepository.hariSaja(p.berikutnya).difference(hariIni).inDays;
+      // Jadwal yang sudah lewat ikut dihitung: itu yang paling perlu
+      // dilihat pengguna (sama dengan sorotan di layar perawatan).
+      return sisa <= batasHariSorotanPerawatan;
+    }).length;
+
+    return (
+      tujuanAktif: tujuan.length,
+      proyek: proyek.length,
+      tugasBelumSelesai: tugas.length,
+      tugasHariIni: tugas
+          .where((t) =>
+              t.jatuhTempo != null &&
+              AksiRepository.hariSaja(t.jatuhTempo!) == hariIni)
+          .length,
+      kebiasaanDipromosikan: kebiasaan.where((k) => k.aktif).length,
+      perawatanDekat: dekat,
+    );
+  } catch (_) {
+    // Sama seperti sebelumnya: pembacaan tidak berhasil → "Belum ada data"
+    // di tiap kartu (kata terlarang III-11 tidak dipakai di modul ini).
+    return (
+      tujuanAktif: null,
+      proyek: null,
+      tugasBelumSelesai: null,
+      tugasHariIni: null,
+      kebiasaanDipromosikan: null,
+      perawatanDekat: null,
+    );
+  }
+});
+
 class AksiHubScreen extends ConsumerStatefulWidget {
   const AksiHubScreen({super.key});
 
@@ -41,81 +107,21 @@ class AksiHubScreen extends ConsumerStatefulWidget {
 class _StateAksiHub extends ConsumerState<AksiHubScreen> {
   late final AksiRepository _repo = ref.read(repoAksiProvider);
 
-  bool _memuat = true;
-  int? _tujuanAktif;
-  int? _proyek;
-  int? _tugasBelumSelesai;
-  int? _tugasHariIni;
-  int? _kebiasaanDipromosikan;
-  int? _perawatanDekat;
-
   @override
   void initState() {
     super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    final db = ref.read(databaseProvider);
-    try {
-      final tujuan = await _repo
-          .ambilTujuan(status: 'aktif')
-          .timeout(const Duration(seconds: 5));
-      final proyek =
-          await _repo.ambilProyek().timeout(const Duration(seconds: 5));
-      final tugas = await _repo
-          .ambilTugas(selesai: false)
-          .timeout(const Duration(seconds: 5));
-      final kebiasaan = await (db.select(db.kebiasaan)
-            ..where((k) => k.dipromosikan.equals(true)))
-          .get()
-          .timeout(const Duration(seconds: 5));
-      final perawatan = await (db.select(db.perawatan))
-          .get()
-          .timeout(const Duration(seconds: 5));
-
-      final hariIni = AksiRepository.hariSaja(waktuSekarang());
-      final dekat = perawatan.where((p) {
-        if (!p.aktif) return false;
-        final sisa =
-            AksiRepository.hariSaja(p.berikutnya).difference(hariIni).inDays;
-        // Jadwal yang sudah lewat ikut dihitung: itu yang paling perlu
-        // dilihat pengguna (sama dengan sorotan di layar perawatan).
-        return sisa <= batasHariSorotanPerawatan;
-      }).length;
-
-      if (!mounted) return;
-      setState(() {
-        _tujuanAktif = tujuan.length;
-        _proyek = proyek.length;
-        _tugasBelumSelesai = tugas.length;
-        _tugasHariIni = tugas
-            .where((t) =>
-                t.jatuhTempo != null &&
-                AksiRepository.hariSaja(t.jatuhTempo!) == hariIni)
-            .length;
-        _kebiasaanDipromosikan =
-            kebiasaan.where((k) => k.aktif).length;
-        _perawatanDekat = dekat;
-        _memuat = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _tujuanAktif = null;
-        _proyek = null;
-        _tugasBelumSelesai = null;
-        _tugasHariIni = null;
-        _kebiasaanDipromosikan = null;
-        _perawatanDekat = null;
-        _memuat = false;
-      });
-    }
+    // Data bisa berubah di layar lain — baca ulang saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(aksiHubProvider);
+    });
   }
 
   Future<void> _tugasCepat() async {
     final tersimpan = await tampilkanTugasCepat(context, _repo);
-    if (tersimpan != null) await _muat();
+    if (tersimpan != null) {
+      ref.invalidate(aksiHubProvider);
+      await ref.read(aksiHubProvider.future);
+    }
   }
 
   /// Kalimat angka jujur; "Belum ada data" bila pembacaan tidak berhasil.
@@ -125,9 +131,17 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
+    final async = ref.watch(aksiHubProvider);
+    final h = async.value;
+    final tujuanAktif = h?.tujuanAktif;
+    final proyek = h?.proyek;
+    final tugasBelumSelesai = h?.tugasBelumSelesai;
+    final tugasHariIni = h?.tugasHariIni;
+    final kebiasaanDipromosikan = h?.kebiasaanDipromosikan;
+    final perawatanDekat = h?.perawatanDekat;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Aksi & Tujuan'))),
-      body: _memuat
+      body: !async.hasValue
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
@@ -168,8 +182,8 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                         leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.flag),
                         title: Text(tr('Tujuan')),
                         subtitle: Text(
-                          '${_angka(_tujuanAktif, (n) => '$n tujuan aktif')} · '
-                          '${_angka(_proyek, (n) => '$n proyek')}',
+                          '${_angka(tujuanAktif, (n) => '$n tujuan aktif')} · '
+                          '${_angka(proyek, (n) => '$n proyek')}',
                           key: const Key('ringkas_tujuan'),
                         ),
                         trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
@@ -185,8 +199,8 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                         leading: const PhosphorDuotoneIcon(PhosphorIconsDuotone.listChecks),
                         title: Text(tr('Tugas')),
                         subtitle: Text(
-                          '${_angka(_tugasBelumSelesai, (n) => '$n belum selesai')} · '
-                          '${_angka(_tugasHariIni, (n) => '$n jatuh tempo hari ini')}',
+                          '${_angka(tugasBelumSelesai, (n) => '$n belum selesai')} · '
+                          '${_angka(tugasHariIni, (n) => '$n jatuh tempo hari ini')}',
                           key: const Key('ringkas_tugas'),
                         ),
                         trailing: const PhosphorDuotoneIcon(PhosphorIconsDuotone.caretRight),
@@ -212,7 +226,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                         title: Text(tr('Kebiasaan')),
                         subtitle: Text(
                           _angka(
-                            _kebiasaanDipromosikan,
+                            kebiasaanDipromosikan,
                             (n) => '$n dari 5 kebiasaan tampil di Hari Ini',
                           ),
                           key: const Key('ringkas_kebiasaan'),
@@ -245,7 +259,7 @@ class _StateAksiHub extends ConsumerState<AksiHubScreen> {
                         title: Text(tr('Perawatan berkala')),
                         subtitle: Text(
                           _angka(
-                            _perawatanDekat,
+                            perawatanDekat,
                             (n) => '$n jatuh tempo dalam '
                                 '$batasHariSorotanPerawatan hari',
                           ),

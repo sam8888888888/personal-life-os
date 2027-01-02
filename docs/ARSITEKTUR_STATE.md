@@ -20,10 +20,10 @@ sehingga data tidak disalin dua kali dan tidak basi saat layar lain mengubahnya.
 
 - layar memakai Riverpod (`ConsumerWidget` / `ConsumerStatefulWidget`): **146**
 - layar `StatefulWidget` biasa (murni tampilan): **12**
-- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **122**
+- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **120**
   (baseline sebelum gelombang 1: 136)
 - berkas yang sudah memakai provider asinkron (`FutureProvider` / `StreamProvider` /
-  `NotifierProvider`): **37** (baseline 21)
+  `NotifierProvider`): **39** (baseline 21)
 
 ## Rencana bertahap (belum selesai)
 
@@ -109,3 +109,16 @@ menurut aturan. Karena itu ukuran kemajuan yang dipakai sekarang:
 
 **`pola lama (_muat + setState)` = 65 berkas** (dihitung `tool/hitung_state.sh`).
 Angka inilah yang harus turun ke 0 sebelum P3-6 boleh disebut SELESAI.
+
+## Gelombang 5 — 2 Jan 2027 (2 layar)
+
+| Layar | Provider |
+|---|---|
+| `kesehatan/peringatan_dini_screen.dart` | `peringatanDiniProvider` (ambang + daftar; simpan ambang → invalidate) |
+| `aksi/aksi_hub_screen.dart` | `aksiHubProvider` (6 hitungan; pembacaan tidak berhasil → "Belum ada data") |
+
+Ukuran kemajuan: **pola lama (`_muat` + setState) 65 → 63 berkas**; provider asinkron 37 → 39.
+
+Jebakan baru: uji `v2_aksi_test.dart` memindai kata terlarang III-11 (`kamu`, `gagal`, `skor`, …)
+di **seluruh berkas modul aksi, termasuk komentar** — komentar yang memakai kata "gagal" membuat
+uji merah. Tulis "pembacaan tidak berhasil", bukan "gagal baca".
