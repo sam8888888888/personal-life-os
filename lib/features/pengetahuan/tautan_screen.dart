@@ -34,6 +34,38 @@ const List<String> jenisButir = <String>[
 
 typedef PilihanButir = ButirPengetahuan;
 
+/// Tautan + pilihan butir lewat provider (P3-6).
+typedef HasilTautan = ({List<BarisTautan> tautan, List<PilihanButir> butir});
+
+final tautanPengetahuanProvider = FutureProvider.autoDispose
+    .family<HasilTautan, DateTime>((ref, kini) async {
+  final repo = ref.watch(pengetahuanRepoProvider);
+  try {
+    final tautan = await repo.daftarTautan();
+    final catatan = await repo.daftarCatatan(termasukArsip: true);
+    final keputusan = await repo.daftarKeputusan();
+    final bacaan = await repo.daftarBacaan();
+    final kartu = await repo.daftarKartu();
+    final belajar = await repo.daftarPembelajaran();
+    final modulLain = await repo.butirModulLain();
+    return (
+      tautan: tautan,
+      butir: <PilihanButir>[
+        for (final c in catatan) PilihanButir('catatan', c.id, c.judul),
+        for (final k in keputusan) PilihanButir('keputusan', k.id, k.judul),
+        for (final b in bacaan) PilihanButir('bacaan', b.id, b.judul),
+        for (final k in kartu) PilihanButir('kartu', k.id, k.pertanyaan),
+        for (final p in belajar)
+          PilihanButir('pembelajaran', p.id ?? 0, p.topik),
+        ...modulLain,
+      ],
+    );
+  } catch (_) {
+    // Sama seperti sebelumnya: gagal baca → daftar kosong, layar tetap terbuka.
+    return (tautan: const <BarisTautan>[], butir: const <PilihanButir>[]);
+  }
+});
+
 class TautanScreen extends ConsumerStatefulWidget {
   const TautanScreen({super.key, this.jamSekarang});
 
@@ -44,47 +76,23 @@ class TautanScreen extends ConsumerStatefulWidget {
 }
 
 class _TautanScreenState extends ConsumerState<TautanScreen> {
-  bool _memuat = true;
-  List<BarisTautan> _tautan = const <BarisTautan>[];
-  List<PilihanButir> _butir = const <PilihanButir>[];
+  /// "Sekarang" dihitung sekali supaya kunci provider tidak berubah tiap build.
+  late final DateTime _kini = widget.jamSekarang?.call() ?? waktuSekarang();
 
-  DateTime get _sekarang => widget.jamSekarang?.call() ?? waktuSekarang();
+  DateTime get _sekarang => _kini;
 
   @override
   void initState() {
     super.initState();
-    _muat();
+    // Tautan bisa berubah di layar lain — baca ulang saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(tautanPengetahuanProvider);
+    });
   }
 
-  Future<void> _muat() async {
-    final repo = ref.read(pengetahuanRepoProvider);
-    try {
-      final tautan = await repo.daftarTautan();
-      final catatan = await repo.daftarCatatan(termasukArsip: true);
-      final keputusan = await repo.daftarKeputusan();
-      final bacaan = await repo.daftarBacaan();
-      final kartu = await repo.daftarKartu();
-      final belajar = await repo.daftarPembelajaran();
-      final modulLain = await repo.butirModulLain();
-      if (!mounted) return;
-      setState(() {
-        _tautan = tautan;
-        _butir = <PilihanButir>[
-          for (final c in catatan) PilihanButir('catatan', c.id, c.judul),
-          for (final k in keputusan) PilihanButir('keputusan', k.id, k.judul),
-          for (final b in bacaan) PilihanButir('bacaan', b.id, b.judul),
-          for (final k in kartu) PilihanButir('kartu', k.id, k.pertanyaan),
-          for (final p in belajar)
-            PilihanButir('pembelajaran', p.id ?? 0, p.topik),
-          ...modulLain,
-        ];
-        _memuat = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _memuat = false);
-    }
-  }
+  List<PilihanButir> get _butir =>
+      ref.read(tautanPengetahuanProvider(_kini)).value?.butir ??
+      const <PilihanButir>[];
 
   Future<void> _tambah() async {
     if (_butir.isEmpty) return;
@@ -189,7 +197,8 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
         entitas: 'tautan_pengetahuan',
         ringkas: 'Tautan dibuat: ${a.judul} ↔ ${b.judul}',
       );
-      await _muat();
+      ref.invalidate(tautanPengetahuanProvider);
+      await ref.read(tautanPengetahuanProvider(_kini).future);
     }
   }
 
@@ -201,12 +210,15 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
         kunciTautan(t.jenisA, t.idA, t.jenisB, t.idB));
     if (cocok.isEmpty) return;
     await repo.hapusTautanButir(t.jenisA, t.idA);
-    await _muat();
+    ref.invalidate(tautanPengetahuanProvider);
+    await ref.read(tautanPengetahuanProvider(_kini).future);
   }
 
   @override
   Widget build(BuildContext context) {
-    final perJenis = jumlahTautanPerJenis(_tautan);
+    final async = ref.watch(tautanPengetahuanProvider(_kini));
+    final perJenis =
+        jumlahTautanPerJenis(async.value?.tautan ?? const <BarisTautan>[]);
     return Scaffold(
       appBar: AppBar(title: Text(tr('Penghubung pengetahuan'))),
       floatingActionButton: FloatingActionButton.extended(
@@ -215,13 +227,14 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('Tautan baru')),
       ),
-      body: _memuat
+      body: !async.hasValue
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(12),
               children: [
                 kartuRingkas('Ringkasan tautan', [
-                  barisKunciNilai('Jumlah tautan', '${_tautan.length}'),
+                  barisKunciNilai('Jumlah tautan',
+                      '${async.value?.tautan.length ?? 0}'),
                   barisKunciNilai('Butir tersedia', '${_butir.length}'),
                   for (final e in perJenis.entries)
                     barisKunciNilai(labelJenisPengetahuan(e.key), '${e.value}'),
@@ -231,11 +244,13 @@ class _TautanScreenState extends ConsumerState<TautanScreen> {
                   kartuKosong('Belum ada butir untuk ditautkan',
                       petunjuk: 'Buat dulu catatan, keputusan, bacaan, atau '
                           'kartu ulangan — lalu tautkan di sini.'),
-                if (_tautan.isEmpty && _butir.isNotEmpty)
+                if ((async.value?.tautan ?? const <BarisTautan>[]).isEmpty &&
+                    _butir.isNotEmpty)
                   kartuKosong('Belum ada tautan',
                       petunjuk: 'Tekan "Tautan baru" untuk menghubungkan dua '
                           'butir pengetahuan.'),
-                for (final t in _tautan)
+                for (final t
+                    in async.value?.tautan ?? const <BarisTautan>[])
                   Card(
                     key: Key('tautan_${t.jenisA}_${t.idA}_${t.jenisB}_${t.idB}'),
                     child: ListTile(

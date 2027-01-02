@@ -20,10 +20,10 @@ sehingga data tidak disalin dua kali dan tidak basi saat layar lain mengubahnya.
 
 - layar memakai Riverpod (`ConsumerWidget` / `ConsumerStatefulWidget`): **146**
 - layar `StatefulWidget` biasa (murni tampilan): **12**
-- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **126**
+- layar yang memakai **`setState` + `ref.read`** (kandidat migrasi bertahap): **123**
   (baseline sebelum gelombang 1: 136)
 - berkas yang sudah memakai provider asinkron (`FutureProvider` / `StreamProvider` /
-  `NotifierProvider`): **31** (baseline 21)
+  `NotifierProvider`): **34** (baseline 21)
 
 ## Rencana bertahap (belum selesai)
 
@@ -80,3 +80,17 @@ Jebakan penting gelombang ini (sudah dicatat di skill):
   lewat `ref.watch(...).requireValue` — atau menerima nilai lewat parameter.
 - Rencana awal 10 layar; `pembelajaran_screen.dart` dibatalkan setelah rename otomatis bentrok
   dengan identifier lain — dikembalikan ke keadaan sebelumnya (tidak diklaim).
+
+## Gelombang 3 — 2 Jan 2027 (3 layar)
+
+| Layar | Provider |
+|---|---|
+| `pengetahuan/pembelajaran_screen.dart` | `pembelajaranProvider` (family: kini) |
+| `pengetahuan/tautan_screen.dart` | `tautanPengetahuanProvider` (family: kini) — `_butir` dibaca dari provider |
+| `kesehatan/suasana_screen.dart` | `suasanaProvider` (family: kini) |
+
+Kandidat 126 → 123, berkas provider asinkron 31 → 34. Suite 1.730 lulus / 4 dilewati / 0 gagal.
+
+Catatan: `pembelajaran_screen.dart` yang gagal di gelombang 2 dikerjakan ulang dengan
+penggantian teks tepat (tanpa rename regex) — berhasil. Semua layar gelombang ini memakai
+`ref.invalidate` saat dibuka + setelah simpan/hapus (pelajaran gelombang 2).

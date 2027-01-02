@@ -17,6 +17,17 @@ import 'komponen_pengetahuan.dart';
 import 'provider_pengetahuan.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Daftar pembelajaran lewat provider (P3-6).
+final pembelajaranProvider = FutureProvider.autoDispose
+    .family<List<BarisPembelajaran>, DateTime>((ref, kini) async {
+  try {
+    return await ref.watch(pengetahuanRepoProvider).daftarPembelajaran();
+  } catch (_) {
+    // Sama seperti sebelumnya: gagal baca → daftar kosong, layar tetap terbuka.
+    return const <BarisPembelajaran>[];
+  }
+});
+
 class PembelajaranScreen extends ConsumerStatefulWidget {
   const PembelajaranScreen({super.key, this.jamSekarang});
 
@@ -27,29 +38,18 @@ class PembelajaranScreen extends ConsumerStatefulWidget {
 }
 
 class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
-  bool _memuat = true;
-  List<BarisPembelajaran> _baris = const <BarisPembelajaran>[];
+  /// "Sekarang" dihitung sekali supaya kunci provider tidak berubah tiap build.
+  late final DateTime _kini = widget.jamSekarang?.call() ?? waktuSekarang();
 
-  DateTime get _sekarang => widget.jamSekarang?.call() ?? waktuSekarang();
+  DateTime get _sekarang => _kini;
 
   @override
   void initState() {
     super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    try {
-      final daftar = await ref.read(pengetahuanRepoProvider).daftarPembelajaran();
-      if (!mounted) return;
-      setState(() {
-        _baris = daftar;
-        _memuat = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _memuat = false);
-    }
+    // Catatan bisa berubah di layar lain — baca ulang saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(pembelajaranProvider);
+    });
   }
 
   Future<void> _form() async {
@@ -123,7 +123,8 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
       entitas: 'pembelajaran',
       ringkas: 'Belajar dicatat: ${topik.text.trim()}',
     );
-    await _muat();
+    ref.invalidate(pembelajaranProvider);
+    await ref.read(pembelajaranProvider(_kini).future);
   }
 
   Future<void> _hapus(BarisPembelajaran b) async {
@@ -131,15 +132,18 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
     if (id == null) return;
     if (!await konfirmasiHapus(context, 'Catatan belajar "${b.topik}"')) return;
     await ref.read(pengetahuanRepoProvider).hapusPembelajaran(id);
-    await _muat();
+    ref.invalidate(pembelajaranProvider);
+    await ref.read(pembelajaranProvider(_kini).future);
   }
 
   @override
   Widget build(BuildContext context) {
-    final ringkas = ringkasPembelajaran(_baris, acuan: _sekarang);
-    final batang = batangPembelajaran(_baris, acuan: _sekarang);
+    final async = ref.watch(pembelajaranProvider(_kini));
+    final baris = async.value ?? const <BarisPembelajaran>[];
+    final ringkas = ringkasPembelajaran(baris, acuan: _sekarang);
+    final batang = batangPembelajaran(baris, acuan: _sekarang);
     final tertinggi = batang.fold<int>(1, (a, b) => b.menit > a ? b.menit : a);
-    final urut = [..._baris]..sort((a, b) => b.tanggal.compareTo(a.tanggal));
+    final urut = [...baris]..sort((a, b) => b.tanggal.compareTo(a.tanggal));
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Pembelajaran'))),
@@ -149,7 +153,7 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('Catat belajar')),
       ),
-      body: _memuat
+      body: !async.hasValue
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(12),
@@ -164,7 +168,7 @@ class _PembelajaranScreenState extends ConsumerState<PembelajaranScreen> {
                 ]),
                 const SizedBox(height: 8),
                 kartuRingkas('Menit per hari (14 hari)', [
-                  if (_baris.isEmpty)
+                  if (baris.isEmpty)
                     Text(tr('Belum ada catatan.'))
                   else
                     SizedBox(

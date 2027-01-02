@@ -19,6 +19,19 @@ import '../pengetahuan/provider_pengetahuan.dart';
 import 'kartu_bagian.dart';
 import '../../core/utils/bahasa.dart';
 
+/// Catatan suasana hati 60 hari — lewat provider (P3-6).
+final suasanaProvider = FutureProvider.autoDispose
+    .family<List<BarisSuasana>, DateTime>((ref, kini) async {
+  try {
+    return await ref
+        .watch(kesehatanRingkasRepoProvider)
+        .daftarSuasana(sampai: kini, hari: 60);
+  } catch (_) {
+    // Sama seperti sebelumnya: gagal baca → daftar kosong, layar tetap terbuka.
+    return const <BarisSuasana>[];
+  }
+});
+
 class SuasanaHatiScreen extends ConsumerStatefulWidget {
   const SuasanaHatiScreen({super.key, this.jamSekarang});
 
@@ -29,31 +42,18 @@ class SuasanaHatiScreen extends ConsumerStatefulWidget {
 }
 
 class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
-  bool _memuat = true;
-  List<BarisSuasana> _catatan = const <BarisSuasana>[];
+  /// "Sekarang" dihitung sekali supaya kunci provider tidak berubah tiap build.
+  late final DateTime _kini = widget.jamSekarang?.call() ?? waktuSekarang();
 
-  DateTime get _sekarang => widget.jamSekarang?.call() ?? waktuSekarang();
+  DateTime get _sekarang => _kini;
 
   @override
   void initState() {
     super.initState();
-    _muat();
-  }
-
-  Future<void> _muat() async {
-    try {
-      final daftar = await ref
-          .read(kesehatanRingkasRepoProvider)
-          .daftarSuasana(sampai: _sekarang, hari: 60);
-      if (!mounted) return;
-      setState(() {
-        _catatan = daftar;
-        _memuat = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _memuat = false);
-    }
+    // Catatan bisa berubah di layar lain — baca ulang saat layar dibuka.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(suasanaProvider);
+    });
   }
 
   Future<void> _catat() async {
@@ -136,7 +136,8 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
       entitas: 'suasana_hati',
       ringkas: 'Suasana hati dicatat: $skor dari 5',
     );
-    await _muat();
+    ref.invalidate(suasanaProvider);
+    await ref.read(suasanaProvider(_kini).future);
   }
 
   Future<void> _hapus(BarisSuasana s) async {
@@ -144,13 +145,16 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
     if (id == null) return;
     if (!await konfirmasiHapus(context, 'Catatan suasana hati')) return;
     await ref.read(kesehatanRingkasRepoProvider).hapusSuasana(id);
-    await _muat();
+    ref.invalidate(suasanaProvider);
+    await ref.read(suasanaProvider(_kini).future);
   }
 
   @override
   Widget build(BuildContext context) {
-    final r = ringkasSuasana(_catatan, acuan: _sekarang);
-    final terbaru = [..._catatan]..sort((a, b) => b.waktu.compareTo(a.waktu));
+    final async = ref.watch(suasanaProvider(_kini));
+    final catatan = async.value ?? const <BarisSuasana>[];
+    final r = ringkasSuasana(catatan, acuan: _sekarang);
+    final terbaru = [...catatan]..sort((a, b) => b.waktu.compareTo(a.waktu));
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Suasana hati & stres'))),
@@ -160,7 +164,7 @@ class _SuasanaHatiScreenState extends ConsumerState<SuasanaHatiScreen> {
         icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.plus),
         label: Text(tr('Catat')),
       ),
-      body: _memuat
+      body: !async.hasValue
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(12),
